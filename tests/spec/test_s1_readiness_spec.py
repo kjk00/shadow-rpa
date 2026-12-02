@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_PATH = ROOT / "docs/test-fixtures/controlled-browser-v1.json"
+S1_PLAN_PATH = ROOT / "docs/test-plans/s1-canonical-data-v1.md"
 
 
 def load_fixture() -> dict:
@@ -37,6 +38,37 @@ def load_s1_adr(test: unittest.TestCase) -> str:
 
 
 class S1ReadinessSpec(unittest.TestCase):
+    def test_s1_test_plan_is_traceable_and_marks_partial_ac_coverage(self) -> None:
+        self.assertTrue(S1_PLAN_PATH.is_file(), "S1 behavior plan must exist before implementation")
+        plan = S1_PLAN_PATH.read_text(encoding="utf-8")
+        self.assertIn("REQ-DATA-001 → AC-DATA-001-01 → T-DATA-001-01", plan)
+        self.assertIn("planned/not_run", plan)
+        self.assertIn("不宣称覆盖完整 AC-DATA-001-01", plan)
+        self.assertIn("product_record", plan)
+        self.assertIn("AC-TEN-001-03", plan)
+        self.assertIn("运行时授权或隔离", plan)
+        self.assertIn("纯内存批次预校验", plan)
+
+        fixture = load_fixture()
+        for order in fixture["baseline"]["orders"]:
+            with self.subTest(external_id=order["source"]["external_id"]):
+                self.assertIn(order["source"]["external_id"], plan)
+        for case_id in ("missing_required_field", "duplicate_external_id", "invalid_money_precision"):
+            with self.subTest(case_id=case_id):
+                self.assertIn(case_id, plan)
+
+        with (ROOT / "docs/traceability.csv").open(newline="", encoding="utf-8") as handle:
+            trace_rows = list(csv.DictReader(handle))
+        data_trace = [
+            row for row in trace_rows
+            if row["requirement_id"] == "REQ-DATA-001"
+            and row["acceptance_id"] == "AC-DATA-001-01"
+        ]
+        self.assertEqual(len(data_trace), 1)
+        self.assertEqual(data_trace[0]["test_id"], "T-DATA-001-01")
+        self.assertEqual(data_trace[0]["status"], "planned")
+        self.assertEqual(data_trace[0]["evidence"], "not_run")
+
     def test_adr_scope_links_s1_requirement_acceptance_and_trace(self) -> None:
         adr = load_s1_adr(self)
         self.assertRegex(adr, r"(?m)^#.*ADR-0004")
@@ -61,10 +93,12 @@ class S1ReadinessSpec(unittest.TestCase):
 
     def test_s1_scope_excludes_database_browser_and_queue_dependencies(self) -> None:
         adr = load_s1_adr(self)
-        s1_row = next((line for line in adr.splitlines() if line.startswith("| S1 ")), "")
+        s1_row = next((line for line in adr.splitlines() if line.startswith("| S1.1 ")), "")
         self.assertTrue(s1_row, "ADR-0004 must list the S1 scope and readiness gate")
         self.assertRegex(s1_row, r"(?i)纯数据|纯领域|pure\s+domain")
         self.assertRegex(s1_row, r"不依赖|无需|不需要|does\s+not")
+        s1_product_row = next((line for line in adr.splitlines() if line.startswith("| S1.2 ")), "")
+        self.assertTrue(s1_product_row, "S1 scope must preserve the separately planned product sub-slice")
 
         excluded_dependencies = {
             "database": r"数据库|mysql|postgres(?:ql)?|sqlite|\bdb\b",
@@ -144,7 +178,7 @@ class S1ReadinessSpec(unittest.TestCase):
 
     def test_draft_2020_12_validation_is_a_dsl_ready_not_s1_ready_gate(self) -> None:
         adr = load_s1_adr(self)
-        s1_row = next((line for line in adr.splitlines() if line.startswith("| S1 ")), "")
+        s1_row = next((line for line in adr.splitlines() if line.startswith("| S1.1 ")), "")
         dsl_row = next((line for line in adr.splitlines() if line.startswith("| DSL ")), "")
         self.assertTrue(s1_row, "ADR-0004 must list the S1 readiness gate")
         self.assertTrue(dsl_row, "ADR-0004 must list a separate DSL readiness gate")
