@@ -1,0 +1,91 @@
+# 领域、状态机与数据规范
+
+状态：拟定，待 M0 评审。下列实体和约束是待实现的逻辑设计，不代表已创建数据库或完成迁移。对应 REQ-TEN-001、REQ-IAM-001、REQ-AUD-001、REQ-ACC-001、REQ-WF-002、REQ-EXEC-001 至 REQ-EXEC-005、REQ-DATA-001、REQ-DATA-002。
+
+## 1. 统一数据规则
+
+- 资源 ID、平台外部 ID、订单号、商品号一律为字符串；内部资源采用 UUID，API 格式为小写带连字符 UUID，数据库可采用 BINARY(16)，不得经浮点数转换。tenant_id 仅来自认证上下文，不接受调用方通过业务请求体指定。
+- 金额 API 为十进制字符串，数据库为 DECIMAL(20,4)，与三位大写 currency 一起存储。禁止 float；标准订单总额为非负数，退款用独立业务语义表示。例：`"123.4500"`。超过精度不截断，返回字段错误。
+- 所有权威时间存 UTC，MySQL 使用 DATETIME(6)，连接时区固定 UTC；API 使用带 Z 的 RFC3339。来自平台的时间另保存 source_timezone（IANA 名称，如 Asia/Shanghai）及必要的原始字符串；未知来源时区不得猜测，记录质量错误。
+- 字符串使用 utf8mb4；外部标识和幂等键采用明确的区分大小写比较规则。用户展示名称与系统主键分离。
+- 数据记录必须带来源平台、账号、采集 job_id/attempt_id 和采集时间。缺失字段不能用空串或 0 冒充真实值；规范必填字段缺失时拒绝该批次并保留脱敏质量错误。
+
+## 2. 核心实体
+
+所有租户实体除特殊标明外均含 tenant_id、id、created_at、updated_at；关联使用 `(tenant_id, foreign_id)` 复合外键或等价数据库约束，防止应用代码漏过滤造成跨租户关联。数据库约束不能代替 API 授权。
+
+| 实体 | 关键字段与约束 |
+| --- | --- |
+| tenant | id、名称、状态；组织根实体 |
+| principal / membership / role_binding | 用户身份与组织成员关系、角色及资源范围；认证主体与租户成员关系分离 |
+| shop_account | platform、shop_external_id、显示名、credential_refs、会话策略、状态；唯一 `(tenant_id, platform, shop_external_id)` |
+| agent | 注册设备身份、授权账号池、系统类型、受控能力清单、最后在线时间、禁用状态；凭据仅存哈希/公钥等验证材料 |
+| workflow | 名称、平台、可变草稿及 draft_revision；草稿不是可执行发布版本 |
+| workflow_version | workflow_id、正整数 version、definition、definition_sha256、DSL 版本、适配器精确版本、发布者；唯一 `(tenant_id, workflow_id, version)`，发布后不可改写或删除被引用内容 |
+| job | workflow_version_id、account_id、输入快照、状态、next_eligible_at、deadline_at、retry_budget、cancel_requested_at、终结时间；引用固定发布版本 |
+| job_attempt | job_id、agent_id、attempt_no、fencing_token、lease_expires_at、状态、开始/结束时间、错误分类；唯一 `(tenant_id, job_id, attempt_no)` |
+| account_execution_lock | PK `(tenant_id, account_id)`；递增 token、当前 attempt_id、held/quarantined 状态；claim、续租和释放均锁定该行 |
+| step_run | attempt_id、step_id、顺序、状态、开始/结束时间、输出摘要和 receipt 引用；唯一 `(tenant_id, attempt_id, step_id)` |
+| execution_event | attempt_id、event_id、sequence、类型、step_id、脱敏数据、payload_sha256；event_id 唯一，`(tenant_id, attempt_id, sequence)` 唯一 |
+| ingestion_receipt | attempt_id、batch_id、entity、content_sha256、计数、确认时间；唯一 `(tenant_id, attempt_id, batch_id)` |
+| order_record | account_id、external_id、status、total_amount、currency、source_created_at、source_updated_at、source_timezone、provenance；唯一 `(tenant_id, account_id, external_id)` |
+| product_record | account_id、external_id、title、price、currency、source_updated_at、source_timezone、provenance；唯一 `(tenant_id, account_id, external_id)` |
+| artifact | 对象存储 key、类型、大小、sha256、owner job/attempt、有效期、脱敏状态；禁止把可猜测公开 URL 作为授权 |
+| idempotency_record | tenant_id、认证主体、操作范围、Idempotency-Key、request_sha256、状态码及响应摘要；唯一组合键 |
+| outbox_event | 事件 ID、聚合 ID、事件类型/版本、payload、投递次数、下次投递时间、published_at；与业务状态同事务写入 |
+| audit_event | 主体、租户、动作、目标、结果、请求 ID、时间、原因和受限证据引用；追加写入，普通业务接口不可修改 |
+| reconciliation | job_id、调和者、决议、原因、证据 artifact_ids、原状态与目标状态；只调和 uncertain，不执行网页操作 |
+
+原始页面响应不默认持久化。确需保留的原始证据先脱敏、经过允许的采集策略再写对象存储；数据库只保留受控索引。具体保留期限与访问规则见 [安全规范](06-security.md)。
+
+## 3. 任务状态机
+
+| 当前状态 | 允许目标 | 必须满足的条件 |
+| --- | --- | --- |
+| queued | leased | 有授权且能力匹配的 Agent；账号空闲；到达 next_eligible_at；事务创建 attempt 和租约 |
+| queued | cancelled | 用户具备取消权限；尚无有效执行尝试 |
+| leased | running | 当前有效租约上报 attempt.started |
+| leased | queued | 已证明未开始且无副作用；旧尝试结束；有剩余安全重试预算 |
+| leased | cancel_requested / failed / uncertain | 取消请求、已知不可执行错误、或无法确定执行是否开始 |
+| running | waiting_human | 当前步骤进入受控人工等待，存在截止时间和成功探针 |
+| running | queued | 仅在已证明无未决副作用且步骤声明可安全重试时；旧尝试关闭，预算递减 |
+| running | cancel_requested / succeeded / failed / uncertain | 分别对应取消、全部验证通过、结果已知失败、结果未知 |
+| waiting_human | running | 人工处理后成功探针通过且租约有效 |
+| waiting_human | cancel_requested / failed / uncertain | 取消、已知超时失败、或连接/状态不明；不得直接宣称成功 |
+| cancel_requested | cancelled | Agent 确认已在安全边界停止，且没有无法判断的操作结果 |
+| cancel_requested | succeeded | 取消被执行端观察前已完成，服务端收到完整可核对成功证据；记录取消竞争，不伪称已取消 |
+| cancel_requested | failed / uncertain | 已知失败 / 无法证明停止结果 |
+| uncertain | succeeded / failed / cancelled | 具有 REQ-EXEC-005 调和权限的人提交证据和原因，经审计事务确认 |
+| succeeded / failed / cancelled | 无 | 终态不可改写；如需再执行，创建关联的新任务 |
+
+uncertain 是停止调度的安全挂起态，不是“可自动重试失败”。账号锁保持 quarantined；禁止 uncertain → queued/leased/running。调和不能凭空补造采集数据，决议 succeeded 必须能关联完整的结果和核对证据。新任务也不能绕过未解决的账号隔离。
+
+任务重试不复活旧 attempt：旧 attempt 结束为 failed（已知安全失败）或取消；新领取产生新 UUID 和更大的 fencing_token。任务 queued 时可带未来 next_eligible_at，不另造 retry_wait 状态。
+
+## 4. 步骤与执行尝试
+
+步骤状态集：pending、running、waiting_human、succeeded、failed、cancelled、uncertain。正常转换为 pending → running → succeeded；running 可进入 waiting_human，探针通过后回 running；running/waiting_human 可因已知失败、确定取消或未知结果进入对应状态。尚未执行的 pending 步骤可标记 cancelled，成功步骤不可回退。一个 attempt 内不隐式重跑成功步骤。
+
+attempt 状态使用 leased、running、waiting_human、succeeded、failed、cancelled、uncertain 子集；cancel_requested 是 job 命令状态，心跳返回 cancel 指令，避免将请求误作执行结果。所有步骤事件必须与已发布流程中的 step_id、顺序及允许转换一致，拒绝跳步、回退和伪造流程外步骤。
+
+## 5. 账号互斥与 fencing 事务
+
+claim 在短事务中锁定一个满足条件的 job（可使用 MySQL 行锁与 SKIP LOCKED），再按统一顺序锁定其账号锁行；冲突时回滚并选择其他候选，不能长时间持锁等待浏览器。若账号无活动/隔离锁，则增加该账号 token，创建新 attempt，并原子更新 job、锁和租约。token 不要求连续，但必须按账号严格递增，API 以正十进制字符串传输，禁止客户端算术或自行生成。
+
+heartbeat、events、records、complete 都必须同时校验认证 agent_id、tenant_id、attempt_id、当前 token、数据库 now < lease_expires_at、job/attempt 状态和账号锁。续租只能延长尚未过期的当前租约，不能将历史租约复活。fencing 不允许客户端时间覆盖服务端时间。
+
+complete 的状态更新、释放/隔离锁、审计和 outbox 在同一事务提交。取消与完成竞争采用相同行锁顺序决定，不接受最后写入者覆盖已确认终态。过期扫描器按同一规则锁行：确认尚未开始才安全排队，其他情况 uncertain。
+
+## 6. 数据摄取与幂等
+
+记录批次按最多 500 条、单请求编码后最多 2 MiB（初始合同上限，M1 验证）上传；任一记录校验失败则整批拒绝，不部分提交。订单/商品外部 ID 在单个批次内不能重复；跨批重复使用业务唯一键合并。提交批次以 batch_id 与规范化记录 content_sha256 绑定，同 ID 同内容重传返回原 receipt，同 ID 不同内容为 409。
+
+新记录插入；已有记录仅在 source_updated_at 更晚时更新业务字段；相同版本同内容计 unchanged；相同 source_updated_at 但内容冲突返回 409 DATA_VERSION_CONFLICT；旧版本计 unchanged 且保留摄取审计，不覆盖新数据。所有记录仍记录最近观测来源，禁止将抓取时间当作源更新时间。
+
+receipt 的 accepted_count = inserted_count + updated_count + unchanged_count，rejected_count 在已接受批次中恒为 0。入库事务同时写业务行、receipt、审计及 outbox；最终任务失败不会偷偷回滚已确认的独立批次，查询应展示“部分数据已接收”及对应 job 来源。最终 verify 必须以 receipt 数量核对预期，不能只以浏览器点击成功作完成依据。
+
+## 7. 索引、迁移与恢复
+
+必要索引包括 job `(tenant_id, state, next_eligible_at, created_at)`、attempt `(tenant_id, agent_id, lease_expires_at)`、event `(tenant_id, attempt_id, sequence)`、outbox `(published_at, next_attempt_at)`、业务唯一键和审计 `(tenant_id, created_at, id)`。精确索引与查询计划在实现切片中验证，不提前宣称容量。
+
+数据库迁移应版本化，先兼容扩展、回填、切换，再收缩；发布流程版本和审计不随普通清理删除。M4 必须验证 MySQL 备份恢复、对象索引一致性、outbox 重投递和 Redis 丢失恢复。恢复后先隔离原活动执行账号，再根据证据处理未决 attempt，不能直接恢复运行状态。

@@ -221,3 +221,43 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local archive: may contain account/session material and a legacy environment.
+/.legacy/
+/.aws/
+/.agents/
+/.codex/
+
+# Secrets and local runtime state.
+.env
+.env.*
+!.env.example
+/secrets/
+/runtime/
+/data/
+/artifacts/
+*.key
+*.pem
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Python environments, caches and generated results.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+playwright-report/
+test-results/
+build/
+dist/
+*.egg-info/
+.DS_Store

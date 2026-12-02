@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "workflow_id": "11111111-1111-4111-8111-111111111111",
+  "version": 1,
+  "name": "Demo order collection",
+  "platform": "demo-commerce",
+  "adapter": {"id": "demo-orders", "version": "1.0.0"},
+  "inputs": [
+    {"name": "period_start", "type": "string", "required": true, "format": "date-time"},
+    {"name": "period_end", "type": "string", "required": true, "format": "date-time"}
+  ],
+  "execution": {"max_duration_seconds": 900, "max_records": 1000},
+  "steps": [
+    {"step_id": "human_login", "type": "wait_for_human", "timeout_seconds": 300, "config": {"reason_code": "login", "message": "Complete the authorized merchant login", "success_probe_ref": "demo-orders.login_probe"}},
+    {"step_id": "open_orders", "type": "navigate", "timeout_seconds": 60, "config": {"target_ref": "demo-orders.orders_entry", "params": {"period_start": {"ref": "inputs.period_start"}, "period_end": {"ref": "inputs.period_end"}}}},
+    {"step_id": "orders_ready", "type": "wait", "timeout_seconds": 60, "config": {"condition_ref": "demo-orders.orders_ready"}},
+    {"step_id": "collect_orders", "type": "paginate", "timeout_seconds": 300, "config": {"collection_ref": "demo-orders.order_rows", "pagination_ref": "demo-orders.next_page", "max_pages": 20, "max_records": 1000}},
+    {"step_id": "normalize_orders", "type": "normalize", "timeout_seconds": 120, "config": {"source": {"ref": "steps.collect_orders.rows"}, "profile_ref": "demo-orders.order_profile"}},
+    {"step_id": "verify_fields", "type": "verify", "timeout_seconds": 60, "config": {"check": "required_fields", "source": {"ref": "steps.normalize_orders.rows"}, "required_fields": ["external_order_id", "status", "total_amount", "occurred_at"]}},
+    {"step_id": "persist_orders", "type": "persist", "timeout_seconds": 180, "config": {"source": {"ref": "steps.normalize_orders.rows"}, "entity": "order"}},
+    {"step_id": "verify_count", "type": "verify", "timeout_seconds": 60, "config": {"check": "persist_count_equals_source", "source": {"ref": "steps.persist_orders.accepted_count"}}}
+  ]
+}

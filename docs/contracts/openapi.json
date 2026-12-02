@@ -1,0 +1,1695 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Shadow RPA Agent API",
+    "version": "1.0.0",
+    "description": "Agent HTTPS contract under /api/v1. tenant_id and agent_id come only from authentication context."
+  },
+  "servers": [
+    {
+      "url": "https://{control_host}/api/v1",
+      "variables": {
+        "control_host": {
+          "default": "control.example.invalid"
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "Agent"
+    },
+    {
+      "name": "Artifacts"
+    }
+  ],
+  "security": [
+    {
+      "agentBearerAuth": [
+        "agent:execute"
+      ]
+    }
+  ],
+  "paths": {
+    "/agents/claim": {
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "operationId": "agentClaim",
+        "summary": "Claim one task",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClaimRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lease created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No matching task"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/agents/attempts/{attempt_id}/heartbeat": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AttemptId"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "operationId": "agentAttemptHeartbeat",
+        "summary": "Renew lease and receive command",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeartbeatRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Heartbeat result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HeartbeatResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/LeaseConflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/agents/attempts/{attempt_id}/events": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AttemptId"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "operationId": "agentAttemptEvents",
+        "summary": "Append ordered execution events",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventBatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Events accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventBatchResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/EventConflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/agents/attempts/{attempt_id}/records": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AttemptId"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "operationId": "agentAttemptRecords",
+        "summary": "Submit canonical records idempotently",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Receipt returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/DataConflict"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/agents/attempts/{attempt_id}/complete": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AttemptId"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "operationId": "agentAttemptComplete",
+        "summary": "Submit final attempt outcome",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Outcome committed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompleteResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/CompletionConflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/agents/attempts/{attempt_id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AttemptId"
+        }
+      ],
+      "get": {
+        "tags": [
+          "Agent"
+        ],
+        "operationId": "agentGetAttempt",
+        "summary": "Get an owned attempt for recovery",
+        "responses": {
+          "200": {
+            "description": "Attempt state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptStatus"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/agents/attempts/{attempt_id}/artifacts/uploads": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AttemptId"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Artifacts"
+        ],
+        "operationId": "agentAuthorizeArtifactUpload",
+        "summary": "Authorize a short-lived artifact upload",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactUploadRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Upload authorization",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactUploadResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/LeaseConflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/agents/artifacts/{artifact_id}/confirm": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ArtifactId"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Artifacts"
+        ],
+        "operationId": "agentConfirmArtifact",
+        "summary": "Confirm uploaded size and digest",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactConfirmRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Artifact confirmed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactConfirmResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/ArtifactConflict"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "agentBearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "short-lived-agent-token",
+        "description": "Short-lived credential bound to registered agent, tenant, purpose and expiry."
+      }
+    },
+    "parameters": {
+      "AttemptId": {
+        "name": "attempt_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "ArtifactId": {
+        "name": "artifact_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Missing, expired or invalid authentication",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Authenticated agent is not authorized for this resource",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Resource is absent or not visible to this agent",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "LeaseConflict": {
+        "description": "LEASE_EXPIRED, STALE_FENCE or invalid attempt lease",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "EventConflict": {
+        "description": "EVENT_SEQUENCE_GAP or IDEMPOTENCY_CONFLICT",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "DataConflict": {
+        "description": "DATA_VERSION_CONFLICT or batch idempotency conflict",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "CompletionConflict": {
+        "description": "Outcome rejected by state, lease or receipt rules",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "ArtifactConflict": {
+        "description": "Artifact digest, size, state or idempotency conflict",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "ValidationError": {
+        "description": "Request or semantic validation failed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "PayloadTooLarge": {
+        "description": "Batch or request exceeds configured limit",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Rate limited",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Service temporarily unavailable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Uuid": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "Sha256": {
+        "type": "string",
+        "pattern": "^[A-Fa-f0-9]{64}$"
+      },
+      "FencingToken": {
+        "type": "string",
+        "pattern": "^[1-9][0-9]*$"
+      },
+      "DateTime": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "AgentOs": {
+        "type": "string",
+        "enum": [
+          "macos",
+          "windows",
+          "linux"
+        ]
+      },
+      "JobState": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "leased",
+          "running",
+          "waiting_human",
+          "cancel_requested",
+          "succeeded",
+          "failed",
+          "cancelled",
+          "uncertain"
+        ]
+      },
+      "AttemptState": {
+        "type": "string",
+        "enum": [
+          "leased",
+          "running",
+          "waiting_human",
+          "succeeded",
+          "failed",
+          "cancelled",
+          "uncertain"
+        ]
+      },
+      "Capability": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "version"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        }
+      },
+      "ClaimRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "os",
+          "os_version",
+          "architecture",
+          "agent_version",
+          "dsl_versions",
+          "adapters"
+        ],
+        "properties": {
+          "os": {
+            "$ref": "#/components/schemas/AgentOs"
+          },
+          "os_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "architecture": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "agent_version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "dsl_versions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 32
+            }
+          },
+          "adapters": {
+            "type": "array",
+            "maxItems": 128,
+            "items": {
+              "$ref": "#/components/schemas/Capability"
+            }
+          }
+        }
+      },
+      "ClaimResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attempt_id",
+          "job",
+          "account_context",
+          "workflow",
+          "fencing_token",
+          "lease_expires_at",
+          "server_time"
+        ],
+        "properties": {
+          "attempt_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "job": {
+            "$ref": "#/components/schemas/ClaimedJob"
+          },
+          "account_context": {
+            "$ref": "#/components/schemas/AccountContext"
+          },
+          "workflow": {
+            "$ref": "#/components/schemas/WorkflowSnapshot"
+          },
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "lease_expires_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "server_time": {
+            "$ref": "#/components/schemas/DateTime"
+          }
+        }
+      },
+      "ClaimedJob": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "job_id",
+          "state",
+          "deadline_at",
+          "inputs"
+        ],
+        "properties": {
+          "job_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "state": {
+            "$ref": "#/components/schemas/JobState"
+          },
+          "deadline_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "inputs": {
+            "type": "object",
+            "maxProperties": 32,
+            "additionalProperties": true
+          }
+        }
+      },
+      "AccountContext": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "account_id",
+          "platform",
+          "shop_external_id"
+        ],
+        "properties": {
+          "account_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "platform": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "shop_external_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "display_name": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "session_policy": {
+            "type": "string",
+            "maxLength": 64
+          }
+        }
+      },
+      "WorkflowSnapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "workflow_version_id",
+          "workflow_id",
+          "version",
+          "schema_version",
+          "definition_sha256",
+          "adapter",
+          "definition"
+        ],
+        "properties": {
+          "workflow_version_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "workflow_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "schema_version": {
+            "type": "string",
+            "const": "1.0"
+          },
+          "definition_sha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "adapter": {
+            "$ref": "#/components/schemas/Capability"
+          },
+          "definition": {
+            "$ref": "./workflow.schema.json"
+          }
+        }
+      },
+      "HeartbeatRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fencing_token",
+          "last_event_sequence"
+        ],
+        "properties": {
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "last_event_sequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "agent_time": {
+            "$ref": "#/components/schemas/DateTime"
+          }
+        }
+      },
+      "HeartbeatResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attempt_id",
+          "job_state",
+          "attempt_state",
+          "fencing_token",
+          "lease_expires_at",
+          "server_time",
+          "command",
+          "next_heartbeat_seconds"
+        ],
+        "properties": {
+          "attempt_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "job_state": {
+            "$ref": "#/components/schemas/JobState"
+          },
+          "attempt_state": {
+            "$ref": "#/components/schemas/AttemptState"
+          },
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "lease_expires_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "server_time": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "command": {
+            "type": "string",
+            "enum": [
+              "continue",
+              "cancel"
+            ]
+          },
+          "next_heartbeat_seconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300
+          },
+          "cancel_reason": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        }
+      },
+      "ExecutionEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "sequence",
+          "occurred_at",
+          "type"
+        ],
+        "properties": {
+          "event_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "occurred_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "attempt.started",
+              "step.started",
+              "step.succeeded",
+              "step.failed",
+              "step.waiting_human",
+              "step.resumed",
+              "step.cancelled",
+              "attempt.failed",
+              "attempt.uncertain"
+            ]
+          },
+          "step_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,127}$"
+          },
+          "data": {
+            "type": "object",
+            "maxProperties": 32,
+            "additionalProperties": true
+          },
+          "artifact_ids": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        }
+      },
+      "EventBatchRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fencing_token",
+          "events"
+        ],
+        "properties": {
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/ExecutionEvent"
+            }
+          }
+        }
+      },
+      "EventBatchResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attempt_id",
+          "last_accepted_sequence",
+          "accepted_event_ids"
+        ],
+        "properties": {
+          "attempt_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "last_accepted_sequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accepted_event_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        }
+      },
+      "OrderRecord": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "external_id",
+          "status",
+          "total_amount",
+          "currency",
+          "observed_at",
+          "source_timezone"
+        ],
+        "properties": {
+          "external_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "total_amount": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,4})?$"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "source_created_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "source_updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "source_timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "observed_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "provenance": {
+            "type": "object",
+            "maxProperties": 16,
+            "additionalProperties": true
+          }
+        }
+      },
+      "ProductRecord": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "external_id",
+          "title",
+          "price",
+          "currency",
+          "observed_at",
+          "source_timezone"
+        ],
+        "properties": {
+          "external_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "price": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,4})?$"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "source_updated_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "source_timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "observed_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "provenance": {
+            "type": "object",
+            "maxProperties": 16,
+            "additionalProperties": true
+          }
+        }
+      },
+      "RecordsRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fencing_token",
+          "batch_id",
+          "entity",
+          "content_sha256",
+          "records"
+        ],
+        "properties": {
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "batch_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "entity": {
+            "type": "string",
+            "enum": [
+              "order",
+              "product"
+            ]
+          },
+          "content_sha256": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "records": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/OrderRecord"
+                },
+                {
+                  "$ref": "#/components/schemas/ProductRecord"
+                }
+              ]
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "entity": {
+                  "const": "order"
+                }
+              },
+              "required": [
+                "entity"
+              ]
+            },
+            "then": {
+              "properties": {
+                "records": {
+                  "items": {
+                    "$ref": "#/components/schemas/OrderRecord"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "entity": {
+                  "const": "product"
+                }
+              },
+              "required": [
+                "entity"
+              ]
+            },
+            "then": {
+              "properties": {
+                "records": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProductRecord"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "receipt_id",
+          "batch_id",
+          "entity",
+          "inserted_count",
+          "updated_count",
+          "unchanged_count",
+          "accepted_count"
+        ],
+        "properties": {
+          "receipt_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "batch_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "entity": {
+            "type": "string",
+            "enum": [
+              "order",
+              "product"
+            ]
+          },
+          "inserted_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updated_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unchanged_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accepted_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "RecordsResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attempt_id",
+          "receipt"
+        ],
+        "properties": {
+          "attempt_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          }
+        }
+      },
+      "CompleteRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fencing_token",
+          "outcome",
+          "final_event_sequence",
+          "receipt_ids"
+        ],
+        "properties": {
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "succeeded",
+              "failed",
+              "cancelled",
+              "uncertain"
+            ]
+          },
+          "final_event_sequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "receipt_ids": {
+            "type": "array",
+            "maxItems": 1000,
+            "items": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          },
+          "error": {
+            "$ref": "#/components/schemas/FailureDetail"
+          },
+          "uncertain_reason": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "evidence_artifact_ids": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "$ref": "#/components/schemas/Uuid"
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "succeeded"
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            },
+            "then": {
+              "properties": {
+                "receipt_ids": {
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "receipt_ids"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "failed"
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            },
+            "then": {
+              "required": [
+                "error"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "uncertain"
+                }
+              },
+              "required": [
+                "outcome"
+              ]
+            },
+            "then": {
+              "anyOf": [
+                {
+                  "required": [
+                    "uncertain_reason"
+                  ],
+                  "properties": {
+                    "uncertain_reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "evidence_artifact_ids"
+                  ],
+                  "properties": {
+                    "evidence_artifact_ids": {
+                      "type": "array",
+                      "minItems": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "FailureDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_.-]{1,63}$"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CompleteResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attempt_id",
+          "job_state",
+          "attempt_state",
+          "final_event_sequence",
+          "account_lock_state"
+        ],
+        "properties": {
+          "attempt_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "job_state": {
+            "$ref": "#/components/schemas/JobState"
+          },
+          "attempt_state": {
+            "$ref": "#/components/schemas/AttemptState"
+          },
+          "final_event_sequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "account_lock_state": {
+            "type": "string",
+            "enum": [
+              "released",
+              "quarantined"
+            ]
+          }
+        }
+      },
+      "AttemptStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attempt_id",
+          "job_id",
+          "state",
+          "last_event_sequence",
+          "fencing_token"
+        ],
+        "properties": {
+          "attempt_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "job_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "state": {
+            "$ref": "#/components/schemas/AttemptState"
+          },
+          "job_state": {
+            "$ref": "#/components/schemas/JobState"
+          },
+          "last_event_sequence": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "lease_expires_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "started_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "finished_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "uncertain_reason": {
+            "type": "string",
+            "maxLength": 2048
+          }
+        }
+      },
+      "ArtifactKind": {
+        "type": "string",
+        "enum": [
+          "diagnostic",
+          "screenshot",
+          "trace",
+          "export"
+        ]
+      },
+      "ArtifactUploadRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fencing_token",
+          "kind",
+          "content_type",
+          "size_bytes"
+        ],
+        "properties": {
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ArtifactKind"
+          },
+          "content_type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10485760,
+            "description": "Default maximum 10 MiB; deployments may configure a lower limit."
+          },
+          "sha256": {
+            "$ref": "#/components/schemas/Sha256"
+          }
+        }
+      },
+      "ArtifactUploadResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "upload_url",
+          "expires_at",
+          "expected_size_bytes",
+          "required_headers"
+        ],
+        "properties": {
+          "artifact_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "upload_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "expires_at": {
+            "$ref": "#/components/schemas/DateTime"
+          },
+          "expected_size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10485760,
+            "description": "Default maximum 10 MiB; deployments may configure a lower limit."
+          },
+          "required_headers": {
+            "type": "object",
+            "maxProperties": 16,
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          }
+        }
+      },
+      "ArtifactConfirmRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fencing_token",
+          "actual_size_bytes",
+          "sha256"
+        ],
+        "properties": {
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "actual_size_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10485760,
+            "description": "Default maximum 10 MiB; deployments may configure a lower limit."
+          },
+          "sha256": {
+            "$ref": "#/components/schemas/Sha256"
+          }
+        }
+      },
+      "ArtifactConfirmResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "status",
+          "size_bytes",
+          "sha256"
+        ],
+        "properties": {
+          "artifact_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "status": {
+            "type": "string",
+            "const": "confirmed"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "$ref": "#/components/schemas/Sha256"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_.-]{1,63}$"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 128
+          },
+          "details": {
+            "type": "object",
+            "maxProperties": 32,
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  }
+}

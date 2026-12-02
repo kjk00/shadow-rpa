@@ -1,0 +1,637 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shadow-rpa.example/schemas/workflow-1.0.json",
+  "title": "Shadow RPA workflow DSL v1",
+  "description": "Versioned, bounded, read-only collection workflow. Only exact-version trusted adapter references are allowed; arbitrary code, user URLs, shell, JavaScript, SQL and business write actions are excluded.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workflow_id",
+    "version",
+    "name",
+    "platform",
+    "adapter",
+    "inputs",
+    "execution",
+    "steps"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "workflow_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "platform": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "required"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "type": {
+            "enum": [
+              "string",
+              "integer",
+              "boolean"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "format": {
+            "enum": [
+              "date-time",
+              "date",
+              "plain"
+            ]
+          },
+          "max_length": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024
+          },
+          "minimum": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "maximum": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_duration_seconds",
+        "max_records"
+      ],
+      "properties": {
+        "max_duration_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7200
+        },
+        "max_records": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step_id",
+              "type",
+              "timeout_seconds",
+              "config"
+            ],
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "type": {
+                "const": "navigate"
+              },
+              "timeout_seconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 900
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "config": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "target_ref",
+                  "params"
+                ],
+                "properties": {
+                  "target_ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                  },
+                  "params": {
+                    "type": "object",
+                    "maxProperties": 32,
+                    "propertyNames": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+                    },
+                    "additionalProperties": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "ref"
+                      ],
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "pattern": "^inputs\\.[a-z][a-z0-9_]{0,63}$"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step_id",
+              "type",
+              "timeout_seconds",
+              "config"
+            ],
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "type": {
+                "const": "wait"
+              },
+              "timeout_seconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 900
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "config": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "condition_ref"
+                ],
+                "properties": {
+                  "condition_ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step_id",
+              "type",
+              "timeout_seconds",
+              "config"
+            ],
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "type": {
+                "const": "extract"
+              },
+              "timeout_seconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 900
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "config": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "collection_ref",
+                  "max_records"
+                ],
+                "properties": {
+                  "collection_ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                  },
+                  "max_records": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step_id",
+              "type",
+              "timeout_seconds",
+              "config"
+            ],
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "type": {
+                "const": "paginate"
+              },
+              "timeout_seconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 900
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "config": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "collection_ref",
+                  "pagination_ref",
+                  "max_pages",
+                  "max_records"
+                ],
+                "properties": {
+                  "collection_ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                  },
+                  "pagination_ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                  },
+                  "max_pages": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "max_records": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step_id",
+              "type",
+              "timeout_seconds",
+              "config"
+            ],
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "type": {
+                "const": "normalize"
+              },
+              "timeout_seconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 900
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "config": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "profile_ref"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "ref"
+                    ],
+                    "properties": {
+                      "ref": {
+                        "type": "string",
+                        "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows$"
+                      }
+                    }
+                  },
+                  "profile_ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step_id",
+              "type",
+              "timeout_seconds",
+              "config"
+            ],
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "type": {
+                "const": "persist"
+              },
+              "timeout_seconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 900
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "config": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "entity"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "ref"
+                    ],
+                    "properties": {
+                      "ref": {
+                        "type": "string",
+                        "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows$"
+                      }
+                    }
+                  },
+                  "entity": {
+                    "enum": [
+                      "order",
+                      "product"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step_id",
+              "type",
+              "timeout_seconds",
+              "config"
+            ],
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "type": {
+                "const": "wait_for_human"
+              },
+              "timeout_seconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 900
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "config": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "reason_code",
+                  "message",
+                  "success_probe_ref"
+                ],
+                "properties": {
+                  "reason_code": {
+                    "enum": [
+                      "login",
+                      "challenge",
+                      "confirmation"
+                    ]
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "success_probe_ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "step_id",
+              "type",
+              "timeout_seconds",
+              "config"
+            ],
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "type": {
+                "const": "verify"
+              },
+              "timeout_seconds": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 900
+              },
+              "description": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "config": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "check",
+                      "source"
+                    ],
+                    "properties": {
+                      "check": {
+                        "const": "non_empty"
+                      },
+                      "source": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "ref"
+                        ],
+                        "properties": {
+                          "ref": {
+                            "type": "string",
+                            "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows$"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "check",
+                      "source",
+                      "required_fields"
+                    ],
+                    "properties": {
+                      "check": {
+                        "const": "required_fields"
+                      },
+                      "source": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "ref"
+                        ],
+                        "properties": {
+                          "ref": {
+                            "type": "string",
+                            "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows$"
+                          }
+                        }
+                      },
+                      "required_fields": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 64,
+                        "uniqueItems": true,
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "check",
+                      "source"
+                    ],
+                    "properties": {
+                      "check": {
+                        "const": "persist_count_equals_source"
+                      },
+                      "source": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "ref"
+                        ],
+                        "properties": {
+                          "ref": {
+                            "type": "string",
+                            "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.accepted_count$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
