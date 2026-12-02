@@ -24,6 +24,7 @@
 | [测试与验收](docs/07-test-and-acceptance.md) | TDD、测试分层与放行门禁 |
 | [实施路线](docs/08-delivery-roadmap.md) | 里程碑、依赖、进出条件 |
 | [运行维护](docs/09-operations.md) | 部署、告警、备份、恢复和升级 |
+| [切片就绪与分阶段验证（ADR-0004）](docs/adr/0004-slice-readiness.md) | S1/DSL Ready 门禁及按实际依赖安排兼容验证 |
 | [追踪矩阵](docs/traceability.csv) | 需求到测试及证据的追踪 |
 | [API 契约](docs/contracts/openapi.json) | 控制服务与 Agent 接口 |
 | [Agent 协议](docs/contracts/agent-protocol.md) | 租约、心跳、事件与结果提交 |

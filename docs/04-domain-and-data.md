@@ -1,6 +1,6 @@
 # 领域、状态机与数据规范
 
-状态：拟定，待 M0 评审。下列实体和约束是待实现的逻辑设计，不代表已创建数据库或完成迁移。对应 REQ-TEN-001、REQ-IAM-001、REQ-AUD-001、REQ-ACC-001、REQ-WF-002、REQ-EXEC-001 至 REQ-EXEC-005、REQ-DATA-001、REQ-DATA-002。
+状态：拟定；M0 静态规范一致性复核于 2026-12-02 完成，草案尚未获业务批准。下列实体和约束是待实现的逻辑设计，不代表已创建数据库或完成迁移。对应 REQ-TEN-001、REQ-IAM-001、REQ-AUD-001、REQ-ACC-001、REQ-WF-002、REQ-EXEC-001 至 REQ-EXEC-005、REQ-DATA-001、REQ-DATA-002。
 
 ## 1. 统一数据规则
 

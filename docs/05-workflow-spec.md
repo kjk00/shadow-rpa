@@ -1,6 +1,6 @@
 # 工作流 DSL v1 规范
 
-状态：拟定，待 M0 基线评审。机器约束见 [JSON Schema](contracts/workflow.schema.json)，完整实例见 [订单采集示例](contracts/examples/collection.workflow.json)。对应 REQ-WF-001、REQ-WF-002、REQ-HUM-001、REQ-DATA-001、REQ-ADP-001、REQ-SEC-001。
+状态：拟定；M0 静态规范一致性复核于 2026-12-02 完成，草案尚未获业务批准。机器约束见 [JSON Schema](contracts/workflow.schema.json)，完整实例见 [订单采集示例](contracts/examples/collection.workflow.json)。对应 REQ-WF-001、REQ-WF-002、REQ-HUM-001、REQ-DATA-001、REQ-ADP-001、REQ-SEC-001。
 
 ## 1. 定位与版本
 

@@ -119,3 +119,11 @@ Agent 协议说明统一使用 /api/v1 前缀，但时序示例使用了相对�
 - 使用 Python JSON 解析器检查 OpenAPI、工作流 Schema、工作流示例和本地 fixture：均可解析。
 
 这些结果是文档和规格自检证据，不能证明 JSON Schema Draft 2020-12 元模式有效或示例已由完整 JSON Schema 验证。本次环境没有可用的 JSON Schema 验证器，未安装依赖；完整验证已明确列为首个 DSL 相关 M1 切片的 Ready 前置，执行后须记录实际工具与版本。M0 放行不据此声称完整验证已通过。也未运行任何业务、浏览器、数据库、网络隔离、故障、性能、安装或真实 UAT 测试。42 条业务验收追踪仍全部 `planned/not_run`。因此，本次复核记录不代表 M0 用户/业务批准、M1 就绪、行为验收或生产放行。
+
+### 7.2 2026-12-02 切片门禁补记
+
+复核发现 ADR-0003 原先把 Linux/MySQL/队列及多操作系统浏览器冒烟写成任何业务代码开始前的总门禁，与路线图按依赖拆分切片、验收规范按阶段验证实际依赖的边界冲突。现由拟议 ADR-0004 明确：Ready 与兼容冒烟按实际切片依赖执行；S1 限于固定合成样本上的纯领域数据值与规范化规则（含租户/平台/店铺归属值及复合键），不含数据库、队列或浏览器行为；关联 `AC-TEN-001-03` 的完整本地授权隔离/查询验收仍未执行，不能因纯数据子范围而标为通过。Draft 2020-12 Schema 元模式与示例验证属于独立 DSL Ready 门禁。该 ADR 仍是拟议规范，不代表业务批准。
+
+2026-12-02 环境只读盘点记录：本机默认 `python3` 为 Python 3.15.0，当前 PATH 没有 Python 3.12 或 Poetry，故 ADR-0004 要求的 S1 可复现工具链与依赖锁尚未就绪，S1 业务实现没有开始；当前也没有可用的 Draft 2020-12 validator，DSL Ready 未满足。未安装依赖、未创建基础设施，没有观察 S1 行为测试 Red。新增 `tests/spec/test_s1_readiness_spec.py` 仅静态核对 ADR/追踪/既有合成 fixture 一致性，不是业务行为测试或 TDD Red。
+
+本次完整规格检查为 `python3 -m unittest discover -s tests/spec -v`：16 项通过；`python3 tools/check_m0.py`：11 项 OK、1 条预期警告、0 项失败；追踪矩阵 42 条仍为 `planned/not_run`。这些结果只证明文档、规格与固定 fixture 的静态自洽，不证明 S1 Ready、运行时兼容、业务行为、MySQL/Redis/Chromium、真实平台或生产验收。

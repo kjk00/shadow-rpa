@@ -1,6 +1,6 @@
 # ADR-0002：MySQL 权威存储、事务 outbox 与可重建队列
 
-状态：拟定，待 M0 评审；尚未实施。日期：2026-12-01。关联：REQ-DATA-001、REQ-DATA-002、REQ-SCH-001、REQ-EXEC-002、REQ-EXEC-005、REQ-OPS-001。
+状态：拟定；M0 静态规范一致性复核于 2026-12-02 完成，尚未获业务批准或实施。日期：2026-12-01。关联：REQ-DATA-001、REQ-DATA-002、REQ-SCH-001、REQ-EXEC-002、REQ-EXEC-005、REQ-OPS-001。
 
 ## 背景
 
