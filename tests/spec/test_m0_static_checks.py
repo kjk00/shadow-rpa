@@ -56,6 +56,48 @@ def collect_refs(value: Any) -> list[str]:
     return refs
 
 
+def markdown_tables(markdown: str) -> list[list[list[str]]]:
+    """Return pipe-table rows without imposing project-specific wording."""
+    tables: list[list[list[str]]] = []
+    current: list[list[str]] = []
+    for line in markdown.splitlines() + [""]:
+        if line.lstrip().startswith("|"):
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if not all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
+                current.append(cells)
+        elif current:
+            tables.append(current)
+            current = []
+    return tables
+
+
+def decision_table(
+    markdown: str, *, id_header: str
+) -> tuple[list[str], list[dict[str, str]]]:
+    """Parse one decision table using its document-specific ID header."""
+    for table in markdown_tables(markdown):
+        if not table:
+            continue
+        headers = table[0]
+        if id_header not in headers:
+            continue
+        id_index = headers.index(id_header)
+        rows = [
+            row for row in table[1:]
+            if len(row) == len(headers)
+            and re.fullmatch(r"DEC-\d{3}[A-Za-z]?(?:-\d+)?", row[id_index])
+        ]
+        if rows:
+            return headers, [dict(zip(headers, row)) for row in rows]
+    return [], []
+
+
+def normalize_gate(value: str) -> str:
+    """Ignore whitespace and sentence-final punctuation in comparable gates."""
+    compact = re.sub(r"\s+", "", value or "")
+    return compact.rstrip("。；;，,、.!！?？:：")
+
+
 def resolve_openapi_ref(ref: str) -> Any:
     """Resolve an OpenAPI internal pointer or a local relative JSON ref."""
     if ref.startswith("#/"):
@@ -76,6 +118,135 @@ def resolve_openapi_ref(ref: str) -> Any:
 
 
 class M0StaticChecks(unittest.TestCase):
+    def test_full_workflow_schema_validation_is_an_m1_ready_gate(self) -> None:
+        review = (ROOT / "docs/m0-review.md").read_text(encoding="utf-8")
+        roadmap = (ROOT / "docs/08-delivery-roadmap.md").read_text(encoding="utf-8")
+
+        self.assertIn("完整 JSON Schema 验证", review)
+        self.assertRegex(review, r"(?:不能证明|尚未|未运行|未执行)[^。\n]{0,100}完整 JSON Schema|完整 JSON Schema[^。\n]{0,100}(?:不能证明|尚未|未运行|未执行)")
+
+        m1_rows = [
+            row for table in markdown_tables(roadmap) for row in table[1:]
+            if row and row[0].startswith("M1 ")
+        ]
+        self.assertEqual(len(m1_rows), 1, "roadmap must define one M1 gate row")
+        m1_gate = " ".join(m1_rows[0])
+        self.assertRegex(m1_gate, r"JSON Schema[^|]*Draft\s*2020-12|Draft\s*2020-12[^|]*JSON Schema")
+        self.assertRegex(m1_gate, r"(?:元模式|meta-schema)")
+        self.assertRegex(m1_gate, r"(?:实例|instance)")
+        self.assertRegex(m1_gate, r"验证|校验")
+
+    def test_decisions_have_roles_and_cross_document_gates(self) -> None:
+        charter = (ROOT / "docs/00-project-charter.md").read_text(encoding="utf-8")
+        review = (ROOT / "docs/m0-review.md").read_text(encoding="utf-8")
+        charter_id_header = "编号"
+        review_id_header = "决策"
+        charter_headers, charter_rows = decision_table(charter, id_header=charter_id_header)
+        review_headers, review_rows = decision_table(review, id_header=review_id_header)
+
+        self.assertTrue(charter_rows, "project charter must contain the decision table")
+        self.assertTrue(review_rows, "M0 review must contain a decision table")
+        self.assertEqual(len(charter_headers), 4, "charter decision table must have four columns")
+        self.assertEqual(len(review_headers), 4, "review decision table must have four columns")
+
+        def role_and_gate_columns(headers: list[str]) -> tuple[str | None, str | None]:
+            role = next((header for header in headers if re.search(r"责任|负责人|owner", header, re.I)), None)
+            gate = next((header for header in headers if re.search(r"门禁|冻结|时限|决策时点|gate", header, re.I)), None)
+            return role, gate
+
+        charter_role, charter_gate = role_and_gate_columns(charter_headers)
+        review_role, review_gate = role_and_gate_columns(review_headers)
+        self.assertIsNotNone(charter_role, "charter decision table needs a responsible role column")
+        self.assertIsNotNone(charter_gate, "charter decision table needs a decision gate column")
+        self.assertIsNotNone(review_role, "review decision table needs a responsible role column")
+        self.assertIsNotNone(review_gate, "review decision table needs a decision gate column")
+
+        charter_by_id = {row.get(charter_id_header, ""): row for row in charter_rows}
+        review_by_id = {row.get(review_id_header, ""): row for row in review_rows}
+        self.assertEqual(set(charter_by_id), set(review_by_id), "decision IDs must agree across charter and review")
+        for decision_id, row in charter_by_id.items():
+            with self.subTest(document="charter", decision_id=decision_id):
+                self.assertTrue(row.get(charter_role or "", "").strip(), "responsible role must be explicit")
+                self.assertTrue(row.get(charter_gate or "", "").strip(), "decision gate must be explicit")
+            review_row = review_by_id[decision_id]
+            with self.subTest(document="review", decision_id=decision_id):
+                self.assertTrue(review_row.get(review_role or "", "").strip(), "responsible role must be explicit")
+                self.assertTrue(review_row.get(review_gate or "", "").strip(), "decision gate must be explicit")
+                self.assertEqual(
+                    normalize_gate(row.get(charter_gate or "", "")),
+                    normalize_gate(review_row.get(review_gate or "", "")),
+                    "decision gate must match between charter and review",
+                )
+
+        required_decisions = {f"DEC-{number:03d}" for number in range(1, 7)}
+        self.assertTrue(required_decisions.issubset(charter_by_id))
+        dec002 = charter_by_id["DEC-002"].get(charter_gate or "", "")
+        milestone_pattern = r"(?<![A-Za-z0-9])M[0-4](?![A-Za-z0-9])"
+        dec002_milestones = set(re.findall(milestone_pattern, dec002))
+        self.assertTrue({"M2", "M4"}.issubset(dec002_milestones), "DEC-002 must distinguish M2 and M4 gates")
+
+        dec007_rows = {key: row for key, row in charter_by_id.items() if key.startswith("DEC-007")}
+        self.assertEqual(
+            set(dec007_rows),
+            {"DEC-007a", "DEC-007b", "DEC-007c", "DEC-007d"},
+            "DEC-007 must contain four explicitly separated sub-decisions",
+        )
+        self.assertNotIn("DEC-007", dec007_rows, "DEC-007 umbrella row must be replaced by sub-decisions")
+        dec007_text = {
+            key: " ".join(row.values()) for key, row in dec007_rows.items()
+        }
+        category_patterns = {
+            "DEC-007a": r"驻留|地域|地区",
+            "DEC-007b": r"个人信息[\s\S]{0,40}保留(?:期)?|保留(?:期)?[\s\S]{0,40}个人信息",
+            "DEC-007c": r"SSO",
+            "DEC-007d": r"SLO[\s\S]*RPO[\s\S]*RTO",
+        }
+        for decision_id, pattern in category_patterns.items():
+            with self.subTest(decision_category=decision_id):
+                self.assertRegex(dec007_text[decision_id], pattern)
+
+        expected_freeze_stages = {
+            "DEC-007a": {"M1", "M4"},
+            "DEC-007b": {"M1", "M2", "M4"},
+            "DEC-007c": {"M2"},
+            "DEC-007d": {"M2", "M4"},
+        }
+        actual_freeze_stages = {
+            decision_id: set(re.findall(milestone_pattern, row.get(charter_gate or "", "")))
+            for decision_id, row in dec007_rows.items()
+        }
+        dec007a_gate = dec007_rows["DEC-007a"].get(charter_gate or "", "")
+        self.assertIn("M1", actual_freeze_stages["DEC-007a"])
+        self.assertRegex(dec007a_gate, r"真实商家数据[\s\S]{0,30}M1\s*UAT")
+        self.assertIn("首次", dec007a_gate)
+        self.assertRegex(dec007a_gate, r"存入|写入")
+        self.assertRegex(dec007a_gate, r"传出|传输|跨区域处理")
+        self.assertEqual(
+            actual_freeze_stages,
+            expected_freeze_stages,
+            "DEC-007 sub-decisions must retain their distinct category-specific freeze stages",
+        )
+
+    def test_planned_m0_trace_tests_remain_not_run_after_static_review(self) -> None:
+        with (ROOT / "docs/traceability.csv").open(newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        expected = {
+            "AC-WF-001-00": "T-WF-001-00",
+            "AC-EXEC-001-00": "T-EXEC-001-00",
+            "AC-OPS-001-00": "T-OPS-001-00",
+        }
+        by_acceptance = {row["acceptance_id"]: row for row in rows}
+        self.assertEqual(len(rows), 42, "traceability must retain all 42 planned test paths")
+        self.assertTrue(set(expected).issubset(by_acceptance))
+        for acceptance_id, test_id in expected.items():
+            with self.subTest(acceptance_id=acceptance_id):
+                row = by_acceptance[acceptance_id]
+                self.assertEqual(row["test_id"], test_id)
+                self.assertEqual(row["milestone"], "M0")
+                self.assertEqual(row["status"], "planned")
+                self.assertEqual(row["evidence"], "not_run")
+        self.assertTrue(all(row["status"] == "planned" and row["evidence"] == "not_run" for row in rows))
+
     def test_contract_json_and_workflow_example_are_present_and_parseable(self) -> None:
         openapi = load_json("docs/contracts/openapi.json")
         schema = load_json("docs/contracts/workflow.schema.json")
