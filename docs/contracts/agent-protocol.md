@@ -45,6 +45,10 @@ heartbeat 返回已确认的任务状态、租约截止时间、server_time、co
 
 `/api/v1/agents/attempts/{attempt_id}/records` 只接受当前有效 attempt 的规范订单或商品，单批最多 500 条、编码后最多 2 MiB。batch_id 与 content_sha256 固定绑定；content_sha256 是 RFC 8785 规范化 records 数组的 SHA-256。校验失败整批不提交；receipt 的 accepted_count 必须等于 inserted+updated+unchanged。金额字符串、ID 字符串、UTC 与来源时区要求见 [数据规范](../04-domain-and-data.md)。
 
+按 [ADR-0006](../adr/0006-product-normalization.md) 对齐当前未发布草案：商品必须携带 source_updated_at / source_updated_at_raw；订单必须携带 source_created_at / source_created_at_raw / source_updated_at / source_updated_at_raw。UTC 时间使用 Z 且小数秒不超过六位，原始来源文本单独保留；observed_at 是采集时间，不得代替源更新时间参与版本比较。金额字符串最多 16 位整数和 4 位小数，不允许负数或 float；具体字段以 OpenAPI 为准。
+
+纯领域 CanonicalOrder/CanonicalProduct.to_dict() 是内部映射，不能直接作为 HTTP DTO 上传：租户/账号来自认证 attempt，不接受请求体自选；observed_at 从可信 scope 映射到记录顶层，原始 source 时间映射到对应 raw 字段，provenance 只保留允许的来源信息。此段是合同要求，S1 纯数据实现不表示 HTTP 映射/认证/服务已实现。
+
 上传对象应先通过 `/api/v1/agents/attempts/{attempt_id}/artifacts/uploads` 获取绑定租户、当前 attempt、类型和大小的短期授权，再 PUT 到返回的 HTTPS 地址，最后调用 `/api/v1/agents/artifacts/{artifact_id}/confirm` 校验实际大小和摘要；只有已确认 artifact_id 可进入事件或结果。签名地址视为秘密，不进入日志；默认禁止上传未脱敏的登录页、二维码、Cookie 与账号凭据。对象存储成功但确认失败的孤儿对象由受控清理任务处理。
 
 complete(succeeded) 必须引用全部 persist receipt，final_event_sequence 必须等于服务端已确认序号，所有必需步骤已成功且最终核对通过。failed 需要已知错误代码；uncertain 需要不确定原因和已有证据。服务端状态机不接受单凭 Agent outcome 字段跳过步骤、租约或结果检查。
@@ -67,5 +71,7 @@ complete(succeeded) 必须引用全部 persist receipt，final_event_sequence �
 ## 8. 兼容与验收
 
 路径主版本 v1；破坏性字段或语义变化升级主版本。可选响应字段只能按明确兼容规则增加；请求未知字段拒绝。新 DSL/适配器能力必须注册并经服务端匹配，不得“尽力解释”不认识的步骤。
+
+2026-12-03 ADR-0006 的记录字段对齐发生在未发布、未批准的 v1 草案内，无既有已发布客户兼容承诺；这不是已发布合同破坏性变更可不升版本的例外。
 
 M1 必测：双 Agent 同账号竞争、租约边界与服务器时钟、过期续租拒绝、旧 token 回传拒绝、事件/批次重复和冲突、取消竞争、人工等待保活、完成响应丢失、uncertain 不自动重排。M2 再加入队列重复投递、Redis 丢失、控制面多副本竞争。Mac/Windows/Linux 的声明支持必须分别取得执行记录，不能由一套 mock 测试推断。

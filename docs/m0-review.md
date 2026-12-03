@@ -5,6 +5,8 @@
 审查阶段：M0 规范基线
 审查结论：**2026-12-02 静态规格一致性复核通过；规范仍为草案基线，不构成业务批准、M1 Ready 或生产放行**。
 
+时间口径：第 1 至 7.2 节保留 2026-12-01/02 历史检查，当时“未实现/工具不可用/测试路径不存在”的描述不代表 2026-12-03 当前状态。当前已有 S1.1 局部代码、测试与锁；本轮规格对齐及修复证据见第 7.3 节，M0 未被静默标为业务批准。
+
 ## 1. 审查范围
 
 本次审查针对新系统的准备文件和规范基线，不包含业务代码实现、依赖安装、真实浏览器执行、真实商家平台验收或生产部署。检查目标是确认需求、验收、架构、领域数据、工作流、Agent 协议、安全、运维、路线、ADR 和追踪矩阵之间是否形成可实施的闭环。
@@ -21,7 +23,7 @@
 
 同时检查了文档相对链接、需求与追踪矩阵映射、验收场景与 CSV 映射、计划测试路径存在性、任务状态枚举和准备清单。
 
-## 2. 当前通过项
+## 2. 历史检查通过项（2026-12-01/02）
 
 以下项目在本次只读检查中通过，或已达到可继续细化的规范准备状态：
 
@@ -127,3 +129,23 @@ Agent 协议说明统一使用 /api/v1 前缀，但时序示例使用了相对�
 2026-12-02 环境只读盘点记录：本机默认 `python3` 为 Python 3.15.0，当前 PATH 没有 Python 3.12 或 Poetry，故 ADR-0004 要求的 S1 可复现工具链与依赖锁尚未就绪，S1 业务实现没有开始；当前也没有可用的 Draft 2020-12 validator，DSL Ready 未满足。未安装依赖、未创建基础设施，没有观察 S1 行为测试 Red。新增 `tests/spec/test_s1_readiness_spec.py` 仅静态核对 ADR/追踪/既有合成 fixture 一致性，不是业务行为测试或 TDD Red。
 
 本次完整规格检查为 `python3 -m unittest discover -s tests/spec -v`：16 项通过；`python3 tools/check_m0.py`：11 项 OK、1 条预期警告、0 项失败；追踪矩阵 42 条仍为 `planned/not_run`。这些结果只证明文档、规格与固定 fixture 的静态自洽，不证明 S1 Ready、运行时兼容、业务行为、MySQL/Redis/Chromium、真实平台或生产验收。
+
+### 7.3 2026-12-03 当前状态与 S1.1 边界修订
+
+只读核对确认仓库已有 src/shadow_rpa/domain/orders.py、tests/unit/test_canonical_data_contract.py、pyproject.toml 与 poetry.lock；本轮没有安装依赖或创建基础设施。测试角色独立复验 Poetry 2.5.1、仓库 Python 3.12.15、poetry check --lock 通过；原计划 9 项单元仍通过，但全部 14 项测试出现 6 处边界断言失败。tests/spec 为 17/17、tools/check_m0.py 为 13 项 OK、1 条预期 warning、0 失败。历史核心 Red 顺序仅见计划记载，本轮不补造该顺序。
+
+本轮先补 [ADR-0005](adr/0005-s1-order-boundaries.md)、[订单边界向量](test-fixtures/s1-order-boundaries-v1.json)、领域合同与 S1 测试计划，再由审查角色独立检查一致性；通过后由测试角色补行为测试并观察修复 Red，开发角色仅写 src/，测试仅写 tests/，主代理整合 docs/，审查保持只读。修复结果另行记录，不改写历史检查。
+
+当前独立复验最终结果为单元 64/64、规格 17/17、check_m0 14 OK/1 预期警告/0 失败、Poetry 锁与 diff 空白检查通过；包括首轮修复及独立审查发现的非法 offset 漏洞的第二轮 Red/Green。详细顺序、环境、命令与覆盖限制见 [执行记录](test-reports/s1-order-boundaries-2026-12-03.md)。该结果仅为 S1.1 子范围证据。
+
+完整需求/AC 仍为 planned/not_run；商品向量、offset/IANA 矛盾处理、HTTP DTO 映射及来源更新时间必填性、DSL Ready、持久化/浏览器/运行时授权、真实平台 UAT 与生产验收仍未完成。待决项继续按各自门禁处理，不能用局部通过替代。
+
+### 7.4 2026-12-03 S1.2 商品纯值切片
+
+本轮接续 §7.3：主代理先补 [ADR-0006](adr/0006-product-normalization.md)、[商品计划](test-plans/s1-product-data-v1.md)、[独立商品向量](test-fixtures/s1-products-v1.json) 及领域/公共草案合同，独立规格审查通过后，测试角色新增 82 项商品测试并观察实际 Red（146 tests、84 failures、0 errors；全部失败为商品目标 API 缺失，原订单 64 项通过）。随后开发仅写 src/，新增商品模块与共享 helper，保持订单公开类型导入及原有预检行为。
+
+公共未发布草案已将订单/商品对应源时间与 raw 字段设为必填，对齐 16+4 金额和六位 UTC 精度；HTTP DTO 映射与运行校验仍未实现。审查另发现 fullmatch 静态证据比 Schema 搜索语义严格，先用 search 观察三处末尾换行失败，再修模式绝对末尾并复验；不是完整 Draft 2020-12 或 HTTP 验收。
+
+最终独立复验：单元 146/146（原订单 64 + 商品 82）、规格 23/23，无跳过；check_m0 15 OK/1 预期警告/0 失败，Poetry 锁与 diff 空白检查通过。独立代码/测试/合同审查无剩余阻断，含严格 Decimal context、深快照和原生 ECMAScript 模式探针。完整顺序、命令与证据见 [商品执行记录](test-reports/s1-products-2026-12-03.md)。
+
+当前完成的是订单与商品纯值规范化及明示静态合同检查；§7.3 中“商品向量待评审/来源更新时间必填性待对齐”的状态已由本轮更新。采集/字段映射、HTTP 摄取、数据库版本更新、运行时授权及完整逐字段链路仍按后续切片推进，完整 AC/trace 保持 planned/not_run；offset/IANA 冲突规则继续未决。下一步为 DSL Ready：固定 Draft 2020-12 validator，验证元模式/实例/OpenAPI 关联，并修正 ADR-0006 登记的示例字段与计数语义差异。草案尚未获业务批准。

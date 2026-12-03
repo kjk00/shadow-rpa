@@ -1,0 +1,365 @@
+{
+  "fixture_id": "s1-order-boundaries-v1",
+  "classification": "synthetic_only",
+  "requirement_id": "REQ-DATA-001",
+  "acceptance_id": "AC-DATA-001-01",
+  "test_id": "T-DATA-001-01",
+  "base_fixture": "docs/test-fixtures/controlled-browser-v1.json",
+  "base_order_external_id": "SYN-O-001",
+  "scope": "S1.1 pure order values; no HTTP, persistence, runtime authorization or browser acceptance",
+  "valid_cases": [
+    {
+      "case_id": "negative_zero",
+      "set": {
+        "total_amount": "-0.00"
+      },
+      "expected_fields": {
+        "total_amount": "0.0000"
+      }
+    },
+    {
+      "case_id": "maximum_amount",
+      "set": {
+        "total_amount": "9999999999999999.9999"
+      },
+      "expected_fields": {
+        "total_amount": "9999999999999999.9999"
+      }
+    },
+    {
+      "case_id": "leading_zero_id",
+      "set": {
+        "external_id": "000123"
+      },
+      "expected_fields": {
+        "external_id": "000123"
+      }
+    },
+    {
+      "case_id": "maximum_id_and_status",
+      "set": {
+        "external_id": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+        "status": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+      },
+      "expected_fields": {
+        "external_id": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+        "status": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+      }
+    },
+    {
+      "case_id": "unknown_status_preserved",
+      "set": {
+        "status": "SYN-UNKNOWN-STATUS"
+      },
+      "expected_fields": {
+        "status": "SYN-UNKNOWN-STATUS"
+      }
+    },
+    {
+      "case_id": "microsecond_source_time",
+      "set": {
+        "created_at_raw": "2026-11-30T09:15:00.123456+08:00",
+        "updated_at_raw": "2026-11-30T09:20:00.000001+08:00"
+      },
+      "expected_fields": {
+        "source_created_at": "2026-11-30T01:15:00.123456Z",
+        "source_created_at_raw": "2026-11-30T09:15:00.123456+08:00",
+        "source_updated_at": "2026-11-30T01:20:00.000001Z",
+        "source_updated_at_raw": "2026-11-30T09:20:00.000001+08:00"
+      }
+    }
+  ],
+  "invalid_cases": [
+    {
+      "case_id": "invalid_created_offset_minute",
+      "set": {
+        "created_at_raw": "2026-11-30T09:15:00+08:60"
+      },
+      "expected_issue": {
+        "field": "created_at_raw",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "invalid_updated_offset_minute",
+      "set": {
+        "updated_at_raw": "2026-11-30T09:20:00-01:99"
+      },
+      "expected_issue": {
+        "field": "updated_at_raw",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "empty_external_id",
+      "set": {
+        "external_id": ""
+      },
+      "expected_issue": {
+        "field": "external_id",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "long_external_id",
+      "set": {
+        "external_id": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      },
+      "expected_issue": {
+        "field": "external_id",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "empty_status",
+      "set": {
+        "status": ""
+      },
+      "expected_issue": {
+        "field": "status",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "long_status",
+      "set": {
+        "status": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+      },
+      "expected_issue": {
+        "field": "status",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "numeric_external_id",
+      "set": {
+        "external_id": 123
+      },
+      "expected_issue": {
+        "field": "external_id",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "float_amount",
+      "set": {
+        "total_amount": 12.3
+      },
+      "expected_issue": {
+        "field": "total_amount",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "negative_amount",
+      "set": {
+        "total_amount": "-1.0000"
+      },
+      "expected_issue": {
+        "field": "total_amount",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "negative_zero_excess_scale",
+      "set": {
+        "total_amount": "-0.00000"
+      },
+      "expected_issue": {
+        "field": "total_amount",
+        "code": "MONEY_SCALE_EXCEEDED"
+      }
+    },
+    {
+      "case_id": "missing_offset",
+      "set": {
+        "created_at_raw": "2026-11-30T09:15:00"
+      },
+      "expected_issue": {
+        "field": "created_at_raw",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "excess_created_fraction",
+      "set": {
+        "created_at_raw": "2026-11-30T09:15:00.1234567+08:00"
+      },
+      "expected_issue": {
+        "field": "created_at_raw",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "excess_updated_fraction",
+      "set": {
+        "updated_at_raw": "2026-11-30T09:20:00.1234567+08:00"
+      },
+      "expected_issue": {
+        "field": "updated_at_raw",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "utc_underflow",
+      "set": {
+        "created_at_raw": "0001-01-01T00:00:00+14:00"
+      },
+      "expected_issue": {
+        "field": "created_at_raw",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "utc_overflow",
+      "set": {
+        "updated_at_raw": "9999-12-31T23:59:59-12:00"
+      },
+      "expected_issue": {
+        "field": "updated_at_raw",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "unknown_timezone",
+      "set": {
+        "source_timezone": "Synthetic/Unknown"
+      },
+      "expected_issue": {
+        "field": "source_timezone",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "oversized_integer_amount",
+      "set": {
+        "total_amount": "10000000000000000"
+      },
+      "expected_issue": {
+        "field": "total_amount",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "not_finite_amount",
+      "set": {
+        "total_amount": "NaN"
+      },
+      "expected_issue": {
+        "field": "total_amount",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "malformed_amount",
+      "set": {
+        "total_amount": "SYN-SECRET-AMOUNT"
+      },
+      "expected_issue": {
+        "field": "total_amount",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "missing_status",
+      "remove": [
+        "status"
+      ],
+      "expected_issue": {
+        "field": "status",
+        "code": "REQUIRED_FIELD_MISSING"
+      }
+    },
+    {
+      "case_id": "missing_source_timezone",
+      "remove": [
+        "source_timezone"
+      ],
+      "expected_issue": {
+        "field": "source_timezone",
+        "code": "REQUIRED_FIELD_MISSING"
+      }
+    }
+  ],
+  "duplicate_precheck_cases": [
+    {
+      "case_id": "empty_id",
+      "external_ids": [
+        ""
+      ],
+      "expected_issue": {
+        "field": "external_id",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "long_id",
+      "external_ids": [
+        "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+      ],
+      "expected_issue": {
+        "field": "external_id",
+        "code": "INVALID_INPUT"
+      }
+    },
+    {
+      "case_id": "exact_duplicate",
+      "external_ids": [
+        "SYN-X",
+        "SYN-X"
+      ],
+      "expected_issue": {
+        "field": "external_id",
+        "code": "DUPLICATE_EXTERNAL_ID"
+      }
+    },
+    {
+      "case_id": "case_sensitive",
+      "external_ids": [
+        "SYN-X",
+        "syn-x"
+      ],
+      "expected_issue": null
+    }
+  ],
+  "decimal_context_cases": [
+    {
+      "case_id": "low_precision",
+      "precision": 3,
+      "rounding": "ROUND_DOWN",
+      "traps": [
+        "Inexact",
+        "Rounded",
+        "InvalidOperation"
+      ],
+      "amount": "12.30",
+      "expected": "12.3000"
+    },
+    {
+      "case_id": "low_precision_maximum_amount",
+      "precision": 3,
+      "rounding": "ROUND_UP",
+      "traps": [
+        "Inexact",
+        "Rounded",
+        "InvalidOperation"
+      ],
+      "amount": "9999999999999999.9999",
+      "expected": "9999999999999999.9999"
+    }
+  ],
+  "provenance_snapshot": {
+    "source_page": {
+      "parts": [
+        1,
+        2
+      ]
+    },
+    "expected_page": {
+      "parts": [
+        1,
+        2
+      ]
+    }
+  }
+}

@@ -1069,7 +1069,11 @@
           "total_amount",
           "currency",
           "observed_at",
-          "source_timezone"
+          "source_timezone",
+          "source_created_at",
+          "source_created_at_raw",
+          "source_updated_at",
+          "source_updated_at_raw"
         ],
         "properties": {
           "external_id": {
@@ -1084,17 +1088,17 @@
           },
           "total_amount": {
             "type": "string",
-            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,4})?$"
+            "pattern": "^(0|[1-9][0-9]{0,15})([.][0-9]{1,4})?(?![\\s\\S])"
           },
           "currency": {
             "type": "string",
             "pattern": "^[A-Z]{3}$"
           },
           "source_created_at": {
-            "$ref": "#/components/schemas/DateTime"
+            "$ref": "#/components/schemas/UtcTimestamp"
           },
           "source_updated_at": {
-            "$ref": "#/components/schemas/DateTime"
+            "$ref": "#/components/schemas/UtcTimestamp"
           },
           "source_timezone": {
             "type": "string",
@@ -1102,12 +1106,22 @@
             "maxLength": 64
           },
           "observed_at": {
-            "$ref": "#/components/schemas/DateTime"
+            "$ref": "#/components/schemas/UtcTimestamp"
           },
           "provenance": {
             "type": "object",
             "maxProperties": 16,
             "additionalProperties": true
+          },
+          "source_created_at_raw": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Original mapped source timestamp, preserved without timezone guessing or truncation."
+          },
+          "source_updated_at_raw": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Original mapped source timestamp, preserved without timezone guessing or truncation."
           }
         }
       },
@@ -1120,7 +1134,9 @@
           "price",
           "currency",
           "observed_at",
-          "source_timezone"
+          "source_timezone",
+          "source_updated_at",
+          "source_updated_at_raw"
         ],
         "properties": {
           "external_id": {
@@ -1135,14 +1151,14 @@
           },
           "price": {
             "type": "string",
-            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{1,4})?$"
+            "pattern": "^(0|[1-9][0-9]{0,15})([.][0-9]{1,4})?(?![\\s\\S])"
           },
           "currency": {
             "type": "string",
             "pattern": "^[A-Z]{3}$"
           },
           "source_updated_at": {
-            "$ref": "#/components/schemas/DateTime"
+            "$ref": "#/components/schemas/UtcTimestamp"
           },
           "source_timezone": {
             "type": "string",
@@ -1150,12 +1166,17 @@
             "maxLength": 64
           },
           "observed_at": {
-            "$ref": "#/components/schemas/DateTime"
+            "$ref": "#/components/schemas/UtcTimestamp"
           },
           "provenance": {
             "type": "object",
             "maxProperties": 16,
             "additionalProperties": true
+          },
+          "source_updated_at_raw": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Original mapped source timestamp, preserved without timezone guessing or truncation."
           }
         }
       },
@@ -1689,6 +1710,12 @@
             "additionalProperties": true
           }
         }
+      },
+      "UtcTimestamp": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z(?![\\s\\S])",
+        "description": "Canonical record timestamp: UTC Z, at most six fractional digits; semantic calendar validation is also required."
       }
     }
   }

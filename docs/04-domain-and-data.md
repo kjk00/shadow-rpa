@@ -1,18 +1,18 @@
 # 领域、状态机与数据规范
 
-状态：拟定；M0 静态规范一致性复核于 2026-12-02 完成，草案尚未获业务批准。下列实体和约束是待实现的逻辑设计，不代表已创建数据库或完成迁移。对应 REQ-TEN-001、REQ-IAM-001、REQ-AUD-001、REQ-ACC-001、REQ-WF-002、REQ-EXEC-001 至 REQ-EXEC-005、REQ-DATA-001、REQ-DATA-002。
+状态：拟定；M0 静态规范一致性复核于 2026-12-02 完成，草案尚未获业务批准。2026-12-03 S1.1 订单边界及 S1.2 商品纯领域实现已完成局部独立复验，单元 146/146、规格 23/23，见 [商品执行记录](test-reports/s1-products-2026-12-03.md)；其余实体和约束仍为逻辑设计，不代表已创建数据库或完成迁移。对应 REQ-TEN-001、REQ-IAM-001、REQ-AUD-001、REQ-ACC-001、REQ-WF-002、REQ-EXEC-001 至 REQ-EXEC-005、REQ-DATA-001、REQ-DATA-002。
 
 ## 1. 统一数据规则
 
 - 资源 ID、平台外部 ID、订单号、商品号一律为字符串；内部资源采用 UUID，API 格式为小写带连字符 UUID，数据库可采用 BINARY(16)，不得经浮点数转换。tenant_id 仅来自认证上下文，不接受调用方通过业务请求体指定。
-- 金额 API 为十进制字符串，数据库为 DECIMAL(20,4)，与三位大写 currency 一起存储。禁止 float；标准订单总额为非负数，退款用独立业务语义表示。例：`"123.4500"`。超过精度不截断，返回字段错误。
+- 金额 API 为十进制字符串，数据库为 DECIMAL(20,4)，与三位大写 currency 一起存储。禁止 float；标准订单总额与商品价格为非负数，退款用独立业务语义表示。例：`"123.4500"`。超过精度不截断，返回字段错误。
 - 所有权威时间存 UTC，MySQL 使用 DATETIME(6)，连接时区固定 UTC；API 使用带 Z 的 RFC3339。来自平台的时间另保存 source_timezone（IANA 名称，如 Asia/Shanghai）及必要的原始字符串；未知来源时区不得猜测，记录质量错误。
 - 字符串使用 utf8mb4；外部标识和幂等键采用明确的区分大小写比较规则。用户展示名称与系统主键分离。
 - 数据记录必须带来源平台、账号、采集 job_id/attempt_id 和采集时间。缺失字段不能用空串或 0 冒充真实值；规范必填字段缺失时拒绝该批次并保留脱敏质量错误。
 
 ### 1.1 S1 纯数据规范化切片（拟议 Ready 契约）
 
-对应 `REQ-DATA-001`、`AC-DATA-001-01` 的订单子范围，以及 `AC-TEN-001-03` 的纯归属值/复合键子范围。当前固定 fixture 仅有订单、不含商品，因此此 S1.1 计划不覆盖完整 `AC-DATA-001-01`；商品向量须经单独规格评审后补齐。该切片只处理合成输入和可信调用上下文，不访问数据库、队列、浏览器或外部平台。此处明确可测试的输入/输出边界，不表示实现已开始或规范已获业务批准。
+对应 `REQ-DATA-001`、`AC-DATA-001-01` 的订单子范围，以及 `AC-TEN-001-03` 的纯归属值/复合键子范围。S1.1 的受控浏览器 fixture 只含订单；商品采用 §1.2 的独立向量，不能据订单样本推断商品覆盖。该切片只处理合成输入和可信调用上下文，不访问数据库、队列、浏览器或外部平台。S1.1 已有局部实现；此处为实现输入，仍不表示规范已获业务批准。
 
 - 输入由平台字段映射后的订单字段，加可信 `RecordScope` 上下文构成。上下文含 `tenant_id`、`account_id`、`platform`、`shop_external_id`、`job_id`、`attempt_id`、`batch_id` 和 UTC `observed_at`；租户归属不从不可信订单字段推导。
 - 规范值保留字符串 `external_id`；金额输入为十进制字符串，拒绝 `float` 类型输入，金额在领域值中以 `Decimal` 表示且不经过二进制浮点；对外序列化为最多 16 位整数、最多 4 位小数的非负十进制字符串，并补齐 4 位小数。超精度、非法金额或缺必填金额产生字段质量错误，不舍入、不以 0 补齐。
@@ -22,7 +22,35 @@
 - S1.1 的纯批次预校验拒绝同一输入批次内重复的订单 `external_id`，不生成可被误认为有效的规范批次值；这只是内存中的值校验，不包含事务、回滚、receipt、持久化计数或数据库唯一性语义。
 - 规范化失败只证明输入值未能生成 S1 规范值；整批回滚、receipt、拒绝/持久化计数和运行时租户隔离仍需对应集成验收，不由本切片推断。
 
+#### S1.1 内部 Python 调用合同（拟议）
+
+- `RecordScope` 是不可变可信上下文；`normalize_order(source, *, scope)` 是纯函数，返回 `CanonicalOrder` 或结构化 `InvalidInput`。`source` 与 `scope` 分开传递，所有租户/账号/任务归属只从 `scope` 取值；同名 source 字段不能覆盖这些值。
+- `CanonicalOrder.to_dict()` 产生字段名固定的领域映射；`total_amount` 在对象中为 `Decimal`，映射/序列化中为补齐四位小数的字符串。source 原始时间文本和 UTC 时间分别保留。纯值对象提供 `shop_key` 与 `order_key` tuple 属性，分别精确表达 `(tenant_id, platform, shop_external_id)` 和 `(tenant_id, account_id, external_id)`；两者均不做大小写折叠。
+- `precheck_duplicate_order_ids(sources)` 的调用前提是 `sources` 恰好代表一个逻辑批次中的订单集合；该函数签名不含 `RecordScope`，因此不负责识别或验证批次归属。它只读字符串 `external_id` 并按精确字符串比较；发现重复时返回 `InvalidInput`，上层不得产出规范批次结果。该纯函数不读取或持久化数据。逐条规范化以展示纯订单键相等，不等于生成或接受一个批次结果。
+- 输入质量问题通过 InvalidInput.issues 返回；每项只含稳定字段路径和错误码，不含原值、完整输入、repr 或自由文本。原 fixture 使用 REQUIRED_FIELD_MISSING、MONEY_SCALE_EXCEEDED 和 DUPLICATE_EXTERNAL_ID；重复 ID 错误的字段路径为 external_id。ADR-0005 与边界 fixture 将 INVALID_INPUT 冻结用于其中列明的非法类型、空值/超长值、非法/负数/整数溢出金额、来源时间和时区错误；未列出的输入仍不构成验收覆盖。
+- RecordScope.observed_at 必须是带明确 UTC offset 的 aware 时间且为 UTC；实现拒绝 naive 或非 UTC 的可信上下文，避免按进程本地时区解释。订单来源时间按当前固定向量要求使用带 offset 的 RFC3339 形式；未覆盖语法变体仍不构成验收证据。货币在实现中要求三位 ASCII 大写字母，当前固定向量为 CNY。
+- 本合同不冻结未覆盖输入的语法规则。特别是 RFC3339 offset 与合法 IANA `source_timezone` 在同一时点不一致时如何处理，仍待规格负责人裁定；在决定前不得新增该情形的行为断言。
+
 固定向量与待执行的行为断言见 [S1 规范数据测试计划](test-plans/s1-canonical-data-v1.md)，统一使用 [受控浏览器合成样本](test-fixtures/controlled-browser-v1.json) 的数据；完整 TDD Red 只能在 ADR-0004 所要求的 Python 3.12/Poetry 环境与锁文件就绪后执行。
+
+#### 2026-12-03 S1.1 边界修订
+
+[ADR-0005](adr/0005-s1-order-boundaries.md) 先行细化边界，并以 [独立订单边界 fixture](test-fixtures/s1-order-boundaries-v1.json) 固定向量：external_id 长度 1..256、status 长度 1..64，不 trim；非空未知状态原样保留；重复预检复用相同 ID 校验。负零统一序列化为 0.0000，金额精确结果不受调用方 Decimal context 影响且不改变该 context。来源小数秒最多六位，不截断；无法表示的 UTC 换算返回字段 INVALID_INPUT。provenance 对支持的嵌套 JSON 对象/数组作不可变快照，to_dict() 返回独立可修改副本；page 在此仅是非权威来源元数据。
+
+以上领域映射并非 OpenAPI OrderRecord 上传 DTO，HTTP 映射尚未实现；S1.1 边界修订没有改变 HTTP/Agent 合同，随后 S1.2 的草案合同对齐见 §1.2。offset 与 IANA 时区不一致仍为未决；UTC 越界断言不裁定该一致性规则。数据库摄取/批次事务、运行时授权及完整 AC 仍须独立完成。
+
+### 1.2 S1.2 商品纯数据规范化合同（实现输入草案）
+
+关联 REQ-DATA-001 / AC-DATA-001-01 / T-DATA-001-01，可信归属值只涉及 AC-TEN-001-03 的纯值子范围。依据 [ADR-0006](adr/0006-product-normalization.md)、[商品测试计划](test-plans/s1-product-data-v1.md) 与 [独立商品 fixture](test-fixtures/s1-products-v1.json) 先审查规格和样本，再编写行为测试、确认 Red 后实施。原受控浏览器 fixture 仍不覆盖商品，S1.1 历史样本和证据不改写。
+
+- normalize_product(source, *, scope) 返回 CanonicalProduct 或 InvalidInput；precheck_duplicate_product_ids(sources) 只校验一个逻辑商品批次中的 ID。公开入口为 shadow_rpa.domain.products，RecordScope/错误类型与订单共享且原订单导入兼容。
+- source 必填顺序为 external_id、title、price、currency、updated_at_raw、source_timezone。external_id 长度 1..256、title 长度 1..2048，均为字符串且不 trim；缺字段为 REQUIRED_FIELD_MISSING，存在但非法为 INVALID_INPUT。价格沿用 S1.1 16+4、Decimal/局部 context、不舍入、scale 超限 MONEY_SCALE_EXCEEDED 与负零规则。currency 为三位 ASCII 大写字母。
+- 只规范来源更新时间，保留 source_updated_at_raw 与微秒精确 UTC source_updated_at、IANA source_timezone；沿用 S1.1 对无 offset、非法 offset/日历、UTC 越界、超六位精度的拒绝规则。不增加商品 status/创建时间/库存/SKU 语义；offset/IANA 不一致的处理仍未决。
+- 输出仅含 tenant_id、account_id、external_id、title、price、currency、source_updated_at、source_updated_at_raw、source_timezone、provenance。scope 决定全部归属及采集时间；page 仅从 source 取非权威元数据（缺少则 null）。来源对象和序列化副本不能改变递归快照。shop_key=(tenant_id, platform, shop_external_id)，product_key=(tenant_id, account_id, external_id)，均 exact 比较。
+- 商品预检对缺失 ID 返回 REQUIRED_FIELD_MISSING，非法 ID 返回 INVALID_INPUT，同串重复返回 DUPLICATE_EXTERNAL_ID，空批次通过；它不实现批次事务、归属识别或存储。原订单预检语义不扩大。所有错误只含稳定字段路径和码，不保留原值或整条输入。
+- 公共 HTTP 草案同步原始时间必填、金额 16+4 和记录 UTC Z/≤6 位小数秒。商品必须上传 source_updated_at/raw；订单按现有领域规则必须上传 source_created_at/raw 和 source_updated_at/raw。observed_at 不作源版本。内部 to_dict() 并非直接上传 DTO，HTTP 映射及运行校验仍待相应切片。
+
+该子范围不实现采集、HTTP、数据库、队列、浏览器、运行时授权或生产能力；完整 AC 与追踪仍为 planned/not_run。
 
 ## 2. 核心实体
 

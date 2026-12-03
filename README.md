@@ -1,13 +1,13 @@
 # 企业电商自动化平台
 
-本仓库已按用户要求启动全新重建。当前交付为 **SDD 规范草案基线 v0.1**，尚未进入业务代码实现，也未达到生产验收状态。后续使用 TDD 按需求切片开发。
+本仓库已按用户要求启动全新重建。当前仍在 **M0 规范草案基线 v0.1 对齐**；已实现 S1.1 订单与 S1.2 商品纯领域规范化，独立复验单元 146/146、规格 23/23，详见 [商品执行记录](docs/test-reports/s1-products-2026-12-03.md)。下一切片为 DSL Ready 与流程校验；采集、持久化和调度按路线继续建设，草案尚未获业务批准。
 
 ## 重建状态
 
 - 原有脚本、界面、配置、测试及虚拟环境已移动到本机 `.legacy/pre-rebuild/`。原有 25 个源文件/配置/测试文件的 SHA-256 校验记录保存在归档的 `MANIFEST.json` 中。
 - `.legacy/` 不纳入 Git；归档可能含敏感材料，恢复和迁移前必须人工检查。不要将归档复制到新业务实现中。
 - 原有 Git 仓库当时没有提交历史；本次未创建提交，也未修改 Git 配置。
-- 旧版 51 项测试不计入新系统质量证据。当前没有新的业务实现、测试套件、依赖锁文件或构建产物。
+- 旧版 51 项测试不计入新系统质量证据。新系统已有订单/商品规范化、可信 RecordScope、金额/时间边界、重复 ID 预检和不可变来源快照；原 64 项订单测试保留，新增 82 项商品测试。订单边界历史见 [ADR-0005](docs/adr/0005-s1-order-boundaries.md)，商品规格及本轮 Red/Green 见 [ADR-0006](docs/adr/0006-product-normalization.md) 和上述执行记录。
 - 文档中的接口、状态机、安全与运维要求均为目标规范；通过实现、测试及业务验收后，才能标记为已完成。
 
 ## 文档入口
@@ -33,7 +33,7 @@
 
 ## 技术方向
 
-模块化控制服务与独立执行 Agent：FastAPI、MySQL、Redis/服务端 Celery、对象存储、Python/Playwright Agent；SQLite 仅用于 Agent 本地非权威配置及缓存。macOS/Windows/Linux Agent 通过 HTTPS 与控制面通信。PySide6 在 M3 引入。所有选择均以 [ADR](docs/adr/0001-control-agent-boundaries.md) 及兼容验证为依据，不能视为环境已安装或依赖已锁定。
+模块化控制服务与独立执行 Agent：FastAPI、MySQL、Redis/服务端 Celery、对象存储、Python/Playwright Agent；SQLite 仅用于 Agent 本地非权威配置及缓存。macOS/Windows/Linux Agent 通过 HTTPS 与控制面通信。PySide6 在 M3 引入。S1.1/S1.2 本地已复验 Python 3.12.15 / Poetry 2.5.1 与锁文件；其余技术选择均以 [ADR](docs/adr/0001-control-agent-boundaries.md) 及各切片兼容验证为依据，不能据此视为已安装、已锁定或已支持。
 
 ## 实施顺序
 
