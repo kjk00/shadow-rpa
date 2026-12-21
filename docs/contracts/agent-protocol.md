@@ -57,7 +57,7 @@ heartbeat 返回已确认的任务状态、租约截止时间、server_time、co
 
 人工处理在本地 CLI/PySide6 完成；进入时发送 step.waiting_human，控制面显示 waiting_human。人工继续后执行适配器 success_probe，成功才发送 step.resumed，并回到 running；点击继续本身不是登录成功证据。
 
-用户取消后控制面置 cancel_requested，后续心跳 command=cancel。Agent 停止新步骤，在安全边界先核对唯一在途步骤的结果；仅在确定终态后按发布流程顺序清扫 pending 后缀，全部步骤终态且安全停止通过后 complete(cancelled)。取消响应只证明请求登记；queued 任务例外，可直接终结。若动作结果不确定则 complete(uncertain)，而不是谎称 cancelled。若操作在 Agent 观察取消前已完成且证据完整，可 complete(succeeded)，控制面保留取消竞争审计。
+用户取消后控制面置 cancel_requested，后续心跳 command=cancel。Agent 停止新步骤，在安全边界先核对唯一在途步骤的结果；仅在确定终态后按发布流程顺序清扫 pending 后缀，全部步骤终态且安全停止通过后 complete(cancelled)。取消响应只证明请求登记；queued 任务例外，可直接终结。若动作结果不确定则 complete(uncertain)，而不是谎称 cancelled。若操作在 Agent 观察取消前已完成且证据完整，可 complete(succeeded)，控制面保留取消竞争审计。`attempt.failed` 在 cancel_requested 下的 job/账号最终处置沿 ADR-0019：SAFE（SETTLED∧STOPPED∧IDLE）完整成立才可安全释放并转 failed，任一事实未证明则 job uncertain、账号 quarantine。
 
 按 [ADR-0017](../adr/0017-cancel-command-observation-contract.md) 定义 S3.4a 未发布合同：用户以用户 Bearer 调用 `POST /api/v1/jobs/{job_id}/cancel`，要求 Idempotency-Key、无请求体，租户/用户/权限由认证和任务归属核验。响应 `JobCancelResponse` 必含 job_id/job_state；queued 且无 attempt 时直接 cancelled，响应禁止 attempt_id/cancel_command_id；活动 attempt 则 cancel_requested，必含 attempt_id/cancel_command_id。同一 job 的重复取消保持同一服务端命令 UUID，不替换或撤销绑定；其他终态拒绝409，已 cancelled 的重放可返回原结局。
 

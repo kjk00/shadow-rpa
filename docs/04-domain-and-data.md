@@ -102,7 +102,7 @@ S3.1 的首个实现只裁决本节允许边及显式 guard，不涉及数据库
 | waiting_human | cancel_requested / failed / uncertain | 用户取消、可信已知失败、或结果/停止无法确定；failed/uncertain 均在同一权威事务关闭旧 attempt 并按 ADR-0019 收敛 job/账号锁；该源态没有直接 queued 边，不得将人工等待或超时自行视为安全重试 |
 | cancel_requested | cancelled | Agent 确认已在安全边界停止，且没有无法判断的操作结果 |
 | cancel_requested | succeeded | 取消被执行端观察前已完成，服务端收到完整可核对成功证据；记录取消竞争，不伪称已取消 |
-| cancel_requested | failed / uncertain | 可信已知失败 / 无法证明停止或结果；同事务关闭旧 attempt，uncertain 必须隔离账号；取消命令保持审计记录，两个目标都没有直接 queued 边 |
+| cancel_requested | failed / uncertain | 可信已知失败时，只有 SAFE = 结果已结清、执行已安全停止且无活动操作均有证明，才在同一权威事务关闭旧 attempt、使 job failed 并安全释放旧活动绑定；SAFE 任一项未证明则 job uncertain、账号 quarantined。取消命令/审计保留；无论哪种结果都没有直接 queued 边（ADR-0019） |
 | uncertain | succeeded / failed / cancelled | 具有 REQ-EXEC-005 调和权限的人提交证据和原因，经审计事务确认 |
 | succeeded / failed / cancelled | 无 | 终态不可改写；如需再执行，创建关联的新任务 |
 
