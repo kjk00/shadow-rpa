@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-11T09:47:02.370879+00:00",
+  "classification": "independent_M0_logical_contract_ready_not_runtime_or_business_approval",
+  "adr_sha256": "66d4f6e982a287e91b55625d6fb2a2d4510535d7fcbc9f74096ecf94b015913e",
+  "protected_inputs_unchanged": 91,
+  "issues_closed": [
+    "native exact type/value and signed zero fidelity",
+    "ordered rows/list/dict traversal preservation",
+    "independent manifest publication/format implementation evidence trust"
+  ],
+  "remaining_gate": "fixture/model independent oracle audit and static execution"
+}

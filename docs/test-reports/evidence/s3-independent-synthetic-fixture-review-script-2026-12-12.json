@@ -1,0 +1,25 @@
+{
+  "scope": "Read-only pre-execution script review; script was not imported or executed",
+  "utc": "2026-12-12T10:47:44.991956+00:00",
+  "script_sha256": "5821e5b8e7e3c1a70cf08ebe5085fd36fcd37f14ee9282f46f56f89cca271a97",
+  "syntax_parsed": true,
+  "independent_nonbmp_literal_checked": true,
+  "imports_no_business_module": true,
+  "no_eval_exec": true,
+  "qualified_publication": false,
+  "runtime_present": false,
+  "control_present": false,
+  "reviewed": [
+    "dirfd no-follow root chain",
+    "registry prefix migration after exclusive rename",
+    "exact typed native literal comparison",
+    "per-root nine primitive states",
+    "EXCL destination/source preservation",
+    "directory pre/post snapshots and fixed closure",
+    "registered uid/dev/ino/type cleanup only",
+    "SDK declaration/man identity capture",
+    "closed complete catalog file visibility identity",
+    "no arbitrary path/payload logging"
+  ],
+  "execution_authorization": "parent-agent decision required for finite preparation only"
+}

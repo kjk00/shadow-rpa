@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-18T04:43:35.032726+00:00",
+  "command": "PYTHONPATH=/tmp/shadow-rpa-publish-red-src .venv/bin/python -B -m unittest discover -s tests/unit -p test_synthetic_source_publish.py -v",
+  "exit": 1,
+  "result": "28 tests, 27 failures, 0 errors",
+  "kind": "red_behavior_disabled_source_variant",
+  "evidence_sha256": "700783a6739d6f1c74662f038ce0e44c7ff5baefdf23d4fd1248504e9bd5fbb1",
+  "key_sha256": {
+    "docs/adr/0055-synthetic-publish-recovery-minimal-slice.md": "4ea44966eda9093d84732317ce6b138368a7bbd802f4a59f746524540a2eca74",
+    "docs/test-plans/s3-synthetic-publish-recovery-v1.md": "63da419e7b879f516392698f2fb277ba364a0478c7678758dac6ffaa29012926",
+    "docs/reviews/s3-synthetic-publish-recovery-ready-2026-12-18.md": "131bd170b00aad2011c23658bc5986e6dcef068ec428ad92bf92e8852ba910e1",
+    "docs/reviews/s3-synthetic-publish-recovery-implementation-2026-12-18.md": "2a0d977805beead31687ed1d6fc8d7b2c28361398694c5a7c57f1c99b969791c",
+    "src/shadow_rpa/execution/synthetic_source.py": "cb28c9484cbf9769f5e0150e04c2449ce5039742f8d5fac0e543b484a886ac68",
+    "tests/unit/test_synthetic_source_publish.py": "5636bd43548e04a599167ab6c4cddc79e5abda7a0829d99d81eddc3e66fc3592",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v15-2026-12-18.json": "020f866eeecf85af048dd6afc7128018b7dc1dcf17b8f7d3812313da72933dd0",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v15-2026-12-18.json": "d4b661370f6353bf9f3b24a1816bfcaffeddfc035eb193c1fa070bd84050d8ce"
+  },
+  "evidence": {
+    "path": "docs/test-reports/evidence/s3-synthetic-publish-recovery-review-fix-red-2026-12-18.txt",
+    "sha256": "700783a6739d6f1c74662f038ce0e44c7ff5baefdf23d4fd1248504e9bd5fbb1"
+  },
+  "disabled_source_variant": "/tmp/shadow-rpa-publish-red-src/shadow_rpa/execution/synthetic_source.py",
+  "disabled_source_variant_sha256": "2c572e168b6f2649571e12ed28b0dec0c99d785474875e074ba82ce46a070acc",
+  "note": "Final frozen tests run against current source with publish/recover reverted to ADR-0054 disabled semantics.",
+  "p07_note": "Old Red (test sha256 fa93f96b4aedb8ce...) failed P07 at fixture assembly because max_read_ms=0 made the factory reject before publish behavior ran. P07 was rewritten to use an advance_time probe with max_read_ms=1 so the deadline is exercised inside publish; final frozen tests (sha256 5636bd43548e04a5...) were re-run on the disabled-source variant: 28 tests, 27 failures, 0 errors."
+}

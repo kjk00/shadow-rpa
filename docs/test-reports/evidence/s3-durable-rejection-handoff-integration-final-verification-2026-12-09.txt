@@ -1,0 +1,33 @@
+{
+  "classification": "root_local_static_final_checks",
+  "runs": [
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-integration-20261209-final-diff-metadata.txt",
+      "metadata_sha256": "4857f1c787cf8417c3d33fa9ddbb6436a95aa9d7ea74301946b130c9b2a8e9e2",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "input_count": 160,
+      "exit_code": 0
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-integration-20261209-final-full-spec-metadata.txt",
+      "metadata_sha256": "3c9cdee07c993da7706f2a6a34b2f5231b5827c55b9ccd472ea3621c9cb8f20b",
+      "output_sha256": "1db858596a3ee64b7e5893e654787311d8692ca498689756ab9a5f94a1a5cb49",
+      "input_count": 160,
+      "exit_code": 0
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-integration-20261209-final-m0-metadata.txt",
+      "metadata_sha256": "41a70562927f9663231150b343a80d1b2a847eac5a26c51da1cfa31b8e060c55",
+      "output_sha256": "310939da04c55b85b95dea7ee163076a3e73def848d2ede22482f6c6470eb261",
+      "input_count": 160,
+      "exit_code": 0
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-integration-20261209-final-poetry-lock-metadata.txt",
+      "metadata_sha256": "56253b5e58b10fa1c6335e43e15178c1c9fa2381a96b7de2cb8c5fb3ef7d0deb",
+      "output_sha256": "a2428ed4ae02d9dbfff2895449321f5a297182c3fd189cddfe630c6e0fa76747",
+      "input_count": 160,
+      "exit_code": 0
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "command": ".venv/bin/python -B -m unittest tests.unit.test_synthetic_source_skeleton tests.unit.test_synthetic_source_reader -v",
+  "started_utc": "2026-12-18T03:53:06.900580+00:00",
+  "exit_code": 0,
+  "result": "OK (38 tests)",
+  "python": "3.12.15",
+  "input_sha256": {
+    "docs/adr/0054-synthetic-reader-minimal-slice.md": "1bb65475165f9958c138b356badf6d9ea4b73a23357421644798ef0155c095d8",
+    "docs/test-plans/s3-synthetic-reader-minimal-v1.md": "2450406917259aea6d6bbf05f7d4584e2e221a70a467a72610579982cd865f7c",
+    "tests/unit/test_synthetic_source_skeleton.py": "0a52542a47e5c2530a862fb67fc91ea214faebdba5887cdfa37b09e67686e962",
+    "tests/unit/test_synthetic_source_reader.py": "d52402756c49b2cd51dd388511ca7fbd265314b5809bc9c0a65a5201e9a4204c",
+    "src/shadow_rpa/execution/synthetic_source.py": "73d0bc7c5625dbcef05ec6b63cd7532ad07279204e993c9e9a4a5f5bf44ec618"
+  },
+  "evidence_sha256": "3cd3cdb41d23294f5e5b29b731e85561b226215d3a93f26ce5a3772d59c2cdcb",
+  "note": "ADR-0054 final verified evidence after review fixes and v13 protected-input maintenance."
+}

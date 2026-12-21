@@ -1,0 +1,56 @@
+test_complete_template_baselines_and_nested_paths (test_fencing_token_contract.FencingTokenContractTests.test_complete_template_baselines_and_nested_paths) ... ok
+test_exact_direct_shared_reference_paths (test_fencing_token_contract.FencingTokenContractTests.test_exact_direct_shared_reference_paths) ... ok
+test_fixture_identity_trace_and_contexts (test_fencing_token_contract.FencingTokenContractTests.test_fixture_identity_trace_and_contexts) ... ok
+test_meta_schemas_and_original_local_references (test_fencing_token_contract.FencingTokenContractTests.test_meta_schemas_and_original_local_references) ... ok
+test_only_authorized_pattern_delta_preserves_complete_openapi (test_fencing_token_contract.FencingTokenContractTests.test_only_authorized_pattern_delta_preserves_complete_openapi) ... ok
+test_scalar_vectors (test_fencing_token_contract.FencingTokenContractTests.test_scalar_vectors) ... ok
+test_template_artifact_confirm (test_fencing_token_contract.FencingTokenContractTests.test_template_artifact_confirm)
+artifact_confirm — complete object with only the target token replaced ... ok
+test_template_artifact_upload (test_fencing_token_contract.FencingTokenContractTests.test_template_artifact_upload)
+artifact_upload — complete object with only the target token replaced ... ok
+test_template_attempt_status (test_fencing_token_contract.FencingTokenContractTests.test_template_attempt_status)
+attempt_status — complete object with only the target token replaced ... ok
+test_template_cancel_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_cancel_observation)
+cancel_observation — complete object with only the target token replaced ... ok
+test_template_cancel_observed_request (test_fencing_token_contract.FencingTokenContractTests.test_template_cancel_observed_request)
+cancel_observed_request — complete object with only the target token replaced ... ok
+test_template_claim_response (test_fencing_token_contract.FencingTokenContractTests.test_template_claim_response)
+claim_response — complete object with only the target token replaced ... ok
+test_template_command_observed (test_fencing_token_contract.FencingTokenContractTests.test_template_command_observed)
+command_observed — complete object with only the target token replaced ... ok
+test_template_command_pending (test_fencing_token_contract.FencingTokenContractTests.test_template_command_pending)
+command_pending — complete object with only the target token replaced ... ok
+test_template_complete_cancelled (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_cancelled)
+complete_cancelled — complete object with only the target token replaced ... ok
+test_template_complete_failed (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_failed)
+complete_failed — complete object with only the target token replaced ... ok
+test_template_complete_succeeded (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_succeeded)
+complete_succeeded — complete object with only the target token replaced ... ok
+test_template_complete_uncertain (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_uncertain)
+complete_uncertain — complete object with only the target token replaced ... ok
+test_template_event_attempt (test_fencing_token_contract.FencingTokenContractTests.test_template_event_attempt)
+event_attempt — complete object with only the target token replaced ... ok
+test_template_event_step (test_fencing_token_contract.FencingTokenContractTests.test_template_event_step)
+event_step — complete object with only the target token replaced ... ok
+test_template_heartbeat_cancel (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_cancel)
+heartbeat_cancel — complete object with only the target token replaced ... ok
+test_template_heartbeat_continue (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_continue)
+heartbeat_continue — complete object with only the target token replaced ... ok
+test_template_heartbeat_request (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_request)
+heartbeat_request — complete object with only the target token replaced ... ok
+test_template_nested_command_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_command_observation)
+nested_command_observation — complete object with only the target token replaced ... ok
+test_template_nested_status_command (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_status_command)
+nested_status_command — complete object with only the target token replaced ... ok
+test_template_nested_status_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_status_observation)
+nested_status_observation — complete object with only the target token replaced ... ok
+test_template_records_order (test_fencing_token_contract.FencingTokenContractTests.test_template_records_order)
+records_order — complete object with only the target token replaced ... ok
+test_template_records_product (test_fencing_token_contract.FencingTokenContractTests.test_template_records_product)
+records_product — complete object with only the target token replaced ... ok
+test_unregistered_remote_reference_is_denied (test_fencing_token_contract.FencingTokenContractTests.test_unregistered_remote_reference_is_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.247s
+
+OK

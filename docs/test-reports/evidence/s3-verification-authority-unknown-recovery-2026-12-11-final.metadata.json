@@ -1,0 +1,97 @@
+{
+  "classification": "static_symbolic_spec_check_not_business_tdd",
+  "started_utc": "2026-12-11T03:56:11.193389+00:00",
+  "inputs": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "29b02c1ffe42e576abcad262fbe295db8329123d8acef07135b5285f96124f20",
+    "tests/spec/test_verification_authority_spec.py": "dbd33204944ff28890bdf724a609807bf2362260d4f8957172ff3fa282e5966c",
+    "docs/test-plans/s3-verification-authority-v1.md": "7688b62d1d523d12bfda249740fc2781f46765493fbdc9c485e3c73815c8b771"
+  },
+  "commands": [
+    {
+      "label": "target",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-p",
+        "test_verification_authority_spec.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T03:56:11.194027+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final-target.txt",
+      "output_sha256": "c0798d1e6113ffcb9fdbd46c682ec9282f90a3dfa7d587d1a18cd5c201ca721f",
+      "finished_utc": "2026-12-11T03:56:11.258310+00:00"
+    },
+    {
+      "label": "full-spec",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-q"
+      ],
+      "started_utc": "2026-12-11T03:56:11.258367+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final-full-spec.txt",
+      "output_sha256": "65fdb4c1119da35486df822f10fe22067dfe67bb2ee65839c7d849a74b55a4da",
+      "finished_utc": "2026-12-11T03:56:12.732505+00:00"
+    },
+    {
+      "label": "m0",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "tools/check_m0.py"
+      ],
+      "started_utc": "2026-12-11T03:56:12.732525+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final-m0.txt",
+      "output_sha256": "eb3f53a006134ee905a3cf049965f0dd067af73bf9ff4c4c104948db0f85306a",
+      "finished_utc": "2026-12-11T03:56:12.838563+00:00"
+    },
+    {
+      "label": "poetry",
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "check",
+        "--lock"
+      ],
+      "started_utc": "2026-12-11T03:56:12.838589+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final-poetry.txt",
+      "output_sha256": "a2428ed4ae02d9dbfff2895449321f5a297182c3fd189cddfe630c6e0fa76747",
+      "finished_utc": "2026-12-11T03:56:13.271670+00:00"
+    },
+    {
+      "label": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_utc": "2026-12-11T03:56:13.271689+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final-diff.txt",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-11T03:56:13.299104+00:00"
+    }
+  ],
+  "finished_utc": "2026-12-11T03:56:13.299135+00:00",
+  "inputs_after": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "29b02c1ffe42e576abcad262fbe295db8329123d8acef07135b5285f96124f20",
+    "tests/spec/test_verification_authority_spec.py": "dbd33204944ff28890bdf724a609807bf2362260d4f8957172ff3fa282e5966c",
+    "docs/test-plans/s3-verification-authority-v1.md": "7688b62d1d523d12bfda249740fc2781f46765493fbdc9c485e3c73815c8b771"
+  },
+  "inputs_unchanged": true
+}

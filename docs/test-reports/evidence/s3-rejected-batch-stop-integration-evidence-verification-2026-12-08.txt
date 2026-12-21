@@ -1,0 +1,63 @@
+{
+  "scope": "Primary integration verification of retained raw outputs and protected inputs; static only",
+  "verified_metadata": [
+    {
+      "metadata": "docs/test-reports/evidence/s3-rejected-batch-stop-full-spec-01-20261208T110613295794Z-metadata.json",
+      "exit_code": 0,
+      "raw_sha256_verified": true,
+      "inputs_unchanged": true,
+      "protected_count": 25
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-rejected-batch-stop-full-spec-02-final-20261208T111337518012Z-metadata.json",
+      "exit_code": 0,
+      "raw_sha256_verified": true,
+      "inputs_unchanged": true,
+      "protected_count": 25
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-rejected-batch-stop-target-01-20261208T105950094344Z-metadata.json",
+      "exit_code": 1,
+      "raw_sha256_verified": true,
+      "inputs_unchanged": true,
+      "protected_count": 25
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-rejected-batch-stop-target-02-20261208T110556740050Z-metadata.json",
+      "exit_code": 0,
+      "raw_sha256_verified": true,
+      "inputs_unchanged": true,
+      "protected_count": 25
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-rejected-batch-stop-target-03-history-check-20261208T110750126776Z-metadata.json",
+      "exit_code": 1,
+      "raw_sha256_verified": true,
+      "inputs_unchanged": true,
+      "protected_count": 25
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-rejected-batch-stop-target-04-history-fixed-20261208T111111241805Z-metadata.json",
+      "exit_code": 0,
+      "raw_sha256_verified": true,
+      "inputs_unchanged": true,
+      "protected_count": 25
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-rejected-batch-stop-target-05-scratch-check-20261208T111219000595Z-metadata.json",
+      "exit_code": 1,
+      "raw_sha256_verified": true,
+      "inputs_unchanged": true,
+      "protected_count": 25
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-rejected-batch-stop-target-06-final-20261208T111328479397Z-metadata.json",
+      "exit_code": 0,
+      "raw_sha256_verified": true,
+      "inputs_unchanged": true,
+      "protected_count": 25
+    }
+  ],
+  "protected_count": 25,
+  "source_set_unchanged": true
+}

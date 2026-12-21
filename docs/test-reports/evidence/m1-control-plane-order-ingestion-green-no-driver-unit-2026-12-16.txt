@@ -1,0 +1,13 @@
+test_u01_public_api_surface (test_order_ingestion_contract.ContractUnitTests.test_u01_public_api_surface) ... ok
+test_u02_ingestion_context_validation (test_order_ingestion_contract.ContractUnitTests.test_u02_ingestion_context_validation) ... ok
+test_u03_order_ingestion_request_and_digest_vectors (test_order_ingestion_contract.ContractUnitTests.test_u03_order_ingestion_request_and_digest_vectors) ... ok
+test_u04_ingestion_receipt (test_order_ingestion_contract.ContractUnitTests.test_u04_ingestion_receipt) ... ok
+test_u05_ingestion_result_sealed_and_failed_shape (test_order_ingestion_contract.ContractUnitTests.test_u05_ingestion_result_sealed_and_failed_shape) ... ok
+test_u06_ingest_order_batch_validation_order_and_port (test_order_ingestion_contract.ContractUnitTests.test_u06_ingest_order_batch_validation_order_and_port) ... ok
+test_u07_mysql_store_pure_value_contracts (test_order_ingestion_contract.ContractUnitTests.test_u07_mysql_store_pure_value_contracts) ... ok
+test_u08_static_dependency_and_security_boundaries (test_order_ingestion_contract.ContractUnitTests.test_u08_static_dependency_and_security_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.105s
+
+OK

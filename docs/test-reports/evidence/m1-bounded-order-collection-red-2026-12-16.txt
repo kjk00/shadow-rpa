@@ -1,0 +1,311 @@
+test_c01_baseline_two_pages_field_by_field (test_bounded_order_collection.C01BaselineCollectionTests.test_c01_baseline_two_pages_field_by_field) ... FAIL
+test_c02_new_scope_and_untrusted_source_fields (test_bounded_order_collection.C01BaselineCollectionTests.test_c02_new_scope_and_untrusted_source_fields) ... FAIL
+test_c03_empty_page_true_zero_succeeds (test_bounded_order_collection.C03EmptyPageTests.test_c03_empty_page_true_zero_succeeds) ... FAIL
+test_c04_delayed_load_matches_expected (test_bounded_order_collection.C04VariantTests.test_c04_delayed_load_matches_expected) ... FAIL
+test_c04_iframe_rows_matches_expected (test_bounded_order_collection.C04VariantTests.test_c04_iframe_rows_matches_expected) ... FAIL
+test_c05_session_invalid_waiting_human (test_bounded_order_collection.C05SessionInvalidTests.test_c05_session_invalid_waiting_human) ... FAIL
+test_c06_blocked_external_egress_fails_network (test_bounded_order_collection.C06BoundaryFailureTests.test_c06_blocked_external_egress_fails_network) ... FAIL
+test_c06_selector_drift_fails_structure (test_bounded_order_collection.C06BoundaryFailureTests.test_c06_selector_drift_fails_structure) ... FAIL
+test_c07_duplicate_external_id_within_page (test_bounded_order_collection.C07RowValidationTests.test_c07_duplicate_external_id_within_page) ... FAIL
+test_c07_excess_money_precision_reports_field_issue (test_bounded_order_collection.C07RowValidationTests.test_c07_excess_money_precision_reports_field_issue) ... FAIL
+test_c07_missing_required_amount_reports_field_issue (test_bounded_order_collection.C07RowValidationTests.test_c07_missing_required_amount_reports_field_issue) ... FAIL
+test_c08_cross_page_duplicate (test_bounded_order_collection.C08SourceMismatchTests.test_c08_cross_page_duplicate) ... FAIL
+test_c08_missing_extra_and_reordered_rows_mismatch (test_bounded_order_collection.C08SourceMismatchTests.test_c08_missing_extra_and_reordered_rows_mismatch) ... FAIL
+test_c08_wrong_page_mismatch (test_bounded_order_collection.C08SourceMismatchTests.test_c08_wrong_page_mismatch) ... FAIL
+test_c09_boundary_page_budget_maps_to_page_limit (test_bounded_order_collection.C09BudgetTests.test_c09_boundary_page_budget_maps_to_page_limit) ... FAIL
+test_c09_page_limit (test_bounded_order_collection.C09BudgetTests.test_c09_page_limit) ... FAIL
+test_c09_pre_cancel (test_bounded_order_collection.C09BudgetTests.test_c09_pre_cancel) ... FAIL
+test_c09_record_limit (test_bounded_order_collection.C09BudgetTests.test_c09_record_limit) ... FAIL
+test_c09_time_budget_during_delayed_load (test_bounded_order_collection.C09BudgetTests.test_c09_time_budget_during_delayed_load) ... FAIL
+test_c10_cancel_overrides_budget_and_probe_result (test_bounded_order_collection.C10PriorityTests.test_c10_cancel_overrides_budget_and_probe_result) ... FAIL
+test_c11_budget_and_request_validation (test_bounded_order_collection.C11ApiShapeTests.test_c11_budget_and_request_validation) ... FAIL
+test_c11_public_exports_and_signature (test_bounded_order_collection.C11ApiShapeTests.test_c11_public_exports_and_signature) ... FAIL
+test_c11_result_sealed_and_shape (test_bounded_order_collection.C11ApiShapeTests.test_c11_result_sealed_and_shape) ... FAIL
+test_c11_source_rows_validation_and_snapshot (test_bounded_order_collection.C11ApiShapeTests.test_c11_source_rows_validation_and_snapshot) ... FAIL
+test_c11_start_page_and_argument_validation (test_bounded_order_collection.C11ApiShapeTests.test_c11_start_page_and_argument_validation) ... FAIL
+test_c12_run_not_closed_by_collection (test_bounded_order_collection.C12StaticAndOwnershipTests.test_c12_run_not_closed_by_collection) ... FAIL
+test_c12_static_imports_and_no_bypass_switches (test_bounded_order_collection.C12StaticAndOwnershipTests.test_c12_static_imports_and_no_bypass_switches) ... FAIL
+
+======================================================================
+FAIL: test_c01_baseline_two_pages_field_by_field (test_bounded_order_collection.C01BaselineCollectionTests.test_c01_baseline_two_pages_field_by_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 219, in test_c01_baseline_two_pages_field_by_field
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c02_new_scope_and_untrusted_source_fields (test_bounded_order_collection.C01BaselineCollectionTests.test_c02_new_scope_and_untrusted_source_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 244, in test_c02_new_scope_and_untrusted_source_fields
+    B = self.bounded_module()
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c03_empty_page_true_zero_succeeds (test_bounded_order_collection.C03EmptyPageTests.test_c03_empty_page_true_zero_succeeds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 297, in test_c03_empty_page_true_zero_succeeds
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c04_delayed_load_matches_expected (test_bounded_order_collection.C04VariantTests.test_c04_delayed_load_matches_expected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 335, in test_c04_delayed_load_matches_expected
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c04_iframe_rows_matches_expected (test_bounded_order_collection.C04VariantTests.test_c04_iframe_rows_matches_expected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 317, in test_c04_iframe_rows_matches_expected
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c05_session_invalid_waiting_human (test_bounded_order_collection.C05SessionInvalidTests.test_c05_session_invalid_waiting_human)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 355, in test_c05_session_invalid_waiting_human
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c06_blocked_external_egress_fails_network (test_bounded_order_collection.C06BoundaryFailureTests.test_c06_blocked_external_egress_fails_network)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 393, in test_c06_blocked_external_egress_fails_network
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c06_selector_drift_fails_structure (test_bounded_order_collection.C06BoundaryFailureTests.test_c06_selector_drift_fails_structure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 376, in test_c06_selector_drift_fails_structure
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c07_duplicate_external_id_within_page (test_bounded_order_collection.C07RowValidationTests.test_c07_duplicate_external_id_within_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 460, in test_c07_duplicate_external_id_within_page
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c07_excess_money_precision_reports_field_issue (test_bounded_order_collection.C07RowValidationTests.test_c07_excess_money_precision_reports_field_issue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 435, in test_c07_excess_money_precision_reports_field_issue
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c07_missing_required_amount_reports_field_issue (test_bounded_order_collection.C07RowValidationTests.test_c07_missing_required_amount_reports_field_issue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 412, in test_c07_missing_required_amount_reports_field_issue
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c08_cross_page_duplicate (test_bounded_order_collection.C08SourceMismatchTests.test_c08_cross_page_duplicate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 532, in test_c08_cross_page_duplicate
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c08_missing_extra_and_reordered_rows_mismatch (test_bounded_order_collection.C08SourceMismatchTests.test_c08_missing_extra_and_reordered_rows_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 484, in test_c08_missing_extra_and_reordered_rows_mismatch
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c08_wrong_page_mismatch (test_bounded_order_collection.C08SourceMismatchTests.test_c08_wrong_page_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 514, in test_c08_wrong_page_mismatch
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c09_boundary_page_budget_maps_to_page_limit (test_bounded_order_collection.C09BudgetTests.test_c09_boundary_page_budget_maps_to_page_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 572, in test_c09_boundary_page_budget_maps_to_page_limit
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c09_page_limit (test_bounded_order_collection.C09BudgetTests.test_c09_page_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 555, in test_c09_page_limit
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c09_pre_cancel (test_bounded_order_collection.C09BudgetTests.test_c09_pre_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 640, in test_c09_pre_cancel
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c09_record_limit (test_bounded_order_collection.C09BudgetTests.test_c09_record_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 590, in test_c09_record_limit
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c09_time_budget_during_delayed_load (test_bounded_order_collection.C09BudgetTests.test_c09_time_budget_during_delayed_load)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 607, in test_c09_time_budget_during_delayed_load
+    B = self.bounded_module()
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c10_cancel_overrides_budget_and_probe_result (test_bounded_order_collection.C10PriorityTests.test_c10_cancel_overrides_budget_and_probe_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 659, in test_c10_cancel_overrides_budget_and_probe_result
+    B = self.bounded_module()
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c11_budget_and_request_validation (test_bounded_order_collection.C11ApiShapeTests.test_c11_budget_and_request_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 727, in test_c11_budget_and_request_validation
+    B = self.bounded_module()
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c11_public_exports_and_signature (test_bounded_order_collection.C11ApiShapeTests.test_c11_public_exports_and_signature)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 701, in test_c11_public_exports_and_signature
+    B = self.bounded_module()
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c11_result_sealed_and_shape (test_bounded_order_collection.C11ApiShapeTests.test_c11_result_sealed_and_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 858, in test_c11_result_sealed_and_shape
+    B = self.bounded_module()
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c11_source_rows_validation_and_snapshot (test_bounded_order_collection.C11ApiShapeTests.test_c11_source_rows_validation_and_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 756, in test_c11_source_rows_validation_and_snapshot
+    B = self.bounded_module()
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c11_start_page_and_argument_validation (test_bounded_order_collection.C11ApiShapeTests.test_c11_start_page_and_argument_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 795, in test_c11_start_page_and_argument_validation
+    B = self.bounded_module()
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c12_run_not_closed_by_collection (test_bounded_order_collection.C12StaticAndOwnershipTests.test_c12_run_not_closed_by_collection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 937, in test_c12_run_not_closed_by_collection
+    self.bounded_module()
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+======================================================================
+FAIL: test_c12_static_imports_and_no_bypass_switches (test_bounded_order_collection.C12StaticAndOwnershipTests.test_c12_static_imports_and_no_bypass_switches)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 901, in test_c12_static_imports_and_no_bypass_switches
+    B = self.bounded_module()
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tests/collection/test_bounded_order_collection.py", line 100, in bounded_module
+    self.fail(MISSING_COLLECTION)
+AssertionError: RED: target module shadow_rpa.collection.bounded is not implemented; spec Ready is recorded in ADR-0049 r3
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.004s
+
+FAILED (failures=27)

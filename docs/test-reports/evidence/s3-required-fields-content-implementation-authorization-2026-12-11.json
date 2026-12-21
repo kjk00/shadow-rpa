@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-11T09:14:01.565828+00:00",
+  "classification": "limited_implementation_authorization_not_business_approval",
+  "requirement_chain": [
+    "REQ-DATA-002",
+    "AC-DATA-002-01",
+    "T-DATA-002-01"
+  ],
+  "red_metadata_sha256": "e222434f40a57cf19410445f6f44c6188fd0804b37791883c2ebd00e4c588b5e",
+  "frozen_inputs_verified": 59,
+  "raw_red_verified": true,
+  "independent_test_and_review_reconfirmed": true,
+  "authorized_write_scope": [
+    "src/shadow_rpa/execution/required_fields.py"
+  ],
+  "constraints": "ADR0034 exact frozen API, stdlib only, no package exports, no service/IO; independent Green and Review required"
+}

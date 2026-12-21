@@ -1,0 +1,13 @@
+Installing dependencies from lock file
+
+Package operations: 0 installs, 0 updates, 0 removals, 6 skipped
+
+  - Installing attrs (26.1.0): Skipped for the following reason: Already installed
+  - Installing jsonschema (4.26.0): Skipped for the following reason: Already installed
+  - Installing jsonschema-specifications (2025.9.1): Skipped for the following reason: Already installed
+  - Installing referencing (0.37.0): Skipped for the following reason: Already installed
+  - Installing rpds-py (2026.9.1): Skipped for the following reason: Already installed
+  - Installing typing-extensions (4.16.0): Skipped for the following reason: Already installed
+
+Installing the current project: shadow-rpa (0.1.0)
+

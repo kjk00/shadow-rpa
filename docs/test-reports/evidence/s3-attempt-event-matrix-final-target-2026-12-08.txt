@@ -1,0 +1,10 @@
+test_case_matrix_and_expected_shape (test_attempt_event_matrix_spec.AttemptEventMatrixSpecTests.test_case_matrix_and_expected_shape) ... ok
+test_event_coverage_and_source_rules (test_attempt_event_matrix_spec.AttemptEventMatrixSpecTests.test_event_coverage_and_source_rules) ... ok
+test_fixture_identity_scope_and_traceability (test_attempt_event_matrix_spec.AttemptEventMatrixSpecTests.test_fixture_identity_scope_and_traceability) ... ok
+test_no_business_reducer_or_wire_contract_claim (test_attempt_event_matrix_spec.AttemptEventMatrixSpecTests.test_no_business_reducer_or_wire_contract_claim) ... ok
+test_replay_budget_and_context_boundaries (test_attempt_event_matrix_spec.AttemptEventMatrixSpecTests.test_replay_budget_and_context_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK

@@ -1,0 +1,12 @@
+{
+  "classification": "independent_test_contract_ready_not_implementation_authorization",
+  "utc": "2026-12-11T10:11:40.545886+00:00",
+  "adr_sha256": "64cba4dfff1c7b4f0295a93a0231db8d68f95dd43533539d81aa41ceaf583df5",
+  "plan_sha256": "7286aac3d2bf34f946940eed748ef76b22014f32b0252cd51fa69746fc527048",
+  "target_module_absent": true,
+  "behavior_test_absent": true,
+  "oracle": "API, original-before-adapted complete validation, side-local budgets, member/row order, iterative exact native payload equality including signed zero reviewed. Any payload difference returns CONTENT_MISMATCH. No blocking discrepancy.",
+  "actual_test_execution": "not_run_waiting_primary_frozen_Ready_and_Red_authorization",
+  "preparation_error": "Prior Ready collection asserted old ADR identity during pre-freeze revision; exited before evidence write or any behavior test. No Red claimed.",
+  "production_acceptance": "planned/not_run"
+}

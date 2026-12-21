@@ -1,0 +1,22 @@
+[
+  {
+    "metadata": "docs/test-reports/evidence/s3-rejected-batch-stop-review-20261208T111455102817Z-b3fec5a8-target.metadata.json",
+    "exit_code": 0,
+    "verified_output_sha256": "d7b680ea549d5ac4594b92837df5ebb60374e2cffa451d3b4517ec67919b359d",
+    "protected_count": 25,
+    "inputs_unchanged": true,
+    "current_frozen_core_inputs_match": true,
+    "report_at_execution": "2722ae131ae868e5b3e08fa82a0204c877035b9af573d2255a8262394c37a9a8",
+    "report_after_testing_finalized": "097fe7e290c7eb175bcbb870e5fb69c3b17fa3c0c4e4b93e8786a548c0be25d7"
+  },
+  {
+    "metadata": "docs/test-reports/evidence/s3-rejected-batch-stop-review-20261208T111502730668Z-c33c5653-audit.metadata.json",
+    "exit_code": 0,
+    "verified_output_sha256": "5ebdb0b159eb0ecf3c3fb7a2d3a64f42e3469c6814078bd81ff20e3434e0f2b7",
+    "protected_count": 25,
+    "inputs_unchanged": true,
+    "current_frozen_core_inputs_match": true,
+    "report_at_execution": "097fe7e290c7eb175bcbb870e5fb69c3b17fa3c0c4e4b93e8786a548c0be25d7",
+    "report_after_testing_finalized": "097fe7e290c7eb175bcbb870e5fb69c3b17fa3c0c4e4b93e8786a548c0be25d7"
+  }
+]

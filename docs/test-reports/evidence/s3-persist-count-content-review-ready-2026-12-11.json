@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-11T04:54:16.244050+00:00",
+  "review_ready": true,
+  "scope": "Exact ADR33 pure single-p contract only; not user business approval",
+  "sha256": {
+    "docs/adr/0033-persist-count-content-assessment.md": "46e812a208f3359b08df15c087bf7d451232c38a7b26e0e3a1d195ee7eceb8ba",
+    "docs/adr/0029-persist-member-coverage.md": "b297b8c8cd3c30609ff5caecf3551a73ac05c4b2118f4681aea549a16b27c31f",
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/adr/0032-non-empty-content-assessment.md": "72fdd80952f4fddbc10cdc0e6df54d741bb0409e9944c62bbbe4a6bf21a550aa",
+    "src/shadow_rpa/execution/non_empty.py": "0ec0fd9129012d040f164230def4d2930bc4c440aae6f6f10499cd5ef39bf04e",
+    "src/shadow_rpa/execution/persist_coverage.py": "51605bcf59e4cf96723f250217c237e875d4f29eebb3b5621e58af985cfba370",
+    "docs/05-workflow-spec.md": "6640b17e3af5a745c03b184db95309bf46d826a1f8d5de80a002a6572d9f5113",
+    "docs/contracts/workflow.schema.json": "917318a766e3a5865fcec7c92597cf202772cd4f58d022b0df338adba79009bb",
+    "docs/traceability.csv": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c"
+  },
+  "independent_review": [
+    "Fixed expected_source and expected_persisted syntax/length and p slot bind",
+    "Complete actual source payload+occurrence scan; only EMPTY_ROWS continues for zero",
+    "Bounded native adapters before old coverage; all raw integers limited before math",
+    "Exact per-p original receipt counts, decomposition, occurrences and original output",
+    "No precomputed decisions or trusted booleans; no unknown hooks",
+    "Deterministic source/adaptation/coverage/binding phases and no partial counts",
+    "Count mismatch and some coverage codes explicitly unreachable, no fabricated tests",
+    "No source/authority/witness/service/UAT/production acceptance; 42 trace planned/not_run"
+  ]
+}

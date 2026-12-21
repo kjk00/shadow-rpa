@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-12T08:32:56.152238+00:00",
+  "scope": "SDD scoped Ready: pure shared ledger and interruptible steps only, no real time/runtime/reader/publisher readiness",
+  "decision": "Independent development contract, testing oracle and review aligned; authorize new behavior tests and observed missing API Red only; source implementation still withheld until Red verification",
+  "frozen_sha256": {
+    "docs/adr/0041-shared-synthetic-row-core.md": "a3d483047568818ebfcd6b53c81be9689525fd73146ca26eb550ef09e28291d5",
+    "docs/test-plans/s3-synthetic-row-shared-v1.md": "61f2e92bcd8c3aa85b87947a9ffa514e0f62759cd6d87d3c474f43cd00d16716"
+  },
+  "existing_protected_unchanged": 106,
+  "source_sha256": "bb53df3f13a8bb617b342378d5709ba035913100071e3cfa56ed9efdc96effbe"
+}

@@ -1,0 +1,10 @@
+test_current_traceability_is_the_unique_exact_three_row_migration (test_m0_trace_migration.M0TraceMigrationTests.test_current_traceability_is_the_unique_exact_three_row_migration) ... ok
+test_every_migrated_row_points_to_an_existing_exit_report (test_m0_trace_migration.M0TraceMigrationTests.test_every_migrated_row_points_to_an_existing_exit_report) ... ok
+test_helper_rejects_every_single_cell_change_outside_the_allowlist (test_m0_trace_migration.M0TraceMigrationTests.test_helper_rejects_every_single_cell_change_outside_the_allowlist) ... ok
+test_helper_rejects_partial_extra_and_structural_migrations (test_m0_trace_migration.M0TraceMigrationTests.test_helper_rejects_partial_extra_and_structural_migrations) ... ok
+test_helper_round_trips_only_the_two_authorized_byte_documents (test_m0_trace_migration.M0TraceMigrationTests.test_helper_round_trips_only_the_two_authorized_byte_documents) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.040s
+
+OK

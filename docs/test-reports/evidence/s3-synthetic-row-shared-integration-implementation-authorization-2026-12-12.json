@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-12T08:38:28.049439+00:00",
+  "decision": "Verified genuine missing private API Red; authorize implementation of frozen ADR0041 only in existing synthetic_row.py, no test/contract changes",
+  "red_metadata": "docs/test-reports/evidence/s3-synthetic-row-shared-testing-red-01-2026-12-12.json",
+  "red_metadata_sha256": "4e32576e6494f81990a7a17114422de471647f87958ad3fcd88c88593d7409c5",
+  "red_raw_sha256": "f95ae88c3a5a7ab52a758a9a7586b186b5dd4f253e8fe004b798449bc859dede",
+  "frozen_inputs": {
+    "docs/adr/0041-shared-synthetic-row-core.md": "a3d483047568818ebfcd6b53c81be9689525fd73146ca26eb550ef09e28291d5",
+    "docs/test-plans/s3-synthetic-row-shared-v1.md": "61f2e92bcd8c3aa85b87947a9ffa514e0f62759cd6d87d3c474f43cd00d16716",
+    "tests/unit/test_synthetic_row_shared.py": "6ef274f0202734ee9fa0a57343a8f1ef5abe164992f3b18f9d188bf8553b3ebe",
+    "tests/unit/test_synthetic_row.py": "52dddc4cdb162f273f7279a4e940cc114461c04fa1ab863e78664f914c67e566",
+    "src/shadow_rpa/execution/synthetic_row.py": "bb53df3f13a8bb617b342378d5709ba035913100071e3cfa56ed9efdc96effbe",
+    "src/shadow_rpa/execution/__init__.py": "27ed8f8d11d27f482746aa64ac632943e05b3e544d19edcea9bc337cb820dd11",
+    "src/shadow_rpa/__init__.py": "39c4c3de235e8ea6bb10707c05142b7d49e0a6b560dbf60c21f421374bf22f4d",
+    "pyproject.toml": "250972d6c392e45a62242447f73ec07604323dc2765a01178947700f4cf0fa28",
+    "poetry.lock": "de0b880f1c193cb21ae05b00a0a0819acefe5bdec5db30c618856074a4ec7bc5"
+  },
+  "unchanged_existing_protected": 106
+}

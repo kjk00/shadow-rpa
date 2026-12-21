@@ -1,0 +1,80 @@
+{
+  "classification": "static_model_correction_not_business_tdd",
+  "started_utc": "2026-12-11T04:19:26.516448+00:00",
+  "inputs": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-plans/s3-verification-authority-v1.md": "fed15fbfafa1d0655fa97bed27c19603229da8f1b78dfc643d3e1daa60920225",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "1fbd0a21f326c0503b5024ab8ea5d7adf2523035fa91b1da71201f127fcedcfc",
+    "tests/spec/test_verification_authority_spec.py": "7d265dc8ac76f7e2ed3fc98d3ec23d1cfb49911276dc888ca786cd44c2021c30",
+    "tests/spec/test_verification_content_context_spec.py": "305c4a358f1db0eb5edb5b885343b4199430d6f8c2acbd856113fab0efb0211c"
+  },
+  "commands": [
+    {
+      "label": "target",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-p",
+        "test_verification_content_context_spec.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T04:19:26.517597+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-12-11T04:19:26.565814+00:00",
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-content-context-green-target.txt",
+      "output_sha256": "c502c47d43b5f7826bf875e5dd896df820730b52a7f1b83d90b5182e209d575e"
+    },
+    {
+      "label": "prior-target",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-p",
+        "test_verification_authority_spec.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T04:19:26.565874+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-12-11T04:19:26.608974+00:00",
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-content-context-green-prior-target.txt",
+      "output_sha256": "6ac88d194c4c7b5a15a5b1c9da32f6bce7a2014b9a899294288172a08731d0a6"
+    },
+    {
+      "label": "full-spec",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-q"
+      ],
+      "started_utc": "2026-12-11T04:19:26.609003+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-12-11T04:19:28.055205+00:00",
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-content-context-green-full-spec.txt",
+      "output_sha256": "10f1d642fc165b7576156093c3826d1512e6604a3a86c6e7a80eb6380e70add5"
+    }
+  ],
+  "finished_utc": "2026-12-11T04:19:28.055235+00:00",
+  "inputs_after": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-plans/s3-verification-authority-v1.md": "fed15fbfafa1d0655fa97bed27c19603229da8f1b78dfc643d3e1daa60920225",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "1fbd0a21f326c0503b5024ab8ea5d7adf2523035fa91b1da71201f127fcedcfc",
+    "tests/spec/test_verification_authority_spec.py": "7d265dc8ac76f7e2ed3fc98d3ec23d1cfb49911276dc888ca786cd44c2021c30",
+    "tests/spec/test_verification_content_context_spec.py": "305c4a358f1db0eb5edb5b885343b4199430d6f8c2acbd856113fab0efb0211c"
+  },
+  "inputs_unchanged": true
+}

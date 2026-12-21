@@ -1,0 +1,55 @@
+{
+  "started_utc": "2026-12-19T11:04:38.233101Z",
+  "finished_utc": "2026-12-19T11:05:57.432028Z",
+  "kind": "input_identity_guard_docker_checks",
+  "node": "ADR-0059 input identity three-way guard",
+  "command": "docker compose build --no-cache checks && docker compose run --rm checks",
+  "steps": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "build",
+        "--no-cache",
+        "checks"
+      ],
+      "started_utc": "2026-12-19T11:04:38.233101Z",
+      "finished_utc": "2026-12-19T11:05:47.645141Z",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "checks"
+      ],
+      "started_utc": "2026-12-19T11:05:47.645429Z",
+      "finished_utc": "2026-12-19T11:05:57.432028Z",
+      "exit_code": 0
+    }
+  ],
+  "exit_code": 0,
+  "image": {
+    "repository": "shadow-rpa-checks:latest",
+    "id": "sha256:3d739",
+    "full_id": "sha256:3d7397b9eb4082ede2ec791e693e51f6d94ea1c02f52f5f2c078ccd53ac5fff3",
+    "created_at": "2026-12-19T11:05:46.545157178Z"
+  },
+  "evidence": {
+    "path": "docs/test-reports/evidence/input-identity-guard-docker-2026-12-19.txt",
+    "sha256": "e90907838509ddda039336badcb156b32eae8b25688e1b0cb5a5e4e6f3086055"
+  },
+  "identity_before": {
+    "tools/input_identity_guard.py": "b4b34c520e6a5da9a6415bab7c64cc7811c8b72dae7ca7d492ea1f461467e85b",
+    "tests/spec/test_input_identity_guard_spec.py": "dca531f76398a37c790308cf62eef25fc979eb785e08c76f9a22ab9918c6e7e5"
+  },
+  "identity_after": {
+    "tools/input_identity_guard.py": "b4b34c520e6a5da9a6415bab7c64cc7811c8b72dae7ca7d492ea1f461467e85b",
+    "tests/spec/test_input_identity_guard_spec.py": "dca531f76398a37c790308cf62eef25fc979eb785e08c76f9a22ab9918c6e7e5"
+  },
+  "input_stable": true,
+  "note": "Image rebuilt with --no-cache; !tools/ and !tests/ admit the new guard and spec test into the checks context.",
+  "boundary": "Pure engineering guard; no product source, runner, frozen evidence, protected manifest, business AC/trace changed; no commit/publish/.legacy."
+}

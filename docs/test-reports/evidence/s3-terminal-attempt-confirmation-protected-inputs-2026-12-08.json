@@ -1,0 +1,21 @@
+{
+  "scope": "S3.5b protected inputs captured before new static matrix; no wire schema or business implementation changes authorized",
+  "files": {
+    "docs/contracts/openapi.json": "1a8e0ae70183d4c75be7746965750407b660238ec30bc80c3913479287b05e6f",
+    "docs/contracts/workflow.schema.json": "917318a766e3a5865fcec7c92597cf202772cd4f58d022b0df338adba79009bb",
+    "src/shadow_rpa/workflow/workflow.schema.json": "917318a766e3a5865fcec7c92597cf202772cd4f58d022b0df338adba79009bb",
+    "docs/traceability.csv": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c",
+    "src/shadow_rpa/__init__.py": "39c4c3de235e8ea6bb10707c05142b7d49e0a6b560dbf60c21f421374bf22f4d",
+    "src/shadow_rpa/domain/__init__.py": "ed94f6feac2bd4672692ccc82966b6654cd3170ea7f0721bab4a8cf90eb63f3b",
+    "src/shadow_rpa/domain/common.py": "5254b2f4a5130a9b50e6473a21bb7e1013838e0f245065243b567aae159141de",
+    "src/shadow_rpa/domain/orders.py": "4e9d1e975256ea91b2fd666d59958dd94e5c66e1ef02ce1c7ae3aaf4b4260e13",
+    "src/shadow_rpa/domain/products.py": "6a33ee816439ac622d6887cfb5efd8be7882b38d3b76b31817a45fc6e0c998e3",
+    "src/shadow_rpa/execution/__init__.py": "27ed8f8d11d27f482746aa64ac632943e05b3e544d19edcea9bc337cb820dd11",
+    "src/shadow_rpa/execution/event_sequence.py": "581d5e1ca081c9c27d65602877193ee4004e35be54839d7cbf78d372ce0a4091",
+    "src/shadow_rpa/execution/state_machine.py": "6873fbeb7d1fe92ebf4a0b7915ad0aa50a9e13d8e980893ff672a8b0e40e7f18",
+    "src/shadow_rpa/execution/step_batch.py": "f945b69fe64e9b405cd6c9f9758363a87d1c0075610f4f489ee34c4a87a758a5",
+    "src/shadow_rpa/execution/step_event.py": "d1917374d7d2f86bc29f5bf10143b0478bafa8a1bc57fef729814796509271e1",
+    "src/shadow_rpa/workflow/__init__.py": "dd6cdc033c03ac3e253aaee594fa4f1a5eed3789c9b0e7f62c2fe50e99f67f45",
+    "src/shadow_rpa/workflow/validation.py": "8201519443b0aed0c69ee51812598fc76d89c08df6bf460b36f2e2dbd631551e"
+  }
+}

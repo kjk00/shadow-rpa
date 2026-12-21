@@ -1,0 +1,15 @@
+{
+  "classification": "contract_ready_not_business_approval",
+  "utc": "2026-12-11T04:55:14.383964+00:00",
+  "adr": "docs/adr/0033-persist-count-content-assessment.md",
+  "adr_sha256": "46e812a208f3359b08df15c087bf7d451232c38a7b26e0e3a1d195ee7eceb8ba",
+  "independent_testing_ready": true,
+  "independent_review_ready": true,
+  "module_absent": true,
+  "python": "3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]",
+  "poetry_lock": {
+    "exit_code": 0,
+    "output": "All set!\n"
+  },
+  "scope": "single persist given-content pure count; no service/source authority/production acceptance"
+}

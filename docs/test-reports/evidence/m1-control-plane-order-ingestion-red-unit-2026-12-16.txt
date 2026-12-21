@@ -1,0 +1,77 @@
+test_u01_public_api_surface (test_order_ingestion_contract.ContractUnitTests.test_u01_public_api_surface) ... FAIL
+test_u02_ingestion_context_validation (test_order_ingestion_contract.ContractUnitTests.test_u02_ingestion_context_validation) ... FAIL
+test_u03_order_ingestion_request_and_digest_vectors (test_order_ingestion_contract.ContractUnitTests.test_u03_order_ingestion_request_and_digest_vectors) ... FAIL
+test_u04_ingestion_receipt (test_order_ingestion_contract.ContractUnitTests.test_u04_ingestion_receipt) ... FAIL
+test_u05_ingestion_result_sealed_and_failed_shape (test_order_ingestion_contract.ContractUnitTests.test_u05_ingestion_result_sealed_and_failed_shape) ... FAIL
+test_u06_ingest_order_batch_validation_order_and_port (test_order_ingestion_contract.ContractUnitTests.test_u06_ingest_order_batch_validation_order_and_port) ... FAIL
+test_u07_mysql_store_pure_value_contracts (test_order_ingestion_contract.ContractUnitTests.test_u07_mysql_store_pure_value_contracts) ... FAIL
+test_u08_static_dependency_and_security_boundaries (test_order_ingestion_contract.ContractUnitTests.test_u08_static_dependency_and_security_boundaries) ... FAIL
+
+======================================================================
+FAIL: test_u01_public_api_surface (test_order_ingestion_contract.ContractUnitTests.test_u01_public_api_surface)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_order_ingestion_contract.py", line 183, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_u02_ingestion_context_validation (test_order_ingestion_contract.ContractUnitTests.test_u02_ingestion_context_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_order_ingestion_contract.py", line 183, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_u03_order_ingestion_request_and_digest_vectors (test_order_ingestion_contract.ContractUnitTests.test_u03_order_ingestion_request_and_digest_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_order_ingestion_contract.py", line 183, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_u04_ingestion_receipt (test_order_ingestion_contract.ContractUnitTests.test_u04_ingestion_receipt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_order_ingestion_contract.py", line 183, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_u05_ingestion_result_sealed_and_failed_shape (test_order_ingestion_contract.ContractUnitTests.test_u05_ingestion_result_sealed_and_failed_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_order_ingestion_contract.py", line 183, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_u06_ingest_order_batch_validation_order_and_port (test_order_ingestion_contract.ContractUnitTests.test_u06_ingest_order_batch_validation_order_and_port)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_order_ingestion_contract.py", line 183, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_u07_mysql_store_pure_value_contracts (test_order_ingestion_contract.ContractUnitTests.test_u07_mysql_store_pure_value_contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_order_ingestion_contract.py", line 183, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_u08_static_dependency_and_security_boundaries (test_order_ingestion_contract.ContractUnitTests.test_u08_static_dependency_and_security_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_order_ingestion_contract.py", line 183, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.003s
+
+FAILED (failures=8)

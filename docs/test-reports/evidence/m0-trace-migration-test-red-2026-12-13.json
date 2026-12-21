@@ -1,0 +1,9 @@
+{
+  "command": ".venv/bin/python -B -m unittest discover -s tests/spec -p test_m0_trace_migration.py -k current_traceability -v",
+  "started_utc": "2026-12-13T03:50:59.179017+00:00",
+  "ended_utc": "2026-12-13T03:50:59.224702+00:00",
+  "exit_code": 1,
+  "raw_path": "docs/test-reports/evidence/m0-trace-migration-test-red-2026-12-13.txt",
+  "raw_sha256": "bd6a5f4f8983ed418fe1eb2a17c9e992894a36c2b8eaf2c2c8688e5e01c964a2",
+  "classification": "expected current trace still has the pre-migration M0 planned/not_run values"
+}

@@ -147,6 +147,7 @@
         ],
         "operationId": "agentAttemptEvents",
         "summary": "Append ordered execution events",
+        "description": "ADR-0015 validates the complete raw events array, including replayed entries, before filtering confirmed events: exactly one attempt event or 1..100 step events. Mixed arrays and multiple attempt events return the existing 422 ValidationError before event identity/content conflicts or sequence gaps; do not split, reorder or deduplicate the request. Attempt and step events share one continuous attempt ledger; attempt.started must be confirmed separately before step requests. Authentication, tenant/resource ownership, Idempotency-Key binding, lease and fencing gates remain required, including their distinct committed-request replay rules. A rejected trusted unknown report still requires the independent durable safety incident barrier in ADR-0012; Schema rejection does not apply quarantine. This contract does not implement HTTP processing, state transitions, persistence or recovery.",
         "parameters": [
           {
             "$ref": "#/components/parameters/IdempotencyKey"
@@ -470,6 +471,146 @@
           }
         }
       }
+    },
+    "/jobs/{job_id}/cancel": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/JobId"
+        }
+      ],
+      "post": {
+        "operationId": "jobCancel",
+        "summary": "Register an idempotent user cancellation request",
+        "description": "Requires an authenticated user with tenant-local job ownership and cancellation permission. No request body is accepted. A queued job without an attempt becomes cancelled; an active attempt receives a sticky cancel command. Repeated cancellation does not replace the command. See ADR-0017 for lock ordering, replay and runtime acceptance gates.",
+        "security": [
+          {
+            "userBearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancellation registered or original result replayed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobCancelResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "Authenticated user lacks permission to cancel this tenant-owned job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Job is absent or not visible to this authenticated user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Job state or idempotency conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/agents/attempts/{attempt_id}/cancel-observed": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/AttemptId"
+        }
+      ],
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "operationId": "agentAttemptCancelObserved",
+        "summary": "Confirm observation of the current attempt cancellation command",
+        "description": "An authenticated owned attempt with current fencing and a valid lease confirms its existing cancel command. The server snapshots the committed contiguous event watermark once, under the shared lock order. A new-key repeat must recheck the current binding and lease before returning the immutable original observation; a committed same-key same-request replay rechecks authentication and ownership without resampling or renewing the lease. The receipt is not an execution capability. See ADR-0017 for runtime gates.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelObservedRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Immutable cancellation observation returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelObservation"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "Command, attempt binding, fencing, lease or idempotency conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -479,6 +620,12 @@
         "scheme": "bearer",
         "bearerFormat": "short-lived-agent-token",
         "description": "Short-lived credential bound to registered agent, tenant, purpose and expiry."
+      },
+      "userBearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "user-token",
+        "description": "User credential; authenticated tenant, job ownership and cancellation permission are checked server-side. Token issuance and refresh are outside this contract."
       }
     },
     "parameters": {
@@ -508,6 +655,14 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 255
+        }
+      },
+      "JobId": {
+        "name": "job_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/Uuid"
         }
       }
     },
@@ -652,7 +807,7 @@
       },
       "FencingToken": {
         "type": "string",
-        "pattern": "^[1-9][0-9]*$"
+        "pattern": "^[1-9][0-9]*(?![\\s\\S])"
       },
       "DateTime": {
         "type": "string",
@@ -960,10 +1115,49 @@
           "cancel_reason": {
             "type": "string",
             "maxLength": 1024
+          },
+          "cancel_command_id": {
+            "$ref": "#/components/schemas/Uuid"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "command": {
+                  "const": "cancel"
+                }
+              },
+              "required": [
+                "command"
+              ]
+            },
+            "then": {
+              "required": [
+                "cancel_command_id"
+              ]
+            },
+            "else": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "cancel_command_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "cancel_reason"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
       },
       "ExecutionEvent": {
+        "description": "Wire event. S3.2 compares trusted internal summaries only; payload_sha256 is not an additional request field and does not replace validation of this complete event.",
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -993,13 +1187,14 @@
               "step.waiting_human",
               "step.resumed",
               "step.cancelled",
+              "step.uncertain",
               "attempt.failed",
               "attempt.uncertain"
             ]
           },
           "step_id": {
             "type": "string",
-            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,127}$"
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,127}(?![\\s\\S])"
           },
           "data": {
             "type": "object",
@@ -1013,9 +1208,124 @@
               "$ref": "#/components/schemas/Uuid"
             }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "step.started",
+                    "step.succeeded",
+                    "step.failed",
+                    "step.waiting_human",
+                    "step.resumed",
+                    "step.cancelled",
+                    "step.uncertain"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "step_id"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "attempt.started",
+                    "attempt.failed",
+                    "attempt.uncertain"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "step_id"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "step.failed",
+                    "attempt.failed"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "data"
+              ],
+              "properties": {
+                "data": {
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/FailureDetail"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "step.uncertain",
+                    "attempt.uncertain"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            "then": {
+              "required": [
+                "data"
+              ],
+              "properties": {
+                "data": {
+                  "required": [
+                    "uncertain_reason"
+                  ],
+                  "properties": {
+                    "uncertain_reason": {
+                      "$ref": "#/components/schemas/UncertainReason"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
       },
       "EventBatchRequest": {
+        "description": "Keep the complete raw array in input order, including replayed entries: exactly one attempt.started, attempt.failed or attempt.uncertain, or 1..100 step events. Apply these exclusive branches before filtering confirmed events; mixed arrays and multiple attempt events are structural 422 errors and must not be split, reordered or deduplicated. Only matching event_id, sequence and complete event content is a replay. Repeated IDs or sequences in a structurally valid step batch remain conflicts even for identical entries; no uniqueItems constraint is applied. Validate the full request before accepting any suffix; structural errors precede event identity/content conflicts, which precede sequence gaps. Attempt and step events share one ledger, and attempt.started must be separately confirmed before step requests. See ADR-0015 for request boundaries and ADR-0009 for the local summary-only slice; Schema validity does not prove ledger, lease, state or durable safety semantics.",
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -1032,11 +1342,53 @@
             "maxItems": 100,
             "items": {
               "$ref": "#/components/schemas/ExecutionEvent"
-            }
+            },
+            "oneOf": [
+              {
+                "maxItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "attempt.started",
+                        "attempt.failed",
+                        "attempt.uncertain"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "step.started",
+                        "step.waiting_human",
+                        "step.resumed",
+                        "step.succeeded",
+                        "step.failed",
+                        "step.uncertain",
+                        "step.cancelled"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       },
       "EventBatchResponse": {
+        "description": "A newly handled request acknowledges every input event, replayed or new, in input order, with the current or advanced watermark. Replaying an already committed Idempotency-Key instead returns its stored original response. Pure S3.2 planning does not implement this HTTP behavior or persistence.",
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -1359,7 +1711,9 @@
             "maxItems": 1000,
             "items": {
               "$ref": "#/components/schemas/Uuid"
-            }
+            },
+            "uniqueItems": true,
+            "description": "Required for every outcome and may be empty. Runtime validation must reject unknown or foreign receipts. Success requires the exact set of all confirmed persist receipts for this attempt; other outcomes may reference a confirmed subset. Shape validity alone does not prove these contextual conditions."
           },
           "error": {
             "$ref": "#/components/schemas/FailureDetail"
@@ -1374,31 +1728,12 @@
             "items": {
               "$ref": "#/components/schemas/Uuid"
             }
+          },
+          "cancel_observation_id": {
+            "$ref": "#/components/schemas/Uuid"
           }
         },
         "allOf": [
-          {
-            "if": {
-              "properties": {
-                "outcome": {
-                  "const": "succeeded"
-                }
-              },
-              "required": [
-                "outcome"
-              ]
-            },
-            "then": {
-              "properties": {
-                "receipt_ids": {
-                  "minItems": 1
-                }
-              },
-              "required": [
-                "receipt_ids"
-              ]
-            }
-          },
           {
             "if": {
               "properties": {
@@ -1428,30 +1763,28 @@
               ]
             },
             "then": {
-              "anyOf": [
-                {
-                  "required": [
-                    "uncertain_reason"
-                  ],
-                  "properties": {
-                    "uncertain_reason": {
-                      "type": "string",
-                      "minLength": 1
-                    }
-                  }
-                },
-                {
-                  "required": [
-                    "evidence_artifact_ids"
-                  ],
-                  "properties": {
-                    "evidence_artifact_ids": {
-                      "type": "array",
-                      "minItems": 1
-                    }
-                  }
+              "required": [
+                "uncertain_reason"
+              ],
+              "properties": {
+                "uncertain_reason": {
+                  "$ref": "#/components/schemas/UncertainReason"
                 }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "cancel_observation_id"
               ]
+            },
+            "then": {
+              "properties": {
+                "outcome": {
+                  "const": "succeeded"
+                }
+              }
             }
           }
         ]
@@ -1552,6 +1885,9 @@
           "uncertain_reason": {
             "type": "string",
             "maxLength": 2048
+          },
+          "cancel_command": {
+            "$ref": "#/components/schemas/CancelCommandStatus"
           }
         }
       },
@@ -1716,6 +2052,173 @@
         "format": "date-time",
         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]{1,6})?Z(?![\\s\\S])",
         "description": "Canonical record timestamp: UTC Z, at most six fractional digits; semantic calendar validation is also required."
+      },
+      "UncertainReason": {
+        "description": "A reason of 1..2048 characters containing at least one character outside the explicit ADR-0010 whitespace set. Do not trim or rewrite. Artifacts cannot replace the reason; this shape does not prove redaction or evidence ownership.",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048,
+        "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028-\\u2029\\u202f\\u205f\\u3000\\ufeff]"
+      },
+      "JobCancelResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "job_id",
+          "job_state"
+        ],
+        "properties": {
+          "job_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "job_state": {
+            "type": "string",
+            "enum": [
+              "cancelled",
+              "cancel_requested"
+            ]
+          },
+          "attempt_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "cancel_command_id": {
+            "$ref": "#/components/schemas/Uuid"
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "job_state": {
+                "const": "cancelled"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "attempt_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "cancel_command_id"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "properties": {
+              "job_state": {
+                "const": "cancel_requested"
+              }
+            },
+            "required": [
+              "attempt_id",
+              "cancel_command_id"
+            ]
+          }
+        ]
+      },
+      "CancelObservedRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cancel_command_id",
+          "fencing_token"
+        ],
+        "properties": {
+          "cancel_command_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          }
+        }
+      },
+      "CancelObservation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "observation_id",
+          "cancel_command_id",
+          "attempt_id",
+          "fencing_token",
+          "observed_at",
+          "observed_event_sequence"
+        ],
+        "properties": {
+          "observation_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "cancel_command_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "attempt_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "observed_at": {
+            "$ref": "#/components/schemas/UtcTimestamp"
+          },
+          "observed_event_sequence": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "CancelCommandStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cancel_command_id",
+          "fencing_token",
+          "state"
+        ],
+        "properties": {
+          "cancel_command_id": {
+            "$ref": "#/components/schemas/Uuid"
+          },
+          "fencing_token": {
+            "$ref": "#/components/schemas/FencingToken"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "awaiting_observation",
+              "observed"
+            ]
+          },
+          "observation": {
+            "$ref": "#/components/schemas/CancelObservation"
+          }
+        },
+        "oneOf": [
+          {
+            "properties": {
+              "state": {
+                "const": "awaiting_observation"
+              }
+            },
+            "not": {
+              "required": [
+                "observation"
+              ]
+            }
+          },
+          {
+            "properties": {
+              "state": {
+                "const": "observed"
+              }
+            },
+            "required": [
+              "observation"
+            ]
+          }
+        ]
       }
     }
   }

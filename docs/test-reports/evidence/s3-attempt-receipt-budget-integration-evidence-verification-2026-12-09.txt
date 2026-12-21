@@ -1,0 +1,171 @@
+{
+  "classification": "local_static_evidence_identity_verification_only",
+  "protected_count": 50,
+  "exact_src_count": 13,
+  "test_final_manifest_count": 14,
+  "runs": [
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-integration-20261209-final-diff-metadata.txt",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:07:59.503331+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": true
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-integration-20261209-final-full-spec-metadata.txt",
+      "output_sha256": "2b4edfe056470f4fd7dea0347232644bb5e56efcdd3547ce8c3f73fc14a0db99",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:07:59.503318+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": true
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-integration-20261209-final-m0-metadata.txt",
+      "output_sha256": "252fcf517751d6574f55d6a7f09756634fcb40dbc44417173ed252082f98a339",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:07:59.503328+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": true
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-integration-20261209-final-poetry-lock-metadata.txt",
+      "output_sha256": "a2428ed4ae02d9dbfff2895449321f5a297182c3fd189cddfe630c6e0fa76747",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:07:59.503326+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": true
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-audit01-metadata.txt",
+      "output_sha256": "245353747cce2c45995050c3feeb9e361ae607f8846adee5e04eb4ec2ddfebc3",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T04:59:11.625139+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": false
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-audit02-metadata.txt",
+      "output_sha256": "5658c98782ebbdcb6d12283f89a0e193a12d0f73f359a0aa17a92e9319b0a9af",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:02:45.077990+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": false
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-audit03-metadata.txt",
+      "output_sha256": "6098363daffc0d03bff467bf1ee55d0d4566033f9b390fdd92361c3c3c89e69a",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:04:45.850252+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": true
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-target01-metadata.txt",
+      "output_sha256": "fa86d8edec508bc5510c3fcd7adc0030c69db627e485bed3c50091e4a347f075",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:02:45.077996+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": false
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-target02-metadata.txt",
+      "output_sha256": "5b0f7e272734a9b8fc8dc33402e404ca1c16a8a870f86099b6d3995eedfcb358",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:04:45.850250+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": true
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-01-20261209T050149074956Z.metadata.json",
+      "output_sha256": "5df01d03a56920f5b545b19148bdf937039b7c78961eea4ae86792a95206811d",
+      "exit_code": 1,
+      "start_utc": "2026-12-09T05:01:49.074956+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": false
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-02-final-20261209T050304574714Z.metadata.json",
+      "output_sha256": "00eabb0392fa783de0f9c4c103f4649ba6df8e65697c9153c785dd9a38cadeeb",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:03:04.574714+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": false
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-01-20261209T050114827447Z.metadata.json",
+      "output_sha256": "5565e8d637f712e3a5332c687d3ffe941ba2d6f86ce5e248051512d4cf8f9e23",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:01:14.827447+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": false
+      }
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-02-final-20261209T050417856083Z.metadata.json",
+      "output_sha256": "0e24cf012ff11b164a63cf1c629287294881fab4f216f1ae341f6baae6e2445d",
+      "exit_code": 0,
+      "start_utc": "2026-12-09T05:04:17.856083+00:00",
+      "core_current": {
+        "docs/adr/0026-attempt-receipt-budget.md": true,
+        "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": true,
+        "tests/spec/test_attempt_receipt_budget_spec.py": true,
+        "docs/test-plans/s3-attempt-receipt-budget-v1.md": true
+      }
+    }
+  ],
+  "current_identities": {
+    "docs/adr/0026-attempt-receipt-budget.md": "d6903eda4eddafb07b82c4d7a9ff57eb6d8316fb97ddcc42da72a1504bd79f42",
+    "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": "6e1390df403b902db1ecc1d28d7a0d49774d65b29b3ffab01121a96d897acb1c",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "0277e629240f43bc16dc37fd15aa50e7896fc969e938e0f7976a7928e732a0aa",
+    "docs/test-plans/s3-attempt-receipt-budget-v1.md": "61edecd3c58074005e6e57f8b3c2c3515dfe9182896678864b5fef116c50792e",
+    "docs/test-reports/s3-attempt-receipt-budget-2026-12-09.md": "03ad897deda73ac95d050331a36b4909381db342a5f36ddbb9f415eca3e96b0f",
+    "docs/reviews/s3-attempt-receipt-budget-2026-12-09.md": "a65ee34f87686a5d1a529c9a2135238e9105d73ad89e7b3e2b1ca9c5330c4e99"
+  },
+  "errors": []
+}

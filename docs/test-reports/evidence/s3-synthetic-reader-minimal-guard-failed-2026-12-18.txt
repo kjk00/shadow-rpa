@@ -1,0 +1,77 @@
+...................F..............................................................................................................................................................................................................................F..........................................................................................................................................................................................................................................................................................................................................................................................................F........................F...................................F.................F...............................................
+======================================================================
+FAIL: test_protected_input_hashes_and_exact_src_set (test_attempt_receipt_budget_spec.AttemptReceiptBudgetSpecTests.test_protected_input_hashes_and_exact_src_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_attempt_receipt_budget_spec.py", line 242, in test_protected_input_hashes_and_exact_src_set
+    self.assertEqual(src,m['exact_src_files'])
+AssertionError: Lists differ: ['src[1167 chars]_rpa/execution/synthetic_source.py', 'src/shad[113 chars]son'] != ['src[1167 chars]_rpa/workflow/__init__.py', 'src/shadow_rpa/wo[65 chars]son']
+
+First differing element 29:
+'src/shadow_rpa/execution/synthetic_source.py'
+'src/shadow_rpa/workflow/__init__.py'
+
+First list contains 1 additional elements.
+First extra element 32:
+'src/shadow_rpa/workflow/workflow.schema.json'
+
+Diff is 1435 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_protected_inputs_and_exact_source_set_unchanged (test_durable_rejection_handoff_spec.DurableRejectionHandoffSpecTests.test_protected_inputs_and_exact_source_set_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_durable_rejection_handoff_spec.py", line 237, in test_protected_inputs_and_exact_source_set_unchanged
+    self.assertEqual(sorted(str(p.relative_to(ROOT)) for p in (ROOT/'src').rglob('*') if p.is_file() and '__pycache__' not in p.parts),m['exact_src_files'])
+AssertionError: Lists differ: ['src[1167 chars]_rpa/execution/synthetic_source.py', 'src/shad[113 chars]son'] != ['src[1167 chars]_rpa/workflow/__init__.py', 'src/shadow_rpa/wo[65 chars]son']
+
+First differing element 29:
+'src/shadow_rpa/execution/synthetic_source.py'
+'src/shadow_rpa/workflow/__init__.py'
+
+First list contains 1 additional elements.
+First extra element 32:
+'src/shadow_rpa/workflow/workflow.schema.json'
+
+Diff is 1435 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_ADR_crosslinks_protected_inputs_and_implementation_gates (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_ADR_crosslinks_protected_inputs_and_implementation_gates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_rejected_batch_stop_spec.py", line 307, in test_ADR_crosslinks_protected_inputs_and_implementation_gates
+    self.assertEqual(paths,{p for p in PROTECTED_INPUTS if p.startswith('src/')})
+AssertionError: Items in the first set but not the second:
+'src/shadow_rpa/execution/synthetic_source.py'
+
+======================================================================
+FAIL: test_business_wire_and_trace_inputs_stay_byte_identical (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_business_wire_and_trace_inputs_stay_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_safety_incident_spec.py", line 261, in test_business_wire_and_trace_inputs_stay_byte_identical
+    self.assertEqual({str(p.relative_to(ROOT)) for p in (ROOT/'src').rglob('*.py')},
+AssertionError: Items in the first set but not the second:
+'src/shadow_rpa/execution/synthetic_source.py'
+
+======================================================================
+FAIL: test_new_adr_crosslinks_and_immutable_business_contract_inputs (test_step_service_linkage_spec.StepServiceLinkageSpecTests.test_new_adr_crosslinks_and_immutable_business_contract_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_step_service_linkage_spec.py", line 244, in test_new_adr_crosslinks_and_immutable_business_contract_inputs
+    self.assertEqual({str(p.relative_to(ROOT)) for p in (ROOT/'src').rglob('*.py')},{p for p in PROTECTED_INPUTS if p.startswith('src/') and p.endswith('.py')})
+AssertionError: Items in the first set but not the second:
+'src/shadow_rpa/execution/synthetic_source.py'
+
+======================================================================
+FAIL: test_business_wire_example_trace_and_historical_adr_bytes_unchanged (test_terminal_attempt_cleanup_spec.TerminalAttemptCleanupSpecTests.test_business_wire_example_trace_and_historical_adr_bytes_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_terminal_attempt_cleanup_spec.py", line 214, in test_business_wire_example_trace_and_historical_adr_bytes_unchanged
+    self.assertEqual({str(p.relative_to(ROOT)) for p in (ROOT/'src').rglob('*.py')},{p for p in PROTECTED_INPUTS if p.startswith('src/') and p.endswith('.py')})
+AssertionError: Items in the first set but not the second:
+'src/shadow_rpa/execution/synthetic_source.py'
+
+----------------------------------------------------------------------
+Ran 764 tests in 4.350s
+
+FAILED (failures=6)

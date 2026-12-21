@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-19T02:04:23.677906+00:00",
+  "command": ".venv/bin/python -B tools/check_m0.py",
+  "exit": 0,
+  "result": "M0 static checks OK",
+  "kind": "green_m0_checks",
+  "evidence_sha256": "5f14d57feb60615afcd5a52b428ac967014bea3ecb00bfd4de2cfff0304c3e74",
+  "key_sha256": {
+    "docs/adr/0056-synthetic-publish-effect-identity-hardening.md": "796fcf790c779b6bf7fe51271cafb846b10da4ee42a6af052f3f442a6f9ab882",
+    "docs/test-plans/s3-synthetic-publish-effect-hardening-v1.md": "f3ef33e20dee85cf93171a3d246716021e07613d8cd66cb92fad2079c2161dfb",
+    "docs/reviews/s3-synthetic-publish-effect-hardening-ready-2026-12-19.md": "b928d4e4cc42ca42f8584e00817eccf8eec72588a99d31d2b1e5bf848443b615",
+    "tests/unit/test_synthetic_source_publish_hardening.py": "3e20966881ce9c12965ccc2963f97c89d3b0c150694cbe1987f57428a7024ef1",
+    "src/shadow_rpa/execution/synthetic_source.py": "27051cde9eeab742a8a00225b54037339db3cd6ce933c845d445dae0f6848e15",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v16-2026-12-19.json": "2b586b0678b075d3e70d41941f7265592a9f28c11edf076802f1d720dd4ac8e0",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v16-2026-12-19.json": "9c94e95766e9aeb0653d6ea2b2dfb1a484bda46613563442291977e3d65f13c8"
+  },
+  "evidence": {
+    "path": "docs/test-reports/evidence/s3-synthetic-publish-effect-hardening-m0-green-2026-12-19.txt",
+    "sha256": "5f14d57feb60615afcd5a52b428ac967014bea3ecb00bfd4de2cfff0304c3e74"
+  }
+}

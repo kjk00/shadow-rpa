@@ -1,0 +1,43 @@
+{
+  "classification": "local_static_final_verification_not_business_acceptance",
+  "all_13_raw_metadata_verified": true,
+  "protected_count": 50,
+  "exact_src_count": 13,
+  "test_final_manifest_count": 14,
+  "checks": [
+    {
+      "check": "full-spec",
+      "metadata_sha256": "bd9e521cca5864899de418322b9cce148a4975ad345427d747ede584aa77fb26",
+      "recorded_input_count": 166,
+      "after_run_text_append_only": [
+        "docs/m0-review.md"
+      ]
+    },
+    {
+      "check": "m0",
+      "metadata_sha256": "7fa25381a91b627d9ed2c5249f156aa666de6a09d7e4b418c28c4141e6fc60f4",
+      "recorded_input_count": 166,
+      "after_run_text_append_only": [
+        "docs/m0-review.md"
+      ]
+    },
+    {
+      "check": "poetry-lock",
+      "metadata_sha256": "1d14e8a439718def8f7deba4fb072176c5dc3bde2fb36a5482fafcd6cb61befc",
+      "recorded_input_count": 166,
+      "after_run_text_append_only": [
+        "docs/m0-review.md"
+      ]
+    },
+    {
+      "check": "diff",
+      "metadata_sha256": "bc13020bbf208098d6dc7cde8a76977835232133661796d0b228814729796bf5",
+      "recorded_input_count": 166,
+      "after_run_text_append_only": [
+        "docs/m0-review.md"
+      ]
+    }
+  ],
+  "m0_review_after_result_append_sha256": "98ec15418d93689614a9af827a637f96cd96f4268a2a4909a917fb1afa9b41e6",
+  "all_core_and_test_review_artifacts_unchanged": true
+}

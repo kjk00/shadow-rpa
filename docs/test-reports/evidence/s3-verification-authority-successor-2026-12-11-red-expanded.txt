@@ -1,0 +1,471 @@
+test_claim_hash_count_and_signed_flag_are_not_content_inputs (test_verification_authority_spec.VerificationAuthoritySpecTests.test_claim_hash_count_and_signed_flag_are_not_content_inputs) ... ok
+test_concrete_registry_scope_source_assertions_and_actual_content (test_verification_authority_spec.VerificationAuthoritySpecTests.test_concrete_registry_scope_source_assertions_and_actual_content) ... ok
+test_content_mathematics_does_not_create_source_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_content_mathematics_does_not_create_source_admission) ... ok
+test_early_source_witness_later_resolves_current_registration (test_verification_authority_spec.VerificationAuthoritySpecTests.test_early_source_witness_later_resolves_current_registration) ... ok
+test_front_field_source_has_no_future_persist_dependency (test_verification_authority_spec.VerificationAuthoritySpecTests.test_front_field_source_has_no_future_persist_dependency) ... ok
+test_full_acceptance_and_real_root_contexts_stay_unexecuted (test_verification_authority_spec.VerificationAuthoritySpecTests.test_full_acceptance_and_real_root_contexts_stay_unexecuted) ... ok
+test_original_response_recovery_rechecks_identity_but_never_rebinds (test_verification_authority_spec.VerificationAuthoritySpecTests.test_original_response_recovery_rechecks_identity_but_never_rebinds) ... ok
+test_private_candidate_full_batch_binding_and_rejection_histories (test_verification_authority_spec.VerificationAuthoritySpecTests.test_private_candidate_full_batch_binding_and_rejection_histories) ... ok
+test_scope_and_finite_case_identities (test_verification_authority_spec.VerificationAuthoritySpecTests.test_scope_and_finite_case_identities) ... ok
+test_slot_event_and_witness_are_bijectively_bound (test_verification_authority_spec.VerificationAuthoritySpecTests.test_slot_event_and_witness_are_bijectively_bound) ... ok
+test_source_admission_creation_and_reuse_require_current_ordinary_gate (test_verification_authority_spec.VerificationAuthoritySpecTests.test_source_admission_creation_and_reuse_require_current_ordinary_gate) ... ok
+test_successor_occurrence_identity_limit_is_explicit (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_occurrence_identity_limit_is_explicit)
+The current synthetic row shape does not yet define occurrence validation. ... ok
+test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches)
+Successor cases bind lineage and producer evidence to the request. ... 
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_lineage_rule_source_kind_mismatch]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_lineage_rule_entity_mismatch]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_admission_lineage_source_kind_mismatch]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_admission_lineage_entity_mismatch]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_producer_attempt_both_copies_wrong]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_producer_definition_both_copies_wrong]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_producer_step_both_copies_wrong]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_producer_source_slot_both_copies_wrong]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_controlled_rule_source_kind_mismatch]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_controlled_rule_entity_mismatch]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_lineage_paginate_ancestor_mismatch]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_duplicate_members]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_duplicate_row_occurrences]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_member_row_mismatch]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_malformed_row_pair]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+  test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_nonobject_row]
+Successor cases bind lineage and producer evidence to the request. ... FAIL
+test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission)
+Create and same-slot reuse need a currently writable source root. ... 
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_write_state_none]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_ordinary_admission_none]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_tenant_none]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_principal_none]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_revision_none]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_source_kind_none]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_entity_none]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_slots_none]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_write_state_same]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_ordinary_admission_same]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_tenant_same]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_principal_same]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_revision_same]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_source_kind_same]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_entity_same]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+  test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_slots_same]
+Create and same-slot reuse need a currently writable source root. ... FAIL
+test_write_authority_source_and_witness_trust_have_distinct_effects (test_verification_authority_spec.VerificationAuthoritySpecTests.test_write_authority_source_and_witness_trust_have_distinct_effects) ... ok
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_lineage_rule_source_kind_mismatch]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_lineage_rule_entity_mismatch]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_admission_lineage_source_kind_mismatch]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_admission_lineage_entity_mismatch]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_producer_attempt_both_copies_wrong]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_producer_definition_both_copies_wrong]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_producer_step_both_copies_wrong]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_producer_source_slot_both_copies_wrong]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_controlled_rule_source_kind_mismatch]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_controlled_rule_entity_mismatch]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_lineage_paginate_ancestor_mismatch]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_duplicate_members]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_duplicate_row_occurrences]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_member_row_mismatch]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_malformed_row_pair]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_rejects_lineage_and_producer_identity_mismatches (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_rejects_lineage_and_producer_identity_mismatches) [successor_nonobject_row]
+Successor cases bind lineage and producer evidence to the request.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 242, in test_successor_rejects_lineage_and_producer_identity_mismatches
+    self.assertEqual(source_outcome(snapshot), case['expected'])
+AssertionError: 'admitted' != 'source_denied'
+- admitted
++ source_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_write_state_none]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'create_once' != 'source_authorization_denied'
+- create_once
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_ordinary_admission_none]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'create_once' != 'source_authorization_denied'
+- create_once
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_tenant_none]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'create_once' != 'source_authorization_denied'
+- create_once
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_principal_none]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'create_once' != 'source_authorization_denied'
+- create_once
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_revision_none]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'create_once' != 'source_authorization_denied'
+- create_once
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_source_kind_none]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'create_once' != 'source_authorization_denied'
+- create_once
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_entity_none]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'create_once' != 'source_authorization_denied'
+- create_once
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_slots_none]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'create_once' != 'source_authorization_denied'
+- create_once
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_write_state_same]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'reuse_original' != 'source_authorization_denied'
+- reuse_original
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_ordinary_admission_same]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'reuse_original' != 'source_authorization_denied'
+- reuse_original
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_tenant_same]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'reuse_original' != 'source_authorization_denied'
+- reuse_original
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_principal_same]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'reuse_original' != 'source_authorization_denied'
+- reuse_original
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_revision_same]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'reuse_original' != 'source_authorization_denied'
+- reuse_original
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_source_kind_same]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'reuse_original' != 'source_authorization_denied'
+- reuse_original
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_entity_same]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'reuse_original' != 'source_authorization_denied'
+- reuse_original
++ source_authorization_denied
+
+
+======================================================================
+FAIL: test_successor_requires_current_source_root_policy_for_new_admission (test_verification_authority_spec.VerificationAuthoritySpecTests.test_successor_requires_current_source_root_policy_for_new_admission) [successor_root_slots_same]
+Create and same-slot reuse need a currently writable source root.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_authority_spec.py", line 251, in test_successor_requires_current_source_root_policy_for_new_admission
+    self.assertEqual(admission_operation_outcome(snapshot, case), case['expected'])
+AssertionError: 'reuse_original' != 'source_authorization_denied'
+- reuse_original
++ source_authorization_denied
+
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.009s
+
+FAILED (failures=32)

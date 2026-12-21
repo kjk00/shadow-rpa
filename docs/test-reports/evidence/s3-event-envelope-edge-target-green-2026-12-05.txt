@@ -1,0 +1,10 @@
+test_complete_date_time_vectors_at_event_and_nested_request_paths (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_complete_date_time_vectors_at_event_and_nested_request_paths) ... ok
+test_date_time_checker_is_registered_and_executes (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_date_time_checker_is_registered_and_executes) ... ok
+test_event_and_nested_request_validation_do_not_mutate_inputs (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_event_and_nested_request_validation_do_not_mutate_inputs) ... ok
+test_meta_schema_local_references_and_offline_retrieval (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_meta_schema_local_references_and_offline_retrieval) ... ok
+test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.108s
+
+OK

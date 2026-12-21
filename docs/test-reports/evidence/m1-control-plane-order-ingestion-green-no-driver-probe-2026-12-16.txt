@@ -1,0 +1,2 @@
+apply_migrations: MIGRATION_FAILED migration failed
+import_ok

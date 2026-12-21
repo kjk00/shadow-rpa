@@ -1,0 +1,71 @@
+{
+  "classification": "static_model_correction_not_business_tdd",
+  "started_utc": "2026-12-11T03:30:56.780218+00:00",
+  "inputs": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "081c46943cc5c13d9ea919badfa99b7382a8abd4d241d99c52bd5701a101589d",
+    "tests/spec/test_verification_authority_spec.py": "a10f75991bb09dede2539d03a96ca198482848677f0dc8440ad0e7d72820f564",
+    "docs/test-plans/s3-verification-authority-v1.md": "dee6caf086964ff5486acaa8f5dcb52b508b233a5236c3ac6ed0a33a41068015"
+  },
+  "commands": [
+    {
+      "label": "target",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-p",
+        "test_verification_authority_spec.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T03:30:56.781587+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-successor-2026-12-11-final-target.txt",
+      "output_sha256": "24cbcb9445b833f91ac8f55cc640a49e79aa05d0732dc5c4ff186a6301ea52b6",
+      "finished_utc": "2026-12-11T03:30:56.836676+00:00"
+    },
+    {
+      "label": "full-spec",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-q"
+      ],
+      "started_utc": "2026-12-11T03:30:56.836722+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-successor-2026-12-11-final-full-spec.txt",
+      "output_sha256": "4d05f70e319d8b0bc1aef79299f9c93ee18ef9c181a19dbe3978e46445a962d3",
+      "finished_utc": "2026-12-11T03:30:58.254828+00:00"
+    },
+    {
+      "label": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_utc": "2026-12-11T03:30:58.254848+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-successor-2026-12-11-final-diff.txt",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finished_utc": "2026-12-11T03:30:58.284571+00:00"
+    }
+  ],
+  "finished_utc": "2026-12-11T03:30:58.284586+00:00",
+  "inputs_after": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "081c46943cc5c13d9ea919badfa99b7382a8abd4d241d99c52bd5701a101589d",
+    "tests/spec/test_verification_authority_spec.py": "a10f75991bb09dede2539d03a96ca198482848677f0dc8440ad0e7d72820f564",
+    "docs/test-plans/s3-verification-authority-v1.md": "dee6caf086964ff5486acaa8f5dcb52b508b233a5236c3ac6ed0a33a41068015"
+  },
+  "inputs_unchanged": true
+}

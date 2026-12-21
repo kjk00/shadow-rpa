@@ -1,0 +1,308 @@
+test_c01_allowed_imports_only (test_cli_contract.C01PublicSurface.test_c01_allowed_imports_only) ... FAIL
+test_c01_no_banned_dynamic_calls_or_env_keys (test_cli_contract.C01PublicSurface.test_c01_no_banned_dynamic_calls_or_env_keys) ... FAIL
+test_c01_other_packages_do_not_import_cli (test_cli_contract.C01PublicSurface.test_c01_other_packages_do_not_import_cli) ... FAIL
+test_c01_package_surface (test_cli_contract.C01PublicSurface.test_c01_package_surface) ... FAIL
+test_c02_argv_none_uses_sys_argv (test_cli_contract.C02ArgumentTests.test_c02_argv_none_uses_sys_argv) ... FAIL
+test_c02_argv_type_and_bad_path_characters (test_cli_contract.C02ArgumentTests.test_c02_argv_type_and_bad_path_characters) ... FAIL
+test_c02_invalid_argv_vectors (test_cli_contract.C02ArgumentTests.test_c02_invalid_argv_vectors) ... FAIL
+test_c03_collection_mysql_and_source_path_vectors (test_cli_contract.C03ConfigInvalidTests.test_c03_collection_mysql_and_source_path_vectors) ... FAIL
+test_c03_identity_vectors (test_cli_contract.C03ConfigInvalidTests.test_c03_identity_vectors) ... FAIL
+test_c03_missing_extra_and_wrong_types (test_cli_contract.C03ConfigInvalidTests.test_c03_missing_extra_and_wrong_types) ... FAIL
+test_c03_raw_file_vectors (test_cli_contract.C03ConfigInvalidTests.test_c03_raw_file_vectors) ... FAIL
+test_c04_missing_source_file (test_cli_contract.C04SourceRowsInvalidTests.test_c04_missing_source_file) ... FAIL
+test_c04_raw_source_vectors (test_cli_contract.C04SourceRowsInvalidTests.test_c04_raw_source_vectors) ... FAIL
+test_c04_schema_and_pages_vectors (test_cli_contract.C04SourceRowsInvalidTests.test_c04_schema_and_pages_vectors) ... FAIL
+test_c05_config_error_precedes_credential (test_cli_contract.C05CredentialTests.test_c05_config_error_precedes_credential) ... FAIL
+test_c05_missing_password (test_cli_contract.C05CredentialTests.test_c05_missing_password) ... FAIL
+test_c06_relative_and_absolute_source_paths (test_cli_contract.C06RelativePathTests.test_c06_relative_and_absolute_source_paths) ... FAIL
+test_c06_sparse_page_key_accepted (test_cli_contract.C06RelativePathTests.test_c06_sparse_page_key_accepted) ... FAIL
+test_c07_no_sensitive_values_in_output (test_cli_contract.C07NoLeakTests.test_c07_no_sensitive_values_in_output) ... FAIL
+test_c08_close_after_collect_once (test_cli_contract.C08CallBoundaryTests.test_c08_close_after_collect_once) ... FAIL
+test_c08_collect_call_keywords (test_cli_contract.C08CallBoundaryTests.test_c08_collect_call_keywords) ... FAIL
+test_c09_module_entry_invalid_argument (test_cli_contract.C09SubprocessTests.test_c09_module_entry_invalid_argument) ... FAIL
+test_c10_env_check_order_combinations (test_cli_contract.C10InternalErrorTests.test_c10_env_check_order_combinations) ... FAIL
+test_c10_env_type_error (test_cli_contract.C10InternalErrorTests.test_c10_env_type_error) ... FAIL
+test_c11_canonical_single_line (test_cli_contract.C11CanonicalOutputTests.test_c11_canonical_single_line) ... FAIL
+test_c12_baseline_hashes_and_no_sql (test_cli_contract.C12StaticSafetyTests.test_c12_baseline_hashes_and_no_sql) ... FAIL
+test_c12_import_blocker_subprocess (test_cli_contract.C12StaticSafetyTests.test_c12_import_blocker_subprocess) ... FAIL
+test_c13_explicit_priority (test_cli_contract.C13EnvPriorityTests.test_c13_explicit_priority) ... FAIL
+test_c14_surrogates_rejected_in_config_and_rows (test_cli_contract.C14SurrogateTests.test_c14_surrogates_rejected_in_config_and_rows) ... FAIL
+test_c15_lexical_config_directory_used (test_cli_contract.C15SymlinkResolutionTests.test_c15_lexical_config_directory_used) ... FAIL
+test_c15_source_rows_symlink_to_regular_file (test_cli_contract.C15SymlinkResolutionTests.test_c15_source_rows_symlink_to_regular_file) ... FAIL
+test_c16_fractional_seconds_accepted (test_cli_contract.C16ObservedAtTests.test_c16_fractional_seconds_accepted) ... FAIL
+
+======================================================================
+FAIL: test_c01_allowed_imports_only (test_cli_contract.C01PublicSurface.test_c01_allowed_imports_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 220, in test_c01_allowed_imports_only
+    self.target()
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 209, in target
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c01_no_banned_dynamic_calls_or_env_keys (test_cli_contract.C01PublicSurface.test_c01_no_banned_dynamic_calls_or_env_keys)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 235, in test_c01_no_banned_dynamic_calls_or_env_keys
+    self.target()
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 209, in target
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c01_other_packages_do_not_import_cli (test_cli_contract.C01PublicSurface.test_c01_other_packages_do_not_import_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 250, in test_c01_other_packages_do_not_import_cli
+    self.target()
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 209, in target
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c01_package_surface (test_cli_contract.C01PublicSurface.test_c01_package_surface)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 213, in test_c01_package_surface
+    main = self.target()
+           ^^^^^^^^^^^^^
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 209, in target
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c02_argv_none_uses_sys_argv (test_cli_contract.C02ArgumentTests.test_c02_argv_none_uses_sys_argv)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 265, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c02_argv_type_and_bad_path_characters (test_cli_contract.C02ArgumentTests.test_c02_argv_type_and_bad_path_characters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 265, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c02_invalid_argv_vectors (test_cli_contract.C02ArgumentTests.test_c02_invalid_argv_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 265, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c03_collection_mysql_and_source_path_vectors (test_cli_contract.C03ConfigInvalidTests.test_c03_collection_mysql_and_source_path_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 320, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c03_identity_vectors (test_cli_contract.C03ConfigInvalidTests.test_c03_identity_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 320, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c03_missing_extra_and_wrong_types (test_cli_contract.C03ConfigInvalidTests.test_c03_missing_extra_and_wrong_types)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 320, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c03_raw_file_vectors (test_cli_contract.C03ConfigInvalidTests.test_c03_raw_file_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 320, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c04_missing_source_file (test_cli_contract.C04SourceRowsInvalidTests.test_c04_missing_source_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 446, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c04_raw_source_vectors (test_cli_contract.C04SourceRowsInvalidTests.test_c04_raw_source_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 446, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c04_schema_and_pages_vectors (test_cli_contract.C04SourceRowsInvalidTests.test_c04_schema_and_pages_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 446, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c05_config_error_precedes_credential (test_cli_contract.C05CredentialTests.test_c05_config_error_precedes_credential)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 510, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c05_missing_password (test_cli_contract.C05CredentialTests.test_c05_missing_password)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 510, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c06_relative_and_absolute_source_paths (test_cli_contract.C06RelativePathTests.test_c06_relative_and_absolute_source_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 541, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c06_sparse_page_key_accepted (test_cli_contract.C06RelativePathTests.test_c06_sparse_page_key_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 541, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c07_no_sensitive_values_in_output (test_cli_contract.C07NoLeakTests.test_c07_no_sensitive_values_in_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 569, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c08_close_after_collect_once (test_cli_contract.C08CallBoundaryTests.test_c08_close_after_collect_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 619, in test_c08_close_after_collect_once
+    tree = self.target()
+           ^^^^^^^^^^^^^
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 593, in target
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c08_collect_call_keywords (test_cli_contract.C08CallBoundaryTests.test_c08_collect_call_keywords)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 597, in test_c08_collect_call_keywords
+    tree = self.target()
+           ^^^^^^^^^^^^^
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 593, in target
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c09_module_entry_invalid_argument (test_cli_contract.C09SubprocessTests.test_c09_module_entry_invalid_argument)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 640, in test_c09_module_entry_invalid_argument
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c10_env_check_order_combinations (test_cli_contract.C10InternalErrorTests.test_c10_env_check_order_combinations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 663, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c10_env_type_error (test_cli_contract.C10InternalErrorTests.test_c10_env_type_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 663, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c11_canonical_single_line (test_cli_contract.C11CanonicalOutputTests.test_c11_canonical_single_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 697, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c12_baseline_hashes_and_no_sql (test_cli_contract.C12StaticSafetyTests.test_c12_baseline_hashes_and_no_sql)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 715, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c12_import_blocker_subprocess (test_cli_contract.C12StaticSafetyTests.test_c12_import_blocker_subprocess)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 715, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c13_explicit_priority (test_cli_contract.C13EnvPriorityTests.test_c13_explicit_priority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 750, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c14_surrogates_rejected_in_config_and_rows (test_cli_contract.C14SurrogateTests.test_c14_surrogates_rejected_in_config_and_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 773, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c15_lexical_config_directory_used (test_cli_contract.C15SymlinkResolutionTests.test_c15_lexical_config_directory_used)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 797, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c15_source_rows_symlink_to_regular_file (test_cli_contract.C15SymlinkResolutionTests.test_c15_source_rows_symlink_to_regular_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 797, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_c16_fractional_seconds_accepted (test_cli_contract.C16ObservedAtTests.test_c16_fractional_seconds_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/m1-cli-red-workspace/tests/unit/test_cli_contract.py", line 838, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.002s
+
+FAILED (failures=32)

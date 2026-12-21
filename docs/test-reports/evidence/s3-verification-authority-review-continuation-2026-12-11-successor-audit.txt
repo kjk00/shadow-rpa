@@ -1,0 +1,23 @@
+{
+  "cases": 86,
+  "assertions": 235,
+  "failures": 0,
+  "protected_files": 50,
+  "fixture_sha256": "081c46943cc5c13d9ea919badfa99b7382a8abd4d241d99c52bd5701a101589d",
+  "scope": "independent synthetic registry/content/transaction projection audit"
+}
+{
+  "cases": 121,
+  "old_independent_assertions": 235,
+  "successor_and_review_assertions": 118,
+  "combined_assertions": 353,
+  "failures": 0,
+  "protected_files": 50,
+  "fixture_sha256": "081c46943cc5c13d9ea919badfa99b7382a8abd4d241d99c52bd5701a101589d",
+  "limits": [
+    "synthetic finite model",
+    "canonical shape unresolved",
+    "submission-unknown synthetic recovery not covered",
+    "not runtime source authentication or transactional evidence"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "classification": "m1_control_plane_order_ingestion_green_host_regression",
+  "recorded_utc": "2026-12-16T05:32:03.810777+00:00",
+  "runs": [
+    {
+      "name": "unit",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-v"
+      ],
+      "started_utc": "2026-12-16T05:31:56.222096+00:00",
+      "finished_utc": "2026-12-16T05:31:57.036083+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-green-unit-2026-12-16.txt",
+      "output_sha256": "1da792e19ccd807d411485e6fe3586711a3049e5491ff8faf04acc3a56342a4b"
+    },
+    {
+      "name": "spec",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-v"
+      ],
+      "started_utc": "2026-12-16T05:31:57.041953+00:00",
+      "finished_utc": "2026-12-16T05:32:02.046364+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-green-spec-2026-12-16.txt",
+      "output_sha256": "7338c619ac1eb105d25dbf6ab3fc504ad66cc2601aa534bb07ce388614480802"
+    },
+    {
+      "name": "m0",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "tools/check_m0.py"
+      ],
+      "started_utc": "2026-12-16T05:32:02.052514+00:00",
+      "finished_utc": "2026-12-16T05:32:02.950711+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-green-m0-2026-12-16.txt",
+      "output_sha256": "6e74f063dac94c38e8cd2c26d04b2cc8e7ff1d9a496bbb7ec84a95296b94ac2b"
+    },
+    {
+      "name": "poetry_lock",
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "check",
+        "--lock"
+      ],
+      "started_utc": "2026-12-16T05:32:02.955934+00:00",
+      "finished_utc": "2026-12-16T05:32:03.558405+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-green-poetry-lock-2026-12-16.txt",
+      "output_sha256": "a2428ed4ae02d9dbfff2895449321f5a297182c3fd189cddfe630c6e0fa76747"
+    },
+    {
+      "name": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_utc": "2026-12-16T05:32:03.563732+00:00",
+      "finished_utc": "2026-12-16T05:32:03.592920+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-green-diff-check-2026-12-16.txt",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "no_driver_unit",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-p",
+        "test_order_ingestion_contract.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-16T05:32:03.604590+00:00",
+      "finished_utc": "2026-12-16T05:32:03.760234+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-green-no-driver-unit-2026-12-16.txt",
+      "output_sha256": "806bb4fa1a4b4b4e9d0050add15ea5446ba2c20b4ccb28fc50cf929f9ee78e94"
+    },
+    {
+      "name": "no_driver_probe",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-c",
+        "import sys; sys.path.insert(0, 'src'); from shadow_rpa.control import mysql_store; cfg = mysql_store.MySqlConnectionConfig(host='127.0.0.1', port=3306, user='u', password='', database='d'); \ntry:\n    mysql_store.apply_migrations(cfg)\nexcept mysql_store.MigrationError as exc:\n    print('apply_migrations:', exc.code, str(exc))\nfrom shadow_rpa.control import ingestion; from shadow_rpa.domain.orders import CanonicalOrder; print('import_ok')"
+      ],
+      "started_utc": "2026-12-16T05:32:03.765409+00:00",
+      "finished_utc": "2026-12-16T05:32:03.805455+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-green-no-driver-probe-2026-12-16.txt",
+      "output_sha256": "17cd2985bad452c21108c0662d195db69c3aab800a6b4a2519bdf05d1ea03d3a"
+    }
+  ],
+  "no_driver_shim_note": "PYTHONPATH shim package pymysql raises RuntimeError on import; verifies lazy driver import and pure value contracts without the optional control group.",
+  "inputs": {
+    "src/shadow_rpa/control/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/shadow_rpa/control/ingestion.py": "53506d5a56b7c058cbdfcedb68ac0d1087196f411f104d13b0bd9b2c28f461ed",
+    "src/shadow_rpa/control/mysql_store.py": "3a0a737c8805241f9e7196cd99709c3d0b4bd6e1bfffd9aa772548a7a840c56e",
+    "src/shadow_rpa/control/migrations.py": "ad0b25f898b050770183776f8356d5d141510abb16582c5ebdd5772733750fee",
+    "tests/unit/test_order_ingestion_contract.py": "61e88b2d6f25ccc8e2447989973198bdebe766a27dba946e1dadd94b9fc4f1cb",
+    "tests/integration/test_mysql_business_idempotency.py": "ffb525f7704ff2e0c099c794c970204774720c2b861919fc625b928f638c6b9a",
+    "docs/adr/0050-m1-control-plane-order-ingestion-contract.md": "04247bc21d3682c0bed22f4903af67bcfa8ff63f0fa3512c35e19c171b48cce5",
+    "docs/adr/0051-m1-mysql-environment-and-dependency-decision.md": "b7aa616693483c55e6efc4ffa971331ad3d10f4f1d5b544795bab2db4ee24d5d",
+    "docs/test-plans/m1-control-plane-order-ingestion-v1.md": "d4159ed0f2376b7f8cdc28a9b4fca2ab1ea01cd9eeba9fe21c2090a3bcba25b7",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v8-2026-12-16.json": "8b7f19d06e499fbe94174a183a2a01c93afa73fe83d64047e2eb93714efc1754",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v8-2026-12-16.json": "5e31fa2d3bb3725ea7227757cc043dbfd0cda4d29f52aa9703ce6a1e55bd5395",
+    "pyproject.toml": "2b12de7f7c9784bec0368222e3124ba539f286a249d84470b7409d67d0dae49b",
+    "poetry.lock": "806e00e4da1805e0483e13ba4dd1d86dafb91ce41dcf6269bd5eee3bfe0a9979"
+  }
+}

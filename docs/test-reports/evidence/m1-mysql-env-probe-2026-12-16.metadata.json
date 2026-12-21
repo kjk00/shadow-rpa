@@ -1,0 +1,65 @@
+{
+  "classification": "m1_mysql_environment_ready_probe_metadata",
+  "recorded_utc": "2026-12-16T05:09:30.000000+00:00",
+  "command": [
+    "/tmp/m1-mysql-driver-probe-venv/bin/python",
+    "docs/test-reports/evidence/m1-mysql-env-probe-2026-12-16.py"
+  ],
+  "started_utc": "2026-12-16T05:08:41.382716+00:00",
+  "finished_utc": "2026-12-16T05:08:56.688840+00:00",
+  "exit_code": 0,
+  "output_path": "docs/test-reports/evidence/m1-mysql-env-probe-2026-12-16.json",
+  "output_sha256": "9c862d1c9232f59ee7a5964215ab60c38608d055b6dcf49b0c3dcaa099216a26",
+  "script_path": "docs/test-reports/evidence/m1-mysql-env-probe-2026-12-16.py",
+  "script_sha256": "78726f26b238aca2e38f2de44104c0be1145b57116112e0f3a4719cee7281ce0",
+  "probe_environment": {
+    "python": "3.12.15",
+    "temporary_venv": "/tmp/m1-mysql-driver-probe-venv",
+    "no_cryptography_probe_venv": "/tmp/m1-mysql-driver-probe-venv-nocrypto",
+    "project_venv_modified": false,
+    "project_files_sha256_unchanged_during_probe": {
+      "pyproject.toml": "9ac4ed3db229e30e6b6b5e602fb0f445c64637b4835d917968a04e95891f9c80",
+      "poetry.lock": "c9e18fe1e2ee3359fcf390c18f4517dd21d8e80e623bf475261237e97c163446"
+    },
+    "packages": {
+      "PyMySQL": "1.2.4",
+      "cryptography": "51.0.1",
+      "cffi": "2.1.1",
+      "pycparser": "3.12"
+    },
+    "no_cryptography_venv_packages": {
+      "PyMySQL": "1.2.4"
+    },
+    "wheels_downloaded_to": "/tmp/m1-mysql-wheels",
+    "wheel_sha256": {
+      "pymysql-1.2.4-py3-none-any.whl": "e169bed906168fffd0088925f45b3df024c2775c6fd128da0df773d47c458840",
+      "cryptography-51.0.1-cp311-abi3-macosx_11_0_arm64.whl": "bd30acaa76c9f3a0037cb2a9250558bf207b98b9fc97dc1322654986f8a789c2",
+      "cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl": "f81b3b8f3d4e343550fa4baa0e479bba9f2d29ce9c2e9b51d1ce1718d7442fcf",
+      "pycparser-3.12-py3-none-any.whl": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+    },
+    "wheel_source_note": "Wheels were downloaded from PyPI files.pythonhosted.org into /tmp/m1-mysql-wheels for probing; they are not committed to the repository. Hashes above were computed from those local files at probe time."
+  },
+  "docker": {
+    "server_version": "29.9.3",
+    "image_ref": "mysql:8.4",
+    "image_id": "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+    "repo_digest": "mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+    "platform": "linux/arm64",
+    "container_run_args_redacted": [
+      "docker", "run", "-d", "--rm", "--name", "m1-mysql-probe-2026-12-16",
+      "-p", "127.0.0.1:49818:3306",
+      "-e", "MYSQL_ROOT_PASSWORD=<synthetic-redacted>",
+      "-e", "MYSQL_DATABASE=synthetic_ingest",
+      "mysql:8.4"
+    ]
+  },
+  "checks_total": 28,
+  "checks_passed": 28,
+  "all_checks_passed": true,
+  "synthetic_credentials_only": true,
+  "notes": [
+    "The temporary probe virtual environments were created only for compatibility evidence; project pyproject.toml, poetry.lock and .venv were not modified by the probe, verified by before/after hashes and package presence recorded in the probe JSON.",
+    "The probe container was stopped in its finally block and confirmed absent (remaining_container_names=[]); container-local writable layer was used so docker restart persistence could be verified.",
+    "Default PyMySQL 1.2.4 connection opportunistically negotiated TLS (Ssl_cipher TLS_AES_256_GCM_SHA384); with ssl_disabled=True, a fresh caching_sha2_password user failed without cryptography and succeeded with cryptography installed."
+  ]
+}

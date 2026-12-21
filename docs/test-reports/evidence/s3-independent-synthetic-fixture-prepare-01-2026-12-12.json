@@ -1,0 +1,326 @@
+{
+  "command": [
+    "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "-B",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-prepare-2026-12-12.py",
+    "01"
+  ],
+  "started_utc": "2026-12-12T10:48:56.180616+00:00",
+  "before": {
+    "docs/adr/0042-independent-synthetic-fixture-publication.md": "702cb4c13f1a9a965c14e1e9f8c63d81164c7fe3ba0dbd2bc99a18b8fa627f43",
+    "docs/test-plans/s3-independent-synthetic-fixture-v1.md": "e745c681908e80723e47ef45cbb5530f2cc2e2902a5fa740d0fda1fe12bc9115",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-prepare-2026-12-12.py": "5821e5b8e7e3c1a70cf08ebe5085fd36fcd37f14ee9282f46f56f89cca271a97"
+  },
+  "run_id": "s325-01",
+  "scope": "preparatory_only",
+  "qualified_publication": false,
+  "runtime_present": false,
+  "control_present": false,
+  "capability_transferable": false,
+  "platform": {
+    "system": "Darwin",
+    "release": "24.6.0",
+    "machine": "arm64",
+    "python": "3.12.15"
+  },
+  "primitives": [
+    {
+      "root": "packages",
+      "name": "private_modes_dirfd_regular_nlink1",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "packages",
+      "name": "file_directory_symlink_rejection",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "packages",
+      "name": "fifo_nonblocking_postcheck",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "packages",
+      "name": "hardlink_nlink2_rejected",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "packages",
+      "name": "target_path_replacement_detected",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "packages",
+      "name": "scandir_two_item_user_consumption",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "packages",
+      "name": "file_noreplace_existing_preserved",
+      "state": "pass",
+      "details": [
+        {
+          "result": 0,
+          "errno": 0
+        },
+        {
+          "result": -1,
+          "errno": 17
+        }
+      ]
+    },
+    {
+      "root": "packages",
+      "name": "directory_noreplace_empty_nonempty_preserved",
+      "state": "pass",
+      "details": [
+        {
+          "result": 0,
+          "errno": 0
+        },
+        {
+          "result": -1,
+          "errno": 17
+        },
+        {
+          "result": -1,
+          "errno": 17
+        }
+      ]
+    },
+    {
+      "root": "packages",
+      "name": "probe_material_removed",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "catalog",
+      "name": "private_modes_dirfd_regular_nlink1",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "catalog",
+      "name": "file_directory_symlink_rejection",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "catalog",
+      "name": "fifo_nonblocking_postcheck",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "catalog",
+      "name": "hardlink_nlink2_rejected",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "catalog",
+      "name": "target_path_replacement_detected",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "catalog",
+      "name": "scandir_two_item_user_consumption",
+      "state": "pass",
+      "details": null
+    },
+    {
+      "root": "catalog",
+      "name": "file_noreplace_existing_preserved",
+      "state": "pass",
+      "details": [
+        {
+          "result": 0,
+          "errno": 0
+        },
+        {
+          "result": -1,
+          "errno": 17
+        }
+      ]
+    },
+    {
+      "root": "catalog",
+      "name": "directory_noreplace_empty_nonempty_preserved",
+      "state": "pass",
+      "details": [
+        {
+          "result": 0,
+          "errno": 0
+        },
+        {
+          "result": -1,
+          "errno": 17
+        },
+        {
+          "result": -1,
+          "errno": 17
+        }
+      ]
+    },
+    {
+      "root": "catalog",
+      "name": "probe_material_removed",
+      "state": "pass",
+      "details": null
+    }
+  ],
+  "visibility": [
+    {
+      "sequence": 0,
+      "label": "nonzero",
+      "event": "package_name_visible",
+      "catalog_name_absent": true,
+      "identity": {
+        "uid": 501,
+        "device": 16777230,
+        "inode": 7352253,
+        "type": 16384,
+        "mode": "0700"
+      }
+    },
+    {
+      "sequence": 1,
+      "label": "nonzero",
+      "event": "catalog_name_visible",
+      "identity": {
+        "uid": 501,
+        "device": 16777230,
+        "inode": 7352258,
+        "nlink": 1,
+        "mode": "0o600",
+        "type": 32768
+      }
+    },
+    {
+      "sequence": 2,
+      "label": "zero",
+      "event": "package_name_visible",
+      "catalog_name_absent": true,
+      "identity": {
+        "uid": 501,
+        "device": 16777230,
+        "inode": 7352273,
+        "type": 16384,
+        "mode": "0700"
+      }
+    },
+    {
+      "sequence": 3,
+      "label": "zero",
+      "event": "catalog_name_visible",
+      "identity": {
+        "uid": 501,
+        "device": 16777230,
+        "inode": 7352276,
+        "nlink": 1,
+        "mode": "0o600",
+        "type": 32768
+      }
+    }
+  ],
+  "bundles": [
+    {
+      "label": "nonzero",
+      "bytes_and_hashes_match": true,
+      "ordered_rows_match": true,
+      "directory_closure_match": true,
+      "existing_same_and_different_sources_rejected": true,
+      "file_bytes": {
+        "catalog.json": 1057,
+        "manifest.json": 1176,
+        "shards/60000000-0000-4000-8000-000000000001.jsonl": 216,
+        "shards/60000000-0000-4000-8000-000000000002.jsonl": 104
+      },
+      "sha256": {
+        "catalog.json": "e0aa95e72c585b8f0e2bbb6f70e18698ad1b5b5f1bddf9e36514bb60015c9ab9",
+        "manifest.json": "601cd8a511b862e3c32072faa4ab18c7574d2428d8c712cff417c012fdf41af0",
+        "shards/60000000-0000-4000-8000-000000000001.jsonl": "9eb10d603fb8b3cabad24a1acff0c38811df70fcd7a1f806cfea61c5643c5ab1",
+        "shards/60000000-0000-4000-8000-000000000002.jsonl": "362c934f419f54ae772a695aef15ba22d4cf09c7e783a8a87a8fcf69b5de3ab3"
+      }
+    },
+    {
+      "label": "zero",
+      "bytes_and_hashes_match": true,
+      "ordered_rows_match": true,
+      "directory_closure_match": true,
+      "existing_same_and_different_sources_rejected": true,
+      "file_bytes": {
+        "catalog.json": 1054,
+        "manifest.json": 627
+      },
+      "sha256": {
+        "catalog.json": "e540e10ce0e0d1a8ea147a2b3d1c1c2ffaf517be6a6fd35da9e2c92695fcb482",
+        "manifest.json": "4d05c4e28850fbd06bfe07006e1e3c0406dbbbfa9156947ef4cbfd3c616d9d24"
+      }
+    }
+  ],
+  "cleanup": {
+    "state": "removed",
+    "registered_objects_remaining": 0,
+    "root_absent": true
+  },
+  "not_run": [
+    "socket_previous_permission_error_not_retried",
+    "device_nodes",
+    "concurrent_business_publication",
+    "current_scope_trust_control_gate",
+    "runtime_reader_budget_time",
+    "business_red_green"
+  ],
+  "sdk_evidence": {
+    "header_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/sys/stdio.h",
+    "header_sha256": "903ab8dd48a74d66dda5dcd93f2f681c74f2ad54a9a87c5201d9ac059c51603c",
+    "man_path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/share/man/man2/rename.2",
+    "man_sha256": "232f398f7ad6444cb363da84e77c900eb7cccb221b7d1686adf559259650c6c8",
+    "declaration_checked": true,
+    "excl_flag": 4,
+    "destination_exists_eexist_checked": true
+  },
+  "owned_parent": {
+    "uid": 501,
+    "device": 16777230,
+    "inode": 7352220,
+    "type": 16384,
+    "mode": "0700"
+  },
+  "roots": {
+    "packages": {
+      "uid": 501,
+      "device": 16777230,
+      "inode": 7352221,
+      "type": 16384,
+      "mode": "0700"
+    },
+    "catalog": {
+      "uid": 501,
+      "device": 16777230,
+      "inode": 7352222,
+      "type": 16384,
+      "mode": "0700"
+    }
+  },
+  "after": {
+    "docs/adr/0042-independent-synthetic-fixture-publication.md": "702cb4c13f1a9a965c14e1e9f8c63d81164c7fe3ba0dbd2bc99a18b8fa627f43",
+    "docs/test-plans/s3-independent-synthetic-fixture-v1.md": "e745c681908e80723e47ef45cbb5530f2cc2e2902a5fa740d0fda1fe12bc9115",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-prepare-2026-12-12.py": "5821e5b8e7e3c1a70cf08ebe5085fd36fcd37f14ee9282f46f56f89cca271a97"
+  },
+  "input_stable": true,
+  "finished_utc": "2026-12-12T10:48:56.204881+00:00",
+  "exit_code": 0,
+  "raw_sha256": "58ea6a70e9a24a94fcf57ddf2c40e0dcb9c4555814bdfb1b3cd262f609a44da5"
+}

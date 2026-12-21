@@ -1,0 +1,34 @@
+{
+  "classification": "local_pure_function_ready_not_business_approval",
+  "requirement_chain": [
+    "REQ-DATA-002",
+    "AC-DATA-002-01",
+    "T-DATA-002-01"
+  ],
+  "recorded_utc": "2026-12-11T04:34:35.124700+00:00",
+  "adr": "docs/adr/0032-non-empty-content-assessment.md",
+  "adr_sha256": "72fdd80952f4fddbc10cdc0e6df54d741bb0409e9944c62bbbe4a6bf21a550aa",
+  "python": "3.12.15",
+  "module_absent": true,
+  "review": "independent testing and risk review reported no local contract blockers; see dedicated review report",
+  "authorized_next": "write behavior tests and observe missing module/API Red; no implementation until effective Red verified",
+  "commands": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Python 3.12.15\n"
+    },
+    {
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "check",
+        "--lock"
+      ],
+      "exit_code": 0,
+      "output": "All set!\n"
+    }
+  ]
+}

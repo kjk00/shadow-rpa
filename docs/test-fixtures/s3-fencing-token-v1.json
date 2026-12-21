@@ -1,0 +1,917 @@
+{
+  "version": "v1",
+  "classification": "synthetic_only",
+  "status": "oracle_draft_pending_independent_ready",
+  "requirement_chain": [
+    "REQ-EXEC-003",
+    "AC-EXEC-003-01",
+    "T-EXEC-003-01"
+  ],
+  "baseline_openapi_sha256": "4da1afcf8defe23e4900f524c815712a2133a4cc626b440d4213ce62c0afc631",
+  "direct_reference_schemas": [
+    "ClaimResponse",
+    "HeartbeatRequest",
+    "HeartbeatResponse",
+    "EventBatchRequest",
+    "RecordsRequest",
+    "CompleteRequest",
+    "AttemptStatus",
+    "ArtifactUploadRequest",
+    "ArtifactConfirmRequest",
+    "CancelObservedRequest",
+    "CancelObservation",
+    "CancelCommandStatus"
+  ],
+  "vectors": [
+    {
+      "case_id": "one",
+      "value": "1",
+      "expected_valid": true,
+      "contract_rule": "ASCII正十进制字符串；不转数值、不设业务长度上限。"
+    },
+    {
+      "case_id": "nine",
+      "value": "9",
+      "expected_valid": true,
+      "contract_rule": "ASCII正十进制字符串；不转数值、不设业务长度上限。"
+    },
+    {
+      "case_id": "ten",
+      "value": "10",
+      "expected_valid": true,
+      "contract_rule": "ASCII正十进制字符串；不转数值、不设业务长度上限。"
+    },
+    {
+      "case_id": "many",
+      "value": "123456789012345678901234567890",
+      "expected_valid": true,
+      "contract_rule": "ASCII正十进制字符串；不转数值、不设业务长度上限。"
+    },
+    {
+      "case_id": "beyond_float",
+      "value": "9007199254740993",
+      "expected_valid": true,
+      "contract_rule": "ASCII正十进制字符串；不转数值、不设业务长度上限。"
+    },
+    {
+      "case_id": "long_ascii",
+      "value": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected_valid": true,
+      "contract_rule": "ASCII正十进制字符串；不转数值、不设业务长度上限。"
+    },
+    {
+      "case_id": "empty",
+      "value": "",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "zero",
+      "value": "0",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "double_zero",
+      "value": "00",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "leading_zero",
+      "value": "01",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "positive_sign",
+      "value": "+1",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "negative",
+      "value": "-1",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "fraction",
+      "value": "1.0",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "exponent",
+      "value": "1e2",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "hex",
+      "value": "0x1",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "letter",
+      "value": "1a",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "ascii_space_prefix",
+      "value": " 1",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "ascii_space_suffix",
+      "value": "1 ",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "space_middle",
+      "value": "1 1",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "lf_suffix",
+      "value": "1\n",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "lf_double",
+      "value": "1\n\n",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "cr_suffix",
+      "value": "1\r",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "crlf_suffix",
+      "value": "1\r\n",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "lf_prefix",
+      "value": "\n1",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "tab_suffix",
+      "value": "1\t",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "vertical_tab",
+      "value": "1\u000b",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "form_feed",
+      "value": "1\f",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "null_char",
+      "value": "1\u0000",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "nel_suffix",
+      "value": "1",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "nbsp_suffix",
+      "value": "1 ",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "em_space",
+      "value": "1 ",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "line_separator",
+      "value": "1 ",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "paragraph_separator",
+      "value": "1 ",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "ideographic_space",
+      "value": "1　",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "bom_suffix",
+      "value": "1﻿",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "arabic_digits",
+      "value": "١٢",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "fullwidth_digits",
+      "value": "１２",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "unicode_suffix",
+      "value": "1٢",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "zero_width",
+      "value": "1​",
+      "expected_valid": false,
+      "contract_rule": "拒绝非ASCII数字字符、前导零、符号、前中后空白及绝对末尾外的字符。"
+    },
+    {
+      "case_id": "integer",
+      "value": 1,
+      "expected_valid": false,
+      "contract_rule": "必须为JSON字符串，不作隐式coerce。"
+    },
+    {
+      "case_id": "zero_number",
+      "value": 0,
+      "expected_valid": false,
+      "contract_rule": "必须为JSON字符串，不作隐式coerce。"
+    },
+    {
+      "case_id": "negative_number",
+      "value": -1,
+      "expected_valid": false,
+      "contract_rule": "必须为JSON字符串，不作隐式coerce。"
+    },
+    {
+      "case_id": "float",
+      "value": 1.5,
+      "expected_valid": false,
+      "contract_rule": "必须为JSON字符串，不作隐式coerce。"
+    },
+    {
+      "case_id": "true",
+      "value": true,
+      "expected_valid": false,
+      "contract_rule": "必须为JSON字符串，不作隐式coerce。"
+    },
+    {
+      "case_id": "false",
+      "value": false,
+      "expected_valid": false,
+      "contract_rule": "必须为JSON字符串，不作隐式coerce。"
+    },
+    {
+      "case_id": "null",
+      "value": null,
+      "expected_valid": false,
+      "contract_rule": "必须为JSON字符串，不作隐式coerce。"
+    },
+    {
+      "case_id": "array",
+      "value": [],
+      "expected_valid": false,
+      "contract_rule": "必须为JSON字符串，不作隐式coerce。"
+    },
+    {
+      "case_id": "string_array",
+      "value": [
+        "1"
+      ],
+      "expected_valid": false,
+      "contract_rule": "必须为JSON字符串，不作隐式coerce。"
+    },
+    {
+      "case_id": "object",
+      "value": {
+        "value": "1"
+      },
+      "expected_valid": false,
+      "contract_rule": "必须为JSON字符串，不作隐式coerce。"
+    }
+  ],
+  "templates": [
+    {
+      "case_id": "claim_response",
+      "schema": "ClaimResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job": {
+          "job_id": "22222222-2222-4222-8222-222222222222",
+          "state": "leased",
+          "deadline_at": "2026-12-07T00:00:00Z",
+          "inputs": {}
+        },
+        "account_context": {
+          "account_id": "33333333-3333-4333-8333-333333333333",
+          "platform": "synthetic-commerce",
+          "shop_external_id": "synthetic-shop"
+        },
+        "workflow": {
+          "workflow_version_id": "44444444-4444-4444-8444-444444444444",
+          "workflow_id": "11111111-1111-4111-8111-111111111111",
+          "version": 1,
+          "schema_version": "1.0",
+          "definition_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "adapter": {
+            "id": "demo-orders",
+            "version": "1.0.0"
+          },
+          "definition": {
+            "schema_version": "1.0",
+            "workflow_id": "11111111-1111-4111-8111-111111111111",
+            "version": 1,
+            "name": "Demo order collection",
+            "platform": "demo-commerce",
+            "adapter": {
+              "id": "demo-orders",
+              "version": "1.0.0"
+            },
+            "inputs": [
+              {
+                "name": "period_start",
+                "type": "string",
+                "required": true,
+                "format": "date-time"
+              },
+              {
+                "name": "period_end",
+                "type": "string",
+                "required": true,
+                "format": "date-time"
+              }
+            ],
+            "execution": {
+              "max_duration_seconds": 900,
+              "max_records": 1000
+            },
+            "steps": [
+              {
+                "step_id": "human_login",
+                "type": "wait_for_human",
+                "timeout_seconds": 300,
+                "config": {
+                  "reason_code": "login",
+                  "message": "Complete the authorized merchant login",
+                  "success_probe_ref": "demo-orders.login_probe"
+                }
+              },
+              {
+                "step_id": "open_orders",
+                "type": "navigate",
+                "timeout_seconds": 60,
+                "config": {
+                  "target_ref": "demo-orders.orders_entry",
+                  "params": {
+                    "period_start": {
+                      "ref": "inputs.period_start"
+                    },
+                    "period_end": {
+                      "ref": "inputs.period_end"
+                    }
+                  }
+                }
+              },
+              {
+                "step_id": "orders_ready",
+                "type": "wait",
+                "timeout_seconds": 60,
+                "config": {
+                  "condition_ref": "demo-orders.orders_ready"
+                }
+              },
+              {
+                "step_id": "collect_orders",
+                "type": "paginate",
+                "timeout_seconds": 300,
+                "config": {
+                  "collection_ref": "demo-orders.order_rows",
+                  "pagination_ref": "demo-orders.next_page",
+                  "max_pages": 20,
+                  "max_records": 1000
+                }
+              },
+              {
+                "step_id": "normalize_orders",
+                "type": "normalize",
+                "timeout_seconds": 120,
+                "config": {
+                  "source": {
+                    "ref": "steps.collect_orders.rows"
+                  },
+                  "profile_ref": "demo-orders.order_profile"
+                }
+              },
+              {
+                "step_id": "verify_fields",
+                "type": "verify",
+                "timeout_seconds": 60,
+                "config": {
+                  "check": "required_fields",
+                  "source": {
+                    "ref": "steps.normalize_orders.rows"
+                  },
+                  "required_fields": [
+                    "external_id",
+                    "status",
+                    "total_amount",
+                    "currency",
+                    "source_created_at",
+                    "source_created_at_raw",
+                    "source_updated_at",
+                    "source_updated_at_raw",
+                    "source_timezone"
+                  ]
+                }
+              },
+              {
+                "step_id": "persist_orders",
+                "type": "persist",
+                "timeout_seconds": 180,
+                "config": {
+                  "source": {
+                    "ref": "steps.normalize_orders.rows"
+                  },
+                  "entity": "order"
+                }
+              },
+              {
+                "step_id": "verify_count",
+                "type": "verify",
+                "timeout_seconds": 60,
+                "config": {
+                  "check": "persist_count_equals_source",
+                  "source": {
+                    "ref": "steps.normalize_orders.rows"
+                  },
+                  "persisted": {
+                    "ref": "steps.persist_orders.accepted_count"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z"
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "heartbeat_request",
+      "schema": "HeartbeatRequest",
+      "input": {
+        "fencing_token": "7",
+        "last_event_sequence": 0
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "heartbeat_continue",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "continue",
+        "next_heartbeat_seconds": 20
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "event_attempt",
+      "schema": "EventBatchRequest",
+      "input": {
+        "fencing_token": "7",
+        "events": [
+          {
+            "event_id": "44444444-4444-4444-8444-444444444444",
+            "sequence": 1,
+            "type": "attempt.started",
+            "occurred_at": "2026-12-07T00:00:00Z",
+            "data": {}
+          }
+        ]
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "records_order",
+      "schema": "RecordsRequest",
+      "input": {
+        "fencing_token": "7",
+        "batch_id": "22222222-2222-4222-8222-222222222222",
+        "entity": "order",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "records": [
+          {
+            "external_id": "synthetic-order",
+            "status": "paid",
+            "total_amount": "1.00",
+            "currency": "USD",
+            "observed_at": "2026-12-07T00:00:00Z",
+            "source_timezone": "UTC",
+            "source_created_at": "2026-12-07T00:00:00Z",
+            "source_created_at_raw": "2026-12-07T00:00:00Z",
+            "source_updated_at": "2026-12-07T00:00:00Z",
+            "source_updated_at_raw": "2026-12-07T00:00:00Z"
+          }
+        ]
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "complete_succeeded",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "succeeded",
+        "final_event_sequence": 0,
+        "receipt_ids": []
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "attempt_status",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7"
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "artifact_upload",
+      "schema": "ArtifactUploadRequest",
+      "input": {
+        "fencing_token": "7",
+        "kind": "screenshot",
+        "content_type": "image/png",
+        "size_bytes": 1
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "artifact_confirm",
+      "schema": "ArtifactConfirmRequest",
+      "input": {
+        "fencing_token": "7",
+        "actual_size_bytes": 1,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "cancel_observed_request",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "fencing_token": "7",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "cancel_observation",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "command_pending",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "awaiting_observation"
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "heartbeat_cancel",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "cancel",
+        "next_heartbeat_seconds": 20,
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "event_step",
+      "schema": "EventBatchRequest",
+      "input": {
+        "fencing_token": "7",
+        "events": [
+          {
+            "event_id": "44444444-4444-4444-8444-444444444444",
+            "sequence": 1,
+            "type": "step.started",
+            "occurred_at": "2026-12-07T00:00:00Z",
+            "data": {},
+            "step_id": "synthetic_step"
+          }
+        ]
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "records_product",
+      "schema": "RecordsRequest",
+      "input": {
+        "fencing_token": "7",
+        "batch_id": "22222222-2222-4222-8222-222222222222",
+        "entity": "product",
+        "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "records": [
+          {
+            "external_id": "synthetic-product",
+            "title": "Synthetic item",
+            "price": "1.00",
+            "currency": "USD",
+            "observed_at": "2026-12-07T00:00:00Z",
+            "source_timezone": "UTC",
+            "source_updated_at": "2026-12-07T00:00:00Z",
+            "source_updated_at_raw": "2026-12-07T00:00:00Z"
+          }
+        ]
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "complete_failed",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "failed",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "error": {
+          "code": "SYNTHETIC",
+          "message": "Synthetic failure"
+        }
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "complete_cancelled",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "cancelled",
+        "final_event_sequence": 0,
+        "receipt_ids": []
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "complete_uncertain",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "uncertain",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "uncertain_reason": "Synthetic unknown result"
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "command_observed",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "token_path": [
+        "fencing_token"
+      ],
+      "contract_rule": "完整直接引用对象"
+    },
+    {
+      "case_id": "nested_command_observation",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "token_path": [
+        "observation",
+        "fencing_token"
+      ],
+      "contract_rule": "命令观察回执内层token"
+    },
+    {
+      "case_id": "nested_status_command",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": {
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "fencing_token": "7",
+          "state": "awaiting_observation"
+        }
+      },
+      "token_path": [
+        "cancel_command",
+        "fencing_token"
+      ],
+      "contract_rule": "恢复响应命令内层token"
+    },
+    {
+      "case_id": "nested_status_observation",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": {
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "fencing_token": "7",
+          "state": "observed",
+          "observation": {
+            "observation_id": "44444444-4444-4444-8444-444444444444",
+            "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+            "attempt_id": "11111111-1111-4111-8111-111111111111",
+            "fencing_token": "7",
+            "observed_at": "2026-12-07T00:00:00Z",
+            "observed_event_sequence": 0
+          }
+        }
+      },
+      "token_path": [
+        "cancel_command",
+        "observation",
+        "fencing_token"
+      ],
+      "contract_rule": "恢复响应回执最内层token"
+    }
+  ],
+  "context_only_cases": [
+    {
+      "case_id": "lease_authority",
+      "status": "planned",
+      "evidence": "not_run",
+      "contract_rule": "最新fencing及租约权威值、过期边界"
+    },
+    {
+      "case_id": "tenant_binding",
+      "status": "planned",
+      "evidence": "not_run",
+      "contract_rule": "tenant/Agent/account/attempt归属和认证"
+    },
+    {
+      "case_id": "monotonicity",
+      "status": "planned",
+      "evidence": "not_run",
+      "contract_rule": "服务端token分配与单调性"
+    },
+    {
+      "case_id": "concurrent_claim",
+      "status": "planned",
+      "evidence": "not_run",
+      "contract_rule": "真实锁与并发claim/scanner/取消/complete"
+    },
+    {
+      "case_id": "persistence_width",
+      "status": "planned",
+      "evidence": "not_run",
+      "contract_rule": "真实HTTP请求大小、DB宽度、性能和资源耗尽"
+    },
+    {
+      "case_id": "production_receiver",
+      "status": "planned",
+      "evidence": "not_run",
+      "contract_rule": "生产HTTP/Agent实际接收与跨语言兼容"
+    }
+  ]
+}

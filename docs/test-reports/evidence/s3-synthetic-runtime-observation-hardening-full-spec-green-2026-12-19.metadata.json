@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-19T04:55:58.789659+00:00",
+  "command": ".venv/bin/python -B -m unittest discover -s tests/spec",
+  "exit": 0,
+  "result": "764 tests OK; v17 manifests referenced",
+  "kind": "green_full_spec",
+  "evidence_sha256": "75a8608574e275b1b608d95b0068566e4ec9485cb1f02dfb02e7843a812baf5b",
+  "key_sha256": {
+    "docs/adr/0057-synthetic-runtime-observation-hardening.md": "21a1057c78854dd02473ffa36e6d6963301108bc0edb74efe80bc3665d2067d8",
+    "docs/test-plans/s3-synthetic-runtime-observation-hardening-v1.md": "ba1fb5061edfa3933bbd63ef931c2bc0d82dde6da474d3defb6b48a690f82397",
+    "docs/reviews/s3-synthetic-runtime-observation-hardening-ready-2026-12-19.md": "67b0bb35f0c85186c66c4817dcd11e5edf593eb2b25f2ef3a4474c399b51d3bc",
+    "tests/unit/test_synthetic_source_observation_hardening.py": "99d1d684c13a00e32c01b60d6f003db2b847057be25d89fb93108dd52067c8b9",
+    "src/shadow_rpa/execution/synthetic_source.py": "f5beb7ded3a9635717929b8c52f67a3a90ad36cf8345f06ff53cef7a3018957e",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v17-2026-12-19.json": "f43d8b6574a84f4732e664adc3977f082090bc44c2e03b7e65cd83f44bdf37c8",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v17-2026-12-19.json": "a708dddf112d32302457e7f7fe2169440eeb2ff215bc356c4152df9e170fd583"
+  },
+  "evidence": {
+    "path": "docs/test-reports/evidence/s3-synthetic-runtime-observation-hardening-full-spec-green-2026-12-19.txt",
+    "sha256": "75a8608574e275b1b608d95b0068566e4ec9485cb1f02dfb02e7843a812baf5b"
+  }
+}

@@ -1,0 +1,86 @@
+ Image shadow-rpa-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 546B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.55kB 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.15-slim-bookworm
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 35.65kB done
+#4 DONE 0.0s
+
+#5 [builder 1/7] FROM docker.io/library/python:3.12.15-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70
+#5 resolve docker.io/library/python:3.12.15-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 271.65kB 0.1s done
+#6 DONE 0.1s
+
+#7 [builder 2/7] RUN python -m venv /opt/poetry &&     /opt/poetry/bin/python -m pip install --no-cache-dir "poetry==2.5.1" &&     python -m venv /opt/venv
+#7 CACHED
+
+#8 [checks  3/11] COPY --from=builder /opt/venv /opt/venv
+#8 CACHED
+
+#9 [builder 7/7] RUN poetry build --format wheel --no-ansi &&     python -m pip install --no-cache-dir --no-deps --no-build-isolation dist/*.whl
+#9 CACHED
+
+#10 [builder 3/7] WORKDIR /workspace
+#10 CACHED
+
+#11 [checks  5/11] COPY pyproject.toml poetry.lock ./
+#11 CACHED
+
+#12 [checks  2/11] RUN groupadd --gid 10001 checks &&     useradd --uid 10001 --gid 10001 --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin checks
+#12 CACHED
+
+#13 [checks  4/11] WORKDIR /workspace
+#13 CACHED
+
+#14 [checks  6/11] COPY src ./src
+#14 CACHED
+
+#15 [checks  7/11] COPY tests ./tests
+#15 CACHED
+
+#16 [builder 5/7] RUN poetry check --lock &&     poetry install --only main --no-root --no-ansi
+#16 CACHED
+
+#17 [builder 6/7] COPY src ./src
+#17 CACHED
+
+#18 [builder 4/7] COPY pyproject.toml poetry.lock ./
+#18 CACHED
+
+#19 [checks  8/11] COPY tools ./tools
+#19 CACHED
+
+#20 [checks  9/11] COPY docs ./docs
+#20 DONE 0.2s
+
+#21 [checks 10/11] COPY README.md CONTRIBUTING.md AGENTS.md .gitignore ./
+#21 DONE 0.0s
+
+#22 [checks 11/11] COPY Dockerfile .dockerignore compose.yaml ./
+#22 DONE 0.0s
+
+#23 exporting to image
+#23 exporting layers
+#23 exporting layers 0.3s done
+#23 exporting manifest sha256:bdf38bce1e3a136708e0d825dddfd2bcff18c950a6445108dee193df792fef88 done
+#23 exporting config sha256:7f28799a2277452db1030ad88a223f786eaf1003305b48acaf2c57967ecf8d42 done
+#23 exporting attestation manifest sha256:4f8f86dc8a315420eb8c856692c885f412c518866d2e123b101b5d73dbd91c9d done
+#23 exporting manifest list sha256:c8444930cf49c5b6c72d7643cbfdf1e103aaae94b837488954780217c1b3cd2b done
+#23 naming to docker.io/library/shadow-rpa-checks:latest done
+#23 unpacking to docker.io/library/shadow-rpa-checks:latest 0.1s done
+#23 DONE 0.5s
+
+#24 resolving provenance for metadata file
+#24 DONE 0.0s
+ Image shadow-rpa-checks Built 

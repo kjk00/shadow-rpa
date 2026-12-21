@@ -1,0 +1,11 @@
+test_architecture_and_acceptance_job_enumerations_match (test_state_spec_consistency.StateSpecificationConsistencyTests.test_architecture_and_acceptance_job_enumerations_match) ... ok
+test_cancel_unknown_and_recovery_have_explicit_safety_boundaries (test_state_spec_consistency.StateSpecificationConsistencyTests.test_cancel_unknown_and_recovery_have_explicit_safety_boundaries) ... ok
+test_current_execution_and_historical_confirmation_are_separate (test_state_spec_consistency.StateSpecificationConsistencyTests.test_current_execution_and_historical_confirmation_are_separate) ... ok
+test_domain_job_edges_match_independent_guard_contract (test_state_spec_consistency.StateSpecificationConsistencyTests.test_domain_job_edges_match_independent_guard_contract) ... ok
+test_openapi_job_attempt_and_complete_outcome_are_distinct (test_state_spec_consistency.StateSpecificationConsistencyTests.test_openapi_job_attempt_and_complete_outcome_are_distinct) ... ok
+test_step_declaration_is_not_a_job_or_attempt_state (test_state_spec_consistency.StateSpecificationConsistencyTests.test_step_declaration_is_not_a_job_or_attempt_state) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK

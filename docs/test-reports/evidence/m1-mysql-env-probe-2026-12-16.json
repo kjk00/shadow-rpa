@@ -1,0 +1,418 @@
+{
+  "probe": "m1-mysql-environment-2026-12-16",
+  "classification": "m1_mysql_environment_ready_probe",
+  "started_utc": "2026-12-16T05:08:41.382716+00:00",
+  "host": {
+    "platform": "macOS-15.7.7-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.15",
+    "executable": "/tmp/m1-mysql-driver-probe-venv/bin/python"
+  },
+  "driver_probe_environment": {
+    "temporary_venv": true,
+    "packages": {
+      "PyMySQL": "1.2.4",
+      "cryptography": "51.0.1",
+      "cffi": "2.1.1",
+      "pycparser": "3.12"
+    },
+    "pymysql_requires_dist": [
+      "cryptography>=46.0.7; extra == \"rsa\"",
+      "PyNaCl>=1.6.2; extra == \"ed25519\""
+    ],
+    "pymysql_version_string": "1.2.4",
+    "cryptography_version": "51.0.1",
+    "no_cryptography_probe_venv": {
+      "python": "/tmp/m1-mysql-driver-probe-venv-nocrypto/bin/python",
+      "packages": {
+        "PyMySQL": "1.2.4"
+      },
+      "cryptography_installed": false
+    }
+  },
+  "project_environment_before": {
+    "pyproject.toml": "9ac4ed3db229e30e6b6b5e602fb0f445c64637b4835d917968a04e95891f9c80",
+    "poetry.lock": "c9e18fe1e2ee3359fcf390c18f4517dd21d8e80e623bf475261237e97c163446",
+    "project_venv_has_pymysql": false,
+    "project_venv_has_cryptography": false
+  },
+  "checks": [
+    {
+      "name": "container_ready",
+      "ok": true,
+      "detail": {
+        "ready": true,
+        "attempts": 8,
+        "seconds": 7.195
+      }
+    },
+    {
+      "name": "server_version_8_4_13",
+      "ok": true,
+      "detail": "8.4.13"
+    },
+    {
+      "name": "strict_sql_mode",
+      "ok": true,
+      "detail": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"
+    },
+    {
+      "name": "deadlock_detection_on",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "charset_utf8mb4",
+      "ok": true,
+      "detail": "utf8mb4"
+    },
+    {
+      "name": "app_user_caching_sha2",
+      "ok": true,
+      "detail": "caching_sha2_password"
+    },
+    {
+      "name": "app_user_pymysql_connect",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "session_settings",
+      "ok": true,
+      "detail": [
+        "+00:00",
+        "READ-COMMITTED",
+        10
+      ]
+    },
+    {
+      "name": "opportunistic_tls_default",
+      "ok": true,
+      "detail": "TLS_AES_256_GCM_SHA384"
+    },
+    {
+      "name": "plaintext_requires_cryptography",
+      "ok": true,
+      "detail": {
+        "exit_code": 1,
+        "error_tail": "  File \"/tmp/m1-mysql-driver-probe-venv-nocrypto/lib/python3.12/site-packages/pymysql/_auth.py\", line 142, in sha2_rsa_encrypt\n    raise RuntimeError(\nRuntimeError: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods"
+      }
+    },
+    {
+      "name": "plaintext_connection_with_cryptography",
+      "ok": true,
+      "detail": {
+        "ssl_cipher": "",
+        "select_1": true
+      }
+    },
+    {
+      "name": "column_types",
+      "ok": true,
+      "detail": {
+        "id": [
+          "char",
+          null,
+          null,
+          null,
+          "utf8mb4_bin"
+        ],
+        "ext": [
+          "varchar",
+          null,
+          null,
+          null,
+          "utf8mb4_bin"
+        ],
+        "amount": [
+          "decimal",
+          "20",
+          "4",
+          null,
+          null
+        ],
+        "ts": [
+          "datetime",
+          null,
+          null,
+          "6",
+          null
+        ],
+        "payload": [
+          "json",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "name": "decimal_datetime_json_roundtrip",
+      "ok": true,
+      "detail": [
+        "9999999999999999.9999",
+        "2026-12-02T00:00:00.123456",
+        "{\"k\": \"中文\", \"n\": 1}"
+      ]
+    },
+    {
+      "name": "utf8mb4_bin_case_sensitive_unique",
+      "ok": true,
+      "detail": {
+        "exact": 1,
+        "total": 2
+      }
+    },
+    {
+      "name": "decimal_zero_roundtrip",
+      "ok": true,
+      "detail": "0.0000"
+    },
+    {
+      "name": "check_constraint_rejects_negative",
+      "ok": true,
+      "detail": {
+        "code": 3819,
+        "message": "(3819, \"Check constraint 'probe_parent_chk_1' is violated.\")"
+      }
+    },
+    {
+      "name": "not_null_rejects_null",
+      "ok": true,
+      "detail": {
+        "code": 1048,
+        "message": "(1048, \"Column 'ext' cannot be null\")"
+      }
+    },
+    {
+      "name": "unique_rejects_duplicate",
+      "ok": true,
+      "detail": {
+        "code": 1062,
+        "message": "(1062, \"Duplicate entry 'SYN-Shop-A' for key 'probe_parent.uq_ext'\")"
+      }
+    },
+    {
+      "name": "foreign_key_rejects_orphan",
+      "ok": true,
+      "detail": {
+        "code": 1452,
+        "message": "(1452, 'Cannot add or update a child row: a foreign key constraint fails (`synthetic_ingest`.`probe_child`, CONSTRAINT `"
+      }
+    },
+    {
+      "name": "check_constraint_rejects_range",
+      "ok": true,
+      "detail": {
+        "code": 3819,
+        "message": "(3819, \"Check constraint 'probe_child_chk_1' is violated.\")"
+      }
+    },
+    {
+      "name": "on_duplicate_key_noop",
+      "ok": true,
+      "detail": {
+        "count": 0,
+        "updated_at": "2026-12-02T01:02:03.456789"
+      }
+    },
+    {
+      "name": "transaction_rollback_removes_row",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "lock_wait_timeout_1205",
+      "ok": true,
+      "detail": {
+        "code": 1205,
+        "elapsed_s": 1.002
+      }
+    },
+    {
+      "name": "deadlock_1213_observed",
+      "ok": true,
+      "detail": [
+        null,
+        1213
+      ]
+    },
+    {
+      "name": "utc_timestamp_is_utc",
+      "ok": true,
+      "detail": {
+        "utc_timestamp": "2026-12-16T05:08:50.669285",
+        "delta_s": 0.001
+      }
+    },
+    {
+      "name": "restart_persistence",
+      "ok": true,
+      "detail": {
+        "started_utc": "2026-12-16T05:08:50.795084+00:00",
+        "finished_utc": "2026-12-16T05:08:54.082221+00:00",
+        "exit_code": 0,
+        "state_before": "2026-12-16T05:08:41.611605133Z|true",
+        "state_after": "2026-12-16T05:08:54.016800666Z|true",
+        "ready_after": {
+          "ready": true,
+          "attempts": 2,
+          "seconds": 1.044
+        },
+        "persisted_row": [
+          "12.3000",
+          "2026-12-02T00:00:00.123456"
+        ]
+      }
+    },
+    {
+      "name": "container_removed_after_stop",
+      "ok": true,
+      "detail": {
+        "exit_code": 0,
+        "stderr": "",
+        "remaining_container_names": []
+      }
+    },
+    {
+      "name": "project_environment_unchanged",
+      "ok": true,
+      "detail": {
+        "pyproject.toml": "9ac4ed3db229e30e6b6b5e602fb0f445c64637b4835d917968a04e95891f9c80",
+        "poetry.lock": "c9e18fe1e2ee3359fcf390c18f4517dd21d8e80e623bf475261237e97c163446",
+        "project_venv_has_pymysql": false,
+        "project_venv_has_cryptography": false
+      }
+    }
+  ],
+  "notes": [],
+  "synthetic_credentials_only": true,
+  "image": {
+    "ref": "mysql:8.4",
+    "inspect": "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902|[\"mysql@sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902\"]|linux/arm64",
+    "inspect_exit": 0
+  },
+  "docker_server_version": "29.9.3",
+  "container_run_args_redacted": [
+    "docker",
+    "run",
+    "-d",
+    "--rm",
+    "--name",
+    "m1-mysql-probe-2026-12-16",
+    "-p",
+    "127.0.0.1:50134:3306",
+    "-e",
+    "MYSQL_ROOT_PASSWORD=<synthetic-redacted>",
+    "-e",
+    "MYSQL_DATABASE=synthetic_ingest",
+    "mysql:8.4"
+  ],
+  "container_start": {
+    "started_utc": "2026-12-16T05:08:41.509865+00:00",
+    "finished_utc": "2026-12-16T05:08:41.705414+00:00",
+    "exit_code": 0,
+    "stdout": "88837f7f62e36321d6c8bee1da7cbfa6d5d93e488fa5d59ef56e84b7b0c5a50b",
+    "stderr": ""
+  },
+  "container_id": "88837f7f62e3",
+  "container_port": 50134,
+  "readiness": {
+    "ready": true,
+    "attempts": 8,
+    "seconds": 7.195
+  },
+  "server": {
+    "version": "8.4.13",
+    "version_comment": "MySQL Community Server - GPL",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "time_zone": "SYSTEM",
+    "system_time_zone": "UTC",
+    "transaction_isolation": "REPEATABLE-READ",
+    "character_set_server": "utf8mb4",
+    "collation_server": "utf8mb4_0900_ai_ci",
+    "innodb_deadlock_detect": 1,
+    "innodb_lock_wait_timeout": 50
+  },
+  "app_user_auth_plugin": "caching_sha2_password",
+  "connection_tls": {
+    "ssl_cipher": "TLS_AES_256_GCM_SHA384",
+    "tls_used": true
+  },
+  "plaintext_without_cryptography": {
+    "exit_code": 1,
+    "error_tail": "  File \"/tmp/m1-mysql-driver-probe-venv-nocrypto/lib/python3.12/site-packages/pymysql/_auth.py\", line 142, in sha2_rsa_encrypt\n    raise RuntimeError(\nRuntimeError: 'cryptography' package is required for sha256_password or caching_sha2_password auth methods"
+  },
+  "plaintext_with_cryptography": {
+    "ssl_cipher": "",
+    "select_1": true
+  },
+  "probe_columns": {
+    "id": [
+      "char",
+      "None",
+      "None",
+      "None",
+      "utf8mb4_bin"
+    ],
+    "ext": [
+      "varchar",
+      "None",
+      "None",
+      "None",
+      "utf8mb4_bin"
+    ],
+    "amount": [
+      "decimal",
+      "20",
+      "4",
+      "None",
+      "None"
+    ],
+    "ts": [
+      "datetime",
+      "None",
+      "None",
+      "6",
+      "None"
+    ],
+    "payload": [
+      "json",
+      "None",
+      "None",
+      "None",
+      "None"
+    ]
+  },
+  "restart": {
+    "started_utc": "2026-12-16T05:08:50.795084+00:00",
+    "finished_utc": "2026-12-16T05:08:54.082221+00:00",
+    "exit_code": 0,
+    "state_before": "2026-12-16T05:08:41.611605133Z|true",
+    "state_after": "2026-12-16T05:08:54.016800666Z|true",
+    "ready_after": {
+      "ready": true,
+      "attempts": 2,
+      "seconds": 1.044
+    },
+    "persisted_row": [
+      "12.3000",
+      "2026-12-02T00:00:00.123456"
+    ]
+  },
+  "container_stop": {
+    "exit_code": 0,
+    "stderr": "",
+    "remaining_container_names": []
+  },
+  "project_environment_after": {
+    "pyproject.toml": "9ac4ed3db229e30e6b6b5e602fb0f445c64637b4835d917968a04e95891f9c80",
+    "poetry.lock": "c9e18fe1e2ee3359fcf390c18f4517dd21d8e80e623bf475261237e97c163446",
+    "project_venv_has_pymysql": false,
+    "project_venv_has_cryptography": false
+  },
+  "project_environment_unchanged": true,
+  "finished_utc": "2026-12-16T05:08:56.688840+00:00",
+  "all_checks_passed": true
+}

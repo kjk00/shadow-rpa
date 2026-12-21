@@ -1,0 +1,64 @@
+{
+  "started_utc": "2026-12-10T05:13:51.878429+00:00",
+  "checks": {
+    "spec_evidence_final": {
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "Ran 700 tests in 1.321s",
+        "OK"
+      ]
+    },
+    "m0_evidence_final": {
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "tools/check_m0.py"
+      ],
+      "exit_code": 0,
+      "summary": []
+    }
+  },
+  "finished_utc": "2026-12-10T05:13:53.504898+00:00",
+  "final_sha256": {
+    "tests/unit/test_persist_member_coverage.py": "fb44b92ac3d7a78d650af90b8f196cf41d6749f2e0ea3954423cca506918c3c9",
+    "src/shadow_rpa/execution/persist_coverage.py": "51605bcf59e4cf96723f250217c237e875d4f29eebb3b5621e58af985cfba370",
+    "src/shadow_rpa/execution/__init__.py": "27ed8f8d11d27f482746aa64ac632943e05b3e544d19edcea9bc337cb820dd11",
+    "docs/test-reports/evidence/s3-persist-member-coverage-budget-successor-protected-inputs-2026-12-10.json": "e2d32d4d0800f2deabed4769073e06442fee72cfaa440919b78c61ee9dd33b69",
+    "docs/test-reports/evidence/s3-persist-member-coverage-handoff-successor-protected-inputs-2026-12-10.json": "0c532304d23b172a27cd8f966748b2e5af85424e64117de5a479b618392f7d06",
+    "tests/spec/test_s1_readiness_spec.py": "cd3d2cafe163beec5e05a57009ba199cccdcc0c9b3377173b128beef3f21e399",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "f091a08277e9ff18f09e9efafb6ed95655c8473dcae01506bafc841b6964de27",
+    "tests/spec/test_rejected_batch_stop_spec.py": "ef04f32cce9520432a74e9cc1d9e46c3d85aa38cd37280cc1fc106f25812ec39",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "be12a08433bbfeeb8a1f63f8946aa5be680678b06e79f035c77c88570f91b8cf",
+    "tests/spec/test_execution_event_edge_contract.py": "f2790279f082c0ced7488fef98a3a9350cab315c6f8128b419f255ece9e252f0",
+    "tests/spec/test_event_sequence_spec.py": "d307b52d32feaa749c3de7ec9523c659d455c430b67c61ad08ae8f99344320ef",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "1022594427507e763bb63d4b72c99a165ac93728afd41fe73dbcee3b639770fb",
+    "tests/spec/test_m0_json_scan_boundary.py": "35b2767a5c206bfe10e81e96841ff99feaea37c0394666c5bc785c7b605ee1cd",
+    "tests/spec/test_origin_context_grant_spec.py": "c24f42827581b10fd3daa9f0e33254629775b5f0bd386e59d4bcb8314dbeeca9",
+    "tests/spec/test_step_batch_spec.py": "919cc69539c2ded6606d1a380b403ebb1313a320f8fd5d418c010a84c5c6f690",
+    "tests/spec/test_product_record_contract.py": "79b6446476a1e3a979f153449e26c3da22b1eb14209dbb43d2a3f79e7d486d74",
+    "tests/spec/test_safety_incident_spec.py": "2d18e17fbe2e7378013226bd277cef6f676671b1f098cc21b3de857806c1b5db",
+    "tests/spec/test_dsl_schema_ready.py": "e6aba243ba5c37714f6055ec020bbcdf7f9db45427cdf89f6953123ea22c2f50",
+    "tests/spec/test_execution_evidence_contract.py": "2eb2b380eaad832a14e7d1a6241121de22e5b4cad7d4559fd06f6b3cdd1a2b65",
+    "tests/spec/test_terminal_attempt_confirmation_spec.py": "de165661d245010b35aac866897ea4441cd1ddf9855ce1bcbd9691d20aa81bad",
+    "tests/spec/test_cancel_observation_contract.py": "8a64aecbeb6b028a48e59b1744531d2f45f1acc219a498293b9b1dc37a475c3d",
+    "tests/spec/test_attempt_event_matrix_spec.py": "02666c3f6c30d05d689bc0c9d83973440ea0fdba784a7744edfaf70ad5ced36d",
+    "tests/spec/test_docker_contract.py": "50c1b457f229380261a5e11db832ba69bf5fffc3b43785a4ff15c8cb134f0884",
+    "tests/spec/test_event_batch_contract.py": "d8fa89ecd6f285461f10531c48e41239190a62c5fd906cbed4aef63890d570ac",
+    "tests/spec/test_m0_static_checks.py": "5882aee45cea01ae1d7f6168ac3259c4e7612b4f652cfa3daeb35cd796992303",
+    "tests/spec/test_receipt_persist_provenance_spec.py": "4ee594d5fe92d8711ea816d5a36d302ea28f50614e02e91663bade6e11107a7a",
+    "tests/spec/test_fencing_token_contract.py": "1bf3b164db050d04cc55a43df12dd0f9f5773e005e39dc8a1cce39795dbdb54b",
+    "tests/spec/test_step_event_spec.py": "ee1887b6c836c3a16e46a30a3af4a090ca93bff33cb45dd8211a8ace8b6a2776",
+    "tests/spec/test_step_service_linkage_spec.py": "85c83b825f9a9a6a97c4c4439c7ea1cb459799fe4307902eb8f050e436a4e429",
+    "docs/test-reports/s3-persist-member-coverage-2026-12-10.md": "ad1822345f3823e0bd191c456961f42a34f1c421460a01421cb7c59a1898cdfc"
+  }
+}

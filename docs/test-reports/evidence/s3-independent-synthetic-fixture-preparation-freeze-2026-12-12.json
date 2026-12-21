@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-12T10:40:17.148387+00:00",
+  "decision": "Freeze preparatory-only contract, independent plan and blueprint; authorize writing test-side preparation probe for independent review before execution. No business Ready, src changes or runtime/control surrogate.",
+  "frozen_sha256": {
+    "docs/adr/0042-independent-synthetic-fixture-publication.md": "702cb4c13f1a9a965c14e1e9f8c63d81164c7fe3ba0dbd2bc99a18b8fa627f43",
+    "docs/test-plans/s3-independent-synthetic-fixture-v1.md": "e745c681908e80723e47ef45cbb5530f2cc2e2902a5fa740d0fda1fe12bc9115",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68"
+  },
+  "protected_total": 114,
+  "protected_unchanged": 114,
+  "qualified_publication": false,
+  "reader_ready": false
+}

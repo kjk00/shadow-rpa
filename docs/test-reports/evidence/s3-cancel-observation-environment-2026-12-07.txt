@@ -1,0 +1,4 @@
+3.12.15
+macOS-15.7.7-arm64-arm-64bit
+jsonschema=4.26.0
+referencing=0.37.0

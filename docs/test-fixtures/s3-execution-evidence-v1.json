@@ -1,0 +1,1401 @@
+{
+  "fixture_id": "s3-execution-evidence-v1",
+  "classification": "synthetic_only",
+  "requirement_id": "REQ-EXEC-001",
+  "acceptance_id": "AC-EXEC-001-01",
+  "test_id": "T-EXEC-001-01",
+  "scope": "S3.3a draft ExecutionEvent/CompleteRequest JSON Schema only; no event reducer, receipt context, hashing, authorization, transaction or recovery behavior",
+  "event_types": [
+    "attempt.started",
+    "step.started",
+    "step.succeeded",
+    "step.failed",
+    "step.waiting_human",
+    "step.resumed",
+    "step.cancelled",
+    "attempt.failed",
+    "attempt.uncertain",
+    "step.uncertain"
+  ],
+  "failed_event_types": [
+    "step.failed",
+    "attempt.failed"
+  ],
+  "uncertain_event_types": [
+    "step.uncertain",
+    "attempt.uncertain"
+  ],
+  "reason_max_length": 2048,
+  "reason_whitespace_ranges": [
+    [
+      9,
+      13
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      133,
+      133
+    ],
+    [
+      160,
+      160
+    ],
+    [
+      5760,
+      5760
+    ],
+    [
+      8192,
+      8202
+    ],
+    [
+      8232,
+      8233
+    ],
+    [
+      8239,
+      8239
+    ],
+    [
+      8287,
+      8287
+    ],
+    [
+      12288,
+      12288
+    ],
+    [
+      65279,
+      65279
+    ]
+  ],
+  "cases": [
+    {
+      "case_id": "attempt_started_valid",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.started"
+      },
+      "expected_valid": true,
+      "contract_rule": "event_type_envelope"
+    },
+    {
+      "case_id": "step_started_valid",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.started",
+        "step_id": "step_one"
+      },
+      "expected_valid": true,
+      "contract_rule": "event_type_envelope"
+    },
+    {
+      "case_id": "step_succeeded_valid",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.succeeded",
+        "step_id": "step_one"
+      },
+      "expected_valid": true,
+      "contract_rule": "event_type_envelope"
+    },
+    {
+      "case_id": "step_failed_valid",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.failed",
+        "step_id": "step_one",
+        "data": {
+          "error": {
+            "code": "SYNTHETIC_FAILURE",
+            "message": "Synthetic known failure",
+            "retryable": false
+          }
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "event_type_envelope"
+    },
+    {
+      "case_id": "step_waiting_human_valid",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.waiting_human",
+        "step_id": "step_one"
+      },
+      "expected_valid": true,
+      "contract_rule": "event_type_envelope"
+    },
+    {
+      "case_id": "step_resumed_valid",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.resumed",
+        "step_id": "step_one"
+      },
+      "expected_valid": true,
+      "contract_rule": "event_type_envelope"
+    },
+    {
+      "case_id": "step_cancelled_valid",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.cancelled",
+        "step_id": "step_one"
+      },
+      "expected_valid": true,
+      "contract_rule": "event_type_envelope"
+    },
+    {
+      "case_id": "attempt_failed_valid",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.failed",
+        "data": {
+          "error": {
+            "code": "SYNTHETIC_FAILURE",
+            "message": "Synthetic known failure",
+            "retryable": false
+          }
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "event_type_envelope"
+    },
+    {
+      "case_id": "attempt_uncertain_valid",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.uncertain",
+        "data": {
+          "uncertain_reason": "合成未知结果"
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "event_type_envelope"
+    },
+    {
+      "case_id": "step_uncertain_valid",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "step_id": "step_one",
+        "data": {
+          "uncertain_reason": "合成未知结果"
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "event_type_envelope"
+    },
+    {
+      "case_id": "step_started_missing_step_id",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.started"
+      },
+      "expected_valid": false,
+      "contract_rule": "step_event_requires_step_id"
+    },
+    {
+      "case_id": "step_succeeded_missing_step_id",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.succeeded"
+      },
+      "expected_valid": false,
+      "contract_rule": "step_event_requires_step_id"
+    },
+    {
+      "case_id": "step_failed_missing_step_id",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.failed",
+        "data": {
+          "error": {
+            "code": "SYNTHETIC_FAILURE",
+            "message": "Synthetic known failure",
+            "retryable": false
+          }
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "step_event_requires_step_id"
+    },
+    {
+      "case_id": "step_waiting_human_missing_step_id",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.waiting_human"
+      },
+      "expected_valid": false,
+      "contract_rule": "step_event_requires_step_id"
+    },
+    {
+      "case_id": "step_resumed_missing_step_id",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.resumed"
+      },
+      "expected_valid": false,
+      "contract_rule": "step_event_requires_step_id"
+    },
+    {
+      "case_id": "step_cancelled_missing_step_id",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.cancelled"
+      },
+      "expected_valid": false,
+      "contract_rule": "step_event_requires_step_id"
+    },
+    {
+      "case_id": "step_uncertain_missing_step_id",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "data": {
+          "uncertain_reason": "合成未知结果"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "step_event_requires_step_id"
+    },
+    {
+      "case_id": "attempt_started_forbidden_step_id",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.started",
+        "step_id": "step_one"
+      },
+      "expected_valid": false,
+      "contract_rule": "attempt_event_forbids_step_id"
+    },
+    {
+      "case_id": "attempt_failed_forbidden_step_id",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.failed",
+        "data": {
+          "error": {
+            "code": "SYNTHETIC_FAILURE",
+            "message": "Synthetic known failure",
+            "retryable": false
+          }
+        },
+        "step_id": "step_one"
+      },
+      "expected_valid": false,
+      "contract_rule": "attempt_event_forbids_step_id"
+    },
+    {
+      "case_id": "attempt_uncertain_forbidden_step_id",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.uncertain",
+        "data": {
+          "uncertain_reason": "合成未知结果"
+        },
+        "step_id": "step_one"
+      },
+      "expected_valid": false,
+      "contract_rule": "attempt_event_forbids_step_id"
+    },
+    {
+      "case_id": "step_failed_missing_data",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.failed",
+        "step_id": "step_one"
+      },
+      "expected_valid": false,
+      "contract_rule": "failed_event_requires_failure_detail"
+    },
+    {
+      "case_id": "step_failed_missing_error",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.failed",
+        "step_id": "step_one",
+        "data": {}
+      },
+      "expected_valid": false,
+      "contract_rule": "failed_event_requires_failure_detail"
+    },
+    {
+      "case_id": "step_failed_invalid_error_type",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.failed",
+        "step_id": "step_one",
+        "data": {
+          "error": "synthetic-error"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "failed_event_requires_failure_detail"
+    },
+    {
+      "case_id": "step_failed_missing_error_code",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.failed",
+        "step_id": "step_one",
+        "data": {
+          "error": {
+            "message": "Synthetic known failure",
+            "retryable": false
+          }
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "failure_detail_shared_contract"
+    },
+    {
+      "case_id": "step_failed_missing_error_message",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.failed",
+        "step_id": "step_one",
+        "data": {
+          "error": {
+            "code": "SYNTHETIC_FAILURE",
+            "retryable": false
+          }
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "failure_detail_shared_contract"
+    },
+    {
+      "case_id": "attempt_failed_missing_data",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.failed"
+      },
+      "expected_valid": false,
+      "contract_rule": "failed_event_requires_failure_detail"
+    },
+    {
+      "case_id": "attempt_failed_missing_error",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.failed",
+        "data": {}
+      },
+      "expected_valid": false,
+      "contract_rule": "failed_event_requires_failure_detail"
+    },
+    {
+      "case_id": "attempt_failed_invalid_error_type",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.failed",
+        "data": {
+          "error": "synthetic-error"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "failed_event_requires_failure_detail"
+    },
+    {
+      "case_id": "attempt_failed_missing_error_code",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.failed",
+        "data": {
+          "error": {
+            "message": "Synthetic known failure",
+            "retryable": false
+          }
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "failure_detail_shared_contract"
+    },
+    {
+      "case_id": "attempt_failed_missing_error_message",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.failed",
+        "data": {
+          "error": {
+            "code": "SYNTHETIC_FAILURE",
+            "retryable": false
+          }
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "failure_detail_shared_contract"
+    },
+    {
+      "case_id": "step_uncertain_missing_data",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "step_id": "step_one"
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_event_requires_reason"
+    },
+    {
+      "case_id": "step_uncertain_reason_empty",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "step_id": "step_one",
+        "data": {
+          "uncertain_reason": ""
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "step_uncertain_reason_ascii_whitespace",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "step_id": "step_one",
+        "data": {
+          "uncertain_reason": " \t\r\n"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "step_uncertain_reason_nbsp",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "step_id": "step_one",
+        "data": {
+          "uncertain_reason": " "
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "step_uncertain_reason_ideographic_space",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "step_id": "step_one",
+        "data": {
+          "uncertain_reason": "　"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "step_uncertain_reason_max_2048",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "step_id": "step_one",
+        "data": {
+          "uncertain_reason": "中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "step_uncertain_reason_over_2049",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "step_id": "step_one",
+        "data": {
+          "uncertain_reason": "中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "step_uncertain_missing_reason",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "step_id": "step_one",
+        "data": {}
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_event_requires_reason"
+    },
+    {
+      "case_id": "attempt_uncertain_missing_data",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.uncertain"
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_event_requires_reason"
+    },
+    {
+      "case_id": "attempt_uncertain_reason_empty",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.uncertain",
+        "data": {
+          "uncertain_reason": ""
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "attempt_uncertain_reason_ascii_whitespace",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.uncertain",
+        "data": {
+          "uncertain_reason": " \t\r\n"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "attempt_uncertain_reason_nbsp",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.uncertain",
+        "data": {
+          "uncertain_reason": " "
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "attempt_uncertain_reason_ideographic_space",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.uncertain",
+        "data": {
+          "uncertain_reason": "　"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "attempt_uncertain_reason_max_2048",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.uncertain",
+        "data": {
+          "uncertain_reason": "中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "attempt_uncertain_reason_over_2049",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.uncertain",
+        "data": {
+          "uncertain_reason": "中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "attempt_uncertain_missing_reason",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.uncertain",
+        "data": {}
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_event_requires_reason"
+    },
+    {
+      "case_id": "complete_succeeded_empty_receipts_valid",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "succeeded",
+        "final_event_sequence": 3,
+        "receipt_ids": []
+      },
+      "expected_valid": true,
+      "contract_rule": "empty_receipts_shape_valid_context_required"
+    },
+    {
+      "case_id": "complete_succeeded_duplicate_receipts",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "succeeded",
+        "final_event_sequence": 3,
+        "receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000101"
+        ]
+      },
+      "expected_valid": false,
+      "contract_rule": "all_outcomes_unique_receipts"
+    },
+    {
+      "case_id": "complete_succeeded_distinct_receipts_valid",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "succeeded",
+        "final_event_sequence": 3,
+        "receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000102"
+        ]
+      },
+      "expected_valid": true,
+      "contract_rule": "receipt_shape_does_not_prove_context"
+    },
+    {
+      "case_id": "complete_failed_empty_receipts_valid",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "failed",
+        "final_event_sequence": 3,
+        "receipt_ids": [],
+        "error": {
+          "code": "SYNTHETIC_FAILURE",
+          "message": "Synthetic known failure",
+          "retryable": false
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "empty_receipts_shape_valid_context_required"
+    },
+    {
+      "case_id": "complete_failed_duplicate_receipts",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "failed",
+        "final_event_sequence": 3,
+        "receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000101"
+        ],
+        "error": {
+          "code": "SYNTHETIC_FAILURE",
+          "message": "Synthetic known failure",
+          "retryable": false
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "all_outcomes_unique_receipts"
+    },
+    {
+      "case_id": "complete_failed_distinct_receipts_valid",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "failed",
+        "final_event_sequence": 3,
+        "receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000102"
+        ],
+        "error": {
+          "code": "SYNTHETIC_FAILURE",
+          "message": "Synthetic known failure",
+          "retryable": false
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "receipt_shape_does_not_prove_context"
+    },
+    {
+      "case_id": "complete_cancelled_empty_receipts_valid",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "cancelled",
+        "final_event_sequence": 3,
+        "receipt_ids": []
+      },
+      "expected_valid": true,
+      "contract_rule": "empty_receipts_shape_valid_context_required"
+    },
+    {
+      "case_id": "complete_cancelled_duplicate_receipts",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "cancelled",
+        "final_event_sequence": 3,
+        "receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000101"
+        ]
+      },
+      "expected_valid": false,
+      "contract_rule": "all_outcomes_unique_receipts"
+    },
+    {
+      "case_id": "complete_cancelled_distinct_receipts_valid",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "cancelled",
+        "final_event_sequence": 3,
+        "receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000102"
+        ]
+      },
+      "expected_valid": true,
+      "contract_rule": "receipt_shape_does_not_prove_context"
+    },
+    {
+      "case_id": "complete_uncertain_empty_receipts_valid",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [],
+        "uncertain_reason": "合成未知结果"
+      },
+      "expected_valid": true,
+      "contract_rule": "empty_receipts_shape_valid_context_required"
+    },
+    {
+      "case_id": "complete_uncertain_duplicate_receipts",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000101"
+        ],
+        "uncertain_reason": "合成未知结果"
+      },
+      "expected_valid": false,
+      "contract_rule": "all_outcomes_unique_receipts"
+    },
+    {
+      "case_id": "complete_uncertain_distinct_receipts_valid",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000102"
+        ],
+        "uncertain_reason": "合成未知结果"
+      },
+      "expected_valid": true,
+      "contract_rule": "receipt_shape_does_not_prove_context"
+    },
+    {
+      "case_id": "complete_uncertain_evidence_without_reason",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [],
+        "evidence_artifact_ids": [
+          "00000000-0000-4000-8000-000000000201"
+        ]
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_completion_requires_reason_even_with_artifact"
+    },
+    {
+      "case_id": "complete_uncertain_reason_empty",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [],
+        "uncertain_reason": "",
+        "evidence_artifact_ids": [
+          "00000000-0000-4000-8000-000000000201"
+        ]
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "complete_uncertain_reason_ascii_whitespace",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [],
+        "uncertain_reason": " \t\r\n",
+        "evidence_artifact_ids": [
+          "00000000-0000-4000-8000-000000000201"
+        ]
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "complete_uncertain_reason_nbsp",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [],
+        "uncertain_reason": " ",
+        "evidence_artifact_ids": [
+          "00000000-0000-4000-8000-000000000201"
+        ]
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "complete_uncertain_reason_ideographic_space",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [],
+        "uncertain_reason": "　",
+        "evidence_artifact_ids": [
+          "00000000-0000-4000-8000-000000000201"
+        ]
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "complete_uncertain_reason_max_2048",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [],
+        "uncertain_reason": "中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中",
+        "evidence_artifact_ids": [
+          "00000000-0000-4000-8000-000000000201"
+        ]
+      },
+      "expected_valid": true,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "complete_uncertain_reason_over_2049",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [],
+        "uncertain_reason": "中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中中",
+        "evidence_artifact_ids": [
+          "00000000-0000-4000-8000-000000000201"
+        ]
+      },
+      "expected_valid": false,
+      "contract_rule": "uncertain_reason_bounds"
+    },
+    {
+      "case_id": "complete_uncertain_empty_artifact_list_valid",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "uncertain",
+        "final_event_sequence": 3,
+        "receipt_ids": [],
+        "uncertain_reason": "合成未知结果",
+        "evidence_artifact_ids": []
+      },
+      "expected_valid": true,
+      "contract_rule": "no_fabricated_artifact_required_by_schema"
+    },
+    {
+      "case_id": "complete_failed_missing_error",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "10",
+        "outcome": "failed",
+        "final_event_sequence": 3,
+        "receipt_ids": []
+      },
+      "expected_valid": false,
+      "contract_rule": "existing_failure_detail_contract_preserved"
+    },
+    {
+      "case_id": "step_started_open_noncorresponding_error_and_reason",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.started",
+        "step_id": "step_one",
+        "data": {
+          "error": "synthetic-untyped-marker",
+          "uncertain_reason": []
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "noncorresponding_data_fields_remain_open"
+    },
+    {
+      "case_id": "attempt_started_open_noncorresponding_error_and_reason",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "attempt.started",
+        "data": {
+          "error": null,
+          "uncertain_reason": ""
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "noncorresponding_data_fields_remain_open"
+    },
+    {
+      "case_id": "step_failed_open_noncorresponding_reason",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.failed",
+        "step_id": "step_one",
+        "data": {
+          "error": {
+            "code": "SYNTHETIC_FAILURE",
+            "message": "Synthetic known failure"
+          },
+          "uncertain_reason": []
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "noncorresponding_data_fields_remain_open"
+    },
+    {
+      "case_id": "step_uncertain_open_noncorresponding_error",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.uncertain",
+        "step_id": "step_one",
+        "data": {
+          "uncertain_reason": "合成未知结果",
+          "error": []
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "noncorresponding_data_fields_remain_open"
+    },
+    {
+      "case_id": "event_data_exactly_32_properties",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.started",
+        "step_id": "step_one",
+        "data": {
+          "synthetic_0": 0,
+          "synthetic_1": 1,
+          "synthetic_2": 2,
+          "synthetic_3": 3,
+          "synthetic_4": 4,
+          "synthetic_5": 5,
+          "synthetic_6": 6,
+          "synthetic_7": 7,
+          "synthetic_8": 8,
+          "synthetic_9": 9,
+          "synthetic_10": 10,
+          "synthetic_11": 11,
+          "synthetic_12": 12,
+          "synthetic_13": 13,
+          "synthetic_14": 14,
+          "synthetic_15": 15,
+          "synthetic_16": 16,
+          "synthetic_17": 17,
+          "synthetic_18": 18,
+          "synthetic_19": 19,
+          "synthetic_20": 20,
+          "synthetic_21": 21,
+          "synthetic_22": 22,
+          "synthetic_23": 23,
+          "synthetic_24": 24,
+          "synthetic_25": 25,
+          "synthetic_26": 26,
+          "synthetic_27": 27,
+          "synthetic_28": 28,
+          "synthetic_29": 29,
+          "synthetic_30": 30,
+          "synthetic_31": 31
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "existing_data_property_limit_preserved"
+    },
+    {
+      "case_id": "event_data_33_properties",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.started",
+        "step_id": "step_one",
+        "data": {
+          "synthetic_0": 0,
+          "synthetic_1": 1,
+          "synthetic_2": 2,
+          "synthetic_3": 3,
+          "synthetic_4": 4,
+          "synthetic_5": 5,
+          "synthetic_6": 6,
+          "synthetic_7": 7,
+          "synthetic_8": 8,
+          "synthetic_9": 9,
+          "synthetic_10": 10,
+          "synthetic_11": 11,
+          "synthetic_12": 12,
+          "synthetic_13": 13,
+          "synthetic_14": 14,
+          "synthetic_15": 15,
+          "synthetic_16": 16,
+          "synthetic_17": 17,
+          "synthetic_18": 18,
+          "synthetic_19": 19,
+          "synthetic_20": 20,
+          "synthetic_21": 21,
+          "synthetic_22": 22,
+          "synthetic_23": 23,
+          "synthetic_24": 24,
+          "synthetic_25": 25,
+          "synthetic_26": 26,
+          "synthetic_27": 27,
+          "synthetic_28": 28,
+          "synthetic_29": 29,
+          "synthetic_30": 30,
+          "synthetic_31": 31,
+          "synthetic_32": 32
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "existing_data_property_limit_preserved"
+    },
+    {
+      "case_id": "event_unknown_top_level_field",
+      "schema": "ExecutionEvent",
+      "input": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "sequence": 1,
+        "occurred_at": "2026-12-04T00:00:00Z",
+        "type": "step.started",
+        "step_id": "step_one",
+        "synthetic_unknown": "marker"
+      },
+      "expected_valid": false,
+      "contract_rule": "existing_event_top_level_closed"
+    }
+  ],
+  "context_only_cases": [
+    {
+      "case_id": "success_without_persist_and_no_receipts",
+      "schema_case_id": "complete_succeeded_empty_receipts_valid",
+      "context": {
+        "persist_steps": 0,
+        "all_required_steps_succeeded": true,
+        "final_verification_passed": true,
+        "confirmed_receipt_ids": [],
+        "submitted_receipt_ids": []
+      },
+      "planned_expectation": "Empty receipts are allowed; success still requires trusted workflow, step, verification, state and lease checks.",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "semantic_and_real_dependency_acceptance"
+    },
+    {
+      "case_id": "success_zero_rows_persist_no_fake_receipt",
+      "schema_case_id": "complete_succeeded_empty_receipts_valid",
+      "context": {
+        "persist_steps": 1,
+        "source_row_count": 0,
+        "accepted_count": 0,
+        "records_requests": 0,
+        "confirmed_receipt_ids": [],
+        "submitted_receipt_ids": []
+      },
+      "planned_expectation": "Do not call records with an empty array or fabricate a receipt. Success requires all required steps and the declared final verification.",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "semantic_and_real_dependency_acceptance"
+    },
+    {
+      "case_id": "success_missing_confirmed_receipt",
+      "schema_case_id": "complete_succeeded_empty_receipts_valid",
+      "context": {
+        "confirmed_receipt_ids": [
+          "00000000-0000-4000-8000-000000000101"
+        ],
+        "submitted_receipt_ids": []
+      },
+      "planned_expectation": "Reject success: submitted receipt set must exactly equal all confirmed receipts for the current attempt.",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "semantic_and_real_dependency_acceptance"
+    },
+    {
+      "case_id": "failed_known_confirmed_subset",
+      "schema_case_id": "complete_failed_empty_receipts_valid",
+      "context": {
+        "confirmed_receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000102"
+        ],
+        "submitted_receipt_ids": []
+      },
+      "planned_expectation": "A confirmed subset is allowed for failed; retain and display every confirmed receipt and do not roll back independent committed batches.",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "semantic_and_real_dependency_acceptance"
+    },
+    {
+      "case_id": "cancelled_known_confirmed_subset",
+      "schema_case_id": "complete_cancelled_empty_receipts_valid",
+      "context": {
+        "confirmed_receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000102"
+        ],
+        "submitted_receipt_ids": []
+      },
+      "planned_expectation": "A confirmed subset is allowed for cancelled; safe-stop and known-result facts remain separate semantic checks.",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "semantic_and_real_dependency_acceptance"
+    },
+    {
+      "case_id": "uncertain_receipt_confirmation_lost",
+      "schema_case_id": "complete_uncertain_empty_receipts_valid",
+      "context": {
+        "confirmed_receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000102"
+        ],
+        "submitted_receipt_ids": []
+      },
+      "planned_expectation": "A confirmed subset is allowed for uncertain; isolate the unknown result rather than invent a receipt or roll back confirmed data.",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "semantic_and_real_dependency_acceptance"
+    },
+    {
+      "case_id": "unknown_or_foreign_receipt",
+      "schema_case_id": "complete_succeeded_distinct_receipts_valid",
+      "context": {
+        "authenticated_attempt": "SYN-ATTEMPT-A",
+        "receipt_owner_attempts": [
+          "SYN-ATTEMPT-A",
+          "SYN-ATTEMPT-B"
+        ]
+      },
+      "planned_expectation": "Reject unknown, cross-attempt or cross-tenant receipt references for every outcome, although UUIDs pass structural validation.",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "semantic_and_real_dependency_acceptance"
+    },
+    {
+      "case_id": "receipt_counts_or_persist_step_mismatch",
+      "schema_case_id": "complete_succeeded_distinct_receipts_valid",
+      "context": {
+        "confirmed_receipt_ids": [
+          "00000000-0000-4000-8000-000000000101",
+          "00000000-0000-4000-8000-000000000102"
+        ],
+        "count_verification_passed": false,
+        "persist_step_binding_valid": false
+      },
+      "planned_expectation": "Reject success until receipt ownership, persist-step binding, accepted_count arithmetic and declared verification chain are all proven.",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "semantic_and_real_dependency_acceptance"
+    },
+    {
+      "case_id": "uncertain_omits_existing_confirmed_evidence",
+      "schema_case_id": "complete_uncertain_empty_artifact_list_valid",
+      "context": {
+        "confirmed_evidence_artifact_ids": [
+          "00000000-0000-4000-8000-000000000201"
+        ],
+        "submitted_evidence_artifact_ids": []
+      },
+      "planned_expectation": "All existing confirmed evidence must be referenced; an empty artifact array is structurally valid and does not prove that no evidence exists.",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "semantic_and_real_dependency_acceptance"
+    }
+  ]
+}

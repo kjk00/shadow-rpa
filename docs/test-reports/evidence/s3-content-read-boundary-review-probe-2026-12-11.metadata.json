@@ -1,0 +1,15 @@
+{
+  "classification": "independent_finite_synthetic_risk_probe",
+  "started_utc": "2026-12-11T09:54:07.787074+00:00",
+  "finished_utc": "2026-12-11T09:54:07.938491+00:00",
+  "command": [
+    "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "-B",
+    "docs/test-reports/evidence/s3-content-read-boundary-review-probe-2026-12-11.py"
+  ],
+  "exit_code": 0,
+  "runner_sha256": "dc9bf36cecf8ba2f887c0537c58886e197c40d760f8d512f32ad352640dfe183",
+  "freeze_sha256": "21421e98dcd53a4282519afcdf6230d8990f25a4d8ac9d434b30ce5237899a92",
+  "raw_path": "docs/test-reports/evidence/s3-content-read-boundary-review-probe-2026-12-11.txt",
+  "raw_sha256": "43cc3ed203b2b73942098268d51a814547446cb26b8d75b9905e95bd6c815a80"
+}

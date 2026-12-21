@@ -1,0 +1,113 @@
+START 2026-12-04T07:31:08.062734+00:00
+COMMAND ['/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python', '-m', 'unittest', 'discover', '-s', 'tests/spec', '-p', 'test_docker_contract.py', '-v']
+START 2026-12-04T07:31:08.063118+00:00
+test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges (test_docker_contract.DockerContract.test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges) ... ok
+test_compose_enforces_offline_readonly_nonroot_checks (test_docker_contract.DockerContract.test_compose_enforces_offline_readonly_nonroot_checks) ... ok
+test_compose_has_only_one_local_build (test_docker_contract.DockerContract.test_compose_has_only_one_local_build) ... ok
+test_copy_sources_are_explicit_allowlisted_and_root_owned (test_docker_contract.DockerContract.test_copy_sources_are_explicit_allowlisted_and_root_owned) ... ok
+test_default_command_is_exact_order_and_shell_fail_fast (test_docker_contract.DockerContract.test_default_command_is_exact_order_and_shell_fail_fast) ... ok
+test_ignore_admits_only_seven_reviewed_evidence_logs (test_docker_contract.DockerContract.test_ignore_admits_only_seven_reviewed_evidence_logs) ... ok
+test_ignore_admits_source_contracts_and_required_root_documents (test_docker_contract.DockerContract.test_ignore_admits_source_contracts_and_required_root_documents) ... ok
+test_ignore_default_denies_unknown_root_and_sensitive_paths (test_docker_contract.DockerContract.test_ignore_default_denies_unknown_root_and_sensitive_paths) ... ok
+test_ignore_excludes_nested_secret_files_caches_and_build_outputs (test_docker_contract.DockerContract.test_ignore_excludes_nested_secret_files_caches_and_build_outputs) ... ok
+test_project_dependencies_follow_existing_lock_check (test_docker_contract.DockerContract.test_project_dependencies_follow_existing_lock_check) ... ok
+test_python_base_and_poetry_bootstrap_are_version_pinned (test_docker_contract.DockerContract.test_python_base_and_poetry_bootstrap_are_version_pinned) ... ok
+test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot (test_docker_contract.DockerContract.test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.091s
+
+OK
+EXIT 0
+END 2026-12-04T07:31:08.197166+00:00
+COMMAND ['/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python', '-m', 'unittest', 'discover', '-s', 'tests/unit']
+START 2026-12-04T07:31:08.197227+00:00
+.....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 469 tests in 0.198s
+
+OK
+EXIT 0
+END 2026-12-04T07:31:08.475547+00:00
+COMMAND ['/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python', '-m', 'unittest', 'discover', '-s', 'tests/spec']
+START 2026-12-04T07:31:08.475599+00:00
+............................................................................................................................................
+----------------------------------------------------------------------
+Ran 140 tests in 0.530s
+
+OK
+EXIT 0
+END 2026-12-04T07:31:09.100696+00:00
+COMMAND ['/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python', 'tools/check_m0.py']
+START 2026-12-04T07:31:09.100729+00:00
+M0 checks: /Users/jj/ai-project/lunwenxiugai/shadow-rpa
+OK   markdown relative links checked (257)
+OK   JSON parsed: docs/contracts/workflow.schema.json
+OK   JSON parsed: docs/contracts/openapi.json
+OK   JSON parsed: docs/test-fixtures/s1-order-boundaries-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-execution-evidence-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-event-sequence-v1.json
+OK   JSON parsed: docs/test-fixtures/s2-workflow-v1.json
+OK   JSON parsed: docs/test-fixtures/controlled-browser-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-step-event-v1.json
+OK   JSON parsed: docs/test-fixtures/s1-products-v1.json
+OK   JSON parsed: docs/contracts/examples/collection.workflow.json
+OK   JSON parsed: .venv/lib/python3.12/site-packages/shadow_rpa-0.1.0.dist-info/direct_url.json
+OK   JSON parsed: .venv/lib/python3.12/site-packages/pip/_vendor/bom.cdx.json
+OK   JSON parsed: .venv/lib/python3.12/site-packages/jsonschema/benchmarks/issue232/issue.json
+OK   JSON parsed: .venv/lib/python3.12/site-packages/rpds_py-2026.9.1.dist-info/sboms/rpds-py.cyclonedx.json
+OK   JSON parsed: .venv/lib/python3.12/site-packages/jsonschema_specifications/schemas/draft6/metaschema.json
+OK   JSON parsed: .venv/lib/python3.12/site-packages/jsonschema_specifications/schemas/draft7/metaschema.json
+OK   JSON parsed: .venv/lib/python3.12/site-packages/jsonschema_specifications/schemas/draft201909/metaschema.json
+OK   JSON parsed: .venv/lib/python3.12/site-packages/jsonschema_specifications/schemas/draft202012/metaschema.json
+OK   JSON parsed: .venv/lib/python3.12/site-packages/jsonschema_specifications/schemas/draft4/metaschema.json
+OK   JSON parsed: .venv/lib/python3.12/site-packages/jsonschema_specifications/schemas/draft3/metaschema.json
+OK   JSON parsed: src/shadow_rpa/workflow/workflow.schema.json
+OK   OpenAPI version is 3.1.0
+OK   OpenAPI $ref targets checked (161; external=1)
+OK   OpenAPI required Agent and artifact paths are present
+OK   workflow JSON Schema is a JSON object
+OK   workflow example basic boundaries passed
+OK   traceability rows checked (42)
+WARN 39 planned test paths are absent; expected before implementation
+SUMMARY ok=28 warnings=1 failures=0
+EXIT 0
+END 2026-12-04T07:31:09.172942+00:00
+COMMAND ['/Users/jj/.local/bin/poetry', 'check', '--lock']
+START 2026-12-04T07:31:09.172982+00:00
+All set!
+EXIT 0
+END 2026-12-04T07:31:09.477049+00:00
+COMMAND ['git', 'diff', '--check']
+START 2026-12-04T07:31:09.477102+00:00
+EXIT 0
+END 2026-12-04T07:31:09.508143+00:00
+COMMAND ['docker', 'compose', 'config', '--format', 'json']
+START 2026-12-04T07:31:09.508186+00:00
+{
+  "name": "shadow-rpa",
+  "services": {
+    "checks": {
+      "restart": "no",
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": null,
+      "entrypoint": null,
+      "network_mode": "none",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp"
+      ],
+      "user": "10001:10001",
+      "build": {
+        "context": "/Users/jj/ai-project/lunwenxiugai/shadow-rpa",
+        "dockerfile": "Dockerfile"
+      }
+    }
+  }
+}EXIT 0
+END 2026-12-04T07:31:09.853639+00:00

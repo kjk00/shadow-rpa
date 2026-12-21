@@ -1,0 +1,449 @@
+test_adapters_and_string_subclasses_not_converted (test_required_fields_content.RequiredFieldsContentTests.test_adapters_and_string_subclasses_not_converted) ... FAIL
+test_all_required_keys_before_any_value (test_required_fields_content.RequiredFieldsContentTests.test_all_required_keys_before_any_value) ... FAIL
+test_all_rows_fields_before_any_time_pair (test_required_fields_content.RequiredFieldsContentTests.test_all_rows_fields_before_any_time_pair) ... FAIL
+test_api_frozen_slots_redacted (test_required_fields_content.RequiredFieldsContentTests.test_api_frozen_slots_redacted) ... FAIL
+test_arguments_required (test_required_fields_content.RequiredFieldsContentTests.test_arguments_required) ... FAIL
+test_budget_native_nonnegative_before_snapshot (test_required_fields_content.RequiredFieldsContentTests.test_budget_native_nonnegative_before_snapshot) ... FAIL
+test_complete_source_before_policy_or_row_semantics (test_required_fields_content.RequiredFieldsContentTests.test_complete_source_before_policy_or_row_semantics) ... FAIL
+test_created_updated_time_mismatch (test_required_fields_content.RequiredFieldsContentTests.test_created_updated_time_mismatch) ... FAIL
+test_currency_ascii_upper_exact_no_dictionary (test_required_fields_content.RequiredFieldsContentTests.test_currency_ascii_upper_exact_no_dictionary) ... FAIL
+test_cycles_deep_iteration_alias_recharging (test_required_fields_content.RequiredFieldsContentTests.test_cycles_deep_iteration_alias_recharging) ... FAIL
+test_duplicate_fields_parameter_error_reordering_valid (test_required_fields_content.RequiredFieldsContentTests.test_duplicate_fields_parameter_error_reordering_valid) ... FAIL
+test_each_business_field_none_invalid (test_required_fields_content.RequiredFieldsContentTests.test_each_business_field_none_invalid) ... FAIL
+test_empty_all_zero_budgets_still_policy_checked (test_required_fields_content.RequiredFieldsContentTests.test_empty_all_zero_budgets_still_policy_checked) ... FAIL
+test_entity_version_identifier_types (test_required_fields_content.RequiredFieldsContentTests.test_entity_version_identifier_types) ... FAIL
+test_extra_unavailable_even_present_none_empty_or_incomplete (test_required_fields_content.RequiredFieldsContentTests.test_extra_unavailable_even_present_none_empty_or_incomplete) ... FAIL
+test_field_list_native_bounds_identifiers (test_required_fields_content.RequiredFieldsContentTests.test_field_list_native_bounds_identifiers) ... FAIL
+test_fixed_field_and_rows_order (test_required_fields_content.RequiredFieldsContentTests.test_fixed_field_and_rows_order) ... FAIL
+test_full_native_snapshot_not_count_or_passed (test_required_fields_content.RequiredFieldsContentTests.test_full_native_snapshot_not_count_or_passed) ... FAIL
+test_hostile_keys_values_parameters_metaclass_no_hooks (test_required_fields_content.RequiredFieldsContentTests.test_hostile_keys_values_parameters_metaclass_no_hooks) ... FAIL
+test_id_status_title_exact_boundaries (test_required_fields_content.RequiredFieldsContentTests.test_id_status_title_exact_boundaries) ... FAIL
+test_incomplete_declarations_not_repaired_by_row (test_required_fields_content.RequiredFieldsContentTests.test_incomplete_declarations_not_repaired_by_row) ... FAIL
+test_legal_offset_unavailable_without_conversion (test_required_fields_content.RequiredFieldsContentTests.test_legal_offset_unavailable_without_conversion) ... FAIL
+test_money_four_decimal_nonnegative_boundaries (test_required_fields_content.RequiredFieldsContentTests.test_money_four_decimal_nonnegative_boundaries) ... FAIL
+test_node_depth_integer_exact_budget_before_fields (test_required_fields_content.RequiredFieldsContentTests.test_node_depth_integer_exact_budget_before_fields) ... FAIL
+test_order_product_exact_policy (test_required_fields_content.RequiredFieldsContentTests.test_order_product_exact_policy) ... FAIL
+test_payload_tail_objects_subclasses_before_field_errors (test_required_fields_content.RequiredFieldsContentTests.test_payload_tail_objects_subclasses_before_field_errors) ... FAIL
+test_raw_invalid_calendar_offset_syntax_precision (test_required_fields_content.RequiredFieldsContentTests.test_raw_invalid_calendar_offset_syntax_precision) ... FAIL
+test_raw_z_fraction_one_to_six (test_required_fields_content.RequiredFieldsContentTests.test_raw_z_fraction_one_to_six) ... FAIL
+test_row_budget_precedes_elements_and_duplicate_occurrence (test_required_fields_content.RequiredFieldsContentTests.test_row_budget_precedes_elements_and_duplicate_occurrence) ... FAIL
+test_source_reference_syntax_and_maximum_length (test_required_fields_content.RequiredFieldsContentTests.test_source_reference_syntax_and_maximum_length) ... FAIL
+test_standard_time_invalid_calendar_precision (test_required_fields_content.RequiredFieldsContentTests.test_standard_time_invalid_calendar_precision) ... FAIL
+test_standard_utc_and_raw_fraction_boundaries (test_required_fields_content.RequiredFieldsContentTests.test_standard_utc_and_raw_fraction_boundaries) ... FAIL
+test_success_failure_input_unchanged_no_live_reference (test_required_fields_content.RequiredFieldsContentTests.test_success_failure_input_unchanged_no_live_reference) ... FAIL
+test_text_budget_exact_and_cumulative (test_required_fields_content.RequiredFieldsContentTests.test_text_budget_exact_and_cumulative) ... FAIL
+test_timezone_other_nonempty_unavailable_not_invalid (test_required_fields_content.RequiredFieldsContentTests.test_timezone_other_nonempty_unavailable_not_invalid) ... FAIL
+test_undeclared_metadata_none_scanned_not_authenticated (test_required_fields_content.RequiredFieldsContentTests.test_undeclared_metadata_none_scanned_not_authenticated) ... FAIL
+test_unknown_mismatched_plural_policy (test_required_fields_content.RequiredFieldsContentTests.test_unknown_mismatched_plural_policy) ... FAIL
+
+======================================================================
+FAIL: test_adapters_and_string_subclasses_not_converted (test_required_fields_content.RequiredFieldsContentTests.test_adapters_and_string_subclasses_not_converted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 226, in test_adapters_and_string_subclasses_not_converted
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_all_required_keys_before_any_value (test_required_fields_content.RequiredFieldsContentTests.test_all_required_keys_before_any_value)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 131, in test_all_required_keys_before_any_value
+    m=self.api(); row=order(); row['external_id']=None; del row['source_timezone']; self.reject(m,snapshot([row]),'REQUIRED_FIELD_MISSING')
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_all_rows_fields_before_any_time_pair (test_required_fields_content.RequiredFieldsContentTests.test_all_rows_fields_before_any_time_pair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 195, in test_all_rows_fields_before_any_time_pair
+    m=self.api(); first=order(); first['source_created_at_raw']='2026-12-11T00:00:01Z'
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_api_frozen_slots_redacted (test_required_fields_content.RequiredFieldsContentTests.test_api_frozen_slots_redacted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 68, in test_api_frozen_slots_redacted
+    m=self.api(); value=self.call(m,snapshot()); self.result(m,value,1)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_arguments_required (test_required_fields_content.RequiredFieldsContentTests.test_arguments_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 75, in test_arguments_required
+    m=self.api(); config=dict(BUDGETS,expected_source=SOURCE,entity='order',policy_version='order_canonical_utc_v1',required_fields=list(ORDER))
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_budget_native_nonnegative_before_snapshot (test_required_fields_content.RequiredFieldsContentTests.test_budget_native_nonnegative_before_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 80, in test_budget_native_nonnegative_before_snapshot
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_complete_source_before_policy_or_row_semantics (test_required_fields_content.RequiredFieldsContentTests.test_complete_source_before_policy_or_row_semantics)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 123, in test_complete_source_before_policy_or_row_semantics
+    m=self.api(); self.reject(m,snapshot([{}, {'tail':object()}]),'INVALID_NON_EMPTY_CONTENT',policy_version='unknown')
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_created_updated_time_mismatch (test_required_fields_content.RequiredFieldsContentTests.test_created_updated_time_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 190, in test_created_updated_time_mismatch
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_currency_ascii_upper_exact_no_dictionary (test_required_fields_content.RequiredFieldsContentTests.test_currency_ascii_upper_exact_no_dictionary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 159, in test_currency_ascii_upper_exact_no_dictionary
+    m=self.api(); row=order(); row['currency']='ZZZ'; self.result(m,self.call(m,snapshot([row])),1)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_cycles_deep_iteration_alias_recharging (test_required_fields_content.RequiredFieldsContentTests.test_cycles_deep_iteration_alias_recharging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 215, in test_cycles_deep_iteration_alias_recharging
+    m=self.api(); row=order(); shared={'n':None}; row['a']=shared; row['b']=shared
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_duplicate_fields_parameter_error_reordering_valid (test_required_fields_content.RequiredFieldsContentTests.test_duplicate_fields_parameter_error_reordering_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 101, in test_duplicate_fields_parameter_error_reordering_valid
+    m=self.api(); self.reject(m,None,'INVALID_REQUIRED_FIELDS_INPUT',required_fields=list(ORDER)+['status'])
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_each_business_field_none_invalid (test_required_fields_content.RequiredFieldsContentTests.test_each_business_field_none_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 136, in test_each_business_field_none_invalid
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_empty_all_zero_budgets_still_policy_checked (test_required_fields_content.RequiredFieldsContentTests.test_empty_all_zero_budgets_still_policy_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 118, in test_empty_all_zero_budgets_still_policy_checked
+    m=self.api(); zeros=dict.fromkeys(BUDGETS,0)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_entity_version_identifier_types (test_required_fields_content.RequiredFieldsContentTests.test_entity_version_identifier_types)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 91, in test_entity_version_identifier_types
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_extra_unavailable_even_present_none_empty_or_incomplete (test_required_fields_content.RequiredFieldsContentTests.test_extra_unavailable_even_present_none_empty_or_incomplete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 108, in test_extra_unavailable_even_present_none_empty_or_incomplete
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_field_list_native_bounds_identifiers (test_required_fields_content.RequiredFieldsContentTests.test_field_list_native_bounds_identifiers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 96, in test_field_list_native_bounds_identifiers
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_fixed_field_and_rows_order (test_required_fields_content.RequiredFieldsContentTests.test_fixed_field_and_rows_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 141, in test_fixed_field_and_rows_order
+    m=self.api(); row=order(); row.update(external_id='',source_timezone='Asia/Shanghai'); self.reject(m,snapshot([row]),'INVALID_REQUIRED_FIELD_VALUE',required_fields=list(reversed(ORDER)))
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_full_native_snapshot_not_count_or_passed (test_required_fields_content.RequiredFieldsContentTests.test_full_native_snapshot_not_count_or_passed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 127, in test_full_native_snapshot_not_count_or_passed
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_hostile_keys_values_parameters_metaclass_no_hooks (test_required_fields_content.RequiredFieldsContentTests.test_hostile_keys_values_parameters_metaclass_no_hooks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 230, in test_hostile_keys_values_parameters_metaclass_no_hooks
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_id_status_title_exact_boundaries (test_required_fields_content.RequiredFieldsContentTests.test_id_status_title_exact_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 144, in test_id_status_title_exact_boundaries
+    m=self.api(); row=order(); row.update(external_id=' '*256,status='?'*64); self.result(m,self.call(m,snapshot([row])),1)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_incomplete_declarations_not_repaired_by_row (test_required_fields_content.RequiredFieldsContentTests.test_incomplete_declarations_not_repaired_by_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 114, in test_incomplete_declarations_not_repaired_by_row
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_legal_offset_unavailable_without_conversion (test_required_fields_content.RequiredFieldsContentTests.test_legal_offset_unavailable_without_conversion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 180, in test_legal_offset_unavailable_without_conversion
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_money_four_decimal_nonnegative_boundaries (test_required_fields_content.RequiredFieldsContentTests.test_money_four_decimal_nonnegative_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 152, in test_money_four_decimal_nonnegative_boundaries
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_node_depth_integer_exact_budget_before_fields (test_required_fields_content.RequiredFieldsContentTests.test_node_depth_integer_exact_budget_before_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 203, in test_node_depth_integer_exact_budget_before_fields
+    m=self.api(); value=snapshot([{}]); self.reject(m,value,'REQUIRED_FIELD_MISSING',node_budget=1,text_budget=0,depth_budget=0); self.reject(m,value,'CONTENT_NODE_BUDGET_EXCEEDED',node_budget=0)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_order_product_exact_policy (test_required_fields_content.RequiredFieldsContentTests.test_order_product_exact_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 72, in test_order_product_exact_policy
+    m=self.api(); self.result(m,self.call(m,snapshot()),1)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_payload_tail_objects_subclasses_before_field_errors (test_required_fields_content.RequiredFieldsContentTests.test_payload_tail_objects_subclasses_before_field_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 222, in test_payload_tail_objects_subclasses_before_field_errors
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_raw_invalid_calendar_offset_syntax_precision (test_required_fields_content.RequiredFieldsContentTests.test_raw_invalid_calendar_offset_syntax_precision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 176, in test_raw_invalid_calendar_offset_syntax_precision
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_raw_z_fraction_one_to_six (test_required_fields_content.RequiredFieldsContentTests.test_raw_z_fraction_one_to_six)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 172, in test_raw_z_fraction_one_to_six
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_row_budget_precedes_elements_and_duplicate_occurrence (test_required_fields_content.RequiredFieldsContentTests.test_row_budget_precedes_elements_and_duplicate_occurrence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 211, in test_row_budget_precedes_elements_and_duplicate_occurrence
+    m=self.api(); value=snapshot([order(),order()]); value['rows'][1]=None; self.reject(m,value,'ROW_BUDGET_EXCEEDED',row_budget=1)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_source_reference_syntax_and_maximum_length (test_required_fields_content.RequiredFieldsContentTests.test_source_reference_syntax_and_maximum_length)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 85, in test_source_reference_syntax_and_maximum_length
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_standard_time_invalid_calendar_precision (test_required_fields_content.RequiredFieldsContentTests.test_standard_time_invalid_calendar_precision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 168, in test_standard_time_invalid_calendar_precision
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_standard_utc_and_raw_fraction_boundaries (test_required_fields_content.RequiredFieldsContentTests.test_standard_utc_and_raw_fraction_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 163, in test_standard_utc_and_raw_fraction_boundaries
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_success_failure_input_unchanged_no_live_reference (test_required_fields_content.RequiredFieldsContentTests.test_success_failure_input_unchanged_no_live_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 245, in test_success_failure_input_unchanged_no_live_reference
+    m=self.api(); value=snapshot([product()]); before=copy.deepcopy(value)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_text_budget_exact_and_cumulative (test_required_fields_content.RequiredFieldsContentTests.test_text_budget_exact_and_cumulative)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 208, in test_text_budget_exact_and_cumulative
+    m=self.api(); value=snapshot(); row=value['rows'][0]['value']; text=sum(len(k)+len(v) for k,v in row.items())
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_timezone_other_nonempty_unavailable_not_invalid (test_required_fields_content.RequiredFieldsContentTests.test_timezone_other_nonempty_unavailable_not_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 184, in test_timezone_other_nonempty_unavailable_not_invalid
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_undeclared_metadata_none_scanned_not_authenticated (test_required_fields_content.RequiredFieldsContentTests.test_undeclared_metadata_none_scanned_not_authenticated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 200, in test_undeclared_metadata_none_scanned_not_authenticated
+    m=self.api(); row=order(); row.update(tenant_id='untrusted',account_id=None,provenance={'page':None},arbitrary={'nullable':None}); self.result(m,self.call(m,snapshot([row])),1)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+======================================================================
+FAIL: test_unknown_mismatched_plural_policy (test_required_fields_content.RequiredFieldsContentTests.test_unknown_mismatched_plural_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 104, in test_unknown_mismatched_plural_policy
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_required_fields_content.py", line 50, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR34 required_fields content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR34 required_fields content API
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.009s
+
+FAILED (failures=37)

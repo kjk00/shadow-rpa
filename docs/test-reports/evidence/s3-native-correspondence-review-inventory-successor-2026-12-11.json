@@ -1,0 +1,54 @@
+{
+  "utc": "2026-12-11T10:28:07.138416+00:00",
+  "classification": "independent_exact_inventory_maintenance_review",
+  "six_guards_reconstructed_byte_identical_to_old_sha_except_documented_changes": {
+    "tests/spec/test_safety_incident_spec.py": {
+      "current_sha256": "58a07e0c31ce8e5e519d094b849d712f1a7c4b59eadd54dc47830d2c4bbe5c5e",
+      "reconstructed_old_sha256": "e66dbfa45b056a3693a69d8aa535a0f1f2c0de5e5198a0798d9946ea78d618a7"
+    },
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": {
+      "current_sha256": "ae4906c81b86c57169f7fdb464f62f4bf1c582412d2a9df6ab0fc9753c42ae60",
+      "reconstructed_old_sha256": "c2ba0ad4501199eead891f15bf12d7b5bb0973ce34c97c646b1e3c01ceced70c"
+    },
+    "tests/spec/test_step_service_linkage_spec.py": {
+      "current_sha256": "9e611c58092e80ea952fe863de3b08b8aad2aae2262da949bad033810862aea4",
+      "reconstructed_old_sha256": "c1318c53b8c073208c93a335f8acfe71f60db4c4ca6541c31bcdd8cb93ee87c3"
+    },
+    "tests/spec/test_rejected_batch_stop_spec.py": {
+      "current_sha256": "2bb11e10c0ae779e069a186998f9795fa69149455b1a6c60c8032293b3f003af",
+      "reconstructed_old_sha256": "6c4a552fbdbaf198e9fe6160acd04572a07dbac34f05349f8a0ad6ea49e96d77"
+    },
+    "tests/spec/test_durable_rejection_handoff_spec.py": {
+      "current_sha256": "c68d988952dbbabf3d8627e6be53accb77309095c3d2b96bc6b46b478f90e092",
+      "reconstructed_old_sha256": "8d290d180f218d67355b73d082318018666598e0fe0ddaae22af24d8eaaf29d2"
+    },
+    "tests/spec/test_attempt_receipt_budget_spec.py": {
+      "current_sha256": "7fbd4472ec164a7da9fadbe18aebd286b4aedc80b04eb0ae4d4ce9f9f9b9d7b2",
+      "reconstructed_old_sha256": "fdd2b28e90ffd4d2c172aacacb0dd94ee7c76718b3be3d685d7ca0a873a9d4d4"
+    }
+  },
+  "other_old_protected_files_byte_identical": 87,
+  "successor_manifests": [
+    {
+      "new_manifest": "docs/test-reports/evidence/s3-native-correspondence-handoff-successor-protected-inputs-2026-12-11.json",
+      "sha256": "10165d034f03e5fb847c3f747ac6092c0d1b6b8244c19359c6636012ff29aef0",
+      "old_manifest_sha256": "0cd30a541319d85d7ad4f2b9ab1267c5e5a1f4b929c7246598be43f8e8b60158",
+      "expected_only_hash_updates": [
+        "tests/spec/test_rejected_batch_stop_spec.py",
+        "src/shadow_rpa/execution/native_correspondence.py"
+      ]
+    },
+    {
+      "new_manifest": "docs/test-reports/evidence/s3-native-correspondence-budget-successor-protected-inputs-2026-12-11.json",
+      "sha256": "70ce85a988e02b38c012a20e22655be742151bc49fd1b0b85e1ccb378849ae0f",
+      "old_manifest_sha256": "b6ba48e900b8b32780ffdb8fff2e4fd2f3ba242aee6ab2f7fdba98b50cdd2f26",
+      "expected_only_hash_updates": [
+        "tests/spec/test_rejected_batch_stop_spec.py",
+        "tests/spec/test_durable_rejection_handoff_spec.py",
+        "src/shadow_rpa/execution/native_correspondence.py"
+      ]
+    }
+  ],
+  "verdict": "No weakening: exact source inventories include the one authorized module; old manifests and all unrelated protected bytes retained. Safety fixed count 20 to 21 is required alongside the added item.",
+  "scope": "Maintenance only, not business behavior or production acceptance."
+}

@@ -1,0 +1,1972 @@
+{
+  "fixture_id": "s3-origin-context-grant-v1",
+  "classification": "synthetic_only",
+  "requirement_chain": [
+    "REQ-DATA-002",
+    "AC-DATA-002-01",
+    "T-DATA-002-01"
+  ],
+  "facts_are_service_verified_symbols_not_wire_fields": true,
+  "aliases": [
+    {
+      "context_id": "ctx-A",
+      "group": "group-A",
+      "generation": 1,
+      "canonical_origin": "origin-A",
+      "registration": "registration-A",
+      "registration_revision": 1
+    },
+    {
+      "context_id": "ctx-A-alias",
+      "group": "group-A",
+      "generation": 1,
+      "canonical_origin": "origin-A",
+      "registration": "registration-A",
+      "registration_revision": 1
+    },
+    {
+      "context_id": "ctx-B",
+      "group": "group-B",
+      "generation": 1,
+      "canonical_origin": "origin-B",
+      "registration": "registration-A",
+      "registration_revision": 1
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "register_verified_input",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "eligible_other_gates_required"
+      }
+    },
+    {
+      "case_id": "register_denied_auth",
+      "category": "register",
+      "facts": {
+        "auth": "revoked",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_tenant",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "other",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_agent",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "other",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_attempt",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "other",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_definition",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "draft",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_producer",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "raw_extract",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_entity",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "other",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_source",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "other",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_input_attempt",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "other",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_members",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "client_hash_only",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_count",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "client_count_only",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_denied_trust",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "revoked",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "issue_current_context",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "grant_eligible_other_gates_required",
+        "new_group_delta": 1
+      }
+    },
+    {
+      "case_id": "issue_denied_auth",
+      "category": "issue",
+      "facts": {
+        "auth": "revoked",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_denied_owner",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "other_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_denied_attempt",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "other",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_denied_fencing",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "old",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_denied_origin",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "unregistered",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_denied_registration_revision",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "old",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_denied_trust_epoch",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "old",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_denied_persist_eligibility",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "advanced",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_denied_ordinary_admission",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": false,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_saved_key_after_step_advanced",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "advanced",
+        "ordinary_admission": true,
+        "key": "committed",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "saved_grant_response",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_saved_key_changed_digest",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "advanced",
+        "ordinary_admission": true,
+        "key": "committed",
+        "digest": "different",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "key_conflict",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_saved_key_auth_revoked",
+      "category": "issue",
+      "facts": {
+        "auth": "revoked",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "advanced",
+        "ordinary_admission": true,
+        "key": "committed",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "identity_denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "context_is_lookup_not_bearer",
+      "category": "resolve",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "fencing": "exact",
+        "definition": "fixed",
+        "handle": "known",
+        "origin": "exact",
+        "trust_epoch": "current"
+      },
+      "expected": {
+        "lookup": "bound_context_other_gates_required"
+      }
+    },
+    {
+      "case_id": "context_lookup_denied_auth",
+      "category": "resolve",
+      "facts": {
+        "auth": "missing",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "fencing": "exact",
+        "definition": "fixed",
+        "handle": "known",
+        "origin": "exact",
+        "trust_epoch": "current"
+      },
+      "expected": {
+        "lookup": "denied"
+      }
+    },
+    {
+      "case_id": "context_lookup_denied_tenant",
+      "category": "resolve",
+      "facts": {
+        "auth": "valid",
+        "tenant": "other",
+        "agent": "original",
+        "attempt": "original",
+        "fencing": "exact",
+        "definition": "fixed",
+        "handle": "known",
+        "origin": "exact",
+        "trust_epoch": "current"
+      },
+      "expected": {
+        "lookup": "denied"
+      }
+    },
+    {
+      "case_id": "context_lookup_denied_agent",
+      "category": "resolve",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "other",
+        "attempt": "original",
+        "fencing": "exact",
+        "definition": "fixed",
+        "handle": "known",
+        "origin": "exact",
+        "trust_epoch": "current"
+      },
+      "expected": {
+        "lookup": "denied"
+      }
+    },
+    {
+      "case_id": "context_lookup_denied_attempt",
+      "category": "resolve",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "other",
+        "fencing": "exact",
+        "definition": "fixed",
+        "handle": "known",
+        "origin": "exact",
+        "trust_epoch": "current"
+      },
+      "expected": {
+        "lookup": "denied"
+      }
+    },
+    {
+      "case_id": "context_lookup_denied_fencing",
+      "category": "resolve",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "fencing": "old",
+        "definition": "fixed",
+        "handle": "known",
+        "origin": "exact",
+        "trust_epoch": "current"
+      },
+      "expected": {
+        "lookup": "denied"
+      }
+    },
+    {
+      "case_id": "context_lookup_denied_definition",
+      "category": "resolve",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "fencing": "exact",
+        "definition": "other",
+        "handle": "known",
+        "origin": "exact",
+        "trust_epoch": "current"
+      },
+      "expected": {
+        "lookup": "denied"
+      }
+    },
+    {
+      "case_id": "context_lookup_denied_handle",
+      "category": "resolve",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "fencing": "exact",
+        "definition": "fixed",
+        "handle": "unknown",
+        "origin": "exact",
+        "trust_epoch": "current"
+      },
+      "expected": {
+        "lookup": "denied"
+      }
+    },
+    {
+      "case_id": "context_lookup_denied_origin",
+      "category": "resolve",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "fencing": "exact",
+        "definition": "fixed",
+        "handle": "known",
+        "origin": "other",
+        "trust_epoch": "current"
+      },
+      "expected": {
+        "lookup": "denied"
+      }
+    },
+    {
+      "case_id": "context_lookup_denied_trust_epoch",
+      "category": "resolve",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "fencing": "exact",
+        "definition": "fixed",
+        "handle": "known",
+        "origin": "exact",
+        "trust_epoch": "old"
+      },
+      "expected": {
+        "lookup": "denied"
+      }
+    },
+    {
+      "case_id": "new_batch_issued",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "new_batch_eligible_other_gates_required",
+        "receipt_delta": 1,
+        "business_delta": 1,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "old_batch_closed_step_advanced",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "closed",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "committed",
+        "persist_eligibility": "advanced",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "original_receipt",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "new_batch_closed_rejected",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "closed",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "advanced",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "new_batch_step_advanced_rejected",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "advanced",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "new_key_old_batch_revoked_rejected",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "revoked",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "committed",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "new_key_old_batch_stopped_rejected",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": true,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "committed",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "new_key_old_batch_lease_expired_rejected",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "expired",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "committed",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "commit_registration_revision_stale",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "old",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "commit_trust_epoch_stale",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "old",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "commit_authorization_revision_stale",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "old",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "commit_input_revision_stale",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "old",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "old_batch_different_origin",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "different",
+        "batch": "committed",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "batch_origin_conflict",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "original_key_after_context_revoked",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": true,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "expired",
+        "stop": true,
+        "context_state": "revoked",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "saved_response",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "original_key_after_input_trust_revoked",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": true,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "old",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "saved_response",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "original_key_after_auth_revoked",
+      "category": "submit",
+      "facts": {
+        "auth": "revoked",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": true,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "identity_denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "original_key_handle_changed",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": true,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": false,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "key_conflict",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "original_key_digest_changed",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": true,
+        "digest": "different",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "key_conflict",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "new_key_old_batch_same_origin_alias",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "committed",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": false,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "original_receipt",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "closed_group_retains_evidence",
+      "category": "state",
+      "facts": {
+        "group_state": "closed",
+        "authorization_revision": 2,
+        "registered_trust_epoch": 1,
+        "current_trust_epoch": 1
+      },
+      "expected": {
+        "historical_receipts_preserved": true,
+        "receipt_evidence_trusted": true,
+        "ordinary_reopen_allowed": false,
+        "alias_separate_authority": false
+      }
+    },
+    {
+      "case_id": "revoked_group_retains_evidence",
+      "category": "state",
+      "facts": {
+        "group_state": "revoked",
+        "authorization_revision": 3,
+        "registered_trust_epoch": 1,
+        "current_trust_epoch": 1
+      },
+      "expected": {
+        "historical_receipts_preserved": true,
+        "receipt_evidence_trusted": true,
+        "ordinary_reopen_allowed": false,
+        "alias_separate_authority": false
+      }
+    },
+    {
+      "case_id": "input_trust_revoked_blocks_success",
+      "category": "state",
+      "facts": {
+        "group_state": "issued",
+        "authorization_revision": 1,
+        "registered_trust_epoch": 1,
+        "current_trust_epoch": 2
+      },
+      "expected": {
+        "historical_receipts_preserved": true,
+        "receipt_evidence_trusted": false,
+        "ordinary_reopen_allowed": false,
+        "alias_separate_authority": false
+      }
+    },
+    {
+      "case_id": "grant_atomic_commit",
+      "category": "transaction",
+      "facts": {
+        "phase": "committed"
+      },
+      "expected": {
+        "grant": 1,
+        "response": 1,
+        "audit": 1,
+        "outbox": 1,
+        "business": 0,
+        "receipt": 0,
+        "budget": 0,
+        "step": 0,
+        "lifecycle": 0,
+        "must_resolve_original_key": false,
+        "reissue_new_identity_allowed": false
+      }
+    },
+    {
+      "case_id": "grant_atomic_rollback",
+      "category": "transaction",
+      "facts": {
+        "phase": "rollback"
+      },
+      "expected": {
+        "grant": 0,
+        "response": 0,
+        "audit": 0,
+        "outbox": 0,
+        "business": 0,
+        "receipt": 0,
+        "budget": 0,
+        "step": 0,
+        "lifecycle": 0,
+        "must_resolve_original_key": false,
+        "reissue_new_identity_allowed": false
+      }
+    },
+    {
+      "case_id": "grant_commit_unknown",
+      "category": "transaction",
+      "facts": {
+        "phase": "unknown"
+      },
+      "expected": {
+        "grant": null,
+        "response": null,
+        "audit": null,
+        "outbox": null,
+        "business": 0,
+        "receipt": 0,
+        "budget": 0,
+        "step": 0,
+        "lifecycle": 0,
+        "must_resolve_original_key": true,
+        "reissue_new_identity_allowed": false
+      }
+    },
+    {
+      "case_id": "issue_closed_group_denied",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "present",
+        "group_state": "closed"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_revoked_group_denied",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "present",
+        "group_state": "revoked"
+      },
+      "expected": {
+        "issue": "denied",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "issue_saved_key_group_and_trust_revoked",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "old",
+        "persist_eligibility": "advanced",
+        "ordinary_admission": true,
+        "key": "committed",
+        "digest": "same",
+        "existing_group": "absent",
+        "group_state": "revoked"
+      },
+      "expected": {
+        "issue": "saved_grant_response",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "commit_ordinary_admission_lost",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": false,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "commit_auth_revoked",
+      "category": "submit",
+      "facts": {
+        "auth": "revoked",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "identity_denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "registration_same_slot_same_members",
+      "category": "registration_reuse",
+      "facts": {
+        "existing_slot": "same",
+        "members": "same",
+        "entity": "same",
+        "execution_identity": "same",
+        "input_trust": "current"
+      },
+      "expected": {
+        "registration": "original_registration",
+        "registration_delta": 0,
+        "original_immutable": true
+      }
+    },
+    {
+      "case_id": "registration_same_slot_other_members",
+      "category": "registration_reuse",
+      "facts": {
+        "existing_slot": "same",
+        "members": "different",
+        "entity": "same",
+        "execution_identity": "same",
+        "input_trust": "current"
+      },
+      "expected": {
+        "registration": "registration_conflict",
+        "registration_delta": 0,
+        "original_immutable": true
+      }
+    },
+    {
+      "case_id": "registration_same_slot_other_entity",
+      "category": "registration_reuse",
+      "facts": {
+        "existing_slot": "same",
+        "members": "same",
+        "entity": "different",
+        "execution_identity": "same",
+        "input_trust": "current"
+      },
+      "expected": {
+        "registration": "registration_conflict",
+        "registration_delta": 0,
+        "original_immutable": true
+      }
+    },
+    {
+      "case_id": "registration_slot_changed_execution",
+      "category": "registration_reuse",
+      "facts": {
+        "existing_slot": "same",
+        "members": "same",
+        "entity": "same",
+        "execution_identity": "different",
+        "input_trust": "current"
+      },
+      "expected": {
+        "registration": "registration_conflict",
+        "registration_delta": 0,
+        "original_immutable": true
+      }
+    },
+    {
+      "case_id": "issue_new_key_existing_issued_group",
+      "category": "issue",
+      "facts": {
+        "auth": "valid",
+        "owner": "original_agent",
+        "attempt": "original",
+        "fencing": "exact",
+        "origin": "registered_exact",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "persist_eligibility": "current",
+        "ordinary_admission": true,
+        "key": "absent",
+        "digest": "same",
+        "existing_group": "present",
+        "group_state": "issued"
+      },
+      "expected": {
+        "issue": "existing_canonical_context",
+        "new_group_delta": 0
+      }
+    },
+    {
+      "case_id": "register_self_consistent_members_unproven_execution",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "control_plane_verifier",
+        "execution_provenance": "unverified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "register_agent_cannot_self_validate",
+      "category": "register",
+      "facts": {
+        "auth": "valid",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "definition": "fixed",
+        "producer": "published_normalize",
+        "entity": "matching",
+        "source": "matching",
+        "input_attempt": "original",
+        "members": "independently_verified",
+        "count": "service_verified",
+        "trust": "current",
+        "verification_actor": "agent",
+        "execution_provenance": "independently_verified"
+      },
+      "expected": {
+        "registration": "denied"
+      }
+    },
+    {
+      "case_id": "old_alias_generation_after_revoke",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "old"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "registration_revoked_same_members_new_key_denied",
+      "category": "registration_reuse",
+      "facts": {
+        "existing_slot": "same",
+        "members": "same",
+        "entity": "same",
+        "execution_identity": "same",
+        "input_trust": "revoked"
+      },
+      "expected": {
+        "registration": "denied",
+        "registration_delta": 0,
+        "original_immutable": true
+      }
+    },
+    {
+      "case_id": "waiting_human_keeps_issued_but_current_gate_denies",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": false,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "paused",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "denied",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "resumed_step_keeps_issued_and_current_gates_valid",
+      "category": "submit",
+      "facts": {
+        "auth": "valid",
+        "visible": true,
+        "historical_owner": true,
+        "saved_key": false,
+        "digest": "same",
+        "ordinary_admission": true,
+        "lease": "current",
+        "stop": false,
+        "context_state": "issued",
+        "registration_revision": "exact",
+        "trust_epoch": "current",
+        "authorization_revision": "current",
+        "origin": "same",
+        "batch": "new",
+        "persist_eligibility": "current",
+        "input_revision": "current",
+        "exact_handle": true,
+        "handle_generation": "current"
+      },
+      "expected": {
+        "submit": "new_batch_eligible_other_gates_required",
+        "receipt_delta": 1,
+        "business_delta": 1,
+        "execution_authority_proven": false
+      }
+    }
+  ],
+  "serialized_schedules": [
+    {
+      "schedule_id": "records_then_revoke",
+      "actions": [
+        "records_commit",
+        "input_trust_revoke_commit"
+      ],
+      "expected_outcomes": [
+        "new_receipt_committed",
+        "trust_revoked"
+      ],
+      "final_receipts": [
+        "r1"
+      ],
+      "final_trust": "revoked",
+      "new_execution_authority": false
+    },
+    {
+      "schedule_id": "revoke_then_records",
+      "actions": [
+        "input_trust_revoke_commit",
+        "records_commit"
+      ],
+      "expected_outcomes": [
+        "trust_revoked",
+        "records_denied"
+      ],
+      "final_receipts": [],
+      "final_trust": "revoked",
+      "new_execution_authority": false
+    }
+  ],
+  "planned_runtime_contexts": [
+    {
+      "context": "trusted_input_verifier_and_members",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "context_transport_and_authentication",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "canonical_identity_and_request_digest",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "registration_and_grant_mysql_atomicity",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "authorization_and_trust_revocation_races",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "same_origin_alias_and_idempotency_concurrency",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "commit_unknown_and_authorised_recovery",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "complete_verify_and_platform_truth",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "agent_browser_platform_uat",
+      "status": "planned/not_run"
+    }
+  ],
+  "group_history": {
+    "initial": {
+      "state": "issued",
+      "generation": 1,
+      "authorization_revision": 1,
+      "trust_epoch": 1
+    },
+    "transitions": [
+      {
+        "operation": "close",
+        "state": "closed",
+        "generation": 1,
+        "authorization_revision": 2,
+        "trust_epoch": 1,
+        "old_alias_new_key_allowed": "committed_batch_only"
+      },
+      {
+        "operation": "revoke",
+        "state": "revoked",
+        "generation": 2,
+        "authorization_revision": 3,
+        "trust_epoch": 1,
+        "old_alias_new_key_allowed": false
+      },
+      {
+        "operation": "repeat_revoke",
+        "state": "revoked",
+        "generation": 2,
+        "authorization_revision": 3,
+        "trust_epoch": 1,
+        "old_alias_new_key_allowed": false
+      }
+    ],
+    "origin_identity": "origin-A",
+    "registration_revision": 1
+  },
+  "group_revocation_schedules": [
+    {
+      "schedule_id": "records_then_group_revoke",
+      "actions": [
+        "records_commit",
+        "group_revoke_commit"
+      ],
+      "expected_outcomes": [
+        "new_receipt_committed",
+        "group_revoked"
+      ],
+      "final_receipts": [
+        "r1"
+      ],
+      "final_generation": 2,
+      "input_trust_unchanged": true,
+      "receipt_evidence_trusted": true
+    },
+    {
+      "schedule_id": "group_revoke_then_records",
+      "actions": [
+        "group_revoke_commit",
+        "records_commit"
+      ],
+      "expected_outcomes": [
+        "group_revoked",
+        "records_denied"
+      ],
+      "final_receipts": [],
+      "final_generation": 2,
+      "input_trust_unchanged": true,
+      "receipt_evidence_trusted": true
+    }
+  ]
+}

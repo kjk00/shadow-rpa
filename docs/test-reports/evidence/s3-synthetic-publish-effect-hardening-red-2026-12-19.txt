@@ -1,0 +1,454 @@
+UTC_START=2026-12-19T02:00:51.722182+00:00
+COMMAND=.venv/bin/python -B -m unittest discover -s tests/unit -p test_synthetic_source_publish_hardening.py -v
+test_h01_static_guard_fd_bound_primitive_and_public_surface (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h01_static_guard_fd_bound_primitive_and_public_surface) ... FAIL
+test_h02_root_path_replacement_has_zero_redirection (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h02_root_path_replacement_has_zero_redirection) ... FAIL
+test_h03_package_parent_replaced_with_empty_dir_is_snapshot_changed (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h03_package_parent_replaced_with_empty_dir_is_snapshot_changed) ... FAIL
+test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed) ... 
+  test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed) (kind='symlink') ... FAIL
+  test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed) (kind='file') ... FAIL
+test_h05_package_parent_removed_is_snapshot_changed_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h05_package_parent_removed_is_snapshot_changed_and_retryable) ... FAIL
+test_h06_catalog_parent_replaced_with_empty_dir_is_unknown_snapshot (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h06_catalog_parent_replaced_with_empty_dir_is_unknown_snapshot) ... FAIL
+test_h07_catalog_parent_replaced_by_symlink_is_unknown_snapshot (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h07_catalog_parent_replaced_by_symlink_is_unknown_snapshot) ... FAIL
+test_h08_pre_effect_failure_cleans_all_staging (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h08_pre_effect_failure_cleans_all_staging) ... FAIL
+test_h09_catalog_effect_failure_cleans_catalog_stage (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h09_catalog_effect_failure_cleans_catalog_stage) ... ok
+test_h10_post_effect_staging_exception_is_unknown (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h10_post_effect_staging_exception_is_unknown) ... 
+  test_h10_post_effect_staging_exception_is_unknown (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h10_post_effect_staging_exception_is_unknown) (exc='OSError') ... FAIL
+  test_h10_post_effect_staging_exception_is_unknown (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h10_post_effect_staging_exception_is_unknown) (exc='ValueError') ... FAIL
+  test_h10_post_effect_staging_exception_is_unknown (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h10_post_effect_staging_exception_is_unknown) (exc='TypeError') ... FAIL
+  test_h10_post_effect_staging_exception_is_unknown (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h10_post_effect_staging_exception_is_unknown) (exc='AssertionError') ... FAIL
+test_h11_pre_effect_staging_exception_is_rejected_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h11_pre_effect_staging_exception_is_rejected_and_retryable) ... 
+  test_h11_pre_effect_staging_exception_is_rejected_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h11_pre_effect_staging_exception_is_rejected_and_retryable) (exc='OSError') ... FAIL
+  test_h11_pre_effect_staging_exception_is_rejected_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h11_pre_effect_staging_exception_is_rejected_and_retryable) (exc='ValueError') ... FAIL
+  test_h11_pre_effect_staging_exception_is_rejected_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h11_pre_effect_staging_exception_is_rejected_and_retryable) (exc='TypeError') ... FAIL
+  test_h11_pre_effect_staging_exception_is_rejected_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h11_pre_effect_staging_exception_is_rejected_and_retryable) (exc='AssertionError') ... FAIL
+test_h12_ensure_parent_exception_does_not_leave_pending_ledger (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h12_ensure_parent_exception_does_not_leave_pending_ledger) ... 
+  test_h12_ensure_parent_exception_does_not_leave_pending_ledger (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h12_ensure_parent_exception_does_not_leave_pending_ledger) (fail_on=1) ... FAIL
+  test_h12_ensure_parent_exception_does_not_leave_pending_ledger (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h12_ensure_parent_exception_does_not_leave_pending_ledger) (fail_on=2) ... FAIL
+test_h13_budget_failure_code_priority (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h13_budget_failure_code_priority) ... FAIL
+test_h14_trace_redaction_and_decision_surface (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h14_trace_redaction_and_decision_surface) ... ok
+
+======================================================================
+FAIL: test_h01_static_guard_fd_bound_primitive_and_public_surface (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h01_static_guard_fd_bound_primitive_and_public_surface)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 242, in test_h01_static_guard_fd_bound_primitive_and_public_surface
+    self.assertEqual([arg.arg for arg in fn.args.args],
+AssertionError: Lists differ: ['source', 'target'] != ['parent_fd', 'source_name', 'target_name']
+
+First differing element 0:
+'source'
+'parent_fd'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'target_name'
+
+- ['source', 'target']
++ ['parent_fd', 'source_name', 'target_name']
+
+======================================================================
+FAIL: test_h02_root_path_replacement_has_zero_redirection (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h02_root_path_replacement_has_zero_redirection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 282, in test_h02_root_path_replacement_has_zero_redirection
+    self._publish(context, ("published", True, None, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 183, in _publish
+    self._assert_decision(decision, expected)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_h03_package_parent_replaced_with_empty_dir_is_snapshot_changed (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h03_package_parent_replaced_with_empty_dir_is_snapshot_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 312, in test_h03_package_parent_replaced_with_empty_dir_is_snapshot_changed
+    self._assert_decision(decision, ("rejected", False, SNAPSHOT, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_SNAPSHOT_CHANGED'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                 -------  ^ ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+?                                   ^^^^^^^^ ^^ +
+
+
+======================================================================
+FAIL: test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed) (kind='symlink')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 340, in test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed
+    self._assert_decision(decision, ("rejected", False, SNAPSHOT, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_SNAPSHOT_CHANGED'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                 -------  ^ ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+?                                   ^^^^^^^^ ^^ +
+
+
+======================================================================
+FAIL: test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed) (kind='file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 340, in test_h04_package_parent_replaced_by_symlink_or_file_is_snapshot_changed
+    self._assert_decision(decision, ("rejected", False, SNAPSHOT, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_SNAPSHOT_CHANGED'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                 -------  ^ ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+?                                   ^^^^^^^^ ^^ +
+
+
+======================================================================
+FAIL: test_h05_package_parent_removed_is_snapshot_changed_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h05_package_parent_removed_is_snapshot_changed_and_retryable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 358, in test_h05_package_parent_removed_is_snapshot_changed_and_retryable
+    self._assert_decision(decision, ("rejected", False, SNAPSHOT, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_SNAPSHOT_CHANGED'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                 -------  ^ ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+?                                   ^^^^^^^^ ^^ +
+
+
+======================================================================
+FAIL: test_h06_catalog_parent_replaced_with_empty_dir_is_unknown_snapshot (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h06_catalog_parent_replaced_with_empty_dir_is_unknown_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 378, in test_h06_catalog_parent_replaced_with_empty_dir_is_unknown_snapshot
+    self._assert_decision(decision, ("unknown", False, SNAPSHOT, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('unknown', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_SNAPSHOT_CHANGED'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                -------  ^ ^^^^^
+
++ ('unknown', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+?                                  ^^^^^^^^ ^^ +
+
+
+======================================================================
+FAIL: test_h07_catalog_parent_replaced_by_symlink_is_unknown_snapshot (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h07_catalog_parent_replaced_by_symlink_is_unknown_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 401, in test_h07_catalog_parent_replaced_by_symlink_is_unknown_snapshot
+    self._assert_decision(decision, ("unknown", False, SNAPSHOT, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('unknown', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_SNAPSHOT_CHANGED'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                -------  ^ ^^^^^
+
++ ('unknown', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+?                                  ^^^^^^^^ ^^ +
+
+
+======================================================================
+FAIL: test_h08_pre_effect_failure_cleans_all_staging (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h08_pre_effect_failure_cleans_all_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 413, in test_h08_pre_effect_failure_cleans_all_staging
+    self._assert_no_stage_residue(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 218, in _assert_no_stage_residue
+    self.assertFalse(name.startswith(".stage-"),
+AssertionError: True is not false : /private/var/folders/fm/gl__g7m93x903dgzybq56x5w0000gn/T/shadow-rpa-hardening-test-8e9wt0yg/package-1b5e3f80fcd04fada5f0c6f83e068d92/10000000-0000-4000-8000-000000000001/.stage-8c9ef4dabed247788da42fc8187faae9
+
+======================================================================
+FAIL: test_h10_post_effect_staging_exception_is_unknown (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h10_post_effect_staging_exception_is_unknown) (exc='OSError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 446, in test_h10_post_effect_staging_exception_is_unknown
+    self._publish(context, ("unknown", False, UNAVAILABLE, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 183, in _publish
+    self._assert_decision(decision, expected)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+
+First differing element 0:
+'rejected'
+'unknown'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^^
+
++ ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^
+
+
+======================================================================
+FAIL: test_h10_post_effect_staging_exception_is_unknown (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h10_post_effect_staging_exception_is_unknown) (exc='ValueError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 446, in test_h10_post_effect_staging_exception_is_unknown
+    self._publish(context, ("unknown", False, UNAVAILABLE, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 183, in _publish
+    self._assert_decision(decision, expected)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+
+First differing element 0:
+'rejected'
+'unknown'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^^
+
++ ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^
+
+
+======================================================================
+FAIL: test_h10_post_effect_staging_exception_is_unknown (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h10_post_effect_staging_exception_is_unknown) (exc='TypeError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 446, in test_h10_post_effect_staging_exception_is_unknown
+    self._publish(context, ("unknown", False, UNAVAILABLE, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 183, in _publish
+    self._assert_decision(decision, expected)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+
+First differing element 0:
+'rejected'
+'unknown'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^^
+
++ ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^
+
+
+======================================================================
+FAIL: test_h10_post_effect_staging_exception_is_unknown (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h10_post_effect_staging_exception_is_unknown) (exc='AssertionError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 446, in test_h10_post_effect_staging_exception_is_unknown
+    self._publish(context, ("unknown", False, UNAVAILABLE, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 179, in _publish
+    decision = context["runtime"].publish(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 1051, in publish
+    return self._publish(subject_id, output_handle, bundle)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 1462, in _publish
+    self._write_staged(catalog_parent, catalog_stage, identity[0],
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 441, in fake
+    raise _exc("injected catalog staging failure")
+AssertionError: injected catalog staging failure
+
+======================================================================
+FAIL: test_h11_pre_effect_staging_exception_is_rejected_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h11_pre_effect_staging_exception_is_rejected_and_retryable) (exc='OSError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 477, in test_h11_pre_effect_staging_exception_is_rejected_and_retryable
+    self._recover(context, ("not_committed", False, UNAVAILABLE, True))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 190, in _recover
+    self._assert_decision(decision, expected)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+
+First differing element 0:
+'unknown'
+'not_committed'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ---  ^^                                          ^^^^
+
++ ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+?     ^^^^^^^^^^^                                          ^^^
+
+
+======================================================================
+FAIL: test_h11_pre_effect_staging_exception_is_rejected_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h11_pre_effect_staging_exception_is_rejected_and_retryable) (exc='ValueError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 477, in test_h11_pre_effect_staging_exception_is_rejected_and_retryable
+    self._recover(context, ("not_committed", False, UNAVAILABLE, True))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 190, in _recover
+    self._assert_decision(decision, expected)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+
+First differing element 0:
+'unknown'
+'not_committed'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ---  ^^                                          ^^^^
+
++ ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+?     ^^^^^^^^^^^                                          ^^^
+
+
+======================================================================
+FAIL: test_h11_pre_effect_staging_exception_is_rejected_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h11_pre_effect_staging_exception_is_rejected_and_retryable) (exc='TypeError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 477, in test_h11_pre_effect_staging_exception_is_rejected_and_retryable
+    self._recover(context, ("not_committed", False, UNAVAILABLE, True))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 190, in _recover
+    self._assert_decision(decision, expected)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+
+First differing element 0:
+'unknown'
+'not_committed'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ---  ^^                                          ^^^^
+
++ ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+?     ^^^^^^^^^^^                                          ^^^
+
+
+======================================================================
+FAIL: test_h11_pre_effect_staging_exception_is_rejected_and_retryable (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h11_pre_effect_staging_exception_is_rejected_and_retryable) (exc='AssertionError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 474, in test_h11_pre_effect_staging_exception_is_rejected_and_retryable
+    self._publish(context, ("rejected", False, UNAVAILABLE, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 179, in _publish
+    decision = context["runtime"].publish(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 1051, in publish
+    return self._publish(subject_id, output_handle, bundle)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 1444, in _publish
+    self._stage_package(output, stage_fd, identity, state, t0)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 1240, in _stage_package
+    self._write_staged(stage_fd, "manifest.json", manifest_bytes, state,
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 469, in fake
+    raise _exc("injected package staging failure")
+AssertionError: injected package staging failure
+
+======================================================================
+FAIL: test_h12_ensure_parent_exception_does_not_leave_pending_ledger (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h12_ensure_parent_exception_does_not_leave_pending_ledger) (fail_on=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 499, in test_h12_ensure_parent_exception_does_not_leave_pending_ledger
+    self._recover(context, ("not_committed", False, UNAVAILABLE, True))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 190, in _recover
+    self._assert_decision(decision, expected)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+
+First differing element 0:
+'unknown'
+'not_committed'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ---  ^^                                          ^^^^
+
++ ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+?     ^^^^^^^^^^^                                          ^^^
+
+
+======================================================================
+FAIL: test_h12_ensure_parent_exception_does_not_leave_pending_ledger (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h12_ensure_parent_exception_does_not_leave_pending_ledger) (fail_on=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 499, in test_h12_ensure_parent_exception_does_not_leave_pending_ledger
+    self._recover(context, ("not_committed", False, UNAVAILABLE, True))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 190, in _recover
+    self._assert_decision(decision, expected)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+
+First differing element 0:
+'unknown'
+'not_committed'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ---  ^^                                          ^^^^
+
++ ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+?     ^^^^^^^^^^^                                          ^^^
+
+
+======================================================================
+FAIL: test_h13_budget_failure_code_priority (test_synthetic_source_publish_hardening.PublishEffectIdentityHardeningTests.test_h13_budget_failure_code_priority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 508, in test_h13_budget_failure_code_priority
+    self._publish(context, ("unknown", False, UNAVAILABLE, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 183, in _publish
+    self._assert_decision(decision, expected)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_BUDGET_EXCEEDED', False) != ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+
+First differing element 2:
+'SYNTHETIC_BUDGET_EXCEEDED'
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+
+- ('unknown', False, 'SYNTHETIC_BUDGET_EXCEEDED', False)
+?                               ^ ^^^^^^^   ---
+
++ ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                               ^^ ^  +++++++++++
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.107s
+
+FAILED (failures=20)
+EXIT=1
+UTC_END=2026-12-19T02:00:51.945424+00:00

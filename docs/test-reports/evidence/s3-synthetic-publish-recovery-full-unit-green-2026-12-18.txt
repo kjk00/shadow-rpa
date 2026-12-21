@@ -1,0 +1,8 @@
+UTC_START=2026-12-18T04:15:27.514399+00:00
+COMMAND=.venv/bin/python -B -m unittest discover -s tests/unit -q
+----------------------------------------------------------------------
+Ran 1097 tests in 2.324s
+
+OK
+EXIT=0
+UTC_END=2026-12-18T04:15:30.052715+00:00

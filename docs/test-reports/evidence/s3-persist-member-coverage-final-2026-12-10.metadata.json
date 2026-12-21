@@ -1,0 +1,75 @@
+{
+  "started_utc": "2026-12-10T05:01:30.099576+00:00",
+  "python": "3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]",
+  "commands": {
+    "target_final": {
+      "argv": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "tests.unit.test_persist_member_coverage",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "Ran 24 tests in 0.023s",
+        "OK"
+      ]
+    },
+    "unit_final": {
+      "argv": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "Ran 768 tests in 0.300s",
+        "OK"
+      ]
+    },
+    "spec_final": {
+      "argv": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-v"
+      ],
+      "exit_code": 1,
+      "summary": [
+        "FAIL: test_business_wire_and_trace_inputs_stay_byte_identical (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_business_wire_and_trace_inputs_stay_byte_identical)",
+        "FAIL: test_wire_and_business_inputs_unchanged (test_terminal_attempt_confirmation_spec.TerminalAttemptConfirmationSpecTests.test_wire_and_business_inputs_unchanged)",
+        "Ran 700 tests in 1.270s",
+        "FAILED (failures=2)"
+      ]
+    },
+    "m0_final": {
+      "argv": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "tools/check_m0.py"
+      ],
+      "exit_code": 0,
+      "summary": []
+    }
+  },
+  "files": {
+    "docs/adr/0029-persist-member-coverage.md": "b297b8c8cd3c30609ff5caecf3551a73ac05c4b2118f4681aea549a16b27c31f",
+    "docs/test-plans/s3-persist-member-coverage-v1.md": "cb84f460cbd91893503bddfd05874c4672471d16423eb9fcaa9d84eecc20786c",
+    "docs/test-fixtures/s3-persist-member-coverage-v1.json": "81ede1fc46404b7991832c68dcbfb2e7666e6926c852422d0651b62a23e9a197",
+    "tests/unit/test_persist_member_coverage.py": "fb44b92ac3d7a78d650af90b8f196cf41d6749f2e0ea3954423cca506918c3c9",
+    "src/shadow_rpa/execution/persist_coverage.py": "51605bcf59e4cf96723f250217c237e875d4f29eebb3b5621e58af985cfba370",
+    "src/shadow_rpa/execution/__init__.py": "27ed8f8d11d27f482746aa64ac632943e05b3e544d19edcea9bc337cb820dd11"
+  },
+  "finished_utc": "2026-12-10T05:01:32.098346+00:00"
+}

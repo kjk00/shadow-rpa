@@ -1,0 +1,2342 @@
+{
+  "version": "v1",
+  "classification": "synthetic_only",
+  "status": "oracle_draft_pending_independent_ready",
+  "requirement_chain": [
+    "REQ-EXEC-005",
+    "AC-EXEC-005-01",
+    "T-EXEC-005-02"
+  ],
+  "cases": [
+    {
+      "case_id": "job_cancelled_valid",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancelled"
+      },
+      "expected_valid": true,
+      "contract_rule": "完整合法合成对象。"
+    },
+    {
+      "case_id": "job_cancelled_missing_job_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_state": "cancelled"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 job_id。"
+    },
+    {
+      "case_id": "job_cancelled_missing_job_state",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 job_state。"
+    },
+    {
+      "case_id": "job_cancelled_null_job_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": null,
+        "job_state": "cancelled"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 job_id 为 null。"
+    },
+    {
+      "case_id": "job_cancelled_null_job_state",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": null
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 job_state 为 null。"
+    },
+    {
+      "case_id": "job_cancelled_extra",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancelled",
+        "extension": "synthetic"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝未知扩展字段。"
+    },
+    {
+      "case_id": "job_requested_valid",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancel_requested",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": true,
+      "contract_rule": "完整合法合成对象。"
+    },
+    {
+      "case_id": "job_requested_missing_job_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_state": "cancel_requested",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 job_id。"
+    },
+    {
+      "case_id": "job_requested_missing_job_state",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 job_state。"
+    },
+    {
+      "case_id": "job_requested_missing_attempt_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancel_requested",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 attempt_id。"
+    },
+    {
+      "case_id": "job_requested_missing_cancel_command_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancel_requested",
+        "attempt_id": "11111111-1111-4111-8111-111111111111"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 cancel_command_id。"
+    },
+    {
+      "case_id": "job_requested_null_job_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": null,
+        "job_state": "cancel_requested",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 job_id 为 null。"
+    },
+    {
+      "case_id": "job_requested_null_job_state",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": null,
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 job_state 为 null。"
+    },
+    {
+      "case_id": "job_requested_null_attempt_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancel_requested",
+        "attempt_id": null,
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 attempt_id 为 null。"
+    },
+    {
+      "case_id": "job_requested_null_cancel_command_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancel_requested",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": null
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 cancel_command_id 为 null。"
+    },
+    {
+      "case_id": "job_requested_extra",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancel_requested",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "extension": "synthetic"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝未知扩展字段。"
+    },
+    {
+      "case_id": "job_cancelled_forbids_attempt_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancelled",
+        "attempt_id": "11111111-1111-4111-8111-111111111111"
+      },
+      "expected_valid": false,
+      "contract_rule": "queued 直接取消禁止 attempt/command 身份。"
+    },
+    {
+      "case_id": "job_cancelled_forbids_cancel_command_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancelled",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "queued 直接取消禁止 attempt/command 身份。"
+    },
+    {
+      "case_id": "job_forbids_state_queued",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "queued",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "取消响应只能为 cancelled 或 cancel_requested。"
+    },
+    {
+      "case_id": "job_forbids_state_leased",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "leased",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "取消响应只能为 cancelled 或 cancel_requested。"
+    },
+    {
+      "case_id": "job_forbids_state_running",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "running",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "取消响应只能为 cancelled 或 cancel_requested。"
+    },
+    {
+      "case_id": "job_forbids_state_waiting_human",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "waiting_human",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "取消响应只能为 cancelled 或 cancel_requested。"
+    },
+    {
+      "case_id": "job_forbids_state_succeeded",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "succeeded",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "取消响应只能为 cancelled 或 cancel_requested。"
+    },
+    {
+      "case_id": "job_forbids_state_failed",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "failed",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "取消响应只能为 cancelled 或 cancel_requested。"
+    },
+    {
+      "case_id": "job_forbids_state_uncertain",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "uncertain",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "取消响应只能为 cancelled 或 cancel_requested。"
+    },
+    {
+      "case_id": "job_forbids_state_unknown",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "unknown",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "取消响应只能为 cancelled 或 cancel_requested。"
+    },
+    {
+      "case_id": "job_cancelled_bad_uuid_job_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "not-a-uuid",
+        "job_state": "cancelled"
+      },
+      "expected_valid": false,
+      "contract_rule": "ID 必须为 UUID。"
+    },
+    {
+      "case_id": "job_requested_bad_uuid_job_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "not-a-uuid",
+        "job_state": "cancel_requested",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "ID 必须为 UUID。"
+    },
+    {
+      "case_id": "job_requested_bad_uuid_attempt_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancel_requested",
+        "attempt_id": "not-a-uuid",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "ID 必须为 UUID。"
+    },
+    {
+      "case_id": "job_requested_bad_uuid_cancel_command_id",
+      "schema": "JobCancelResponse",
+      "input": {
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "job_state": "cancel_requested",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "cancel_command_id": "not-a-uuid"
+      },
+      "expected_valid": false,
+      "contract_rule": "ID 必须为 UUID。"
+    },
+    {
+      "case_id": "observed_request_valid",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7"
+      },
+      "expected_valid": true,
+      "contract_rule": "完整合法合成对象。"
+    },
+    {
+      "case_id": "observed_request_missing_cancel_command_id",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "fencing_token": "7"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 cancel_command_id。"
+    },
+    {
+      "case_id": "observed_request_missing_fencing_token",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 fencing_token。"
+    },
+    {
+      "case_id": "observed_request_null_cancel_command_id",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": null,
+        "fencing_token": "7"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 cancel_command_id 为 null。"
+    },
+    {
+      "case_id": "observed_request_null_fencing_token",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": null
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 fencing_token 为 null。"
+    },
+    {
+      "case_id": "observed_request_extra",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "extension": "synthetic"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝未知扩展字段。"
+    },
+    {
+      "case_id": "observed_request_forbids_tenant_id",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "tenant_id": "22222222-2222-4222-8222-222222222222"
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_job_id",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "job_id": "22222222-2222-4222-8222-222222222222"
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_agent_id",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "agent_id": "11111111-1111-4111-8111-111111111111"
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_attempt_id",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "attempt_id": "11111111-1111-4111-8111-111111111111"
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_observed_at",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z"
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_observed_event_sequence",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "observed_event_sequence": 3
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_last_event_sequence",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "last_event_sequence": 3
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_observed",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "observed": true
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_cancel_observation_id",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "cancel_observation_id": "44444444-4444-4444-8444-444444444444"
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_observation_id",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "observation_id": "44444444-4444-4444-8444-444444444444"
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_facts",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "facts": {}
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_forbids_command",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "command": "cancel"
+      },
+      "expected_valid": false,
+      "contract_rule": "观察请求不接受自报身份、时间、水位、布尔证明或内部 facts。"
+    },
+    {
+      "case_id": "observed_request_bad_id",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "bad",
+        "fencing_token": "7"
+      },
+      "expected_valid": false,
+      "contract_rule": "沿用 UUID/正十进制字符串 fencing 类型。"
+    },
+    {
+      "case_id": "observed_request_numeric_id",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": 7,
+        "fencing_token": "7"
+      },
+      "expected_valid": false,
+      "contract_rule": "沿用 UUID/正十进制字符串 fencing 类型。"
+    },
+    {
+      "case_id": "observed_request_zero_fence",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "0"
+      },
+      "expected_valid": false,
+      "contract_rule": "沿用 UUID/正十进制字符串 fencing 类型。"
+    },
+    {
+      "case_id": "observed_request_negative_fence",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "-1"
+      },
+      "expected_valid": false,
+      "contract_rule": "沿用 UUID/正十进制字符串 fencing 类型。"
+    },
+    {
+      "case_id": "observed_request_numeric_fence",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": 7
+      },
+      "expected_valid": false,
+      "contract_rule": "沿用 UUID/正十进制字符串 fencing 类型。"
+    },
+    {
+      "case_id": "observed_request_empty_fence",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": ""
+      },
+      "expected_valid": false,
+      "contract_rule": "沿用 UUID/正十进制字符串 fencing 类型。"
+    },
+    {
+      "case_id": "receipt_valid",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": true,
+      "contract_rule": "完整合法合成对象。"
+    },
+    {
+      "case_id": "receipt_missing_observation_id",
+      "schema": "CancelObservation",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 observation_id。"
+    },
+    {
+      "case_id": "receipt_missing_cancel_command_id",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 cancel_command_id。"
+    },
+    {
+      "case_id": "receipt_missing_attempt_id",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 attempt_id。"
+    },
+    {
+      "case_id": "receipt_missing_fencing_token",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 fencing_token。"
+    },
+    {
+      "case_id": "receipt_missing_observed_at",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 observed_at。"
+    },
+    {
+      "case_id": "receipt_missing_observed_event_sequence",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 observed_event_sequence。"
+    },
+    {
+      "case_id": "receipt_null_observation_id",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": null,
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 observation_id 为 null。"
+    },
+    {
+      "case_id": "receipt_null_cancel_command_id",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": null,
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 cancel_command_id 为 null。"
+    },
+    {
+      "case_id": "receipt_null_attempt_id",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": null,
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 attempt_id 为 null。"
+    },
+    {
+      "case_id": "receipt_null_fencing_token",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": null,
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 fencing_token 为 null。"
+    },
+    {
+      "case_id": "receipt_null_observed_at",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": null,
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 observed_at 为 null。"
+    },
+    {
+      "case_id": "receipt_null_observed_event_sequence",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": null
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 observed_event_sequence 为 null。"
+    },
+    {
+      "case_id": "receipt_extra",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0,
+        "extension": "synthetic"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝未知扩展字段。"
+    },
+    {
+      "case_id": "receipt_bad_uuid_observation_id",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "bad",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "回执身份为 UUID。"
+    },
+    {
+      "case_id": "receipt_bad_uuid_cancel_command_id",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "bad",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "回执身份为 UUID。"
+    },
+    {
+      "case_id": "receipt_bad_uuid_attempt_id",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "bad",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "回执身份为 UUID。"
+    },
+    {
+      "case_id": "receipt_watermark_zero",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": true,
+      "contract_rule": "观察水位为非负 integer；形状不证明服务端取样。"
+    },
+    {
+      "case_id": "receipt_watermark_positive",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 23
+      },
+      "expected_valid": true,
+      "contract_rule": "观察水位为非负 integer；形状不证明服务端取样。"
+    },
+    {
+      "case_id": "receipt_watermark_negative",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": -1
+      },
+      "expected_valid": false,
+      "contract_rule": "观察水位为非负 integer；形状不证明服务端取样。"
+    },
+    {
+      "case_id": "receipt_watermark_fraction",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0.5
+      },
+      "expected_valid": false,
+      "contract_rule": "观察水位为非负 integer；形状不证明服务端取样。"
+    },
+    {
+      "case_id": "receipt_watermark_string",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": "1"
+      },
+      "expected_valid": false,
+      "contract_rule": "观察水位为非负 integer；形状不证明服务端取样。"
+    },
+    {
+      "case_id": "receipt_watermark_bool",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": true
+      },
+      "expected_valid": false,
+      "contract_rule": "观察水位为非负 integer；形状不证明服务端取样。"
+    },
+    {
+      "case_id": "receipt_watermark_null",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": null
+      },
+      "expected_valid": false,
+      "contract_rule": "观察水位为非负 integer；形状不证明服务端取样。"
+    },
+    {
+      "case_id": "receipt_time_utc",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": true,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_fraction1",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00.1Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": true,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_fraction6",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00.123456Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": true,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_leap",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2024-02-29T23:59:59Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": true,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_fraction7",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00.1234567Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_offset",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00+00:00",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_lower",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07t00:00:00z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_invalid_day",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-02-29T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_invalid_month",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-13-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_invalid_hour",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T24:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_invalid_minute",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:60:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_invalid_second",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:60Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_no_zone",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_newline",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": "2026-12-07T00:00:00Z\n",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_number",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": 7,
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "receipt_time_null",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "7",
+        "observed_at": null,
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "服务端 observed_at 沿用 UtcTimestamp UTC Z、至多六位小数及日历语义。"
+    },
+    {
+      "case_id": "command_pending_valid",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "awaiting_observation"
+      },
+      "expected_valid": true,
+      "contract_rule": "完整合法合成对象。"
+    },
+    {
+      "case_id": "command_pending_missing_cancel_command_id",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "fencing_token": "7",
+        "state": "awaiting_observation"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 cancel_command_id。"
+    },
+    {
+      "case_id": "command_pending_missing_fencing_token",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "state": "awaiting_observation"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 fencing_token。"
+    },
+    {
+      "case_id": "command_pending_missing_state",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 state。"
+    },
+    {
+      "case_id": "command_pending_null_cancel_command_id",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": null,
+        "fencing_token": "7",
+        "state": "awaiting_observation"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 cancel_command_id 为 null。"
+    },
+    {
+      "case_id": "command_pending_null_fencing_token",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": null,
+        "state": "awaiting_observation"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 fencing_token 为 null。"
+    },
+    {
+      "case_id": "command_pending_null_state",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": null
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 state 为 null。"
+    },
+    {
+      "case_id": "command_pending_extra",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "awaiting_observation",
+        "extension": "synthetic"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝未知扩展字段。"
+    },
+    {
+      "case_id": "command_observed_valid",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "完整合法合成对象。"
+    },
+    {
+      "case_id": "command_observed_missing_cancel_command_id",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 cancel_command_id。"
+    },
+    {
+      "case_id": "command_observed_missing_fencing_token",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 fencing_token。"
+    },
+    {
+      "case_id": "command_observed_missing_state",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 state。"
+    },
+    {
+      "case_id": "command_observed_missing_observation",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝缺少必填 observation。"
+    },
+    {
+      "case_id": "command_observed_null_cancel_command_id",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": null,
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 cancel_command_id 为 null。"
+    },
+    {
+      "case_id": "command_observed_null_fencing_token",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": null,
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 fencing_token 为 null。"
+    },
+    {
+      "case_id": "command_observed_null_state",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": null,
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 state 为 null。"
+    },
+    {
+      "case_id": "command_observed_null_observation",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": null
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝 observation 为 null。"
+    },
+    {
+      "case_id": "command_observed_extra",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        },
+        "extension": "synthetic"
+      },
+      "expected_valid": false,
+      "contract_rule": "拒绝未知扩展字段。"
+    },
+    {
+      "case_id": "command_pending_forbids_receipt",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "awaiting_observation",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "awaiting_observation 禁 observation。"
+    },
+    {
+      "case_id": "command_unknown_state_cancel",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "cancel"
+      },
+      "expected_valid": false,
+      "contract_rule": "命令恢复状态只有 awaiting_observation/observed。"
+    },
+    {
+      "case_id": "command_unknown_state_continue",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "continue"
+      },
+      "expected_valid": false,
+      "contract_rule": "命令恢复状态只有 awaiting_observation/observed。"
+    },
+    {
+      "case_id": "command_unknown_state_pending",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "pending"
+      },
+      "expected_valid": false,
+      "contract_rule": "命令恢复状态只有 awaiting_observation/observed。"
+    },
+    {
+      "case_id": "command_unknown_state_cancelled",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "cancelled"
+      },
+      "expected_valid": false,
+      "contract_rule": "命令恢复状态只有 awaiting_observation/observed。"
+    },
+    {
+      "case_id": "command_unknown_state_unknown",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "unknown"
+      },
+      "expected_valid": false,
+      "contract_rule": "命令恢复状态只有 awaiting_observation/observed。"
+    },
+    {
+      "case_id": "command_nested_missing_observation_id",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复嵌套回执完整校验。"
+    },
+    {
+      "case_id": "command_nested_missing_cancel_command_id",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复嵌套回执完整校验。"
+    },
+    {
+      "case_id": "command_nested_missing_attempt_id",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复嵌套回执完整校验。"
+    },
+    {
+      "case_id": "command_nested_missing_fencing_token",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "observed_at": "2026-12-07T00:00:00Z",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复嵌套回执完整校验。"
+    },
+    {
+      "case_id": "command_nested_missing_observed_at",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_event_sequence": 0
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复嵌套回执完整校验。"
+    },
+    {
+      "case_id": "command_nested_missing_observed_event_sequence",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "7",
+        "state": "observed",
+        "observation": {
+          "observation_id": "44444444-4444-4444-8444-444444444444",
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "attempt_id": "11111111-1111-4111-8111-111111111111",
+          "fencing_token": "7",
+          "observed_at": "2026-12-07T00:00:00Z"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复嵌套回执完整校验。"
+    },
+    {
+      "case_id": "heartbeat_continue",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "continue",
+        "next_heartbeat_seconds": 20
+      },
+      "expected_valid": true,
+      "contract_rule": "无取消命令心跳仍合法。"
+    },
+    {
+      "case_id": "heartbeat_continue_forbids_cancel_reason",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "continue",
+        "next_heartbeat_seconds": 20,
+        "cancel_reason": "synthetic"
+      },
+      "expected_valid": false,
+      "contract_rule": "continue 禁止取消专属字段。"
+    },
+    {
+      "case_id": "heartbeat_continue_forbids_cancel_command_id",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "continue",
+        "next_heartbeat_seconds": 20,
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": false,
+      "contract_rule": "continue 禁止取消专属字段。"
+    },
+    {
+      "case_id": "heartbeat_cancel",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "cancel",
+        "next_heartbeat_seconds": 20,
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333"
+      },
+      "expected_valid": true,
+      "contract_rule": "cancel 必须有命令 UUID。"
+    },
+    {
+      "case_id": "heartbeat_cancel_reason",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "cancel",
+        "next_heartbeat_seconds": 20,
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "cancel_reason": "synthetic"
+      },
+      "expected_valid": true,
+      "contract_rule": "cancel 可带原因。"
+    },
+    {
+      "case_id": "heartbeat_cancel_missing_id",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "cancel",
+        "next_heartbeat_seconds": 20
+      },
+      "expected_valid": false,
+      "contract_rule": "cancel ID 类型/必填及既有原因长度约束。"
+    },
+    {
+      "case_id": "heartbeat_cancel_bad_id",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "cancel",
+        "next_heartbeat_seconds": 20,
+        "cancel_command_id": "bad"
+      },
+      "expected_valid": false,
+      "contract_rule": "cancel ID 类型/必填及既有原因长度约束。"
+    },
+    {
+      "case_id": "heartbeat_cancel_null_id",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "cancel",
+        "next_heartbeat_seconds": 20,
+        "cancel_command_id": null
+      },
+      "expected_valid": false,
+      "contract_rule": "cancel ID 类型/必填及既有原因长度约束。"
+    },
+    {
+      "case_id": "heartbeat_cancel_numeric_id",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "cancel",
+        "next_heartbeat_seconds": 20,
+        "cancel_command_id": 7
+      },
+      "expected_valid": false,
+      "contract_rule": "cancel ID 类型/必填及既有原因长度约束。"
+    },
+    {
+      "case_id": "heartbeat_cancel_long_reason",
+      "schema": "HeartbeatResponse",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_state": "running",
+        "attempt_state": "running",
+        "fencing_token": "7",
+        "lease_expires_at": "2026-12-07T00:00:00Z",
+        "server_time": "2026-12-07T00:00:00Z",
+        "command": "cancel",
+        "next_heartbeat_seconds": 20,
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "cancel_reason": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "expected_valid": false,
+      "contract_rule": "cancel ID 类型/必填及既有原因长度约束。"
+    },
+    {
+      "case_id": "complete_success_no_observation",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "succeeded",
+        "final_event_sequence": 0,
+        "receipt_ids": []
+      },
+      "expected_valid": true,
+      "contract_rule": "正常成功不要求取消回执。"
+    },
+    {
+      "case_id": "complete_success_with_observation",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "succeeded",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "cancel_observation_id": "44444444-4444-4444-8444-444444444444"
+      },
+      "expected_valid": true,
+      "contract_rule": "取消竞争成功可引用观察回执。"
+    },
+    {
+      "case_id": "complete_observation_bad",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "succeeded",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "cancel_observation_id": "bad"
+      },
+      "expected_valid": false,
+      "contract_rule": "取消观察 ID 必须是 UUID。"
+    },
+    {
+      "case_id": "complete_observation_null",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "succeeded",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "cancel_observation_id": null
+      },
+      "expected_valid": false,
+      "contract_rule": "取消观察 ID 必须是 UUID。"
+    },
+    {
+      "case_id": "complete_observation_numeric",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "succeeded",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "cancel_observation_id": 7
+      },
+      "expected_valid": false,
+      "contract_rule": "取消观察 ID 必须是 UUID。"
+    },
+    {
+      "case_id": "complete_failed_no_observation",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "failed",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "error": {
+          "code": "SYNTHETIC",
+          "message": "Synthetic failure"
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "既有非成功完成形状保留。"
+    },
+    {
+      "case_id": "complete_failed_forbids_observation",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "failed",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "error": {
+          "code": "SYNTHETIC",
+          "message": "Synthetic failure"
+        },
+        "cancel_observation_id": "44444444-4444-4444-8444-444444444444"
+      },
+      "expected_valid": false,
+      "contract_rule": "非 succeeded 禁用取消成功凭证。"
+    },
+    {
+      "case_id": "complete_cancelled_no_observation",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "cancelled",
+        "final_event_sequence": 0,
+        "receipt_ids": []
+      },
+      "expected_valid": true,
+      "contract_rule": "既有非成功完成形状保留。"
+    },
+    {
+      "case_id": "complete_cancelled_forbids_observation",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "cancelled",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "cancel_observation_id": "44444444-4444-4444-8444-444444444444"
+      },
+      "expected_valid": false,
+      "contract_rule": "非 succeeded 禁用取消成功凭证。"
+    },
+    {
+      "case_id": "complete_uncertain_no_observation",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "uncertain",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "uncertain_reason": "Synthetic unknown result"
+      },
+      "expected_valid": true,
+      "contract_rule": "既有非成功完成形状保留。"
+    },
+    {
+      "case_id": "complete_uncertain_forbids_observation",
+      "schema": "CompleteRequest",
+      "input": {
+        "fencing_token": "7",
+        "outcome": "uncertain",
+        "final_event_sequence": 0,
+        "receipt_ids": [],
+        "uncertain_reason": "Synthetic unknown result",
+        "cancel_observation_id": "44444444-4444-4444-8444-444444444444"
+      },
+      "expected_valid": false,
+      "contract_rule": "非 succeeded 禁用取消成功凭证。"
+    },
+    {
+      "case_id": "status_without_command",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7"
+      },
+      "expected_valid": true,
+      "contract_rule": "无取消命令可省略 cancel_command。"
+    },
+    {
+      "case_id": "status_pending",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": {
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "fencing_token": "7",
+          "state": "awaiting_observation"
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "恢复入口暴露待观察命令。"
+    },
+    {
+      "case_id": "status_observed",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": {
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "fencing_token": "7",
+          "state": "observed",
+          "observation": {
+            "observation_id": "44444444-4444-4444-8444-444444444444",
+            "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+            "attempt_id": "11111111-1111-4111-8111-111111111111",
+            "fencing_token": "7",
+            "observed_at": "2026-12-07T00:00:00Z",
+            "observed_event_sequence": 0
+          }
+        }
+      },
+      "expected_valid": true,
+      "contract_rule": "恢复入口暴露完整不可变回执形状。"
+    },
+    {
+      "case_id": "status_bad_command_null",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": null
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复入口完整校验命令分支而非仅字段存在。"
+    },
+    {
+      "case_id": "status_bad_command_empty",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": {}
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复入口完整校验命令分支而非仅字段存在。"
+    },
+    {
+      "case_id": "status_bad_command_string",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": "cancel"
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复入口完整校验命令分支而非仅字段存在。"
+    },
+    {
+      "case_id": "status_bad_command_unknown",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": {
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "fencing_token": "7",
+          "state": "unknown"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复入口完整校验命令分支而非仅字段存在。"
+    },
+    {
+      "case_id": "status_bad_command_observed_missing_receipt",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": {
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "fencing_token": "7",
+          "state": "observed"
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复入口完整校验命令分支而非仅字段存在。"
+    },
+    {
+      "case_id": "status_bad_command_pending_has_receipt",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": {
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "fencing_token": "7",
+          "state": "awaiting_observation",
+          "observation": {
+            "observation_id": "44444444-4444-4444-8444-444444444444",
+            "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+            "attempt_id": "11111111-1111-4111-8111-111111111111",
+            "fencing_token": "7",
+            "observed_at": "2026-12-07T00:00:00Z",
+            "observed_event_sequence": 0
+          }
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复入口完整校验命令分支而非仅字段存在。"
+    },
+    {
+      "case_id": "status_bad_command_extra",
+      "schema": "AttemptStatus",
+      "input": {
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "job_id": "22222222-2222-4222-8222-222222222222",
+        "state": "running",
+        "last_event_sequence": 0,
+        "fencing_token": "7",
+        "cancel_command": {
+          "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+          "fencing_token": "7",
+          "state": "awaiting_observation",
+          "extension": true
+        }
+      },
+      "expected_valid": false,
+      "contract_rule": "恢复入口完整校验命令分支而非仅字段存在。"
+    },
+    {
+      "case_id": "observed_request_fencing_float",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": 1.5
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "observed_request_fencing_bool",
+      "schema": "CancelObservedRequest",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": true
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "receipt_fencing_zero",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "0",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "receipt_fencing_negative",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": "-1",
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "receipt_fencing_float",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": 1.5,
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "receipt_fencing_bool",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": true,
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "receipt_fencing_numeric",
+      "schema": "CancelObservation",
+      "input": {
+        "observation_id": "44444444-4444-4444-8444-444444444444",
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "attempt_id": "11111111-1111-4111-8111-111111111111",
+        "fencing_token": 7,
+        "observed_at": "2026-12-07T00:00:00Z",
+        "observed_event_sequence": 0
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "command_fencing_zero",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "0",
+        "state": "awaiting_observation"
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "command_fencing_negative",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": "-1",
+        "state": "awaiting_observation"
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "command_fencing_float",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": 1.5,
+        "state": "awaiting_observation"
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "command_fencing_bool",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": true,
+        "state": "awaiting_observation"
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    },
+    {
+      "case_id": "command_fencing_numeric",
+      "schema": "CancelCommandStatus",
+      "input": {
+        "cancel_command_id": "33333333-3333-4333-8333-333333333333",
+        "fencing_token": 7,
+        "state": "awaiting_observation"
+      },
+      "expected_valid": false,
+      "contract_rule": "fencing 沿用正十进制字符串；拒绝零、负数或非字符串。"
+    }
+  ],
+  "context_only_cases": [
+    {
+      "case_id": "cancel_ownership",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "用户认证、租户归属及取消权限"
+    },
+    {
+      "case_id": "lease_and_fencing",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "新观察请求重新验证有效租约、当前 attempt/Agent/fencing"
+    },
+    {
+      "case_id": "same_key_replay",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "已提交同 key 同请求按权限返回原响应，不重新采样"
+    },
+    {
+      "case_id": "different_key_repeat",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "新 key 对同命令确认必须过当前租约与绑定门禁，再返回原回执"
+    },
+    {
+      "case_id": "watermark_once",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "服务端连续已提交事件水位只采样一次"
+    },
+    {
+      "case_id": "new_events_order",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "仅新事件提交推进水位；重放不能推进"
+    },
+    {
+      "case_id": "cross_object_binding",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "command/attempt/fencing/observation 跨对象一致性"
+    },
+    {
+      "case_id": "cancel_success_race",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "取消后 succeeded 的成功事件在观察水位前且证据完整"
+    },
+    {
+      "case_id": "readonly_recovery",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "查询不续租、不更新水位/命令、不解除隔离"
+    },
+    {
+      "case_id": "uncertain_quarantine",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "副作用不明时 fail-closed uncertain/quarantine"
+    },
+    {
+      "case_id": "atomic_lock_order",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "真实 MySQL 锁序、claim/scanner/event/complete 竞争和死锁恢复"
+    },
+    {
+      "case_id": "crash_response_loss",
+      "requirement": "REQ-EXEC-005",
+      "status": "planned",
+      "evidence": "not_run",
+      "planned_layer": "service_semantics_and_real_dependency_acceptance",
+      "contract_rule": "audit/outbox/幂等原子性与崩溃/响应丢失恢复"
+    }
+  ],
+  "parent_test_id": "T-EXEC-005-01"
+}

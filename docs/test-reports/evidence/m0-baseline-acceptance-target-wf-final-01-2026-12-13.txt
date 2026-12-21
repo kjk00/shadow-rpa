@@ -1,0 +1,11 @@
+test_checker_prunes_excluded_trees_before_visiting_contents (test_traceability_contract.TraceabilityContractTests.test_checker_prunes_excluded_trees_before_visiting_contents) ... ok
+test_dsl_errors_and_prohibited_capabilities_are_explicit (test_traceability_contract.TraceabilityContractTests.test_dsl_errors_and_prohibited_capabilities_are_explicit) ... ok
+test_dsl_version_inputs_actions_and_budgets_have_static_contracts (test_traceability_contract.TraceabilityContractTests.test_dsl_version_inputs_actions_and_budgets_have_static_contracts) ... ok
+test_m0_test_ids_keep_their_dedicated_plan_paths (test_traceability_contract.TraceabilityContractTests.test_m0_test_ids_keep_their_dedicated_plan_paths) ... ok
+test_paths_and_status_evidence_are_consistent (test_traceability_contract.TraceabilityContractTests.test_paths_and_status_evidence_are_consistent) ... ok
+test_requirement_and_acceptance_declarations_have_bidirectional_mapping (test_traceability_contract.TraceabilityContractTests.test_requirement_and_acceptance_declarations_have_bidirectional_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.009s
+
+OK

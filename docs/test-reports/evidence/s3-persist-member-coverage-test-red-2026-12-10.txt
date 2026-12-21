@@ -1,0 +1,305 @@
+test_api_presence_is_checked_separately (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_api_presence_is_checked_separately) ... FAIL
+test_array_order_is_irrelevant_result_keeps_persist_and_receipt_order (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_array_order_is_irrelevant_result_keeps_persist_and_receipt_order) ... FAIL
+test_budget_counts_input_and_receipt_reference_occurrences (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_budget_counts_input_and_receipt_reference_occurrences) ... FAIL
+test_budget_exhaustion_is_phase_one_before_identity_or_relationship (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_budget_exhaustion_is_phase_one_before_identity_or_relationship) ... FAIL
+test_budget_prescan_avoids_unvalidated_keys_and_member_values (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_budget_prescan_avoids_unvalidated_keys_and_member_values) ... FAIL
+test_duplicate_identity_precedes_later_relationship_failures (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_duplicate_identity_precedes_later_relationship_failures) ... FAIL
+test_empty_receipt_and_repeated_receipt_occurrence_reject (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_empty_receipt_and_repeated_receipt_occurrence_reject) ... FAIL
+test_entire_shape_phase_precedes_identity_and_relationship_phases (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_entire_shape_phase_precedes_identity_and_relationship_phases) ... FAIL
+test_equal_count_duplicate_or_omission_is_not_coverage (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_equal_count_duplicate_or_omission_is_not_coverage) ... FAIL
+test_fixture_mutations_and_oracles_drive_real_api_calls (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_fixture_mutations_and_oracles_drive_real_api_calls) ... FAIL
+test_fixture_two_persists_same_registration_each_cover_full_occurrences (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_fixture_two_persists_same_registration_each_cover_full_occurrences) ... FAIL
+test_identity_duplicates_in_every_declared_scope (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_identity_duplicates_in_every_declared_scope) ... FAIL
+test_illegal_cycles_reject_and_legal_shared_containers_are_allowed (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_illegal_cycles_reject_and_legal_shared_containers_are_allowed) ... FAIL
+test_maximum_native_list_boundaries_have_success_and_rejection (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_maximum_native_list_boundaries_have_success_and_rejection) ... FAIL
+test_member_occurrences_not_content_hashes_define_coverage (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_member_occurrences_not_content_hashes_define_coverage) ... FAIL
+test_multiple_receipts_sum_counts_and_output_receipt_order_ignored (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_multiple_receipts_sum_counts_and_output_receipt_order_ignored) ... FAIL
+test_outputs_must_exactly_match_full_persist_set_and_Rp (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_outputs_must_exactly_match_full_persist_set_and_Rp) ... FAIL
+test_public_package_exports_are_identical (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_public_package_exports_are_identical) ... FAIL
+test_receipt_origin_and_accepted_count_decomposition (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_receipt_origin_and_accepted_count_decomposition) ... FAIL
+test_registration_revision_epoch_and_member_snapshot_must_match (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_registration_revision_epoch_and_member_snapshot_must_match) ... FAIL
+test_same_registration_does_not_allow_cross_persist_receipt_borrowing (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_same_registration_does_not_allow_cross_persist_receipt_borrowing) ... FAIL
+test_strict_native_containers_and_exact_fields (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_strict_native_containers_and_exact_fields) ... FAIL
+test_strict_scalar_types_and_complete_identifier_patterns (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_strict_scalar_types_and_complete_identifier_patterns) ... FAIL
+test_success_result_is_immutable_detached_and_inputs_unchanged (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_success_result_is_immutable_detached_and_inputs_unchanged) ... FAIL
+test_true_zero_and_no_persist_are_distinct (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_true_zero_and_no_persist_are_distinct) ... FAIL
+
+======================================================================
+FAIL: test_api_presence_is_checked_separately (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_api_presence_is_checked_separately)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 127, in test_api_presence_is_checked_separately
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_array_order_is_irrelevant_result_keeps_persist_and_receipt_order (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_array_order_is_irrelevant_result_keeps_persist_and_receipt_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 193, in test_array_order_is_irrelevant_result_keeps_persist_and_receipt_order
+    module = self.api(); p, rs, outs, budget = two_persist_case()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_budget_counts_input_and_receipt_reference_occurrences (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_budget_counts_input_and_receipt_reference_occurrences)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 305, in test_budget_counts_input_and_receipt_reference_occurrences
+    module = self.api(); p, rs, outs, budget = two_persist_case()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_budget_exhaustion_is_phase_one_before_identity_or_relationship (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_budget_exhaustion_is_phase_one_before_identity_or_relationship)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 258, in test_budget_exhaustion_is_phase_one_before_identity_or_relationship
+    module = self.api(); duplicate = receipt(members=[M1, M1], accepted=2)
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_budget_prescan_avoids_unvalidated_keys_and_member_values (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_budget_prescan_avoids_unvalidated_keys_and_member_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 328, in test_budget_prescan_avoids_unvalidated_keys_and_member_values
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_duplicate_identity_precedes_later_relationship_failures (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_duplicate_identity_precedes_later_relationship_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 264, in test_duplicate_identity_precedes_later_relationship_failures
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_empty_receipt_and_repeated_receipt_occurrence_reject (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_empty_receipt_and_repeated_receipt_occurrence_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 232, in test_empty_receipt_and_repeated_receipt_occurrence_reject
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_entire_shape_phase_precedes_identity_and_relationship_phases (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_entire_shape_phase_precedes_identity_and_relationship_phases)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 344, in test_entire_shape_phase_precedes_identity_and_relationship_phases
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_equal_count_duplicate_or_omission_is_not_coverage (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_equal_count_duplicate_or_omission_is_not_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 207, in test_equal_count_duplicate_or_omission_is_not_coverage
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_fixture_mutations_and_oracles_drive_real_api_calls (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_fixture_mutations_and_oracles_drive_real_api_calls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 162, in test_fixture_mutations_and_oracles_drive_real_api_calls
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_fixture_two_persists_same_registration_each_cover_full_occurrences (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_fixture_two_persists_same_registration_each_cover_full_occurrences)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 174, in test_fixture_two_persists_same_registration_each_cover_full_occurrences
+    module = self.api(); p, rs, outs, budget = two_persist_case()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_identity_duplicates_in_every_declared_scope (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_identity_duplicates_in_every_declared_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 354, in test_identity_duplicates_in_every_declared_scope
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_illegal_cycles_reject_and_legal_shared_containers_are_allowed (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_illegal_cycles_reject_and_legal_shared_containers_are_allowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 382, in test_illegal_cycles_reject_and_legal_shared_containers_are_allowed
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_maximum_native_list_boundaries_have_success_and_rejection (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_maximum_native_list_boundaries_have_success_and_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 365, in test_maximum_native_list_boundaries_have_success_and_rejection
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_member_occurrences_not_content_hashes_define_coverage (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_member_occurrences_not_content_hashes_define_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 185, in test_member_occurrences_not_content_hashes_define_coverage
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_multiple_receipts_sum_counts_and_output_receipt_order_ignored (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_multiple_receipts_sum_counts_and_output_receipt_order_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 200, in test_multiple_receipts_sum_counts_and_output_receipt_order_ignored
+    module = self.api(); r3 = '55555555-5555-5555-5555-555555555555'; r4 = '66666666-6666-6666-6666-666666666666'
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_outputs_must_exactly_match_full_persist_set_and_Rp (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_outputs_must_exactly_match_full_persist_set_and_Rp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 241, in test_outputs_must_exactly_match_full_persist_set_and_Rp
+    module = self.api(); p, rs, outs, budget = two_persist_case()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_public_package_exports_are_identical (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_public_package_exports_are_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 121, in test_public_package_exports_are_identical
+    module = self.api(); package = importlib.import_module('shadow_rpa.execution')
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_receipt_origin_and_accepted_count_decomposition (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_receipt_origin_and_accepted_count_decomposition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 226, in test_receipt_origin_and_accepted_count_decomposition
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_registration_revision_epoch_and_member_snapshot_must_match (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_registration_revision_epoch_and_member_snapshot_must_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 220, in test_registration_revision_epoch_and_member_snapshot_must_match
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_same_registration_does_not_allow_cross_persist_receipt_borrowing (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_same_registration_does_not_allow_cross_persist_receipt_borrowing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 214, in test_same_registration_does_not_allow_cross_persist_receipt_borrowing
+    module = self.api(); p, rs, outs, _ = two_persist_case()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_strict_native_containers_and_exact_fields (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_strict_native_containers_and_exact_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 272, in test_strict_native_containers_and_exact_fields
+    module = self.api(); p, rs, outs, budget = two_persist_case()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_strict_scalar_types_and_complete_identifier_patterns (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_strict_scalar_types_and_complete_identifier_patterns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 286, in test_strict_scalar_types_and_complete_identifier_patterns
+    module = self.api(); p, rs, outs, budget = two_persist_case()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_success_result_is_immutable_detached_and_inputs_unchanged (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_success_result_is_immutable_detached_and_inputs_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 316, in test_success_result_is_immutable_detached_and_inputs_unchanged
+    module = self.api(); p, rs, outs, budget = two_persist_case(); before = copy.deepcopy((p, rs, outs))
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+======================================================================
+FAIL: test_true_zero_and_no_persist_are_distinct (tests.unit.test_persist_member_coverage.PersistMemberCoverageTests.test_true_zero_and_no_persist_are_distinct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 249, in test_true_zero_and_no_persist_are_distinct
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_member_coverage.py", line 81, in api
+    self.assertIsNotNone(spec, MISSING)
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR-0029 persist-member coverage API
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.007s
+
+FAILED (failures=25)

@@ -1,0 +1,37 @@
+test_c01_allowed_imports_only (test_cli_contract.C01PublicSurface.test_c01_allowed_imports_only) ... ok
+test_c01_no_banned_dynamic_calls_or_env_keys (test_cli_contract.C01PublicSurface.test_c01_no_banned_dynamic_calls_or_env_keys) ... ok
+test_c01_other_packages_do_not_import_cli (test_cli_contract.C01PublicSurface.test_c01_other_packages_do_not_import_cli) ... ok
+test_c01_package_surface (test_cli_contract.C01PublicSurface.test_c01_package_surface) ... ok
+test_c02_argv_none_uses_sys_argv (test_cli_contract.C02ArgumentTests.test_c02_argv_none_uses_sys_argv) ... ok
+test_c02_argv_type_and_bad_path_characters (test_cli_contract.C02ArgumentTests.test_c02_argv_type_and_bad_path_characters) ... ok
+test_c02_invalid_argv_vectors (test_cli_contract.C02ArgumentTests.test_c02_invalid_argv_vectors) ... ok
+test_c03_collection_mysql_and_source_path_vectors (test_cli_contract.C03ConfigInvalidTests.test_c03_collection_mysql_and_source_path_vectors) ... ok
+test_c03_identity_vectors (test_cli_contract.C03ConfigInvalidTests.test_c03_identity_vectors) ... ok
+test_c03_missing_extra_and_wrong_types (test_cli_contract.C03ConfigInvalidTests.test_c03_missing_extra_and_wrong_types) ... ok
+test_c03_raw_file_vectors (test_cli_contract.C03ConfigInvalidTests.test_c03_raw_file_vectors) ... ok
+test_c04_missing_source_file (test_cli_contract.C04SourceRowsInvalidTests.test_c04_missing_source_file) ... ok
+test_c04_raw_source_vectors (test_cli_contract.C04SourceRowsInvalidTests.test_c04_raw_source_vectors) ... ok
+test_c04_schema_and_pages_vectors (test_cli_contract.C04SourceRowsInvalidTests.test_c04_schema_and_pages_vectors) ... ok
+test_c05_config_error_precedes_credential (test_cli_contract.C05CredentialTests.test_c05_config_error_precedes_credential) ... ok
+test_c05_missing_password (test_cli_contract.C05CredentialTests.test_c05_missing_password) ... ok
+test_c06_relative_and_absolute_source_paths (test_cli_contract.C06RelativePathTests.test_c06_relative_and_absolute_source_paths) ... ok
+test_c06_sparse_page_key_accepted (test_cli_contract.C06RelativePathTests.test_c06_sparse_page_key_accepted) ... ok
+test_c07_no_sensitive_values_in_output (test_cli_contract.C07NoLeakTests.test_c07_no_sensitive_values_in_output) ... ok
+test_c08_close_after_collect_once (test_cli_contract.C08CallBoundaryTests.test_c08_close_after_collect_once) ... ok
+test_c08_collect_call_keywords (test_cli_contract.C08CallBoundaryTests.test_c08_collect_call_keywords) ... ok
+test_c09_module_entry_invalid_argument (test_cli_contract.C09SubprocessTests.test_c09_module_entry_invalid_argument) ... ok
+test_c10_env_check_order_combinations (test_cli_contract.C10InternalErrorTests.test_c10_env_check_order_combinations) ... ok
+test_c10_env_type_error (test_cli_contract.C10InternalErrorTests.test_c10_env_type_error) ... ok
+test_c11_canonical_single_line (test_cli_contract.C11CanonicalOutputTests.test_c11_canonical_single_line) ... ok
+test_c12_baseline_hashes_and_no_sql (test_cli_contract.C12StaticSafetyTests.test_c12_baseline_hashes_and_no_sql) ... ok
+test_c12_import_blocker_subprocess (test_cli_contract.C12StaticSafetyTests.test_c12_import_blocker_subprocess) ... ok
+test_c13_explicit_priority (test_cli_contract.C13EnvPriorityTests.test_c13_explicit_priority) ... ok
+test_c14_surrogates_rejected_in_config_and_rows (test_cli_contract.C14SurrogateTests.test_c14_surrogates_rejected_in_config_and_rows) ... ok
+test_c15_lexical_config_directory_used (test_cli_contract.C15SymlinkResolutionTests.test_c15_lexical_config_directory_used) ... ok
+test_c15_source_rows_symlink_to_regular_file (test_cli_contract.C15SymlinkResolutionTests.test_c15_source_rows_symlink_to_regular_file) ... ok
+test_c16_fractional_seconds_accepted (test_cli_contract.C16ObservedAtTests.test_c16_fractional_seconds_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.287s
+
+OK

@@ -1,0 +1,18 @@
+{
+  "original_and_successor_fixture_cases": 121,
+  "unknown_recovery_fixture_cases": 20,
+  "content_context_fixture_cases": 27,
+  "total_fixture_cases": 168,
+  "original_audit_assertions": 235,
+  "successor_audit_assertions": 118,
+  "additional_review_assertions": 181,
+  "combined_assertions": 534,
+  "failures": 0,
+  "protected_files": 50,
+  "scope": "finite synthetic static specification audit; not business TDD or runtime acceptance",
+  "limits": [
+    "canonical content API, source proof format and resource limits remain unresolved",
+    "no real authority, database, transport, concurrency or recovery budget exercised",
+    "42 acceptance traces and 7 runtime contexts remain planned/not_run"
+  ]
+}

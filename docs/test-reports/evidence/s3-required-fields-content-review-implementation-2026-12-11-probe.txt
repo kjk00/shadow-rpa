@@ -1,0 +1,10 @@
+{
+  "classification": "independent_synthetic_given_content_risk_probe",
+  "started_utc": "2026-12-11T09:16:26.410633+00:00",
+  "finished_utc": "2026-12-11T09:16:26.417603+00:00",
+  "checks": 214,
+  "failures": 0,
+  "module_sha256": "1688e95139e44277fa7df0d7cef75b625ff819ae49a6c730eb4f833a8b935929",
+  "adr_sha256": "fda168ced820b0ee519981d3a5f3100dd6b2bd2d7b3d9e4fc29de126f8c58d76",
+  "frozen_behavior_test_sha256": "ac6093619a29f52a13cdcb66be0a0d0ad7a09bb04a11376373c03af299190fe6"
+}

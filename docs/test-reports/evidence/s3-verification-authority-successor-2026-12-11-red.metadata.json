@@ -1,0 +1,26 @@
+{
+  "classification": "static_model_correction_not_business_red",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/spec",
+    "-p",
+    "test_verification_authority_spec.py",
+    "-v"
+  ],
+  "started_utc": "2026-12-11T03:24:14.506052+00:00",
+  "inputs": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "362a60698292170e0419f78244bdc95655777a04198f27b7ba8370b33a9fe52d",
+    "tests/spec/test_verification_authority_spec.py": "3653b3e96d3a939fb00dc2a412be0be97eb7f498663216fe74c7ffd701599ced",
+    "docs/test-plans/s3-verification-authority-v1.md": "7b4351dbdcb847207cce2f8cdbbd2b3a78868e773b04253d46996e9ad415798b"
+  },
+  "exit_code": 1,
+  "output_path": "docs/test-reports/evidence/s3-verification-authority-successor-2026-12-11-red.txt",
+  "output_sha256": "8f5c190b52f64feac98808a3a15940df40672415419adaa8fb2ac60608db7d91",
+  "finished_utc": "2026-12-11T03:24:14.560992+00:00"
+}

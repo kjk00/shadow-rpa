@@ -1,0 +1,11 @@
+{
+  "classification": "independent_static_spec_audit_not_runtime_or_business_TDD",
+  "registry_total": 1004,
+  "boundary_receipts": 1001,
+  "cases": 85,
+  "serialized_schedules": 4,
+  "cancel_schedules": 2,
+  "complete_schedules": 2,
+  "invariant_assertions": 5757,
+  "failures": 0
+}

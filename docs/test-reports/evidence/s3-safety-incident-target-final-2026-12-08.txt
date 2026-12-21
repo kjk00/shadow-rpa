@@ -1,0 +1,19 @@
+test_admission_classification_from_independent_input_facts (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_admission_classification_from_independent_input_facts) ... ok
+test_business_wire_and_trace_inputs_stay_byte_identical (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_business_wire_and_trace_inputs_stay_byte_identical) ... ok
+test_fixed_matrix_shape_and_coverage (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_fixed_matrix_shape_and_coverage) ... ok
+test_frozen_synthetic_scope_and_trace (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_frozen_synthetic_scope_and_trace) ... ok
+test_history_and_no_execution_cleanup_or_browser_stop_claim (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_history_and_no_execution_cleanup_or_browser_stop_claim) ... ok
+test_identity_and_untrusted_claims_never_write_or_read_foreign_safety (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_identity_and_untrusted_claims_never_write_or_read_foreign_safety) ... ok
+test_locked_current_holder_claim_order_and_cancellation_state (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_locked_current_holder_claim_order_and_cancellation_state) ... ok
+test_main_specification_links_are_synchronized (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_main_specification_links_are_synchronized) ... ok
+test_original_batch_rollback_separate_safety_scope_and_refusal_cache (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_original_batch_rollback_separate_safety_scope_and_refusal_cache) ... ok
+test_recovery_observation_and_durable_claims (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_recovery_observation_and_durable_claims) ... ok
+test_resource_deltas_derived_without_using_expected_disposition (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_resource_deltas_derived_without_using_expected_disposition) ... ok
+test_runtime_contexts_remain_unexecuted (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_runtime_contexts_remain_unexecuted) ... ok
+test_source_state_pairs_and_unknown_observation_are_possible (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_source_state_pairs_and_unknown_observation_are_possible) ... ok
+test_two_identities_and_resolved_old_fact_do_not_requarantine (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_two_identities_and_resolved_old_fact_do_not_requarantine) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.006s
+
+OK

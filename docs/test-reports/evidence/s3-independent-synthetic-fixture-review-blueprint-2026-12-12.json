@@ -1,0 +1,59 @@
+{
+  "scope": "Independent finite blueprint review only; no qualified publication or business reader",
+  "started_utc": "2026-12-12T10:39:27.460448+00:00",
+  "finished_utc": "2026-12-12T10:39:27.461723+00:00",
+  "exit_code": 0,
+  "command": [
+    "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "-B",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-review-blueprint-2026-12-12.py"
+  ],
+  "blueprint_sha256": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+  "blueprint_stable": true,
+  "checks": [
+    {
+      "label": "nonzero",
+      "lengths": {
+        "catalog.json": 1057,
+        "manifest.json": 1176,
+        "shards/60000000-0000-4000-8000-000000000001.jsonl": 216,
+        "shards/60000000-0000-4000-8000-000000000002.jsonl": 104
+      },
+      "sha256": {
+        "catalog.json": "e0aa95e72c585b8f0e2bbb6f70e18698ad1b5b5f1bddf9e36514bb60015c9ab9",
+        "manifest.json": "601cd8a511b862e3c32072faa4ab18c7574d2428d8c712cff417c012fdf41af0",
+        "shards/60000000-0000-4000-8000-000000000001.jsonl": "9eb10d603fb8b3cabad24a1acff0c38811df70fcd7a1f806cfea61c5643c5ab1",
+        "shards/60000000-0000-4000-8000-000000000002.jsonl": "362c934f419f54ae772a695aef15ba22d4cf09c7e783a8a87a8fcf69b5de3ab3"
+      },
+      "manual_payload_totals": {
+        "nodes": 25,
+        "text_codepoints": 33,
+        "max_depth": 2,
+        "max_integer_bits": 2
+      },
+      "hand_native_values_and_order": true
+    },
+    {
+      "label": "zero",
+      "lengths": {
+        "catalog.json": 1054,
+        "manifest.json": 627
+      },
+      "sha256": {
+        "catalog.json": "e540e10ce0e0d1a8ea147a2b3d1c1c2ffaf517be6a6fd35da9e2c92695fcb482",
+        "manifest.json": "4d05c4e28850fbd06bfe07006e1e3c0406dbbbfa9156947ef4cbfd3c616d9d24"
+      },
+      "manual_payload_totals": {
+        "nodes": 0,
+        "text_codepoints": 0,
+        "max_depth": 0,
+        "max_integer_bits": 0
+      },
+      "hand_native_values_and_order": true
+    }
+  ],
+  "script_sha256": "dddd8b5dbde79f3663149cfb576a7b103c5126cf6b606e4dacadb387643ee32e",
+  "qualified_publication": false,
+  "runtime_present": false,
+  "control_present": false
+}

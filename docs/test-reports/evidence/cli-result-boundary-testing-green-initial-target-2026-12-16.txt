@@ -1,0 +1,21 @@
+test_d01_same_shape_success_collection_rejected (test_cli_result_boundary.CliResultBoundaryTests.test_d01_same_shape_success_collection_rejected) ... ok
+test_d02_same_shape_failed_collection_does_not_echo (test_cli_result_boundary.CliResultBoundaryTests.test_d02_same_shape_failed_collection_does_not_echo) ... ok
+test_d03_same_shape_waiting_collection_rejected (test_cli_result_boundary.CliResultBoundaryTests.test_d03_same_shape_waiting_collection_rejected) ... ok
+test_d04_same_shape_canceled_collection_rejected (test_cli_result_boundary.CliResultBoundaryTests.test_d04_same_shape_canceled_collection_rejected) ... ok
+test_d05_same_shape_success_cleanup_rejected (test_cli_result_boundary.CliResultBoundaryTests.test_d05_same_shape_success_cleanup_rejected) ... ok
+test_d06_same_shape_failed_cleanup_does_not_echo (test_cli_result_boundary.CliResultBoundaryTests.test_d06_same_shape_failed_cleanup_does_not_echo) ... ok
+test_d07_start_failure_fake_cleanup_has_priority (test_cli_result_boundary.CliResultBoundaryTests.test_d07_start_failure_fake_cleanup_has_priority) ... ok
+test_d08_invalid_cleanup_beats_invalid_collection (test_cli_result_boundary.CliResultBoundaryTests.test_d08_invalid_cleanup_beats_invalid_collection) ... ok
+test_d09_real_dtos_keep_empty_success (test_cli_result_boundary.CliResultBoundaryTests.test_d09_real_dtos_keep_empty_success) ... ok
+test_d10_real_collection_failure_preserved (test_cli_result_boundary.CliResultBoundaryTests.test_d10_real_collection_failure_preserved) ... ok
+test_d11_collection_exception_still_closes_once (test_cli_result_boundary.CliResultBoundaryTests.test_d11_collection_exception_still_closes_once) ... ok
+test_d12_close_exception_has_cleanup_priority (test_cli_result_boundary.CliResultBoundaryTests.test_d12_close_exception_has_cleanup_priority) ... ok
+test_d13_real_deep_config_is_config_invalid (test_cli_result_boundary.CliResultBoundaryTests.test_d13_real_deep_config_is_config_invalid) ... ok
+test_d14_real_deep_source_is_config_invalid (test_cli_result_boundary.CliResultBoundaryTests.test_d14_real_deep_source_is_config_invalid) ... ok
+test_d15_decode_recursion_error_classified_at_both_inputs (test_cli_result_boundary.CliResultBoundaryTests.test_d15_decode_recursion_error_classified_at_both_inputs) ... ok
+test_d16_ordinary_runtime_error_stays_internal (test_cli_result_boundary.CliResultBoundaryTests.test_d16_ordinary_runtime_error_stays_internal) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.039s
+
+OK

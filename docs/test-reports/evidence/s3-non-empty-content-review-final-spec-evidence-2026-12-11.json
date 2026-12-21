@@ -1,0 +1,29 @@
+{
+  "classification": "independent_review_of_final_test_evidence_not_service_or_uat",
+  "utc": "2026-12-11T04:47:59.387492+00:00",
+  "metadata_path": "docs/test-reports/evidence/s3-non-empty-content-test-final-2026-12-11.metadata.json",
+  "metadata_sha256": "40c81d56ebe50eaadd668bf2571123580a49eadc19a164807708c1af747f1587",
+  "raw_path": "docs/test-reports/evidence/s3-non-empty-content-test-final-2026-12-11-spec.raw.txt",
+  "raw_sha256": "afa946b027c54bce4da35b00dce0bbd8443dd4808b073e3b7f32254e1bff03a6",
+  "exit_code": 0,
+  "test_count": 733,
+  "raw_summary": "OK",
+  "identity_check_count": 24,
+  "all_identity_checks_true": true,
+  "inputs_before_after_equal": true,
+  "current_input_differences_since_test": {
+    "README.md": {
+      "at_test_sha256": "5313779653d269afad62c280dd997c808fa68eed9694a29ce9272c48e16aad6b",
+      "review_time_sha256": "b80be75bf7c8a12e19749f548c84e4646ec64e4c8ecb5624a91c9624bd057856"
+    },
+    "docs/08-delivery-roadmap.md": {
+      "at_test_sha256": "566f36941fd44126f97a1adebf5980da1c0fba7ab8a7a037bc2048ab496973c0",
+      "review_time_sha256": "76d9fdd10fb443abe577382ad4c2a0ee26059499b8da07517ab61a7f1f0e1a9b"
+    },
+    "docs/m0-review.md": {
+      "at_test_sha256": "49d4d50487adc0457b102683d57479fb58f10638a16ceba261a2c2b205f6e2f9",
+      "review_time_sha256": "62b5eab09e123d61a56599d4eca4a482a9fd3b921d7a4c6e6e3acb5e226187b9"
+    }
+  },
+  "frozen_implementation_tests_and_inventory_inputs_match_current": true
+}

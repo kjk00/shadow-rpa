@@ -1,7 +1,7 @@
 requirement_id,acceptance_id,test_id,priority,milestone,spec_path,planned_test_path,status,evidence
-REQ-WF-001,AC-WF-001-00,T-WF-001-00,P0,M0,docs/01-requirements.md,tests/spec/test_traceability_contract.py,planned,not_run
-REQ-EXEC-001,AC-EXEC-001-00,T-EXEC-001-00,P0,M0,docs/01-requirements.md,tests/spec/test_state_spec_consistency.py,planned,not_run
-REQ-OPS-001,AC-OPS-001-00,T-OPS-001-00,P0,M0,docs/01-requirements.md,tests/spec/test_proposed_operating_targets.py,planned,not_run
+REQ-WF-001,AC-WF-001-00,T-WF-001-00,P0,M0,docs/01-requirements.md,tests/spec/test_traceability_contract.py,passed,docs/test-reports/m0-technical-exit-2026-12-13.md
+REQ-EXEC-001,AC-EXEC-001-00,T-EXEC-001-00,P0,M0,docs/01-requirements.md,tests/spec/test_state_spec_consistency.py,passed,docs/test-reports/m0-technical-exit-2026-12-13.md
+REQ-OPS-001,AC-OPS-001-00,T-OPS-001-00,P0,M0,docs/01-requirements.md,tests/spec/test_proposed_operating_targets.py,passed,docs/test-reports/m0-technical-exit-2026-12-13.md
 REQ-TEN-001,AC-TEN-001-01,T-TEN-001-01,P0,M2,docs/01-requirements.md,tests/security/test_cross_tenant_access.py,planned,not_run
 REQ-TEN-001,AC-TEN-001-02,T-TEN-001-02,P0,M2,docs/01-requirements.md,tests/security/test_tenant_runtime_isolation.py,planned,not_run
 REQ-TEN-001,AC-TEN-001-03,T-TEN-001-03,P0,M1,docs/01-requirements.md,tests/integration/test_tenant_shop_data_boundaries.py,planned,not_run

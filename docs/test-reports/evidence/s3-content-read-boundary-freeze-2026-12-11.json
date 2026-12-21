@@ -1,0 +1,20 @@
+{
+  "classification": "M0_synthetic_contract_freeze_not_business_API_ready",
+  "utc": "2026-12-11T09:53:32.357847+00:00",
+  "requirement_chain": [
+    "REQ-DATA-002",
+    "AC-DATA-002-01",
+    "T-DATA-002-01"
+  ],
+  "independent_test_review_before_execution": true,
+  "sha256": {
+    "docs/adr/0035-authoritative-content-read-boundary.md": "66d4f6e982a287e91b55625d6fb2a2d4510535d7fcbc9f74096ecf94b015913e",
+    "docs/test-plans/s3-content-read-boundary-v1.md": "10719621c78abb178cfad2b5b824fe97a34c2f088420cc06000f26f01961d8bd",
+    "docs/test-fixtures/s3-content-read-boundary-v1.json": "fe741b3789b1e50a87714c68766bb6367058fe51467ef2fb7895392dd5db9087",
+    "tests/spec/test_content_read_boundary_spec.py": "7e2519bedc649d9ee9cf5e103dca4168092bbaeed42e45703f3a6923ddbb87ab"
+  },
+  "cases": 144,
+  "serial_orders": 22,
+  "authorized_next_action": "execute synthetic target and complete spec checks, no src or service implementation",
+  "external_premises": "Committed directories, trusted registries, format closure and source evidence are synthetic premises; no actual storage publication/reader/transaction roots verified."
+}

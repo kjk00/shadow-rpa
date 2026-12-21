@@ -1,0 +1,22 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-review-independent-audit.py"
+  ],
+  "start_utc": "2026-12-09T04:59:11.625139+00:00",
+  "end_utc": "2026-12-09T04:59:11.658488+00:00",
+  "exit_code": 0,
+  "inputs_before": {
+    "docs/adr/0026-attempt-receipt-budget.md": "d6903eda4eddafb07b82c4d7a9ff57eb6d8316fb97ddcc42da72a1504bd79f42",
+    "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": "7eb74f07308312fe213527c8df97b48773efcd1c9e320475e75aca0ea0aa9c4c",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-review-independent-audit.py": "aa5029f431c1f1ac7caddd5fb38a8c4f8402895ecf73d67d64ade000f4c2b0b9"
+  },
+  "inputs_after": {
+    "docs/adr/0026-attempt-receipt-budget.md": "d6903eda4eddafb07b82c4d7a9ff57eb6d8316fb97ddcc42da72a1504bd79f42",
+    "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": "7eb74f07308312fe213527c8df97b48773efcd1c9e320475e75aca0ea0aa9c4c",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-review-independent-audit.py": "aa5029f431c1f1ac7caddd5fb38a8c4f8402895ecf73d67d64ade000f4c2b0b9"
+  },
+  "inputs_unchanged": true,
+  "output_path": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-audit01.txt",
+  "output_sha256": "245353747cce2c45995050c3feeb9e361ae607f8846adee5e04eb4ec2ddfebc3"
+}

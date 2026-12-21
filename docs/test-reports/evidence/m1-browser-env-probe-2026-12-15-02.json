@@ -1,0 +1,55 @@
+{
+  "phase01_path": "docs/test-reports/evidence/m1-browser-env-probe-2026-12-15.json",
+  "phase01_sha256": "38e152756fe21b8e7306cca347429ae77adf5c563552b18e98957d29dc03b4a0",
+  "phase01_summary": {
+    "sandbox_restricted_launch_exit_code": -5,
+    "sandbox_restricted_launch_detail": "sandbox initialization failed: Operation not permitted; GPU process exited unexpectedly: exit_code=5",
+    "interpretation": "default Chromium sandbox initialization was denied by the current execution environment; this is an environment observation, not proof that a project-qualified browser cannot run on the host"
+  },
+  "diagnostic_no_sandbox_ipv4": {
+    "host": "127.0.0.1",
+    "qualification": "non_qualifying_local_observation_not_project_dependency",
+    "flags": [
+      "--no-sandbox",
+      "--headless",
+      "--disable-gpu"
+    ],
+    "status": "observed",
+    "launch_navigation": {
+      "started_at_utc": "2026-12-15T02:58:01.946106+00:00",
+      "finished_at_utc": "2026-12-15T02:58:02.525104+00:00",
+      "exit_code": 0,
+      "runner_error": null,
+      "output_sha256": "9ee0f8460019461fcfb9ed541becc540e9e1e9cfe43be5ff5b91c65aa78ebd78",
+      "marker_present": true,
+      "output_excerpt": "[1215/105802.322179:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[1215/105802.434206:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[1215/105802.498086:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>probe</title></head><body><p id=\"marker\">M1-PROBE-MARKER-2026-12-15</p></body></html>\n"
+    },
+    "listener_closed": true,
+    "temp_profile_removed": true
+  },
+  "diagnostic_no_sandbox_ipv6": {
+    "host": "::1",
+    "qualification": "non_qualifying_local_observation_not_project_dependency",
+    "flags": [
+      "--no-sandbox",
+      "--headless",
+      "--disable-gpu"
+    ],
+    "status": "observed",
+    "launch_navigation": {
+      "started_at_utc": "2026-12-15T02:58:02.544406+00:00",
+      "finished_at_utc": "2026-12-15T02:58:02.728942+00:00",
+      "exit_code": 0,
+      "runner_error": null,
+      "output_sha256": "e8a630c8d7beed2230be2bc02970a6e3296d56efc37d825f2bb227cf9068e94c",
+      "marker_present": true,
+      "output_excerpt": "[1215/105802.673057:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[1215/105802.680507:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n[1215/105802.715783:ERROR:ui/display/mac/cv_display_link_mac.mm:192] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670\n<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>probe</title></head><body><p id=\"marker\">M1-PROBE-MARKER-2026-12-15</p></body></html>\n"
+    },
+    "listener_closed": true,
+    "temp_profile_removed": true
+  },
+  "scope_note": "--no-sandbox is a diagnostic flag only; it weakens browser isolation and must not be treated as an accepted production or test-boundary setting without an explicit implementation ADR decision. These observations remain non-qualifying local primitives, not Playwright/Chromium Ready evidence and not business Red/Green.",
+  "ready_conclusion": "still_not_ready",
+  "started_at_utc": "2026-12-15T02:58:01.940607+00:00",
+  "finished_at_utc": "2026-12-15T02:58:02.770843+00:00"
+}

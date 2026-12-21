@@ -7,6 +7,8 @@ claim runtime or business acceptance.
 
 from __future__ import annotations
 
+import io
+from tools.m0_trace_migration import normalize_traceability_bytes
 import csv
 import json
 import re
@@ -228,7 +230,7 @@ class M0StaticChecks(unittest.TestCase):
         )
 
     def test_planned_m0_trace_tests_remain_not_run_after_static_review(self) -> None:
-        with (ROOT / "docs/traceability.csv").open(newline="", encoding="utf-8") as handle:
+        with io.StringIO(normalize_traceability_bytes((ROOT / "docs/traceability.csv").read_bytes()).decode("utf-8")) as handle:
             rows = list(csv.DictReader(handle))
         expected = {
             "AC-WF-001-00": "T-WF-001-00",
@@ -273,7 +275,16 @@ class M0StaticChecks(unittest.TestCase):
         self.assertTrue(openapi["paths"])
         for path in openapi["paths"]:
             with self.subTest(path=path):
-                self.assertTrue(path.startswith("/agents/"), path)
+                if path == "/jobs/{job_id}/cancel":
+                    # ADR-0017 introduces this single user operation. Keep
+                    # rejecting every other unreviewed non-Agent path.
+                    self.assertEqual(set(openapi["paths"][path]), {"parameters", "post"})
+                    self.assertEqual(openapi["paths"][path]["parameters"],
+                                     [{"$ref": "#/components/parameters/JobId"}])
+                    self.assertEqual(openapi["paths"][path]["post"]["security"],
+                                     [{"userBearerAuth": []}])
+                else:
+                    self.assertTrue(path.startswith("/agents/"), path)
 
     def test_agent_protocol_paths_match_openapi(self) -> None:
         openapi = load_json("docs/contracts/openapi.json")
@@ -290,7 +301,7 @@ class M0StaticChecks(unittest.TestCase):
         link_pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
         missing: list[str] = []
         for document in sorted(ROOT.rglob("*.md")):
-            if ".legacy" in document.parts or ".git" in document.parts:
+            if ".legacy" in document.parts or ".git" in document.parts or ".venv" in document.parts:
                 continue
             text = document.read_text(encoding="utf-8")
             for target in link_pattern.findall(text):
@@ -474,7 +485,7 @@ class M0StaticChecks(unittest.TestCase):
 
     def test_traceability_is_explicitly_planned_and_not_run(self) -> None:
         path = ROOT / "docs/traceability.csv"
-        with path.open(newline="", encoding="utf-8") as handle:
+        with io.StringIO(normalize_traceability_bytes(path.read_bytes()).decode('utf-8')) as handle:
             rows = list(csv.DictReader(handle))
         self.assertGreater(len(rows), 0)
         required = {"requirement_id", "acceptance_id", "test_id", "priority", "milestone", "spec_path", "planned_test_path", "status", "evidence"}
@@ -490,7 +501,7 @@ class M0StaticChecks(unittest.TestCase):
     def test_requirements_and_acceptance_scenarios_are_traced(self) -> None:
         requirements = (ROOT / "docs/01-requirements.md").read_text(encoding="utf-8")
         acceptance = (ROOT / "docs/07-test-and-acceptance.md").read_text(encoding="utf-8")
-        with (ROOT / "docs/traceability.csv").open(newline="", encoding="utf-8") as handle:
+        with io.StringIO(normalize_traceability_bytes((ROOT / "docs/traceability.csv").read_bytes()).decode("utf-8")) as handle:
             rows = list(csv.DictReader(handle))
         requirement_ids = set(re.findall(r"\bREQ-[A-Z]+-\d{3}\b", requirements))
         acceptance_ids = set(re.findall(r"\bAC-[A-Z]+-\d{3}-\d{2}\b", acceptance))

@@ -1,0 +1,19 @@
+{
+  "command": ".venv/bin/python -B -m unittest discover -s tests/spec -p \"test_*.py\" -v",
+  "started_utc": "2026-12-18T03:54:27.236975+00:00",
+  "exit_code": 0,
+  "result": "OK (764 tests)",
+  "python": "3.12.15",
+  "input_sha256": {
+    "src/shadow_rpa/execution/synthetic_source.py": "73d0bc7c5625dbcef05ec6b63cd7532ad07279204e993c9e9a4a5f5bf44ec618",
+    "tests/spec/test_docker_contract.py": "ee36b465881a70fe530bd9b59cea5933d32c63216f37761d9ac89ab814eefbbf",
+    "README.md": "a9a44bce2256ef1f740aabe7dcd97aac701ad013977ca835023ef7cb651e28ed",
+    "docs/07-test-and-acceptance.md": "ff85e2dcc54826c5a3adcba8e279790d8f2319368e1f6c4cfc8ef7a6ee671f4a",
+    "docs/08-delivery-roadmap.md": "43ea6ad591563bffb73092d56a41cc887df3e09c35527ee88dd1e0f86e26e956",
+    "docs/project-status-and-estimates-2026-12-13.md": "410d82a08996ee8da66d0d8d203acb52c6ec00c76775103627ae1f4b9fc5cc3e",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v13-2026-12-18.json": "2d56ce23107c8d641bd85d41c895e9f6b7964ea8b02cdd2135096f0ef712a294",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v13-2026-12-18.json": "f4d43acaaa914fdf8f0178dd5f787a86c9b14bfe892057663ac63c20b0c36a83"
+  },
+  "evidence_sha256": "f97293efd5e5ef29d9eb30ad4ee827359763bcefebfa1ebedaac60d3529e98a3",
+  "note": "Final evidence after status-document synchronization; source and behavior unchanged."
+}

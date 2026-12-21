@@ -1,0 +1,2163 @@
+{
+  "fixture_id": "s2-workflow-v1",
+  "classification": "synthetic_only",
+  "requirement_id": "REQ-WF-001",
+  "acceptance_id": "AC-WF-001-01",
+  "test_id": "T-WF-001-01",
+  "valid_cases": [
+    {
+      "case_id": "order_example",
+      "definition": {
+        "schema_version": "1.0",
+        "workflow_id": "11111111-1111-4111-8111-111111111111",
+        "version": 1,
+        "name": "Demo order collection",
+        "platform": "demo-commerce",
+        "adapter": {
+          "id": "demo-orders",
+          "version": "1.0.0"
+        },
+        "inputs": [
+          {
+            "name": "period_start",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          },
+          {
+            "name": "period_end",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          }
+        ],
+        "execution": {
+          "max_duration_seconds": 900,
+          "max_records": 1000
+        },
+        "steps": [
+          {
+            "step_id": "human_login",
+            "type": "wait_for_human",
+            "timeout_seconds": 300,
+            "config": {
+              "reason_code": "login",
+              "message": "Complete the authorized merchant login",
+              "success_probe_ref": "demo-orders.login_probe"
+            }
+          },
+          {
+            "step_id": "open_orders",
+            "type": "navigate",
+            "timeout_seconds": 60,
+            "config": {
+              "target_ref": "demo-orders.orders_entry",
+              "params": {
+                "period_start": {
+                  "ref": "inputs.period_start"
+                },
+                "period_end": {
+                  "ref": "inputs.period_end"
+                }
+              }
+            }
+          },
+          {
+            "step_id": "orders_ready",
+            "type": "wait",
+            "timeout_seconds": 60,
+            "config": {
+              "condition_ref": "demo-orders.orders_ready"
+            }
+          },
+          {
+            "step_id": "collect_orders",
+            "type": "paginate",
+            "timeout_seconds": 300,
+            "config": {
+              "collection_ref": "demo-orders.order_rows",
+              "pagination_ref": "demo-orders.next_page",
+              "max_pages": 20,
+              "max_records": 1000
+            }
+          },
+          {
+            "step_id": "normalize_orders",
+            "type": "normalize",
+            "timeout_seconds": 120,
+            "config": {
+              "source": {
+                "ref": "steps.collect_orders.rows"
+              },
+              "profile_ref": "demo-orders.order_profile"
+            }
+          },
+          {
+            "step_id": "verify_fields",
+            "type": "verify",
+            "timeout_seconds": 60,
+            "config": {
+              "check": "required_fields",
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "required_fields": [
+                "external_id",
+                "status",
+                "total_amount",
+                "currency",
+                "source_created_at",
+                "source_created_at_raw",
+                "source_updated_at",
+                "source_updated_at_raw",
+                "source_timezone"
+              ]
+            }
+          },
+          {
+            "step_id": "persist_orders",
+            "type": "persist",
+            "timeout_seconds": 180,
+            "config": {
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "entity": "order"
+            }
+          },
+          {
+            "step_id": "verify_count",
+            "type": "verify",
+            "timeout_seconds": 60,
+            "config": {
+              "check": "persist_count_equals_source",
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "persisted": {
+                "ref": "steps.persist_orders.accepted_count"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "normalized_no_persist",
+      "definition": {
+        "schema_version": "1.0",
+        "workflow_id": "11111111-1111-4111-8111-111111111111",
+        "version": 1,
+        "name": "Demo order collection",
+        "platform": "demo-commerce",
+        "adapter": {
+          "id": "demo-orders",
+          "version": "1.0.0"
+        },
+        "inputs": [
+          {
+            "name": "period_start",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          },
+          {
+            "name": "period_end",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          }
+        ],
+        "execution": {
+          "max_duration_seconds": 900,
+          "max_records": 1000
+        },
+        "steps": [
+          {
+            "step_id": "human_login",
+            "type": "wait_for_human",
+            "timeout_seconds": 300,
+            "config": {
+              "reason_code": "login",
+              "message": "Complete the authorized merchant login",
+              "success_probe_ref": "demo-orders.login_probe"
+            }
+          },
+          {
+            "step_id": "open_orders",
+            "type": "navigate",
+            "timeout_seconds": 60,
+            "config": {
+              "target_ref": "demo-orders.orders_entry",
+              "params": {
+                "period_start": {
+                  "ref": "inputs.period_start"
+                },
+                "period_end": {
+                  "ref": "inputs.period_end"
+                }
+              }
+            }
+          },
+          {
+            "step_id": "orders_ready",
+            "type": "wait",
+            "timeout_seconds": 60,
+            "config": {
+              "condition_ref": "demo-orders.orders_ready"
+            }
+          },
+          {
+            "step_id": "collect_orders",
+            "type": "paginate",
+            "timeout_seconds": 300,
+            "config": {
+              "collection_ref": "demo-orders.order_rows",
+              "pagination_ref": "demo-orders.next_page",
+              "max_pages": 20,
+              "max_records": 1000
+            }
+          },
+          {
+            "step_id": "normalize_orders",
+            "type": "normalize",
+            "timeout_seconds": 120,
+            "config": {
+              "source": {
+                "ref": "steps.collect_orders.rows"
+              },
+              "profile_ref": "demo-orders.order_profile"
+            }
+          },
+          {
+            "step_id": "final",
+            "type": "verify",
+            "timeout_seconds": 30,
+            "config": {
+              "check": "non_empty",
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "raw_no_persist",
+      "definition": {
+        "schema_version": "1.0",
+        "workflow_id": "11111111-1111-4111-8111-111111111111",
+        "version": 1,
+        "name": "Demo order collection",
+        "platform": "demo-commerce",
+        "adapter": {
+          "id": "demo-orders",
+          "version": "1.0.0"
+        },
+        "inputs": [
+          {
+            "name": "period_start",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          },
+          {
+            "name": "period_end",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          }
+        ],
+        "execution": {
+          "max_duration_seconds": 900,
+          "max_records": 1000
+        },
+        "steps": [
+          {
+            "step_id": "human_login",
+            "type": "wait_for_human",
+            "timeout_seconds": 300,
+            "config": {
+              "reason_code": "login",
+              "message": "Complete the authorized merchant login",
+              "success_probe_ref": "demo-orders.login_probe"
+            }
+          },
+          {
+            "step_id": "open_orders",
+            "type": "navigate",
+            "timeout_seconds": 60,
+            "config": {
+              "target_ref": "demo-orders.orders_entry",
+              "params": {
+                "period_start": {
+                  "ref": "inputs.period_start"
+                },
+                "period_end": {
+                  "ref": "inputs.period_end"
+                }
+              }
+            }
+          },
+          {
+            "step_id": "orders_ready",
+            "type": "wait",
+            "timeout_seconds": 60,
+            "config": {
+              "condition_ref": "demo-orders.orders_ready"
+            }
+          },
+          {
+            "step_id": "collect_orders",
+            "type": "paginate",
+            "timeout_seconds": 300,
+            "config": {
+              "collection_ref": "demo-orders.order_rows",
+              "pagination_ref": "demo-orders.next_page",
+              "max_pages": 20,
+              "max_records": 1000
+            }
+          },
+          {
+            "step_id": "final",
+            "type": "verify",
+            "timeout_seconds": 30,
+            "config": {
+              "check": "non_empty",
+              "source": {
+                "ref": "steps.collect_orders.rows"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "product",
+      "definition": {
+        "schema_version": "1.0",
+        "workflow_id": "11111111-1111-4111-8111-111111111111",
+        "version": 1,
+        "name": "Demo order collection",
+        "platform": "demo-commerce",
+        "adapter": {
+          "id": "demo-orders",
+          "version": "1.0.0"
+        },
+        "inputs": [
+          {
+            "name": "period_start",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          },
+          {
+            "name": "period_end",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          }
+        ],
+        "execution": {
+          "max_duration_seconds": 900,
+          "max_records": 1000
+        },
+        "steps": [
+          {
+            "step_id": "human_login",
+            "type": "wait_for_human",
+            "timeout_seconds": 300,
+            "config": {
+              "reason_code": "login",
+              "message": "Complete the authorized merchant login",
+              "success_probe_ref": "demo-orders.login_probe"
+            }
+          },
+          {
+            "step_id": "open_orders",
+            "type": "navigate",
+            "timeout_seconds": 60,
+            "config": {
+              "target_ref": "demo-orders.orders_entry",
+              "params": {
+                "period_start": {
+                  "ref": "inputs.period_start"
+                },
+                "period_end": {
+                  "ref": "inputs.period_end"
+                }
+              }
+            }
+          },
+          {
+            "step_id": "orders_ready",
+            "type": "wait",
+            "timeout_seconds": 60,
+            "config": {
+              "condition_ref": "demo-orders.orders_ready"
+            }
+          },
+          {
+            "step_id": "collect_orders",
+            "type": "paginate",
+            "timeout_seconds": 300,
+            "config": {
+              "collection_ref": "demo-orders.order_rows",
+              "pagination_ref": "demo-orders.next_page",
+              "max_pages": 20,
+              "max_records": 1000
+            }
+          },
+          {
+            "step_id": "normalize_orders",
+            "type": "normalize",
+            "timeout_seconds": 120,
+            "config": {
+              "source": {
+                "ref": "steps.collect_orders.rows"
+              },
+              "profile_ref": "demo-orders.order_profile"
+            }
+          },
+          {
+            "step_id": "verify_fields",
+            "type": "verify",
+            "timeout_seconds": 60,
+            "config": {
+              "check": "required_fields",
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "required_fields": [
+                "external_id",
+                "title",
+                "price",
+                "currency",
+                "source_updated_at",
+                "source_updated_at_raw",
+                "source_timezone"
+              ]
+            }
+          },
+          {
+            "step_id": "persist_orders",
+            "type": "persist",
+            "timeout_seconds": 180,
+            "config": {
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "entity": "product"
+            }
+          },
+          {
+            "step_id": "verify_count",
+            "type": "verify",
+            "timeout_seconds": 60,
+            "config": {
+              "check": "persist_count_equals_source",
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "persisted": {
+                "ref": "steps.persist_orders.accepted_count"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "multiple_persist",
+      "definition": {
+        "schema_version": "1.0",
+        "workflow_id": "11111111-1111-4111-8111-111111111111",
+        "version": 1,
+        "name": "Demo order collection",
+        "platform": "demo-commerce",
+        "adapter": {
+          "id": "demo-orders",
+          "version": "1.0.0"
+        },
+        "inputs": [
+          {
+            "name": "period_start",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          },
+          {
+            "name": "period_end",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          }
+        ],
+        "execution": {
+          "max_duration_seconds": 900,
+          "max_records": 1000
+        },
+        "steps": [
+          {
+            "step_id": "human_login",
+            "type": "wait_for_human",
+            "timeout_seconds": 300,
+            "config": {
+              "reason_code": "login",
+              "message": "Complete the authorized merchant login",
+              "success_probe_ref": "demo-orders.login_probe"
+            }
+          },
+          {
+            "step_id": "open_orders",
+            "type": "navigate",
+            "timeout_seconds": 60,
+            "config": {
+              "target_ref": "demo-orders.orders_entry",
+              "params": {
+                "period_start": {
+                  "ref": "inputs.period_start"
+                },
+                "period_end": {
+                  "ref": "inputs.period_end"
+                }
+              }
+            }
+          },
+          {
+            "step_id": "orders_ready",
+            "type": "wait",
+            "timeout_seconds": 60,
+            "config": {
+              "condition_ref": "demo-orders.orders_ready"
+            }
+          },
+          {
+            "step_id": "collect_orders",
+            "type": "paginate",
+            "timeout_seconds": 300,
+            "config": {
+              "collection_ref": "demo-orders.order_rows",
+              "pagination_ref": "demo-orders.next_page",
+              "max_pages": 20,
+              "max_records": 1000
+            }
+          },
+          {
+            "step_id": "normalize_orders",
+            "type": "normalize",
+            "timeout_seconds": 120,
+            "config": {
+              "source": {
+                "ref": "steps.collect_orders.rows"
+              },
+              "profile_ref": "demo-orders.order_profile"
+            }
+          },
+          {
+            "step_id": "verify_fields",
+            "type": "verify",
+            "timeout_seconds": 60,
+            "config": {
+              "check": "required_fields",
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "required_fields": [
+                "external_id",
+                "status",
+                "total_amount",
+                "currency",
+                "source_created_at",
+                "source_created_at_raw",
+                "source_updated_at",
+                "source_updated_at_raw",
+                "source_timezone"
+              ]
+            }
+          },
+          {
+            "step_id": "persist_orders",
+            "type": "persist",
+            "timeout_seconds": 180,
+            "config": {
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "entity": "order"
+            }
+          },
+          {
+            "step_id": "verify_count",
+            "type": "verify",
+            "timeout_seconds": 60,
+            "config": {
+              "check": "persist_count_equals_source",
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "persisted": {
+                "ref": "steps.persist_orders.accepted_count"
+              }
+            }
+          },
+          {
+            "step_id": "persist_again",
+            "type": "persist",
+            "timeout_seconds": 180,
+            "config": {
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "entity": "order"
+            }
+          },
+          {
+            "step_id": "verify_again",
+            "type": "verify",
+            "timeout_seconds": 60,
+            "config": {
+              "check": "persist_count_equals_source",
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "persisted": {
+                "ref": "steps.persist_again.accepted_count"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "auxiliary_bases": [
+    {
+      "case_id": "two_normalized_sources",
+      "definition": {
+        "schema_version": "1.0",
+        "workflow_id": "11111111-1111-4111-8111-111111111111",
+        "version": 1,
+        "name": "Demo order collection",
+        "platform": "demo-commerce",
+        "adapter": {
+          "id": "demo-orders",
+          "version": "1.0.0"
+        },
+        "inputs": [
+          {
+            "name": "period_start",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          },
+          {
+            "name": "period_end",
+            "type": "string",
+            "required": true,
+            "format": "date-time"
+          }
+        ],
+        "execution": {
+          "max_duration_seconds": 900,
+          "max_records": 1000
+        },
+        "steps": [
+          {
+            "step_id": "human_login",
+            "type": "wait_for_human",
+            "timeout_seconds": 300,
+            "config": {
+              "reason_code": "login",
+              "message": "Complete the authorized merchant login",
+              "success_probe_ref": "demo-orders.login_probe"
+            }
+          },
+          {
+            "step_id": "open_orders",
+            "type": "navigate",
+            "timeout_seconds": 60,
+            "config": {
+              "target_ref": "demo-orders.orders_entry",
+              "params": {
+                "period_start": {
+                  "ref": "inputs.period_start"
+                },
+                "period_end": {
+                  "ref": "inputs.period_end"
+                }
+              }
+            }
+          },
+          {
+            "step_id": "orders_ready",
+            "type": "wait",
+            "timeout_seconds": 60,
+            "config": {
+              "condition_ref": "demo-orders.orders_ready"
+            }
+          },
+          {
+            "step_id": "collect_orders",
+            "type": "paginate",
+            "timeout_seconds": 300,
+            "config": {
+              "collection_ref": "demo-orders.order_rows",
+              "pagination_ref": "demo-orders.next_page",
+              "max_pages": 20,
+              "max_records": 1000
+            }
+          },
+          {
+            "step_id": "normalize_orders",
+            "type": "normalize",
+            "timeout_seconds": 120,
+            "config": {
+              "source": {
+                "ref": "steps.collect_orders.rows"
+              },
+              "profile_ref": "demo-orders.order_profile"
+            }
+          },
+          {
+            "step_id": "normalize_other",
+            "type": "normalize",
+            "timeout_seconds": 120,
+            "config": {
+              "source": {
+                "ref": "steps.collect_orders.rows"
+              },
+              "profile_ref": "demo-orders.order_profile"
+            }
+          },
+          {
+            "step_id": "verify_fields",
+            "type": "verify",
+            "timeout_seconds": 60,
+            "config": {
+              "check": "required_fields",
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "required_fields": [
+                "external_id",
+                "status",
+                "total_amount",
+                "currency",
+                "source_created_at",
+                "source_created_at_raw",
+                "source_updated_at",
+                "source_updated_at_raw",
+                "source_timezone"
+              ]
+            }
+          },
+          {
+            "step_id": "persist_orders",
+            "type": "persist",
+            "timeout_seconds": 180,
+            "config": {
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "entity": "order"
+            }
+          },
+          {
+            "step_id": "verify_count",
+            "type": "verify",
+            "timeout_seconds": 60,
+            "config": {
+              "check": "persist_count_equals_source",
+              "source": {
+                "ref": "steps.normalize_other.rows"
+              },
+              "persisted": {
+                "ref": "steps.persist_orders.accepted_count"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "invalid_cases": [
+    {
+      "case_id": "unknown_root_field",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "SYN-PRIVATE-FIELD"
+          ],
+          "value": "SYN-PRIVATE-VALUE"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "input_schema_override",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "$schema"
+          ],
+          "value": "https://SYN-PRIVATE.invalid/schema"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "remote_ref_field",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "$ref"
+          ],
+          "value": "https://SYN-PRIVATE.invalid/schema"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "missing_steps",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "steps"
+          ]
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "invalid_uuid",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "workflow_id"
+          ],
+          "value": "SYN-PRIVATE-NOT-UUID"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "unsupported_version",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "schema_version"
+          ],
+          "value": "2.0"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "latest_adapter",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "adapter",
+            "version"
+          ],
+          "value": "latest"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "adapter_version_newline",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "adapter",
+            "version"
+          ],
+          "value": "1.0.0\n"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "platform_newline",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "platform"
+          ],
+          "value": "demo-commerce\n"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "step_id_newline",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            0,
+            "step_id"
+          ],
+          "value": "human_login\n"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "adapter_ref_newline",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            0,
+            "config",
+            "success_probe_ref"
+          ],
+          "value": "demo-orders.login_probe\n"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "rows_reference_newline",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            4,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.collect_orders.rows\n"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "unknown_step",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            0,
+            "type"
+          ],
+          "value": "shell"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "arbitrary_code",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            0,
+            "config",
+            "python"
+          ],
+          "value": "SYN-PRIVATE-CODE"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "arbitrary_url",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            1,
+            "config",
+            "url"
+          ],
+          "value": "http://127.0.0.1/SYN-PRIVATE"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "loopback_override",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "execution",
+            "allow_loopback"
+          ],
+          "value": true
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "step_timeout_above_schema",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            0,
+            "timeout_seconds"
+          ],
+          "value": 901
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "boolean_timeout",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            0,
+            "timeout_seconds"
+          ],
+          "value": true
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "zero_records",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            3,
+            "config",
+            "max_records"
+          ],
+          "value": 0
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "too_many_pages",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            3,
+            "config",
+            "max_pages"
+          ],
+          "value": 101
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "missing_persisted",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "steps",
+            7,
+            "config",
+            "persisted"
+          ]
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "count_source_is_count",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            7,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.persist_orders.accepted_count"
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "non_empty_extra_fields",
+      "base_id": "raw_no_persist",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            4,
+            "config",
+            "required_fields"
+          ],
+          "value": [
+            "external_id"
+          ]
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "duplicate_input",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "inputs",
+            1,
+            "name"
+          ],
+          "value": "period_start"
+        }
+      ],
+      "expected_issue": {
+        "path": "/inputs/1/name",
+        "code": "DUPLICATE_INPUT_NAME"
+      }
+    },
+    {
+      "case_id": "string_with_integer_bounds",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "inputs",
+            0,
+            "minimum"
+          ],
+          "value": 0
+        }
+      ],
+      "expected_issue": {
+        "path": "/inputs/0",
+        "code": "INPUT_OPTIONS_INVALID"
+      }
+    },
+    {
+      "case_id": "integer_with_format",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "inputs",
+            0
+          ],
+          "value": {
+            "name": "limit",
+            "type": "integer",
+            "required": true,
+            "minimum": 1,
+            "maximum": 2,
+            "format": "plain"
+          }
+        }
+      ],
+      "expected_issue": {
+        "path": "/inputs/0",
+        "code": "INPUT_OPTIONS_INVALID"
+      }
+    },
+    {
+      "case_id": "boolean_with_length",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "inputs",
+            0
+          ],
+          "value": {
+            "name": "limit",
+            "type": "boolean",
+            "required": true,
+            "max_length": 4
+          }
+        }
+      ],
+      "expected_issue": {
+        "path": "/inputs/0",
+        "code": "INPUT_OPTIONS_INVALID"
+      }
+    },
+    {
+      "case_id": "inverted_integer_bounds",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "inputs",
+            0
+          ],
+          "value": {
+            "name": "limit",
+            "type": "integer",
+            "required": true,
+            "minimum": 3,
+            "maximum": 2
+          }
+        }
+      ],
+      "expected_issue": {
+        "path": "/inputs/0",
+        "code": "INPUT_RANGE_INVALID"
+      }
+    },
+    {
+      "case_id": "unsafe_integer_bound",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "inputs",
+            0
+          ],
+          "value": {
+            "name": "limit",
+            "type": "integer",
+            "required": true,
+            "minimum": 1,
+            "maximum": 9007199254740992
+          }
+        }
+      ],
+      "expected_issue": {
+        "path": "",
+        "code": "SCHEMA_INVALID"
+      }
+    },
+    {
+      "case_id": "duplicate_step",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            1,
+            "step_id"
+          ],
+          "value": "human_login"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/1/step_id",
+        "code": "DUPLICATE_STEP_ID"
+      }
+    },
+    {
+      "case_id": "missing_final_verify",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "remove",
+          "path": [
+            "steps",
+            7
+          ]
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps",
+        "code": "FINAL_VERIFY_REQUIRED"
+      }
+    },
+    {
+      "case_id": "step_over_global_time",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "execution",
+            "max_duration_seconds"
+          ],
+          "value": 200
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/0/timeout_seconds",
+        "code": "STEP_BUDGET_EXCEEDED"
+      }
+    },
+    {
+      "case_id": "records_over_global",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "execution",
+            "max_records"
+          ],
+          "value": 999
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/3/config/max_records",
+        "code": "RECORD_BUDGET_EXCEEDED"
+      }
+    },
+    {
+      "case_id": "unknown_input",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            1,
+            "config",
+            "params",
+            "period_start",
+            "ref"
+          ],
+          "value": "inputs.unknown"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/1/config/params/*/ref",
+        "code": "UNKNOWN_INPUT_REFERENCE"
+      }
+    },
+    {
+      "case_id": "forward_reference",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            4,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.normalize_orders.rows"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/4/config/source/ref",
+        "code": "INVALID_STEP_REFERENCE"
+      }
+    },
+    {
+      "case_id": "unknown_step_reference",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            4,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.unknown.rows"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/4/config/source/ref",
+        "code": "INVALID_STEP_REFERENCE"
+      }
+    },
+    {
+      "case_id": "navigate_has_no_rows",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            4,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.open_orders.rows"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/4/config/source/ref",
+        "code": "REFERENCE_TYPE_MISMATCH"
+      }
+    },
+    {
+      "case_id": "normalize_from_normalized",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            5
+          ],
+          "value": {
+            "step_id": "normalize_again",
+            "type": "normalize",
+            "timeout_seconds": 30,
+            "config": {
+              "source": {
+                "ref": "steps.normalize_orders.rows"
+              },
+              "profile_ref": "demo-orders.order_profile"
+            }
+          }
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/5/config/source/ref",
+        "code": "REFERENCE_TYPE_MISMATCH"
+      }
+    },
+    {
+      "case_id": "persist_from_raw",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            6,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.collect_orders.rows"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/6/config/source/ref",
+        "code": "REFERENCE_TYPE_MISMATCH"
+      }
+    },
+    {
+      "case_id": "required_fields_from_raw",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            5,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.collect_orders.rows"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/5/config/source/ref",
+        "code": "REFERENCE_TYPE_MISMATCH"
+      }
+    },
+    {
+      "case_id": "count_from_raw",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            7,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.collect_orders.rows"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/7/config/source/ref",
+        "code": "REFERENCE_TYPE_MISMATCH"
+      }
+    },
+    {
+      "case_id": "count_from_nonpersist",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            7,
+            "config",
+            "persisted",
+            "ref"
+          ],
+          "value": "steps.normalize_orders.accepted_count"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/7/config/persisted/ref",
+        "code": "REFERENCE_TYPE_MISMATCH"
+      }
+    },
+    {
+      "case_id": "count_future_persist",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            7,
+            "config",
+            "persisted",
+            "ref"
+          ],
+          "value": "steps.future.accepted_count"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/7/config/persisted/ref",
+        "code": "INVALID_STEP_REFERENCE"
+      }
+    },
+    {
+      "case_id": "missing_field_guard",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            5,
+            "config"
+          ],
+          "value": {
+            "check": "non_empty",
+            "source": {
+              "ref": "steps.normalize_orders.rows"
+            }
+          }
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/6/config/source",
+        "code": "FIELD_VERIFICATION_REQUIRED"
+      }
+    },
+    {
+      "case_id": "incomplete_order_fields",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            5,
+            "config",
+            "required_fields"
+          ],
+          "value": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw"
+          ]
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/6/config/source",
+        "code": "FIELD_VERIFICATION_REQUIRED"
+      }
+    },
+    {
+      "case_id": "incomplete_product_fields",
+      "base_id": "product",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            5,
+            "config",
+            "required_fields"
+          ],
+          "value": [
+            "external_id",
+            "title",
+            "price",
+            "currency",
+            "source_updated_at",
+            "source_updated_at_raw"
+          ]
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/6/config/source",
+        "code": "FIELD_VERIFICATION_REQUIRED"
+      }
+    },
+    {
+      "case_id": "guard_wrong_source",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            5,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.collect_orders.rows"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/5/config/source/ref",
+        "code": "REFERENCE_TYPE_MISMATCH"
+      }
+    },
+    {
+      "case_id": "missing_count_guard",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            7,
+            "config"
+          ],
+          "value": {
+            "check": "non_empty",
+            "source": {
+              "ref": "steps.normalize_orders.rows"
+            }
+          }
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/6",
+        "code": "COUNT_VERIFICATION_REQUIRED"
+      }
+    },
+    {
+      "case_id": "second_persist_unverified",
+      "base_id": "multiple_persist",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            9,
+            "config"
+          ],
+          "value": {
+            "check": "non_empty",
+            "source": {
+              "ref": "steps.normalize_orders.rows"
+            }
+          }
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/8",
+        "code": "COUNT_VERIFICATION_REQUIRED"
+      }
+    },
+    {
+      "case_id": "count_wrong_normalized_source",
+      "base_id": "two_normalized_sources",
+      "patches": [],
+      "expected_issue": {
+        "path": "/steps/8/config/persisted/ref",
+        "code": "PERSIST_SOURCE_MISMATCH"
+      }
+    },
+    {
+      "case_id": "duplicate_input_before_options",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "inputs",
+            1,
+            "name"
+          ],
+          "value": "period_start"
+        },
+        {
+          "op": "set",
+          "path": [
+            "inputs",
+            1,
+            "minimum"
+          ],
+          "value": 3
+        }
+      ],
+      "expected_issue": {
+        "path": "/inputs/1/name",
+        "code": "DUPLICATE_INPUT_NAME"
+      }
+    },
+    {
+      "case_id": "input_error_before_steps",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "inputs",
+            1,
+            "name"
+          ],
+          "value": "period_start"
+        },
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            1,
+            "step_id"
+          ],
+          "value": "human_login"
+        }
+      ],
+      "expected_issue": {
+        "path": "/inputs/1/name",
+        "code": "DUPLICATE_INPUT_NAME"
+      }
+    },
+    {
+      "case_id": "duplicate_step_before_final",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            1,
+            "step_id"
+          ],
+          "value": "human_login"
+        },
+        {
+          "op": "remove",
+          "path": [
+            "steps",
+            7
+          ]
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/1/step_id",
+        "code": "DUPLICATE_STEP_ID"
+      }
+    },
+    {
+      "case_id": "timeout_before_record_budget",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "execution",
+            "max_duration_seconds"
+          ],
+          "value": 200
+        },
+        {
+          "op": "set",
+          "path": [
+            "execution",
+            "max_records"
+          ],
+          "value": 999
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/0/timeout_seconds",
+        "code": "STEP_BUDGET_EXCEEDED"
+      }
+    },
+    {
+      "case_id": "reference_before_guard",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            6,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.collect_orders.rows"
+        },
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            5,
+            "config"
+          ],
+          "value": {
+            "check": "non_empty",
+            "source": {
+              "ref": "steps.normalize_orders.rows"
+            }
+          }
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/6/config/source/ref",
+        "code": "REFERENCE_TYPE_MISMATCH"
+      }
+    },
+    {
+      "case_id": "field_guard_before_missing_count",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            5,
+            "config"
+          ],
+          "value": {
+            "check": "non_empty",
+            "source": {
+              "ref": "steps.normalize_orders.rows"
+            }
+          }
+        },
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            7,
+            "config"
+          ],
+          "value": {
+            "check": "non_empty",
+            "source": {
+              "ref": "steps.normalize_orders.rows"
+            }
+          }
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/6/config/source",
+        "code": "FIELD_VERIFICATION_REQUIRED"
+      }
+    },
+    {
+      "case_id": "field_guard_other_normalized",
+      "base_id": "two_normalized_sources",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            6,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.normalize_other.rows"
+        },
+        {
+          "op": "set",
+          "path": [
+            "steps",
+            8,
+            "config",
+            "source",
+            "ref"
+          ],
+          "value": "steps.normalize_orders.rows"
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/7/config/source",
+        "code": "FIELD_VERIFICATION_REQUIRED"
+      }
+    },
+    {
+      "case_id": "field_guard_after_persist",
+      "base_id": "order_example",
+      "patches": [
+        {
+          "op": "set",
+          "path": [
+            "steps"
+          ],
+          "value": [
+            {
+              "step_id": "human_login",
+              "type": "wait_for_human",
+              "timeout_seconds": 300,
+              "config": {
+                "reason_code": "login",
+                "message": "Complete the authorized merchant login",
+                "success_probe_ref": "demo-orders.login_probe"
+              }
+            },
+            {
+              "step_id": "open_orders",
+              "type": "navigate",
+              "timeout_seconds": 60,
+              "config": {
+                "target_ref": "demo-orders.orders_entry",
+                "params": {
+                  "period_start": {
+                    "ref": "inputs.period_start"
+                  },
+                  "period_end": {
+                    "ref": "inputs.period_end"
+                  }
+                }
+              }
+            },
+            {
+              "step_id": "orders_ready",
+              "type": "wait",
+              "timeout_seconds": 60,
+              "config": {
+                "condition_ref": "demo-orders.orders_ready"
+              }
+            },
+            {
+              "step_id": "collect_orders",
+              "type": "paginate",
+              "timeout_seconds": 300,
+              "config": {
+                "collection_ref": "demo-orders.order_rows",
+                "pagination_ref": "demo-orders.next_page",
+                "max_pages": 20,
+                "max_records": 1000
+              }
+            },
+            {
+              "step_id": "normalize_orders",
+              "type": "normalize",
+              "timeout_seconds": 120,
+              "config": {
+                "source": {
+                  "ref": "steps.collect_orders.rows"
+                },
+                "profile_ref": "demo-orders.order_profile"
+              }
+            },
+            {
+              "step_id": "persist_orders",
+              "type": "persist",
+              "timeout_seconds": 180,
+              "config": {
+                "source": {
+                  "ref": "steps.normalize_orders.rows"
+                },
+                "entity": "order"
+              }
+            },
+            {
+              "step_id": "verify_fields",
+              "type": "verify",
+              "timeout_seconds": 60,
+              "config": {
+                "check": "required_fields",
+                "source": {
+                  "ref": "steps.normalize_orders.rows"
+                },
+                "required_fields": [
+                  "external_id",
+                  "status",
+                  "total_amount",
+                  "currency",
+                  "source_created_at",
+                  "source_created_at_raw",
+                  "source_updated_at",
+                  "source_updated_at_raw",
+                  "source_timezone"
+                ]
+              }
+            },
+            {
+              "step_id": "verify_count",
+              "type": "verify",
+              "timeout_seconds": 60,
+              "config": {
+                "check": "persist_count_equals_source",
+                "source": {
+                  "ref": "steps.normalize_orders.rows"
+                },
+                "persisted": {
+                  "ref": "steps.persist_orders.accepted_count"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "expected_issue": {
+        "path": "/steps/5/config/source",
+        "code": "FIELD_VERIFICATION_REQUIRED"
+      }
+    }
+  ],
+  "canonical_required_fields": {
+    "order": [
+      "external_id",
+      "status",
+      "total_amount",
+      "currency",
+      "source_created_at",
+      "source_created_at_raw",
+      "source_updated_at",
+      "source_updated_at_raw",
+      "source_timezone"
+    ],
+    "product": [
+      "external_id",
+      "title",
+      "price",
+      "currency",
+      "source_updated_at",
+      "source_updated_at_raw",
+      "source_timezone"
+    ]
+  },
+  "json_boundary_cases": [
+    "non_string_key",
+    "tuple",
+    "decimal",
+    "nan",
+    "infinity",
+    "cycle"
+  ]
+}

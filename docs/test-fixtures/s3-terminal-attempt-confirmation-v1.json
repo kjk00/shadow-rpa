@@ -1,0 +1,2865 @@
+{
+  "fixture_id": "s3-terminal-attempt-confirmation-v1",
+  "version": "v1",
+  "classification": "synthetic_only",
+  "status": "oracle_draft_pending_independent_ready",
+  "scope": "static specification matrix only; no DTO, function signature, reducer, service or business Red/Green",
+  "requirement_chain": [
+    "REQ-EXEC-001",
+    "AC-EXEC-001-01",
+    "T-EXEC-001-01"
+  ],
+  "related_requirements": [
+    "REQ-EXEC-003",
+    "REQ-EXEC-004",
+    "REQ-EXEC-005",
+    "REQ-DATA-002",
+    "REQ-AGT-001"
+  ],
+  "facts_are_trusted_spec_symbols_not_wire_claims": true,
+  "time_values_are_synthetic_not_default_policy": true,
+  "error_labels_except_existing_conflicts_are_spec_symbols_not_new_wire_codes": true,
+  "baseline_snapshot": {
+    "tenant": "synthetic-tenant-a",
+    "agent": "synthetic-agent-a",
+    "attempt": "synthetic-attempt-old",
+    "job": "synthetic-job-a",
+    "account": "synthetic-account-a",
+    "historical_fencing": "41",
+    "closure_generation": "synthetic-closure-a",
+    "original_outcome": "failed",
+    "terminal_job_state": "queued",
+    "terminal_account_lock_state": "released",
+    "attempt_version": 7,
+    "current_job_state": "queued",
+    "current_job_version": 11,
+    "current_account_lock_state": "released",
+    "current_account_lock_version": 5,
+    "current_fencing": "41",
+    "current_attempt": null,
+    "attempts_started": 1,
+    "max_attempts": 3,
+    "ledger_watermark": 3,
+    "ledger_sealed": false,
+    "confirmation": null,
+    "unresolved_steps": [
+      "synthetic-step-pending"
+    ],
+    "trusted_original_evidence": "synthetic-failure-evidence-a",
+    "confirmed_receipts": [
+      "synthetic-receipt-a"
+    ],
+    "available_confirmed_artifacts": [
+      "synthetic-artifact-a"
+    ],
+    "closed_at": "2026-12-08T10:00:00Z",
+    "confirmation_expires_at": "2026-12-08T10:05:00Z",
+    "database_now": "2026-12-08T10:01:00Z",
+    "execution_lease_expires_at": "2026-12-08T09:59:00Z"
+  },
+  "baseline_request": {
+    "outcome": "failed",
+    "fencing_token": "41",
+    "final_event_sequence": 3,
+    "receipt_ids": [
+      "synthetic-receipt-a"
+    ],
+    "error": {
+      "code": "SYNTHETIC_FAILURE",
+      "message": "Synthetic known failure"
+    },
+    "evidence_artifact_ids": [
+      "synthetic-artifact-a"
+    ]
+  },
+  "zero_deltas": {
+    "attempt_version": 0,
+    "job_version": 0,
+    "account_lock_version": 0,
+    "step_versions": 0,
+    "attempts_started": 0,
+    "new_attempts": 0,
+    "new_fencing_tokens": 0,
+    "event_append_count": 0,
+    "event_watermark": 0,
+    "lease_extension": 0,
+    "quarantine_release": 0,
+    "confirmation_writes": 0
+  },
+  "cases": [
+    {
+      "case_id": "failed_first_confirmation",
+      "category": "outcome",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-FIRST",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "uncertain_first_confirmation",
+      "category": "outcome",
+      "snapshot_changes": {
+        "original_outcome": "uncertain",
+        "terminal_job_state": "uncertain",
+        "terminal_account_lock_state": "quarantined",
+        "trusted_original_evidence": "synthetic-unknown-evidence-a",
+        "current_job_state": "uncertain",
+        "current_account_lock_state": "quarantined"
+      },
+      "request_changes": {
+        "outcome": "uncertain",
+        "error": null,
+        "uncertain_reason": "Synthetic unknown result"
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-FIRST",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "uncertain",
+          "job_state": "uncertain",
+          "account_lock_state": "quarantined",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "uncertain"
+      }
+    },
+    {
+      "case_id": "failed_attempt_uncertain_job",
+      "category": "outcome",
+      "snapshot_changes": {
+        "current_job_state": "uncertain",
+        "terminal_job_state": "uncertain",
+        "current_account_lock_state": "quarantined",
+        "terminal_account_lock_state": "quarantined"
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-FIRST",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "uncertain",
+          "account_lock_state": "quarantined",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "failed_final_job_snapshot",
+      "category": "outcome",
+      "snapshot_changes": {
+        "current_job_state": "failed",
+        "terminal_job_state": "failed"
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-FIRST",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "failed",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "failed_cannot_confirm_uncertain",
+      "category": "outcome",
+      "snapshot_changes": {},
+      "request_changes": {
+        "outcome": "uncertain",
+        "uncertain_reason": "Synthetic unknown result"
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-OUTCOME",
+        "error": "COMPLETION_CONFLICT",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "failed_cannot_confirm_succeeded",
+      "category": "outcome",
+      "snapshot_changes": {},
+      "request_changes": {
+        "outcome": "succeeded"
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-OUTCOME",
+        "error": "COMPLETION_CONFLICT",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "failed_cannot_confirm_cancelled",
+      "category": "outcome",
+      "snapshot_changes": {},
+      "request_changes": {
+        "outcome": "cancelled"
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-OUTCOME",
+        "error": "COMPLETION_CONFLICT",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "uncertain_cannot_confirm_failed",
+      "category": "outcome",
+      "snapshot_changes": {
+        "original_outcome": "uncertain",
+        "terminal_job_state": "uncertain",
+        "terminal_account_lock_state": "quarantined",
+        "current_job_state": "uncertain",
+        "current_account_lock_state": "quarantined",
+        "trusted_original_evidence": "synthetic-unknown-evidence-a"
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-OUTCOME",
+        "error": "COMPLETION_CONFLICT",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "uncertain"
+      }
+    },
+    {
+      "case_id": "uncertain_cannot_confirm_succeeded",
+      "category": "outcome",
+      "snapshot_changes": {
+        "original_outcome": "uncertain",
+        "terminal_job_state": "uncertain",
+        "terminal_account_lock_state": "quarantined",
+        "current_job_state": "uncertain",
+        "current_account_lock_state": "quarantined",
+        "trusted_original_evidence": "synthetic-unknown-evidence-a"
+      },
+      "request_changes": {
+        "outcome": "succeeded"
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-OUTCOME",
+        "error": "COMPLETION_CONFLICT",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "uncertain"
+      }
+    },
+    {
+      "case_id": "active_attempt_out_of_scope",
+      "category": "outcome",
+      "snapshot_changes": {
+        "original_outcome": "running"
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-SCOPE",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "running"
+      }
+    },
+    {
+      "case_id": "succeeded_attempt_out_of_scope",
+      "category": "outcome",
+      "snapshot_changes": {
+        "original_outcome": "succeeded"
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-SCOPE",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "succeeded"
+      }
+    },
+    {
+      "case_id": "credential_rotation_same_subject",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "credential_rotated": true,
+        "authenticated_subject_unchanged": true
+      },
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-AUTH",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "revoked_credential_cannot_confirm",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "credential_revoked": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-AUTH",
+        "error": "authentication_denied",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "revoked_credential_cannot_replay_cache",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "credential_revoked": true,
+        "same_committed_key": true,
+        "same_normalized_request": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-AUTH",
+        "error": "authentication_denied",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "wrong_tenant",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "mismatched_binding": "tenant"
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-BIND",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "wrong_agent",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "mismatched_binding": "agent"
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-BIND",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "wrong_job",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "mismatched_binding": "job"
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-BIND",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "wrong_account",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "mismatched_binding": "account"
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-BIND",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "wrong_attempt",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "mismatched_binding": "attempt"
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-BIND",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "wrong_historical_fencing",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "mismatched_binding": "historical_fencing"
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-BIND",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "wrong_closure_generation",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "mismatched_binding": "closure_generation"
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-BIND",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "current_fence_cannot_replace_old_fence",
+      "category": "identity",
+      "snapshot_changes": {
+        "current_fencing": "42"
+      },
+      "request_changes": {
+        "fencing_token": "42"
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-BIND",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "client_claims_do_not_grant_authority",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "confirmation_eligibility": false,
+        "client_claims_authorized": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-BIND",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "eligibility_revoked",
+      "category": "identity",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "confirmation_eligibility_revoked": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-ELIGIBILITY",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "window_exact_closed_at",
+      "category": "window",
+      "snapshot_changes": {
+        "database_now": "2026-12-08T10:00:00Z"
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-WINDOW",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "window_before_closed_at",
+      "category": "window",
+      "snapshot_changes": {
+        "database_now": "2026-12-08T09:59:59Z"
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-WINDOW",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "window_exact_expires_at",
+      "category": "window",
+      "snapshot_changes": {
+        "database_now": "2026-12-08T10:05:00Z"
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-WINDOW",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "window_after_expires_at",
+      "category": "window",
+      "snapshot_changes": {
+        "database_now": "2026-12-08T10:05:01Z"
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-WINDOW",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "window_missing_disables_confirmation",
+      "category": "window",
+      "snapshot_changes": {
+        "confirmation_expires_at": null
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "original_closure_still_committed": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-WINDOW",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "window_invalid_disables_confirmation",
+      "category": "window",
+      "snapshot_changes": {
+        "confirmation_expires_at": "2026-12-08T09:59:00Z"
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "original_closure_still_committed": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-WINDOW",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "old_execution_lease_expired",
+      "category": "window",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-WINDOW",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "client_time_cannot_extend_window",
+      "category": "window",
+      "snapshot_changes": {
+        "database_now": "2026-12-08T10:05:00Z"
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "client_time": "2026-12-08T10:01:00Z"
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-WINDOW",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "job_has_new_attempt",
+      "category": "later_state",
+      "snapshot_changes": {
+        "current_job_state": "running",
+        "current_fencing": "42",
+        "current_attempt": "synthetic-attempt-new",
+        "current_account_lock_state": "active",
+        "attempts_started": 2
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-HISTORICAL",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "account_has_other_job",
+      "category": "later_state",
+      "snapshot_changes": {
+        "current_account_lock_state": "active",
+        "current_fencing": "43",
+        "current_attempt": "synthetic-attempt-other-job"
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-HISTORICAL",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "job_authorized_reconciliation_succeeded",
+      "category": "later_state",
+      "snapshot_changes": {
+        "original_outcome": "uncertain",
+        "terminal_job_state": "uncertain",
+        "terminal_account_lock_state": "quarantined",
+        "current_job_state": "succeeded",
+        "current_account_lock_state": "released",
+        "trusted_original_evidence": "synthetic-unknown-evidence-a"
+      },
+      "request_changes": {
+        "outcome": "uncertain",
+        "error": null,
+        "uncertain_reason": "Synthetic unknown result"
+      },
+      "trusted_context": {
+        "authorized_reconciliation_committed": true
+      },
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-HISTORICAL",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "uncertain",
+          "job_state": "uncertain",
+          "account_lock_state": "quarantined",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "uncertain"
+      }
+    },
+    {
+      "case_id": "job_authorized_reconciliation_failed",
+      "category": "later_state",
+      "snapshot_changes": {
+        "original_outcome": "uncertain",
+        "terminal_job_state": "uncertain",
+        "terminal_account_lock_state": "quarantined",
+        "current_job_state": "failed",
+        "current_account_lock_state": "released",
+        "trusted_original_evidence": "synthetic-unknown-evidence-a"
+      },
+      "request_changes": {
+        "outcome": "uncertain",
+        "error": null,
+        "uncertain_reason": "Synthetic unknown result"
+      },
+      "trusted_context": {
+        "authorized_reconciliation_committed": true
+      },
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-HISTORICAL",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "uncertain",
+          "job_state": "uncertain",
+          "account_lock_state": "quarantined",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "uncertain"
+      }
+    },
+    {
+      "case_id": "unresolved_steps_preserved",
+      "category": "later_state",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-HISTORICAL",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "leased_closed_before_started",
+      "category": "later_state",
+      "snapshot_changes": {
+        "ledger_watermark": 1
+      },
+      "request_changes": {
+        "final_event_sequence": 1
+      },
+      "trusted_context": {
+        "attempt_started_committed": false
+      },
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-HISTORICAL",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 1
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "missing_original_evidence",
+      "category": "evidence",
+      "snapshot_changes": {
+        "trusted_original_evidence": null
+      },
+      "request_changes": {},
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-EVIDENCE",
+        "error": "completion_evidence_invalid",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "client_error_not_original_evidence",
+      "category": "evidence",
+      "snapshot_changes": {
+        "trusted_original_evidence": null
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "client_error_matches": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-EVIDENCE",
+        "error": "completion_evidence_invalid",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "wrong_terminal_evidence_binding",
+      "category": "evidence",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "original_evidence_binding_valid": false
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-EVIDENCE",
+        "error": "completion_evidence_invalid",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "old_watermark_rejected",
+      "category": "evidence",
+      "snapshot_changes": {},
+      "request_changes": {
+        "final_event_sequence": 2
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-WATERMARK",
+        "error": "completion_evidence_invalid",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "future_watermark_rejected",
+      "category": "evidence",
+      "snapshot_changes": {},
+      "request_changes": {
+        "final_event_sequence": 4
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-WATERMARK",
+        "error": "completion_evidence_invalid",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "latest_cleanup_watermark_confirmed",
+      "category": "evidence",
+      "snapshot_changes": {
+        "ledger_watermark": 4
+      },
+      "request_changes": {
+        "final_event_sequence": 4
+      },
+      "trusted_context": {
+        "future_cleanup_authority_not_granted_by_this_spec": true
+      },
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-WATERMARK",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 4
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "empty_receipt_subset",
+      "category": "evidence",
+      "snapshot_changes": {},
+      "request_changes": {
+        "receipt_ids": []
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-RECEIPT",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "foreign_receipt_rejected",
+      "category": "evidence",
+      "snapshot_changes": {},
+      "request_changes": {
+        "receipt_ids": [
+          "synthetic-foreign-receipt"
+        ]
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-RECEIPT",
+        "error": "completion_evidence_invalid",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "unknown_receipt_rejected",
+      "category": "evidence",
+      "snapshot_changes": {},
+      "request_changes": {
+        "receipt_ids": [
+          "synthetic-unknown-receipt"
+        ]
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-RECEIPT",
+        "error": "completion_evidence_invalid",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "unconfirmed_receipt_rejected",
+      "category": "evidence",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "receipt_confirmed": false
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-RECEIPT",
+        "error": "completion_evidence_invalid",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "foreign_artifact_rejected",
+      "category": "evidence",
+      "snapshot_changes": {},
+      "request_changes": {
+        "evidence_artifact_ids": [
+          "synthetic-foreign-artifact"
+        ]
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-ARTIFACT",
+        "error": "completion_evidence_invalid",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "available_related_evidence_omitted",
+      "category": "evidence",
+      "snapshot_changes": {},
+      "request_changes": {
+        "evidence_artifact_ids": []
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-ARTIFACT",
+        "error": "completion_evidence_invalid",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "no_available_artifacts_allowed",
+      "category": "evidence",
+      "snapshot_changes": {
+        "available_confirmed_artifacts": []
+      },
+      "request_changes": {
+        "evidence_artifact_ids": []
+      },
+      "trusted_context": {},
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-ARTIFACT",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "same_key_same_request_committed",
+      "category": "idempotency",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "same_committed_key": true,
+        "same_normalized_request": true
+      },
+      "expected": {
+        "disposition": "read_idempotency",
+        "rule": "TC-IDEMPOTENCY",
+        "error": null,
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "same_key_expired_window_replay",
+      "category": "idempotency",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true,
+        "database_now": "2026-12-08T10:06:00Z"
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "same_committed_key": true,
+        "same_normalized_request": true
+      },
+      "expected": {
+        "disposition": "read_idempotency",
+        "rule": "TC-IDEMPOTENCY",
+        "error": null,
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "same_key_revoked_eligibility_replay",
+      "category": "idempotency",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "same_committed_key": true,
+        "same_normalized_request": true,
+        "confirmation_eligibility_revoked": true
+      },
+      "expected": {
+        "disposition": "read_idempotency",
+        "rule": "TC-IDEMPOTENCY",
+        "error": null,
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "same_key_different_request",
+      "category": "idempotency",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "same_committed_key": true,
+        "same_normalized_request": false
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-IDEMPOTENCY",
+        "error": "IDEMPOTENCY_CONFLICT",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "new_key_same_confirmation",
+      "category": "idempotency",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "new_key": true,
+        "same_normalized_confirmation": true
+      },
+      "expected": {
+        "disposition": "read_confirmation",
+        "rule": "TC-REPEAT",
+        "error": null,
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "new_key_different_confirmation",
+      "category": "idempotency",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "new_key": true,
+        "same_normalized_confirmation": false
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-REPEAT",
+        "error": "COMPLETION_CONFLICT",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "new_key_same_confirmation_expired",
+      "category": "idempotency",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true,
+        "database_now": "2026-12-08T10:05:00Z"
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "new_key": true,
+        "same_normalized_confirmation": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-WINDOW",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "new_key_same_confirmation_revoked",
+      "category": "idempotency",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "new_key": true,
+        "same_normalized_confirmation": true,
+        "confirmation_eligibility_revoked": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-ELIGIBILITY",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "lost_response_same_key_replay",
+      "category": "idempotency",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "same_committed_key": true,
+        "same_normalized_request": true,
+        "response_lost": true
+      },
+      "expected": {
+        "disposition": "read_idempotency",
+        "rule": "TC-IDEMPOTENCY",
+        "error": null,
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "rollback_retried_inside_window",
+      "category": "idempotency",
+      "snapshot_changes": {},
+      "request_changes": {},
+      "trusted_context": {
+        "previous_transaction_rolled_back": true
+      },
+      "expected": {
+        "disposition": "confirm",
+        "rule": "TC-FIRST",
+        "error": null,
+        "deltas": {
+          "attempt_version": 1,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 1
+        },
+        "response": {
+          "attempt_id": "synthetic-attempt-old",
+          "attempt_state": "failed",
+          "job_state": "queued",
+          "account_lock_state": "released",
+          "final_event_sequence": 3
+        },
+        "ledger_sealed": true,
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 8,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "new_event_after_confirmation",
+      "category": "sealed_ledger",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "operation": "events_new"
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-SEALED",
+        "error": "ledger_sealed",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "records_after_confirmation",
+      "category": "sealed_ledger",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "operation": "records_new"
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-SEALED",
+        "error": "ledger_sealed",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "late_inflight_result_uses_incident",
+      "category": "sealed_ledger",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "operation": "late_inflight_result",
+        "independent_incident_required": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-SEALED",
+        "error": "ledger_sealed",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "new_unknown_not_suppressed_by_seal",
+      "category": "sealed_ledger",
+      "snapshot_changes": {
+        "confirmation": "synthetic-confirmation-a",
+        "ledger_sealed": true
+      },
+      "request_changes": {},
+      "trusted_context": {
+        "operation": "new_unknown",
+        "independent_incident_required": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-SEALED",
+        "error": "ledger_sealed",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "failed"
+      }
+    },
+    {
+      "case_id": "window_missing_uncertain_preserves_quarantine",
+      "category": "window",
+      "snapshot_changes": {
+        "confirmation_expires_at": null,
+        "original_outcome": "uncertain",
+        "terminal_job_state": "uncertain",
+        "terminal_account_lock_state": "quarantined",
+        "current_job_state": "uncertain",
+        "current_account_lock_state": "quarantined",
+        "trusted_original_evidence": "synthetic-unknown-evidence-a"
+      },
+      "request_changes": {
+        "outcome": "uncertain",
+        "error": null,
+        "uncertain_reason": "Synthetic unknown result"
+      },
+      "trusted_context": {
+        "original_closure_still_committed": true
+      },
+      "expected": {
+        "disposition": "reject",
+        "rule": "TC-WINDOW",
+        "error": "completion_not_authorized",
+        "deltas": {
+          "attempt_version": 0,
+          "job_version": 0,
+          "account_lock_version": 0,
+          "step_versions": 0,
+          "attempts_started": 0,
+          "new_attempts": 0,
+          "new_fencing_tokens": 0,
+          "event_append_count": 0,
+          "event_watermark": 0,
+          "lease_extension": 0,
+          "quarantine_release": 0,
+          "confirmation_writes": 0
+        },
+        "response": null,
+        "ledger_sealed": "unchanged",
+        "original_outcome_unchanged": true,
+        "current_job_unchanged": true,
+        "current_account_lock_unchanged": true,
+        "steps_unchanged": true,
+        "new_execution_authority": false,
+        "attempt_version_after": 7,
+        "attempt_outcome_after": "uncertain"
+      }
+    }
+  ],
+  "context_only_cases": [
+    {
+      "case_id": "trusted_evidence_issuance",
+      "status": "planned",
+      "evidence": "not_run"
+    },
+    {
+      "case_id": "bounded_window_configuration_and_storage",
+      "status": "planned",
+      "evidence": "not_run"
+    },
+    {
+      "case_id": "request_canonicalization_algorithm",
+      "status": "planned",
+      "evidence": "not_run"
+    },
+    {
+      "case_id": "real_authentication_and_revocation",
+      "status": "planned",
+      "evidence": "not_run"
+    },
+    {
+      "case_id": "mysql_concurrent_same_content_different_keys",
+      "status": "planned",
+      "evidence": "not_run"
+    },
+    {
+      "case_id": "mysql_concurrent_conflicting_content",
+      "status": "planned",
+      "evidence": "not_run"
+    },
+    {
+      "case_id": "mysql_confirmation_vs_cleanup_serialization",
+      "status": "planned",
+      "evidence": "not_run"
+    },
+    {
+      "case_id": "mysql_atomicity_outbox_and_crash_recovery",
+      "status": "planned",
+      "evidence": "not_run"
+    },
+    {
+      "case_id": "independent_incident_after_sealing",
+      "status": "planned",
+      "evidence": "not_run"
+    },
+    {
+      "case_id": "terminal_cleanup_authority",
+      "status": "planned",
+      "evidence": "not_run"
+    },
+    {
+      "case_id": "agent_browser_business_uat_and_production",
+      "status": "planned",
+      "evidence": "not_run"
+    }
+  ],
+  "overlay_convention": "snapshot_changes overlays baseline_snapshot; request_changes overlays baseline_request and null in a change means omit optional field, not a wire null; trusted_context contains server-trusted synthetic symbols"
+}

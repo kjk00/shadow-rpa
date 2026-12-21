@@ -1,0 +1,131 @@
+{"case": "running_known_failed_commits", "operation": "request", "independently_qualified_H0": true, "outcome": "handoff_committed"}
+{"case": "waiting_resumed_failed_keeps_committed_wait", "operation": "request", "independently_qualified_H0": true, "outcome": "handoff_committed"}
+{"case": "active_cancelled_qualified", "operation": "request", "independently_qualified_H0": true, "outcome": "handoff_committed"}
+{"case": "waiting_active_cancelled_qualified", "operation": "request", "independently_qualified_H0": true, "outcome": "handoff_committed"}
+{"case": "cancel_requested_does_not_replace_first_stop", "operation": "request", "independently_qualified_H0": true, "outcome": "handoff_committed"}
+{"case": "existing_stop_preserves_generation", "operation": "request", "independently_qualified_H0": true, "outcome": "handoff_committed"}
+{"case": "scratch_start_independent_real_start", "operation": "request", "independently_qualified_H0": true, "outcome": "handoff_committed"}
+{"case": "T1_structure_invalid", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "T1_ledger_duplicate_identity", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "T1_ledger_gap", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "T1_admission_closed", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "T1_auth_revoked", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "T1_tenant_other", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "T1_ownership_wrong", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "T1_lease_expired", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "T1_fencing_stale", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "T1_account_new_holder", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "T1_incident_true", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "no_stop_trigger_before_semantic_error", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "first_invalid_before_known_failure", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "unknown_result_not_known_stop", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "unverified_proof", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "contradictory_proof_before_commit", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "scratch_start_without_real_start", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "cancelled_missing_safe_stop", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "cancelled_missing_result_known", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "pending_cancelled_cleanup", "operation": "request", "independently_qualified_H0": false, "outcome": "no_handoff"}
+{"case": "commit_guard_auth", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "commit_guard_lease", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "commit_guard_fencing", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "commit_guard_account", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "commit_guard_locks", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "commit_guard_reservation", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "commit_guard_proof", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "rollback", "operation": "request", "independently_qualified_H0": true, "outcome": "commit_not_confirmed"}
+{"case": "database_unavailable", "operation": "request", "independently_qualified_H0": true, "outcome": "commit_not_confirmed"}
+{"case": "crash_before_commit", "operation": "request", "independently_qualified_H0": true, "outcome": "commit_not_confirmed"}
+{"case": "commit_unknown", "operation": "request", "independently_qualified_H0": true, "outcome": "commit_unknown"}
+{"case": "response_lost_after_commit", "operation": "request", "independently_qualified_H0": true, "outcome": "handoff_committed"}
+{"case": "same_key_pending_marker_replay", "operation": "request", "independently_qualified_H0": true, "outcome": "existing_marker"}
+{"case": "same_key_finalized_marker_replay", "operation": "request", "independently_qualified_H0": true, "outcome": "existing_marker"}
+{"case": "same_key_different_digest", "operation": "request", "independently_qualified_H0": true, "outcome": "key_conflict"}
+{"case": "ordinary_immutable_response_wins", "operation": "request", "independently_qualified_H0": true, "outcome": "existing_response"}
+{"case": "worker_materializes_original_refusal", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "worker_agent_revoked", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "worker_old_lease_expired", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "worker_current_job_waiting_preserved", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "worker_closed_failed_history_preserved", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "worker_new_running_holder_untouched", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "worker_closed_uncertain_keeps_quarantine", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "worker_existing_receipt_no_duplicate", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "worker_finalized_replay_zero", "operation": "worker", "independently_qualified_H0": true, "outcome": "already_finalized"}
+{"case": "worker_service_auth_revoked", "operation": "worker", "independently_qualified_H0": true, "outcome": "worker_deferred"}
+{"case": "worker_claim_stale", "operation": "worker", "independently_qualified_H0": true, "outcome": "worker_deferred"}
+{"case": "worker_claim_expired", "operation": "worker", "independently_qualified_H0": true, "outcome": "worker_deferred"}
+{"case": "worker_cas_stale", "operation": "worker", "independently_qualified_H0": true, "outcome": "worker_deferred"}
+{"case": "worker_escalates_proof_missing", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_escalates_proof_revoked", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_escalates_proof_contradictory", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_escalates_key_different_digest", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_escalates_receipt_contradictory", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_escalates_budget_exhausted", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_escalates_risk_new_verified_unknown", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_crash_before_commit", "operation": "worker", "independently_qualified_H0": true, "outcome": "worker_deferred"}
+{"case": "worker_rollback", "operation": "worker", "independently_qualified_H0": true, "outcome": "worker_deferred"}
+{"case": "worker_commit_unknown", "operation": "worker", "independently_qualified_H0": true, "outcome": "worker_commit_unknown"}
+{"case": "worker_response_lost_after_finalized", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "query_pending_marker", "operation": "query", "independently_qualified_H0": true, "outcome": "query_pending"}
+{"case": "query_finalized_refusal", "operation": "query", "independently_qualified_H0": true, "outcome": "query_finalized"}
+{"case": "query_denied_agent_auth", "operation": "query", "independently_qualified_H0": true, "outcome": "query_denied"}
+{"case": "query_denied_tenant", "operation": "query", "independently_qualified_H0": true, "outcome": "query_denied"}
+{"case": "query_denied_ownership", "operation": "query", "independently_qualified_H0": true, "outcome": "query_denied"}
+{"case": "query_not_found_not_permission", "operation": "query", "independently_qualified_H0": true, "outcome": "query_not_found"}
+{"case": "worker_finalized_cache_pending", "operation": "worker", "independently_qualified_H0": true, "outcome": "already_finalized"}
+{"case": "worker_cache_from_saved_decision", "operation": "cache_worker", "independently_qualified_H0": true, "outcome": "cache_committed"}
+{"case": "worker_cache_conflict_escalates", "operation": "cache_worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_active_new_holder_escalates", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_stop_missing_escalates", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_old_handoff_receipt_immutable", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "new_key_same_fact_existing_stop", "operation": "request", "independently_qualified_H0": true, "outcome": "handoff_committed"}
+{"case": "worker_existing_incident_quarantine", "operation": "worker", "independently_qualified_H0": true, "outcome": "finalized"}
+{"case": "worker_unverified_quarantine_escalates", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "worker_wrong_token_escalates", "operation": "worker", "independently_qualified_H0": true, "outcome": "escalation"}
+{"case": "commit_guard_tenant", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "commit_guard_ownership", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "commit_guard_incident", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "commit_guard_public_pair", "operation": "request", "independently_qualified_H0": true, "outcome": "no_handoff"}
+{"case": "marker_recovery_old_lease_expired", "operation": "request", "independently_qualified_H0": false, "outcome": "existing_marker"}
+{"case": "marker_recovery_closed_newholder", "operation": "request", "independently_qualified_H0": true, "outcome": "existing_marker"}
+{"case": "marker_recovery_revoked_agent_denied", "operation": "request", "independently_qualified_H0": true, "outcome": "recovery_denied"}
+{"case": "worker_scope_denied_tenant", "operation": "worker", "independently_qualified_H0": true, "outcome": "worker_deferred"}
+{"case": "worker_scope_denied_ownership", "operation": "worker", "independently_qualified_H0": true, "outcome": "worker_deferred"}
+{"case": "marker_finalized_cache_pending", "operation": "request", "independently_qualified_H0": true, "outcome": "existing_marker"}
+{"case": "query_finalized_cache_pending", "operation": "query", "independently_qualified_H0": true, "outcome": "query_finalized_cache_pending"}
+{
+  "summary": {
+    "operation_request": 52,
+    "outcome_handoff_committed": 9,
+    "assertions": 2513,
+    "outcome_no_handoff": 31,
+    "outcome_commit_not_confirmed": 3,
+    "outcome_commit_unknown": 1,
+    "outcome_existing_marker": 5,
+    "outcome_key_conflict": 1,
+    "outcome_existing_response": 1,
+    "operation_worker": 33,
+    "outcome_finalized": 11,
+    "outcome_already_finalized": 2,
+    "outcome_worker_deferred": 8,
+    "outcome_escalation": 12,
+    "outcome_worker_commit_unknown": 1,
+    "operation_query": 7,
+    "outcome_query_pending": 1,
+    "outcome_query_finalized": 1,
+    "outcome_query_denied": 3,
+    "outcome_query_not_found": 1,
+    "operation_cache_worker": 2,
+    "outcome_cache_committed": 1,
+    "outcome_recovery_denied": 1,
+    "outcome_query_finalized_cache_pending": 1
+  },
+  "vectors": 94,
+  "runtime_contexts": 20,
+  "complete_trace_rows": 42,
+  "failures": [
+    {
+      "case": "worker_stop_missing_escalates",
+      "rule": "escalation preserves stop without fabricating materialization"
+    }
+  ]
+}

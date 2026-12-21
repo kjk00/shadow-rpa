@@ -1,0 +1,25 @@
+{
+  "start_utc": "2026-12-10T04:03:42.484949+00:00",
+  "python": "3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]",
+  "command": [
+    "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "tests.unit.test_persist_member_coverage",
+    "-v"
+  ],
+  "files": {
+    "docs/adr/0029-persist-member-coverage.md": "b297b8c8cd3c30609ff5caecf3551a73ac05c4b2118f4681aea549a16b27c31f",
+    "docs/test-plans/s3-persist-member-coverage-v1.md": "cb84f460cbd91893503bddfd05874c4672471d16423eb9fcaa9d84eecc20786c",
+    "docs/test-fixtures/s3-persist-member-coverage-v1.json": "81ede1fc46404b7991832c68dcbfb2e7666e6926c852422d0651b62a23e9a197",
+    "tests/unit/test_persist_member_coverage.py": "d250725e12b0e4124328040ce030d9de6c9d8e14c73b4a5fbde0455cfcca3833"
+  },
+  "preflight": {
+    "fixture_readable": true,
+    "unittest_available": true,
+    "target_missing": true
+  },
+  "exit_code": 1,
+  "end_utc": "2026-12-10T04:03:42.550586+00:00"
+}

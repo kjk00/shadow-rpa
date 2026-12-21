@@ -1,0 +1,251 @@
+UTC_START=2026-12-19T05:09:56Z
+COMMAND=.venv/bin/python -B -m unittest discover -s tests/unit -p test_synthetic_source_reader_close_hardening.py -v
+test_c00_close_ordinal_probe (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c00_close_ordinal_probe) ... ok
+test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) ... 
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=1, site='catalog_fd') ... FAIL
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=2, site='manifest_fd') ... FAIL
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=3, site='package_fd') ... FAIL
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=4, site='shard_fd-first') ... FAIL
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=5, site='shard_fd-second') ... FAIL
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=6, site='shards_fd') ... FAIL
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=7, site='final_fd') ... FAIL
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=8, site='final-package_fd') ... FAIL
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=9, site='final-shards_fd') ... FAIL
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=10, site='final-shard_fd-first') ... FAIL
+  test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=11, site='final-shard_fd-second') ... FAIL
+test_e01_snapshot_first_error_is_preserved (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_e01_snapshot_first_error_is_preserved) ... FAIL
+test_e02_package_first_error_is_preserved (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_e02_package_first_error_is_preserved) ... FAIL
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=1, site='catalog_fd')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=2, site='manifest_fd')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=3, site='package_fd')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=4, site='shard_fd-first')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=5, site='shard_fd-second')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=6, site='shards_fd')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=7, site='final_fd')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=8, site='final-package_fd')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=9, site='final-shards_fd')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=10, site='final-shard_fd-first')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_c01_to_c09_success_paths_survive_close_failure (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_c01_to_c09_success_paths_survive_close_failure) (ordinal=11, site='final-shard_fd-second')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 147, in test_c01_to_c09_success_paths_survive_close_failure
+    self._assert_complete(decision, context["label"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 72, in _assert_complete
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('read_complete', True, None, False)
+
+First differing element 0:
+'rejected'
+'read_complete'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('read_complete', True, None, False)
+
+======================================================================
+FAIL: test_e01_snapshot_first_error_is_preserved (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_e01_snapshot_first_error_is_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 165, in test_e01_snapshot_first_error_is_preserved
+    self._assert_rejected(decision, SNAPSHOT)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 83, in _assert_rejected
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_SNAPSHOT_CHANGED'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                 -------  ^ ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+?                                   ^^^^^^^^ ^^ +
+
+
+======================================================================
+FAIL: test_e02_package_first_error_is_preserved (test_synthetic_source_reader_close_hardening.ReaderCloseIsolationTests.test_e02_package_first_error_is_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 177, in test_e02_package_first_error_is_preserved
+    self._assert_rejected(decision, PACKAGE)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader_close_hardening.py", line 83, in _assert_rejected
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_PACKAGE_INVALID', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_PACKAGE_INVALID'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                ^^^^   ^ -   ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_PACKAGE_INVALID', False)
+?                                ^^ +++  ^   + ^
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.261s
+
+FAILED (failures=13)

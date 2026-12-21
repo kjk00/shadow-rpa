@@ -1,0 +1,236 @@
+{
+  "started_utc": "2026-12-04T08:39:31.358506+00:00",
+  "finished_utc": "2026-12-04T08:39:33.833920+00:00",
+  "driver_python": "3.15.0 (main, Oct  9 2026, 11:16:41) [Clang 17.0.0 (clang-1700.6.4.2)]",
+  "platform": "macOS-15.7.7-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "git_head": "4344ecfc2311d8dae8288cbef3d1435dfdab8938",
+  "environment": "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python\n3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]\nmacOS-15.7.7-arm64-arm-64bit\n",
+  "checks": [
+    {
+      "name": "target",
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "run",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-p",
+        "test_step_batch_projection.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-04T08:39:31.370952+00:00",
+      "finished_utc": "2026-12-04T08:39:32.811253+00:00",
+      "exit_code": 0,
+      "summary": [
+        "Ran 275 tests in 0.151s",
+        "OK"
+      ]
+    },
+    {
+      "name": "unit",
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "run",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-v"
+      ],
+      "started_utc": "2026-12-04T08:39:31.374341+00:00",
+      "finished_utc": "2026-12-04T08:39:33.078548+00:00",
+      "exit_code": 0,
+      "summary": [
+        "Ran 744 tests in 0.339s",
+        "OK"
+      ]
+    },
+    {
+      "name": "spec",
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "run",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-v"
+      ],
+      "started_utc": "2026-12-04T08:39:31.374469+00:00",
+      "finished_utc": "2026-12-04T08:39:33.285058+00:00",
+      "exit_code": 0,
+      "summary": [
+        "Ran 144 tests in 0.504s",
+        "OK"
+      ]
+    },
+    {
+      "name": "m0",
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "run",
+        "python",
+        "tools/check_m0.py"
+      ],
+      "started_utc": "2026-12-04T08:39:31.376315+00:00",
+      "finished_utc": "2026-12-04T08:39:32.765384+00:00",
+      "exit_code": 0,
+      "summary": [
+        "SUMMARY ok=29 warnings=1 failures=0"
+      ]
+    },
+    {
+      "name": "lock",
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "check",
+        "--lock"
+      ],
+      "started_utc": "2026-12-04T08:39:31.379080+00:00",
+      "finished_utc": "2026-12-04T08:39:32.662303+00:00",
+      "exit_code": 0,
+      "summary": [
+        "All set!"
+      ]
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_utc": "2026-12-04T08:39:31.379388+00:00",
+      "finished_utc": "2026-12-04T08:39:31.509918+00:00",
+      "exit_code": 0,
+      "summary": []
+    },
+    {
+      "name": "layout",
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "run",
+        "python",
+        "docs/test-reports/evidence/s3-step-batch-layout-probe-2026-12-04.py"
+      ],
+      "started_utc": "2026-12-04T08:39:31.384077+00:00",
+      "finished_utc": "2026-12-04T08:39:33.830963+00:00",
+      "exit_code": 0,
+      "summary": [
+        "{\"accepted\": 650, \"checked\": 156856, \"mismatches\": 0, \"rejected\": 156206, \"scope\": \"ADR-0014 empty-batch complete layouts length 1..5; stop/quarantine/cancel combinations\"}"
+      ]
+    }
+  ],
+  "hashes_before": {
+    "src/shadow_rpa/execution/event_sequence.py": "581d5e1ca081c9c27d65602877193ee4004e35be54839d7cbf78d372ce0a4091",
+    "src/shadow_rpa/execution/state_machine.py": "6873fbeb7d1fe92ebf4a0b7915ad0aa50a9e13d8e980893ff672a8b0e40e7f18",
+    "src/shadow_rpa/execution/step_event.py": "d1917374d7d2f86bc29f5bf10143b0478bafa8a1bc57fef729814796509271e1",
+    "tests/spec/test_docker_contract.py": "50c1b457f229380261a5e11db832ba69bf5fffc3b43785a4ff15c8cb134f0884",
+    "tests/spec/test_dsl_schema_ready.py": "e6aba243ba5c37714f6055ec020bbcdf7f9db45427cdf89f6953123ea22c2f50",
+    "tests/spec/test_event_sequence_spec.py": "d307b52d32feaa749c3de7ec9523c659d455c430b67c61ad08ae8f99344320ef",
+    "tests/spec/test_execution_evidence_contract.py": "2eb2b380eaad832a14e7d1a6241121de22e5b4cad7d4559fd06f6b3cdd1a2b65",
+    "tests/spec/test_m0_static_checks.py": "f6841d10a346ef63b7cb835a1982a9a7eec6be0e4a66ed063d6798d8d6a3a185",
+    "tests/spec/test_product_record_contract.py": "79b6446476a1e3a979f153449e26c3da22b1eb14209dbb43d2a3f79e7d486d74",
+    "tests/spec/test_s1_readiness_spec.py": "cd3d2cafe163beec5e05a57009ba199cccdcc0c9b3377173b128beef3f21e399",
+    "tests/spec/test_step_event_spec.py": "ee1887b6c836c3a16e46a30a3af4a090ca93bff33cb45dd8211a8ace8b6a2776",
+    "tests/unit/test_canonical_data_contract.py": "0d0932d543aec6c7b49080ee2b2da671b860d380a8df96a847b84209a2ab7702",
+    "tests/unit/test_canonical_product_contract.py": "aea86b69d692c8f1efb2184a0571e564adad881eae239c0ab250b5f0edb8c06b",
+    "tests/unit/test_dsl_validation_and_semantics.py": "32046818f61ed7f866054314e89147b8d54512cc528ecb36fb00a0d27e6ba128",
+    "tests/unit/test_event_sequence.py": "24a434607f143bd23d7bf2ef3ba248d3e0e8a78cecc8ec2a5f53be0573a72ef7",
+    "tests/unit/test_execution_state_machine.py": "5636813734d5f7314d816cba49d03f3561881c23f95927cdd3448d5eb3f89c97",
+    "tests/unit/test_s1_order_boundaries.py": "a1fc733f5efe964ed8420878c36341d19184cb7f9e9d53e39efe75004460b02c",
+    "tests/unit/test_step_event_projection.py": "0c035a3a5c84a5fa10b2f6395ad2fc2a872b0d9f3d9fc8a1d64302749032bfda",
+    "tests/unit/test_step_batch_projection.py": "71a44d02374bce680fbd6b067f51dec33f504764920e8d26a375dc2634f3e311",
+    "tests/spec/test_step_batch_spec.py": "919cc69539c2ded6606d1a380b403ebb1313a320f8fd5d418c010a84c5c6f690",
+    "docs/test-fixtures/s3-step-batch-v1.json": "77ab03c38b0d2012b8d7d48ba437216d29820890672b315a19f72bb437d2ddbc",
+    "src/shadow_rpa/execution/step_batch.py": "f945b69fe64e9b405cd6c9f9758363a87d1c0075610f4f489ee34c4a87a758a5",
+    "src/shadow_rpa/execution/__init__.py": "27ed8f8d11d27f482746aa64ac632943e05b3e544d19edcea9bc337cb820dd11",
+    "docs/test-reports/evidence/s3-step-batch-layout-probe-2026-12-04.py": "c038dfc06d955ae950f0fe387f26ec53547fa30c94e68ac3153bd39ce562c964"
+  },
+  "hashes_after": {
+    "src/shadow_rpa/execution/event_sequence.py": "581d5e1ca081c9c27d65602877193ee4004e35be54839d7cbf78d372ce0a4091",
+    "src/shadow_rpa/execution/state_machine.py": "6873fbeb7d1fe92ebf4a0b7915ad0aa50a9e13d8e980893ff672a8b0e40e7f18",
+    "src/shadow_rpa/execution/step_event.py": "d1917374d7d2f86bc29f5bf10143b0478bafa8a1bc57fef729814796509271e1",
+    "tests/spec/test_docker_contract.py": "50c1b457f229380261a5e11db832ba69bf5fffc3b43785a4ff15c8cb134f0884",
+    "tests/spec/test_dsl_schema_ready.py": "e6aba243ba5c37714f6055ec020bbcdf7f9db45427cdf89f6953123ea22c2f50",
+    "tests/spec/test_event_sequence_spec.py": "d307b52d32feaa749c3de7ec9523c659d455c430b67c61ad08ae8f99344320ef",
+    "tests/spec/test_execution_evidence_contract.py": "2eb2b380eaad832a14e7d1a6241121de22e5b4cad7d4559fd06f6b3cdd1a2b65",
+    "tests/spec/test_m0_static_checks.py": "f6841d10a346ef63b7cb835a1982a9a7eec6be0e4a66ed063d6798d8d6a3a185",
+    "tests/spec/test_product_record_contract.py": "79b6446476a1e3a979f153449e26c3da22b1eb14209dbb43d2a3f79e7d486d74",
+    "tests/spec/test_s1_readiness_spec.py": "cd3d2cafe163beec5e05a57009ba199cccdcc0c9b3377173b128beef3f21e399",
+    "tests/spec/test_step_event_spec.py": "ee1887b6c836c3a16e46a30a3af4a090ca93bff33cb45dd8211a8ace8b6a2776",
+    "tests/unit/test_canonical_data_contract.py": "0d0932d543aec6c7b49080ee2b2da671b860d380a8df96a847b84209a2ab7702",
+    "tests/unit/test_canonical_product_contract.py": "aea86b69d692c8f1efb2184a0571e564adad881eae239c0ab250b5f0edb8c06b",
+    "tests/unit/test_dsl_validation_and_semantics.py": "32046818f61ed7f866054314e89147b8d54512cc528ecb36fb00a0d27e6ba128",
+    "tests/unit/test_event_sequence.py": "24a434607f143bd23d7bf2ef3ba248d3e0e8a78cecc8ec2a5f53be0573a72ef7",
+    "tests/unit/test_execution_state_machine.py": "5636813734d5f7314d816cba49d03f3561881c23f95927cdd3448d5eb3f89c97",
+    "tests/unit/test_s1_order_boundaries.py": "a1fc733f5efe964ed8420878c36341d19184cb7f9e9d53e39efe75004460b02c",
+    "tests/unit/test_step_event_projection.py": "0c035a3a5c84a5fa10b2f6395ad2fc2a872b0d9f3d9fc8a1d64302749032bfda",
+    "tests/unit/test_step_batch_projection.py": "71a44d02374bce680fbd6b067f51dec33f504764920e8d26a375dc2634f3e311",
+    "tests/spec/test_step_batch_spec.py": "919cc69539c2ded6606d1a380b403ebb1313a320f8fd5d418c010a84c5c6f690",
+    "docs/test-fixtures/s3-step-batch-v1.json": "77ab03c38b0d2012b8d7d48ba437216d29820890672b315a19f72bb437d2ddbc",
+    "src/shadow_rpa/execution/step_batch.py": "f945b69fe64e9b405cd6c9f9758363a87d1c0075610f4f489ee34c4a87a758a5",
+    "src/shadow_rpa/execution/__init__.py": "27ed8f8d11d27f482746aa64ac632943e05b3e544d19edcea9bc337cb820dd11",
+    "docs/test-reports/evidence/s3-step-batch-layout-probe-2026-12-04.py": "c038dfc06d955ae950f0fe387f26ec53547fa30c94e68ac3153bd39ce562c964"
+  },
+  "unchanged_during_checks": {
+    "src/shadow_rpa/execution/event_sequence.py": true,
+    "src/shadow_rpa/execution/state_machine.py": true,
+    "src/shadow_rpa/execution/step_event.py": true,
+    "tests/spec/test_docker_contract.py": true,
+    "tests/spec/test_dsl_schema_ready.py": true,
+    "tests/spec/test_event_sequence_spec.py": true,
+    "tests/spec/test_execution_evidence_contract.py": true,
+    "tests/spec/test_m0_static_checks.py": true,
+    "tests/spec/test_product_record_contract.py": true,
+    "tests/spec/test_s1_readiness_spec.py": true,
+    "tests/spec/test_step_event_spec.py": true,
+    "tests/unit/test_canonical_data_contract.py": true,
+    "tests/unit/test_canonical_product_contract.py": true,
+    "tests/unit/test_dsl_validation_and_semantics.py": true,
+    "tests/unit/test_event_sequence.py": true,
+    "tests/unit/test_execution_state_machine.py": true,
+    "tests/unit/test_s1_order_boundaries.py": true,
+    "tests/unit/test_step_event_projection.py": true,
+    "tests/unit/test_step_batch_projection.py": true,
+    "tests/spec/test_step_batch_spec.py": true,
+    "docs/test-fixtures/s3-step-batch-v1.json": true,
+    "src/shadow_rpa/execution/step_batch.py": true,
+    "src/shadow_rpa/execution/__init__.py": true,
+    "docs/test-reports/evidence/s3-step-batch-layout-probe-2026-12-04.py": true
+  },
+  "frozen_match_red": {
+    "tests/unit/test_step_batch_projection.py": true,
+    "tests/spec/test_step_batch_spec.py": true,
+    "docs/test-fixtures/s3-step-batch-v1.json": true
+  },
+  "old_match_red": {
+    "src/shadow_rpa/execution/event_sequence.py": true,
+    "src/shadow_rpa/execution/state_machine.py": true,
+    "src/shadow_rpa/execution/step_event.py": true,
+    "tests/spec/test_docker_contract.py": true,
+    "tests/spec/test_dsl_schema_ready.py": true,
+    "tests/spec/test_event_sequence_spec.py": true,
+    "tests/spec/test_execution_evidence_contract.py": true,
+    "tests/spec/test_m0_static_checks.py": true,
+    "tests/spec/test_product_record_contract.py": true,
+    "tests/spec/test_s1_readiness_spec.py": true,
+    "tests/spec/test_step_event_spec.py": true,
+    "tests/unit/test_canonical_data_contract.py": true,
+    "tests/unit/test_canonical_product_contract.py": true,
+    "tests/unit/test_dsl_validation_and_semantics.py": true,
+    "tests/unit/test_event_sequence.py": true,
+    "tests/unit/test_execution_state_machine.py": true,
+    "tests/unit/test_s1_order_boundaries.py": true,
+    "tests/unit/test_step_event_projection.py": true
+  },
+  "green_log_sha256": "34be7eacb7f0fa6a46c70ae7ea154a2b820591e2ef8d87418b5ca160741796ea"
+}

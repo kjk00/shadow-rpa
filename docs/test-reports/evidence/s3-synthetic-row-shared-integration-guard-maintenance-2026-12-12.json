@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-12T08:44:43.181841+00:00",
+  "source_before": "bb53df3f13a8bb617b342378d5709ba035913100071e3cfa56ed9efdc96effbe",
+  "source_after": "97796a14d6537b71d744b5a2cba226d3b239dd824e5a69ecc99eaaf815335d7a",
+  "changed_before": [
+    "src/shadow_rpa/execution/synthetic_row.py"
+  ],
+  "reverse_checks_sha256": {
+    "tests/spec/test_rejected_batch_stop_spec.py": "53963dca351a22912fcdb2fa2b231269672b10655983150eee072ccf7cdc1b31",
+    "tests/spec/test_safety_incident_spec.py": "d12e9a15c523fe8ebfd368e535d934db1973037ca6a252b464e30e46cdc78942",
+    "tests/spec/test_step_service_linkage_spec.py": "b83b4e0b85bf73b52c03b2ac63e5c7b5d383d67a3c3095b2d243aa707d25a2de",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "98b4d80306551da82551c46350f33d3cce706db54eb7e4225776e6b2e7bb19fd",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "f5601637680e964ac48d4ca1074a8365222e4f82e854f83f99ecd7782b4a7aed",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "2c26aa102c088f64373369990d2b7b0ad1d6f0ac2ee1a8bbd7b5a7285bac42fc"
+  },
+  "written_sha256": {
+    "tests/spec/test_rejected_batch_stop_spec.py": "edb3b4a81fee5c87df57e9170a9a7fe588e9aa379840205d5233dbd3d5f89778",
+    "tests/spec/test_safety_incident_spec.py": "f912ea979345a37eda6e507da2f68934d49a945272166053bc9c5a6aa836d900",
+    "tests/spec/test_step_service_linkage_spec.py": "53af41796654b03455a00e398bb86aeacbfd4980f4fc255901b412a5cda75de7",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "c9f6eaef82587eabddcb5dc7f5cf857e369e1327c0bf12d199176a261dfe1651",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-2026-12-12.json": "6f81944f997fdeb9688f30964b5920ddfe93971177d1e3f8ee88ad5c891465cc",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "62bc4067e2f20583ab3c11ff0ad06a20b7f52f5b541c21eab156db49fc31e7fc",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-2026-12-12.json": "f5dd6d85e296b824f5942f4a8f136cdc5f699e9844c44c7a3036ba3a179b4189",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "1a7a1fb9532e9a36cdd7851cad17c973b059fabd6e82e86b470052263ad12480"
+  },
+  "historical_manifests_preserved": true
+}

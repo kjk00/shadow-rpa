@@ -1,0 +1,82 @@
+{
+  "classification": "static_evidence_identity_verification_not_business_acceptance",
+  "sha256": {
+    "docs/adr/0026-attempt-receipt-budget.md": "d6903eda4eddafb07b82c4d7a9ff57eb6d8316fb97ddcc42da72a1504bd79f42",
+    "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": "6e1390df403b902db1ecc1d28d7a0d49774d65b29b3ffab01121a96d897acb1c",
+    "docs/test-plans/s3-attempt-receipt-budget-v1.md": "61edecd3c58074005e6e57f8b3c2c3515dfe9182896678864b5fef116c50792e",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-01-20261209T050149074956Z.metadata.json": "ffe99ebd574a960fa06ad685bc82c57f2cac70419089ec25b68542ba0b83d2af",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-01-20261209T050149074956Z.txt": "5df01d03a56920f5b545b19148bdf937039b7c78961eea4ae86792a95206811d",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-02-final-20261209T050304574714Z.metadata.json": "e0ec673d8303017ccd61a3e94f9be0e6af82bfb06b9ee03ae713dfe094e15da2",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-02-final-20261209T050304574714Z.txt": "00eabb0392fa783de0f9c4c103f4649ba6df8e65697c9153c785dd9a38cadeeb",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-test-protected-inputs-2026-12-09.json": "4657638857d75341439dab39c2eb7a7ea4a159e8c3d7f0cf7c7f1f460a050a7b",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-01-20261209T050114827447Z.metadata.json": "1bae81a314f582baa1cecbe5bb029c1cbb0484ecaddfdd867344f7b052f5447f",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-01-20261209T050114827447Z.txt": "5565e8d637f712e3a5332c687d3ffe941ba2d6f86ce5e248051512d4cf8f9e23",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-02-final-20261209T050417856083Z.metadata.json": "4e772ebbdd52943134be94619665f7f9b8d4f370e412316c42e927581244285a",
+    "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-02-final-20261209T050417856083Z.txt": "0e24cf012ff11b164a63cf1c629287294881fab4f216f1ae341f6baae6e2445d",
+    "docs/test-reports/s3-attempt-receipt-budget-2026-12-09.md": "03ad897deda73ac95d050331a36b4909381db342a5f36ddbb9f415eca3e96b0f",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "0277e629240f43bc16dc37fd15aa50e7896fc969e938e0f7976a7928e732a0aa"
+  },
+  "runs_verified": [
+    {
+      "metadata_path": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-01-20261209T050149074956Z.metadata.json",
+      "raw_path": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-01-20261209T050149074956Z.txt",
+      "exit_code": 1,
+      "input_count": 73,
+      "raw_digest_matches": true,
+      "inputs_unchanged": true,
+      "adr_fixture_test_identities_match_current": true,
+      "plan_sha256_at_run": "b0df91af0c098a630233a277c3b9128a78af1b19b6f35d798f8f38438a75299f",
+      "plan_matches_current": false
+    },
+    {
+      "metadata_path": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-02-final-20261209T050304574714Z.metadata.json",
+      "raw_path": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-02-final-20261209T050304574714Z.txt",
+      "exit_code": 0,
+      "input_count": 73,
+      "raw_digest_matches": true,
+      "inputs_unchanged": true,
+      "adr_fixture_test_identities_match_current": true,
+      "plan_sha256_at_run": "b0df91af0c098a630233a277c3b9128a78af1b19b6f35d798f8f38438a75299f",
+      "plan_matches_current": false
+    },
+    {
+      "metadata_path": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-01-20261209T050114827447Z.metadata.json",
+      "raw_path": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-01-20261209T050114827447Z.txt",
+      "exit_code": 0,
+      "input_count": 73,
+      "raw_digest_matches": true,
+      "inputs_unchanged": true,
+      "adr_fixture_test_identities_match_current": true,
+      "plan_sha256_at_run": "b0df91af0c098a630233a277c3b9128a78af1b19b6f35d798f8f38438a75299f",
+      "plan_matches_current": false
+    },
+    {
+      "metadata_path": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-02-final-20261209T050417856083Z.metadata.json",
+      "raw_path": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-02-final-20261209T050417856083Z.txt",
+      "exit_code": 0,
+      "input_count": 73,
+      "raw_digest_matches": true,
+      "inputs_unchanged": true,
+      "adr_fixture_test_identities_match_current": true,
+      "plan_sha256_at_run": "61edecd3c58074005e6e57f8b3c2c3515dfe9182896678864b5fef116c50792e",
+      "plan_matches_current": true
+    }
+  ],
+  "protected_count": 50,
+  "protected_mismatches": {},
+  "exact_src_files": [
+    "src/shadow_rpa/__init__.py",
+    "src/shadow_rpa/domain/__init__.py",
+    "src/shadow_rpa/domain/common.py",
+    "src/shadow_rpa/domain/orders.py",
+    "src/shadow_rpa/domain/products.py",
+    "src/shadow_rpa/execution/__init__.py",
+    "src/shadow_rpa/execution/event_sequence.py",
+    "src/shadow_rpa/execution/state_machine.py",
+    "src/shadow_rpa/execution/step_batch.py",
+    "src/shadow_rpa/execution/step_event.py",
+    "src/shadow_rpa/workflow/__init__.py",
+    "src/shadow_rpa/workflow/validation.py",
+    "src/shadow_rpa/workflow/workflow.schema.json"
+  ]
+}

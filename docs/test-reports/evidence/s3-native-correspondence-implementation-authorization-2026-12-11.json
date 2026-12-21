@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-12-11T10:22:51.870401+00:00",
+  "classification": "local_API_implementation_authorization_after_actual_missing_module_Red",
+  "verified_red_metadata_sha256": "7b85e84d113d89f651bb26988bbe62cce3a5ce41efbc6e8ab2b6c2ef37a7bc8a",
+  "failures": 28,
+  "errors": 0,
+  "authorized_write_scope": "src/shadow_rpa/execution/native_correspondence.py only",
+  "frozen_test_sha256": "9ecaa4d48e24d6ef9b44f4159a877e175f7dab2d38c278d91b62af0950ce84a6",
+  "all_red_inputs_still_match": true
+}

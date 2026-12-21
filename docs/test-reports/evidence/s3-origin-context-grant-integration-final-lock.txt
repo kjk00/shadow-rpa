@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/Users/jj/.local/bin/poetry",
+    "check",
+    "--lock"
+  ],
+  "utc_start": "2026-12-09T13:41:00.661988+00:00",
+  "utc_end": "2026-12-09T13:41:01.113482+00:00",
+  "exit_code": 0,
+  "stdout": "All set!\n",
+  "stderr": ""
+}

@@ -1,0 +1,26 @@
+{
+  "created_utc": "2026-12-11T10:25:50.936698+00:00",
+  "classification": "inventory_maintenance_not_behavior_fix",
+  "guards_before": {
+    "tests/spec/test_safety_incident_spec.py": "e66dbfa45b056a3693a69d8aa535a0f1f2c0de5e5198a0798d9946ea78d618a7",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "c2ba0ad4501199eead891f15bf12d7b5bb0973ce34c97c646b1e3c01ceced70c",
+    "tests/spec/test_step_service_linkage_spec.py": "c1318c53b8c073208c93a335f8acfe71f60db4c4ca6541c31bcdd8cb93ee87c3",
+    "tests/spec/test_rejected_batch_stop_spec.py": "6c4a552fbdbaf198e9fe6160acd04572a07dbac34f05349f8a0ad6ea49e96d77",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "8d290d180f218d67355b73d082318018666598e0fe0ddaae22af24d8eaaf29d2",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "fdd2b28e90ffd4d2c172aacacb0dd94ee7c76718b3be3d685d7ca0a873a9d4d4"
+  },
+  "guards_after": {
+    "tests/spec/test_safety_incident_spec.py": "2aba04c3a6b00b904aae8567a8cbb72d5cc83711a8db9a4a8eee07da300cb205",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "ae4906c81b86c57169f7fdb464f62f4bf1c582412d2a9df6ab0fc9753c42ae60",
+    "tests/spec/test_step_service_linkage_spec.py": "9e611c58092e80ea952fe863de3b08b8aad2aae2262da949bad033810862aea4",
+    "tests/spec/test_rejected_batch_stop_spec.py": "2bb11e10c0ae779e069a186998f9795fa69149455b1a6c60c8032293b3f003af",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "c68d988952dbbabf3d8627e6be53accb77309095c3d2b96bc6b46b478f90e092",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "7fbd4472ec164a7da9fadbe18aebd286b4aedc80b04eb0ae4d4ce9f9f9b9d7b2"
+  },
+  "new_module_sha256": "31e2d03ce12103b33e4792d116db7b1897eec74986a4e6147fd210050ef5e179",
+  "new_manifests": [
+    "docs/test-reports/evidence/s3-native-correspondence-handoff-successor-protected-inputs-2026-12-11.json",
+    "docs/test-reports/evidence/s3-native-correspondence-budget-successor-protected-inputs-2026-12-11.json"
+  ],
+  "all_other_baseline_inputs_unchanged": true
+}

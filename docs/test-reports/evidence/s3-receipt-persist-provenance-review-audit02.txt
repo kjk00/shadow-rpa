@@ -1,0 +1,1 @@
+{"cases": 67, "assertions": 338, "failures": 0, "extra_symbolic_histories": 3, "protected_files": 45, "source_files": 13, "classification": "M0 synthetic static invariants only"}

@@ -1,0 +1,75 @@
+...................F..............................................................................................................................................................................................................................F..........................................................................................................................................................................................................................................................................................................................................................................................................F........................F...................................F.................F...............................................
+======================================================================
+FAIL: test_protected_input_hashes_and_exact_src_set (test_attempt_receipt_budget_spec.AttemptReceiptBudgetSpecTests.test_protected_input_hashes_and_exact_src_set) [src/shadow_rpa/cli/main.py]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_attempt_receipt_budget_spec.py", line 240, in test_protected_input_hashes_and_exact_src_set
+    with self.subTest(name):self.assertEqual(hashlib.sha256(protected_input_bytes(ROOT, name)).hexdigest(),digest)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'd220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a' != '23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306'
+- d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a
++ 23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306
+
+
+======================================================================
+FAIL: test_protected_inputs_and_exact_source_set_unchanged (test_durable_rejection_handoff_spec.DurableRejectionHandoffSpecTests.test_protected_inputs_and_exact_source_set_unchanged) [src/shadow_rpa/cli/main.py]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_durable_rejection_handoff_spec.py", line 236, in test_protected_inputs_and_exact_source_set_unchanged
+    with self.subTest(name):self.assertEqual(hashlib.sha256(protected_input_bytes(ROOT, name)).hexdigest(),digest)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'd220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a' != '23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306'
+- d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a
++ 23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306
+
+
+======================================================================
+FAIL: test_ADR_crosslinks_protected_inputs_and_implementation_gates (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_ADR_crosslinks_protected_inputs_and_implementation_gates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_rejected_batch_stop_spec.py", line 305, in test_ADR_crosslinks_protected_inputs_and_implementation_gates
+    for p,h in PROTECTED_INPUTS.items():self.assertEqual(hashlib.sha256(protected_input_bytes(ROOT, p)).hexdigest(),h,p)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'd220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a' != '23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306'
+- d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a
++ 23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306
+ : src/shadow_rpa/cli/main.py
+
+======================================================================
+FAIL: test_business_wire_and_trace_inputs_stay_byte_identical (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_business_wire_and_trace_inputs_stay_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_safety_incident_spec.py", line 260, in test_business_wire_and_trace_inputs_stay_byte_identical
+    self.assertEqual(hashlib.sha256(protected_input_bytes(ROOT, path)).hexdigest(),digest,path)
+AssertionError: 'd220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a' != '23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306'
+- d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a
++ 23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306
+ : src/shadow_rpa/cli/main.py
+
+======================================================================
+FAIL: test_new_adr_crosslinks_and_immutable_business_contract_inputs (test_step_service_linkage_spec.StepServiceLinkageSpecTests.test_new_adr_crosslinks_and_immutable_business_contract_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_step_service_linkage_spec.py", line 243, in test_new_adr_crosslinks_and_immutable_business_contract_inputs
+    for p,h in PROTECTED_INPUTS.items():self.assertEqual(hashlib.sha256(protected_input_bytes(ROOT, p)).hexdigest(),h,p)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'd220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a' != '23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306'
+- d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a
++ 23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306
+ : src/shadow_rpa/cli/main.py
+
+======================================================================
+FAIL: test_business_wire_example_trace_and_historical_adr_bytes_unchanged (test_terminal_attempt_cleanup_spec.TerminalAttemptCleanupSpecTests.test_business_wire_example_trace_and_historical_adr_bytes_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_terminal_attempt_cleanup_spec.py", line 213, in test_business_wire_example_trace_and_historical_adr_bytes_unchanged
+    self.assertEqual(hashlib.sha256(protected_input_bytes(ROOT, path)).hexdigest(),digest,path)
+AssertionError: 'd220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a' != '23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306'
+- d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a
++ 23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306
+ : src/shadow_rpa/cli/main.py
+
+----------------------------------------------------------------------
+Ran 764 tests in 3.979s
+
+FAILED (failures=6)

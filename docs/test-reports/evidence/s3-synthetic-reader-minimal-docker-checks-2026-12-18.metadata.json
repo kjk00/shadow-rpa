@@ -1,0 +1,21 @@
+{
+  "command": "docker compose run --rm checks",
+  "started_utc": "2026-12-18T03:54:27.236975+00:00",
+  "exit_code": 0,
+  "result": "SUMMARY ok=207 warnings=1 failures=0",
+  "python": "3.12.15",
+  "input_sha256": {
+    ".dockerignore": "efde76445d6936efacaadfd74ae11e4663150682d5b606453b8bd8ef61b9d9b8",
+    "Dockerfile": "08ab2d15dcba4d1b517bc5e27d8626f195675ac275af6cf454df9a379c4b755a",
+    "compose.yaml": "3860b54450eb1941e6a1040c14394c77dd42beff826c1489a625ef9629d7d782",
+    "pyproject.toml": "2b12de7f7c9784bec0368222e3124ba539f286a249d84470b7409d67d0dae49b",
+    "poetry.lock": "806e00e4da1805e0483e13ba4dd1d86dafb91ce41dcf6269bd5eee3bfe0a9979",
+    "tests/spec/test_docker_contract.py": "ee36b465881a70fe530bd9b59cea5933d32c63216f37761d9ac89ab814eefbbf",
+    "README.md": "a9a44bce2256ef1f740aabe7dcd97aac701ad013977ca835023ef7cb651e28ed",
+    "docs/07-test-and-acceptance.md": "ff85e2dcc54826c5a3adcba8e279790d8f2319368e1f6c4cfc8ef7a6ee671f4a",
+    "docs/08-delivery-roadmap.md": "43ea6ad591563bffb73092d56a41cc887df3e09c35527ee88dd1e0f86e26e956",
+    "docs/project-status-and-estimates-2026-12-13.md": "410d82a08996ee8da66d0d8d203acb52c6ec00c76775103627ae1f4b9fc5cc3e"
+  },
+  "evidence_sha256": "fec2d141b17f80b5a1d699dfe715e6e8bfca1018c408a89183d470048334defc",
+  "note": "Final evidence after status-document synchronization; source and behavior unchanged."
+}

@@ -1,0 +1,93 @@
+{
+  "classification": "root_read_only_evidence_verification",
+  "test_runs": [
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-test-full-spec-01-final-20261209T023547128689Z.metadata.json",
+      "metadata_sha256": "3a903ff0b8fb7d475cf01f5973ab3444673ebd644cb211372b0c9831b837bc24",
+      "raw_output_sha256": "44754b680b13a71622126a05d121a0ec5b2e1cd34c42bc822cab11d8e0ac3b73",
+      "exit_code": 0,
+      "stable_input_count": 91
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-test-full-spec-02-final-20261209T023831521036Z.metadata.json",
+      "metadata_sha256": "bd5da3d61f1dff83f5f3e8a30fd369060dee27f52e04125cc12a7bb8b6622228",
+      "raw_output_sha256": "78f21325aa5f17a7917a1fd1efde2912367345e28c14624d0ad94545d6b03bfb",
+      "exit_code": 0,
+      "stable_input_count": 91
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-test-target-01-20261209T023233063853Z.metadata.json",
+      "metadata_sha256": "9f3535566947d70edc4c21e3b826874b73124a7fddb4664ab63a10d2e1e39008",
+      "raw_output_sha256": "7a703fade8b92f670435e13fea5452f225582ec8746f2cd7ff6b8944fc817368",
+      "exit_code": 0,
+      "stable_input_count": 91
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-test-target-02-20261209T023340304882Z.metadata.json",
+      "metadata_sha256": "c52bfddcce91602819e7460ac491419b2d134311434adf17faa7e0457377f09e",
+      "raw_output_sha256": "9ef07d4617dc19ca512eecb67ce7e5970abc5b19395bb7473244e04d306aea45",
+      "exit_code": 0,
+      "stable_input_count": 91
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-test-target-03-boundary-check-20261209T023415839351Z.metadata.json",
+      "metadata_sha256": "01dcc38bd28dc6a3c3e24e7715c2dcb73b36d405634330fe784dbe20fd238d14",
+      "raw_output_sha256": "7928442a8858f785c53bcd471657e88d1084fe3fb23bcdc6c3103f26be2b18b5",
+      "exit_code": 1,
+      "stable_input_count": 91
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-test-target-04-boundary-fixed-20261209T023458007962Z.metadata.json",
+      "metadata_sha256": "89f74d97d8e303ba96dbcf0ed1d4ee24013102311bab46e4c49e81f8c8b30992",
+      "raw_output_sha256": "96c752c25199202cd755d0c1c77454ca98dbb1b6ef96cc7a62b41171519c230f",
+      "exit_code": 0,
+      "stable_input_count": 91
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-test-target-05-snapshot-cache-check-20261209T023717492838Z.metadata.json",
+      "metadata_sha256": "74cc1d76393613f96f82827850b9f0623422696d1fbb3a95d521b52a4799223c",
+      "raw_output_sha256": "80f0a9714c7bcdbb72bfa2883651cb432375e9c20b15047ea41dbb8ad3efc94f",
+      "exit_code": 1,
+      "stable_input_count": 91
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-test-target-06-final-20261209T023815553150Z.metadata.json",
+      "metadata_sha256": "2d433dd452990c4fde27aa6ce782791490618ab27d88f0aa570b4556a8375872",
+      "raw_output_sha256": "7da9212f38a6243c44bb341146db53567fc349b0aa2cc72c1f70d4d1b652036c",
+      "exit_code": 0,
+      "stable_input_count": 91
+    }
+  ],
+  "review_runs": [
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-review-20261209T023913371955Z-3c52530c-audit.metadata.json",
+      "metadata_sha256": "dc58460640e3948fa0fd8437df7d4c75555fa5cafc293d0909f60ce16ed78de8",
+      "raw_output_sha256": "382bb8ae26a89475add2b97207cd4fcfef8b4b6cbc821b19ad4fb29b717686cf",
+      "exit_code": 1,
+      "stable_input_count": 43
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-review-20261209T024034807860Z-79e404a6-target.metadata.json",
+      "metadata_sha256": "7c2e6289e1fc4d677817099029358071884a91668cbffc96be59764ba2224736",
+      "raw_output_sha256": "e5b5d94fefd690191891d58a497c1086b23883fa80a3ccc784c8313645ee93f1",
+      "exit_code": 0,
+      "stable_input_count": 43
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-durable-rejection-handoff-review-20261209T024034807868Z-383a8bca-audit.metadata.json",
+      "metadata_sha256": "d4e8ceafb83cf7767e57eb1fb8e6b8f440034a31ab838beb7208f546aec75df0",
+      "raw_output_sha256": "a0b42c5fff37896c983a9a6c00dd0864cb2ef696179fdd3d5fd45f2cd91aed81",
+      "exit_code": 0,
+      "stable_input_count": 43
+    }
+  ],
+  "current_manifest_files_verified": 24,
+  "protected_files_verified": 36,
+  "final_core_sha256": {
+    "docs/adr/0025-durable-rejection-handoff.md": "7f58288bddc106cc93c3687f05445fb811c05987fdd442d18c1ed4816ce97866",
+    "docs/test-fixtures/s3-durable-rejection-handoff-v1.json": "b6b3498d90d575bc6937f28b1326f632f3cbb00bcf933ba29e316d89b64c8f50",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "89717156e6dd0207131b36bdae8257807e92d5c11905732be2dd430251ade41e",
+    "docs/test-plans/s3-durable-rejection-handoff-v1.md": "c2ac6845dc29b07daf903e5da18e5d514b5d822540d2af856d79e0386f90d664"
+  },
+  "review_sha256": "a8add364d3fefd882e45ca5936370dd734904cf933daac16ce8ccb6338c2bc0f"
+}

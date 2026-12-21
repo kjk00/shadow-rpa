@@ -1,0 +1,1975 @@
+{
+  "fixture_id": "s3-receipt-persist-provenance-v1",
+  "classification": "synthetic_only",
+  "requirement_chain": [
+    "REQ-DATA-002",
+    "AC-DATA-002-01",
+    "T-DATA-002-01"
+  ],
+  "facts_are_verified_service_symbols_not_wire_fields": true,
+  "origins": {
+    "pA": {
+      "tenant": "tenant-A",
+      "account": "account-A",
+      "job": "job-A",
+      "attempt": "attempt-A",
+      "workflow_version": "published-v1",
+      "definition": "definition-sha-A",
+      "step": "persist-A",
+      "ordinal": 4,
+      "entity": "order",
+      "source_ref": "normal.rows",
+      "input_run": "rows-run-A"
+    },
+    "pB": {
+      "tenant": "tenant-A",
+      "account": "account-A",
+      "job": "job-A",
+      "attempt": "attempt-A",
+      "workflow_version": "published-v1",
+      "definition": "definition-sha-A",
+      "step": "persist-B",
+      "ordinal": 7,
+      "entity": "order",
+      "source_ref": "normal.rows",
+      "input_run": "rows-run-A"
+    },
+    "pP": {
+      "tenant": "tenant-A",
+      "account": "account-A",
+      "job": "job-A",
+      "attempt": "attempt-A",
+      "workflow_version": "published-v1",
+      "definition": "definition-sha-A",
+      "step": "persist-products",
+      "ordinal": 10,
+      "entity": "product",
+      "source_ref": "products.rows",
+      "input_run": "rows-run-P"
+    }
+  },
+  "receipt_registry": {
+    "rA1": {
+      "origin": "pA",
+      "batch": "batch-A1",
+      "accepted": 2,
+      "inserted": 2,
+      "updated": 0,
+      "unchanged": 0
+    },
+    "rA2": {
+      "origin": "pA",
+      "batch": "batch-A2",
+      "accepted": 3,
+      "inserted": 0,
+      "updated": 0,
+      "unchanged": 3
+    },
+    "rB1": {
+      "origin": "pB",
+      "batch": "batch-B1",
+      "accepted": 5,
+      "inserted": 0,
+      "updated": 5,
+      "unchanged": 0
+    },
+    "rP1": {
+      "origin": "pP",
+      "batch": "batch-P1",
+      "accepted": 1,
+      "inserted": 1,
+      "updated": 0,
+      "unchanged": 0
+    },
+    "rLegacy": {
+      "origin": null,
+      "tenant": "tenant-A",
+      "attempt": "attempt-A",
+      "batch": "batch-old",
+      "accepted": 1,
+      "inserted": 1,
+      "updated": 0,
+      "unchanged": 0
+    },
+    "rForeign": {
+      "origin": null,
+      "tenant": "tenant-other",
+      "attempt": "attempt-other",
+      "batch": "batch-foreign",
+      "accepted": 1,
+      "inserted": 1,
+      "updated": 0,
+      "unchanged": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "origin_valid_pA",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "valid"
+      }
+    },
+    {
+      "case_id": "origin_valid_pP",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-products",
+          "ordinal": 10,
+          "entity": "product",
+          "source_ref": "products.rows",
+          "input_run": "rows-run-P"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-products",
+          "ordinal": 10,
+          "entity": "product",
+          "source_ref": "products.rows",
+          "input_run": "rows-run-P"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "valid"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_tenant",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-other",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_account",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-other",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_job",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-other",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_attempt",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-other",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_workflow_version",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v2",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_definition",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-other",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_step",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-B",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_ordinal",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 7,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_entity",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "product",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_source_ref",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "other.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "origin_mismatch_input_run",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-other"
+        },
+        "definition_type": "persist",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "client_step_claim",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "client_only"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "source_evidence_missing",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "persist",
+        "evidence": "missing"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "non_persist_step",
+      "category": "origin",
+      "facts": {
+        "expected_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "candidate_origin": {
+          "tenant": "tenant-A",
+          "account": "account-A",
+          "job": "job-A",
+          "attempt": "attempt-A",
+          "workflow_version": "published-v1",
+          "definition": "definition-sha-A",
+          "step": "persist-A",
+          "ordinal": 4,
+          "entity": "order",
+          "source_ref": "normal.rows",
+          "input_run": "rows-run-A"
+        },
+        "definition_type": "extract",
+        "evidence": "service_verified"
+      },
+      "expected": {
+        "origin_gate": "origin_unverified"
+      }
+    },
+    {
+      "case_id": "same_batch_same_origin",
+      "category": "batch",
+      "facts": {
+        "stored_receipt": "rA1",
+        "submitted_origin": "pA",
+        "content_equal": true,
+        "ordinary_admission": true,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "batch_gate": "original_receipt",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "same_batch_same_source_other_persist",
+      "category": "batch",
+      "facts": {
+        "stored_receipt": "rA1",
+        "submitted_origin": "pB",
+        "content_equal": true,
+        "ordinary_admission": true,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "batch_gate": "batch_origin_conflict",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "same_batch_other_entity",
+      "category": "batch",
+      "facts": {
+        "stored_receipt": "rA1",
+        "submitted_origin": "pP",
+        "content_equal": true,
+        "ordinary_admission": true,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "batch_gate": "batch_origin_conflict",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "same_origin_other_content",
+      "category": "batch",
+      "facts": {
+        "stored_receipt": "rA1",
+        "submitted_origin": "pA",
+        "content_equal": false,
+        "ordinary_admission": true,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "batch_gate": "batch_content_conflict",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "new_key_replay_stopped",
+      "category": "batch",
+      "facts": {
+        "stored_receipt": "rA1",
+        "submitted_origin": "pA",
+        "content_equal": true,
+        "ordinary_admission": false,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "batch_gate": "ordinary_admission_rejected",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "key_after_step_advanced",
+      "category": "key",
+      "facts": {
+        "auth": true,
+        "visible": true,
+        "historical_owner": true,
+        "digest_equal": true,
+        "current_state": "step_advanced",
+        "saved_origin": "pA",
+        "attempted_current_origin": "pB"
+      },
+      "expected": {
+        "recovery": "saved_response",
+        "origin_rebound": false,
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "key_after_closed",
+      "category": "key",
+      "facts": {
+        "auth": true,
+        "visible": true,
+        "historical_owner": true,
+        "digest_equal": true,
+        "current_state": "attempt_closed",
+        "saved_origin": "pA",
+        "attempted_current_origin": "pB"
+      },
+      "expected": {
+        "recovery": "saved_response",
+        "origin_rebound": false,
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "key_after_lease_expired",
+      "category": "key",
+      "facts": {
+        "auth": true,
+        "visible": true,
+        "historical_owner": true,
+        "digest_equal": true,
+        "current_state": "lease_expired",
+        "saved_origin": "pA",
+        "attempted_current_origin": "pB"
+      },
+      "expected": {
+        "recovery": "saved_response",
+        "origin_rebound": false,
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "key_legacy_origin_missing",
+      "category": "key",
+      "facts": {
+        "auth": true,
+        "visible": true,
+        "historical_owner": true,
+        "digest_equal": true,
+        "current_state": "attempt_closed",
+        "saved_origin": null,
+        "attempted_current_origin": "pB"
+      },
+      "expected": {
+        "recovery": "saved_response",
+        "origin_rebound": false,
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "key_auth_revoked",
+      "category": "key",
+      "facts": {
+        "auth": false,
+        "visible": true,
+        "historical_owner": true,
+        "digest_equal": true,
+        "current_state": "attempt_closed",
+        "saved_origin": "pA",
+        "attempted_current_origin": "pB"
+      },
+      "expected": {
+        "recovery": "identity_denied",
+        "origin_rebound": false,
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "key_cross_tenant",
+      "category": "key",
+      "facts": {
+        "auth": true,
+        "visible": false,
+        "historical_owner": true,
+        "digest_equal": true,
+        "current_state": "attempt_closed",
+        "saved_origin": "pA",
+        "attempted_current_origin": "pB"
+      },
+      "expected": {
+        "recovery": "identity_denied",
+        "origin_rebound": false,
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "key_other_agent",
+      "category": "key",
+      "facts": {
+        "auth": true,
+        "visible": true,
+        "historical_owner": false,
+        "digest_equal": true,
+        "current_state": "attempt_closed",
+        "saved_origin": "pA",
+        "attempted_current_origin": "pB"
+      },
+      "expected": {
+        "recovery": "identity_denied",
+        "origin_rebound": false,
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "key_changed_request_digest",
+      "category": "key",
+      "facts": {
+        "auth": true,
+        "visible": true,
+        "historical_owner": true,
+        "digest_equal": false,
+        "current_state": "step_advanced",
+        "saved_origin": "pA",
+        "attempted_current_origin": "pB"
+      },
+      "expected": {
+        "recovery": "key_conflict",
+        "origin_rebound": false,
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "partition_multibatch_unchanged_valid",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_valid_other_gates_required",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "partition_order_irrelevant",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rB1",
+          "rA2",
+          "rA1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA2",
+              "rA1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_valid_other_gates_required",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "same_full_set_counts_but_steps_swapped",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "receipt_reused_by_two_persists",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "duplicate_receipt_must_not_sum_twice",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2",
+              "rA2"
+            ],
+            "accepted": 8,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "global_receipt_omitted",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "multibatch_output_count_omits_unchanged",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 2,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "persist_count_differs_from_source",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": 4,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "global_set_with_orphan_origin",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1",
+          "rLegacy"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1",
+          "rLegacy"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "failed_legacy_subset_no_success_claim",
+      "category": "completion",
+      "facts": {
+        "outcome": "failed",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1",
+          "rLegacy"
+        ],
+        "submitted_receipts": [
+          "rLegacy"
+        ],
+        "step_outputs": {}
+      },
+      "expected": {
+        "receipt_gate": "receipt_subset_valid_other_gates_required",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "uncertain_legacy_subset_no_success_claim",
+      "category": "completion",
+      "facts": {
+        "outcome": "uncertain",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1",
+          "rLegacy"
+        ],
+        "submitted_receipts": [
+          "rLegacy"
+        ],
+        "step_outputs": {}
+      },
+      "expected": {
+        "receipt_gate": "receipt_subset_valid_other_gates_required",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "failure_subset_cross_owner_denied",
+      "category": "completion",
+      "facts": {
+        "outcome": "failed",
+        "authoritative_receipts": [
+          "rA1",
+          "rLegacy"
+        ],
+        "submitted_receipts": [
+          "rForeign"
+        ],
+        "step_outputs": {}
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "zero_verified_empty",
+      "category": "zero",
+      "facts": {
+        "origin": "pA",
+        "source_evidence": "verified_zero",
+        "receipt_ids": [],
+        "records_api_called": false,
+        "accepted": 0,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "zero_gate": "zero_gate_valid_other_gates_required",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "zero_source_unknown",
+      "category": "zero",
+      "facts": {
+        "origin": "pA",
+        "source_evidence": "unknown",
+        "receipt_ids": [],
+        "records_api_called": false,
+        "accepted": 0,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "zero_gate": "zero_not_proven",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "zero_abnormal_page",
+      "category": "zero",
+      "facts": {
+        "origin": "pA",
+        "source_evidence": "session_expired",
+        "receipt_ids": [],
+        "records_api_called": false,
+        "accepted": 0,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "zero_gate": "zero_not_proven",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "zero_fabricates_receipt",
+      "category": "zero",
+      "facts": {
+        "origin": "pA",
+        "source_evidence": "verified_zero",
+        "receipt_ids": [
+          "rA1"
+        ],
+        "records_api_called": false,
+        "accepted": 0,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "zero_gate": "zero_not_proven",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "zero_calls_empty_records",
+      "category": "zero",
+      "facts": {
+        "origin": "pA",
+        "source_evidence": "verified_zero",
+        "receipt_ids": [],
+        "records_api_called": true,
+        "accepted": 0,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "zero_gate": "zero_not_proven",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "atomic_commit",
+      "category": "transaction",
+      "facts": {
+        "phase": "committed",
+        "commit_evidence": "valid",
+        "ordinary_admission_at_commit": true
+      },
+      "expected": {
+        "group_deltas": {
+          "business": 1,
+          "receipt": 1,
+          "origin": 1,
+          "membership": 1,
+          "key_response": 1,
+          "audit": 1,
+          "outbox": 1
+        },
+        "lifecycle_delta": 0,
+        "event_delta": 0,
+        "step_delta": 0,
+        "new_execution_authority": false,
+        "prior_data_preserved": true
+      }
+    },
+    {
+      "case_id": "atomic_rollback",
+      "category": "transaction",
+      "facts": {
+        "phase": "rollback",
+        "commit_evidence": "valid",
+        "ordinary_admission_at_commit": true
+      },
+      "expected": {
+        "group_deltas": {
+          "business": 0,
+          "receipt": 0,
+          "origin": 0,
+          "membership": 0,
+          "key_response": 0,
+          "audit": 0,
+          "outbox": 0
+        },
+        "lifecycle_delta": 0,
+        "event_delta": 0,
+        "step_delta": 0,
+        "new_execution_authority": false,
+        "prior_data_preserved": true
+      }
+    },
+    {
+      "case_id": "atomic_commit_unknown",
+      "category": "transaction",
+      "facts": {
+        "phase": "unknown",
+        "commit_evidence": "valid",
+        "ordinary_admission_at_commit": true
+      },
+      "expected": {
+        "group_deltas": {
+          "business": null,
+          "receipt": null,
+          "origin": null,
+          "membership": null,
+          "key_response": null,
+          "audit": null,
+          "outbox": null
+        },
+        "lifecycle_delta": 0,
+        "event_delta": 0,
+        "step_delta": 0,
+        "new_execution_authority": false,
+        "prior_data_preserved": true
+      }
+    },
+    {
+      "case_id": "source_revoked_before_commit",
+      "category": "transaction",
+      "facts": {
+        "phase": "not_committed",
+        "commit_evidence": "revoked",
+        "ordinary_admission_at_commit": true
+      },
+      "expected": {
+        "group_deltas": {
+          "business": 0,
+          "receipt": 0,
+          "origin": 0,
+          "membership": 0,
+          "key_response": 0,
+          "audit": 0,
+          "outbox": 0
+        },
+        "lifecycle_delta": 0,
+        "event_delta": 0,
+        "step_delta": 0,
+        "new_execution_authority": false,
+        "prior_data_preserved": true
+      }
+    },
+    {
+      "case_id": "source_missing_before_commit",
+      "category": "transaction",
+      "facts": {
+        "phase": "not_committed",
+        "commit_evidence": "missing",
+        "ordinary_admission_at_commit": true
+      },
+      "expected": {
+        "group_deltas": {
+          "business": 0,
+          "receipt": 0,
+          "origin": 0,
+          "membership": 0,
+          "key_response": 0,
+          "audit": 0,
+          "outbox": 0
+        },
+        "lifecycle_delta": 0,
+        "event_delta": 0,
+        "step_delta": 0,
+        "new_execution_authority": false,
+        "prior_data_preserved": true
+      }
+    },
+    {
+      "case_id": "migration_origin_absent",
+      "category": "migration",
+      "facts": {
+        "existing_receipt": "rLegacy",
+        "origin_evidence": "missing"
+      },
+      "expected": {
+        "new_ingestion_allowed": false,
+        "success_allowed": false,
+        "prior_data_preserved": true,
+        "infer_from_current_step_allowed": false
+      }
+    },
+    {
+      "case_id": "migration_ambiguous_same_source",
+      "category": "migration",
+      "facts": {
+        "existing_receipt": "rLegacy",
+        "origin_evidence": "ambiguous"
+      },
+      "expected": {
+        "new_ingestion_allowed": false,
+        "success_allowed": false,
+        "prior_data_preserved": true,
+        "infer_from_current_step_allowed": false
+      }
+    },
+    {
+      "case_id": "new_batch_current_persist_valid",
+      "category": "admission",
+      "facts": {
+        "current_persist_eligible": true,
+        "input_evidence": "current",
+        "origin_trust": "valid"
+      },
+      "expected": {
+        "admission_gate": "origin_admission_valid_other_gates_required",
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "new_batch_current_persist_ineligible",
+      "category": "admission",
+      "facts": {
+        "current_persist_eligible": false,
+        "input_evidence": "current",
+        "origin_trust": "valid"
+      },
+      "expected": {
+        "admission_gate": "origin_admission_rejected",
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "new_batch_input_stale",
+      "category": "admission",
+      "facts": {
+        "current_persist_eligible": true,
+        "input_evidence": "stale",
+        "origin_trust": "valid"
+      },
+      "expected": {
+        "admission_gate": "origin_admission_rejected",
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "new_batch_origin_trust_revoked",
+      "category": "admission",
+      "facts": {
+        "current_persist_eligible": true,
+        "input_evidence": "current",
+        "origin_trust": "revoked"
+      },
+      "expected": {
+        "admission_gate": "origin_admission_rejected",
+        "execution_authority_proven": false
+      }
+    },
+    {
+      "case_id": "key_after_source_trust_revoked",
+      "category": "key",
+      "facts": {
+        "auth": true,
+        "visible": true,
+        "historical_owner": true,
+        "digest_equal": true,
+        "current_state": "origin_trust_revoked",
+        "saved_origin": "pA",
+        "attempted_current_origin": "pB"
+      },
+      "expected": {
+        "recovery": "saved_response",
+        "origin_rebound": false,
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "new_key_same_origin_after_step_advanced",
+      "category": "batch",
+      "facts": {
+        "stored_receipt": "rA1",
+        "submitted_origin": "pA",
+        "content_equal": true,
+        "ordinary_admission": true,
+        "current_step": "persist-B",
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "batch_gate": "original_receipt",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "source_count_unknown",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": null,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "source_trust_revoked_blocks_success",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        },
+        "origin_trust": "revoked"
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "new_key_batch_stored_origin_missing",
+      "category": "batch",
+      "facts": {
+        "stored_receipt": "rLegacy",
+        "submitted_origin": "pA",
+        "content_equal": true,
+        "ordinary_admission": true,
+        "origin_evidence": "service_verified"
+      },
+      "expected": {
+        "batch_gate": "batch_origin_unverified",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "new_key_batch_origin_evidence_revoked",
+      "category": "batch",
+      "facts": {
+        "stored_receipt": "rA1",
+        "submitted_origin": "pA",
+        "content_equal": true,
+        "ordinary_admission": true,
+        "origin_evidence": "revoked"
+      },
+      "expected": {
+        "batch_gate": "batch_origin_unverified",
+        "receipt_delta": 0,
+        "business_delta": 0,
+        "budget_delta": 0
+      }
+    },
+    {
+      "case_id": "source_count_client_only",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "client_only"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "source_count_other_source",
+      "category": "completion",
+      "facts": {
+        "outcome": "succeeded",
+        "authoritative_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "submitted_receipts": [
+          "rA1",
+          "rA2",
+          "rB1"
+        ],
+        "step_outputs": {
+          "pA": {
+            "receipt_ids": [
+              "rA1",
+              "rA2"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "verified_other_source"
+          },
+          "pB": {
+            "receipt_ids": [
+              "rB1"
+            ],
+            "accepted": 5,
+            "source_count": 5,
+            "source_count_evidence": "service_verified_same_source"
+          }
+        }
+      },
+      "expected": {
+        "receipt_gate": "receipt_partition_rejected",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "zero_origin_evidence_revoked",
+      "category": "zero",
+      "facts": {
+        "origin": "pA",
+        "source_evidence": "verified_zero",
+        "receipt_ids": [],
+        "records_api_called": false,
+        "accepted": 0,
+        "origin_evidence": "revoked"
+      },
+      "expected": {
+        "zero_gate": "zero_not_proven",
+        "success_proven": false
+      }
+    },
+    {
+      "case_id": "ordinary_admission_lost_at_commit",
+      "category": "transaction",
+      "facts": {
+        "phase": "not_committed",
+        "commit_evidence": "valid",
+        "ordinary_admission_at_commit": false
+      },
+      "expected": {
+        "group_deltas": {
+          "business": 0,
+          "receipt": 0,
+          "origin": 0,
+          "membership": 0,
+          "key_response": 0,
+          "audit": 0,
+          "outbox": 0
+        },
+        "lifecycle_delta": 0,
+        "event_delta": 0,
+        "step_delta": 0,
+        "new_execution_authority": false,
+        "prior_data_preserved": true
+      }
+    }
+  ],
+  "planned_runtime_contexts": [
+    {
+      "context": "source_identity_transport_and_signing",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "authoritative_input_evidence_and_revocation",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "request_digest_and_origin_encoding",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "mysql_atomicity_and_indexes",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "commit_time_auth_and_lease_races",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "records_complete_membership_races",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "crash_and_commit_unknown",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "http_errors_and_authorised_recovery",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "legacy_backfill_and_compatibility",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "complete_verify_coverage",
+      "status": "planned/not_run"
+    },
+    {
+      "context": "agent_browser_and_platform_uat",
+      "status": "planned/not_run"
+    }
+  ]
+}

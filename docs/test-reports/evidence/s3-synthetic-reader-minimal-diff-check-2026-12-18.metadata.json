@@ -1,0 +1,9 @@
+{
+  "command": "git diff --check",
+  "started_utc": "2026-12-18T03:51:35.039858+00:00",
+  "exit_code": 0,
+  "result": "clean",
+  "python": "3.12.15",
+  "evidence_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "note": "ADR-0054 reader minimal slice regression evidence."
+}

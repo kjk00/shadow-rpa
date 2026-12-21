@@ -1,0 +1,723 @@
+$ .venv/bin/python -B -m unittest discover -s tests/browser -v
+test_b01_start_navigate_close_ipv4_harness (test_controlled_store_adapter.B01HarnessLifecycleTests.test_b01_start_navigate_close_ipv4_harness) ... FAIL
+test_b02_start_navigate_close_ipv6_harness (test_controlled_store_adapter.B02IPv6HarnessTests.test_b02_start_navigate_close_ipv6_harness) ... FAIL
+test_b03_reopening_same_page_fails_without_handle (test_controlled_store_adapter.B03BaselinePagesTests.test_b03_reopening_same_page_fails_without_handle) ... FAIL
+test_b03_two_pages_match_fixture_partition_and_end_flag (test_controlled_store_adapter.B03BaselinePagesTests.test_b03_two_pages_match_fixture_partition_and_end_flag) ... FAIL
+test_b04_delayed_load_timeout_is_not_true_zero (test_controlled_store_adapter.B04IframeAndDelayedLoadTests.test_b04_delayed_load_timeout_is_not_true_zero) ... FAIL
+test_b04_delayed_load_waits_for_rows (test_controlled_store_adapter.B04IframeAndDelayedLoadTests.test_b04_delayed_load_waits_for_rows) ... FAIL
+test_b04_iframe_rows_read_from_same_origin_iframe (test_controlled_store_adapter.B04IframeAndDelayedLoadTests.test_b04_iframe_rows_read_from_same_origin_iframe) ... FAIL
+test_b05_empty_page_is_true_zero_only_when_fully_qualified (test_controlled_store_adapter.B05TrueZeroTests.test_b05_empty_page_is_true_zero_only_when_fully_qualified) ... FAIL
+test_b05_unloaded_or_failed_page_is_not_true_zero (test_controlled_store_adapter.B05TrueZeroTests.test_b05_unloaded_or_failed_page_is_not_true_zero) ... FAIL
+test_b06_session_invalid_waiting_human_login (test_controlled_store_adapter.B06SessionAndShopIdentityTests.test_b06_session_invalid_waiting_human_login) ... FAIL
+test_b06_shop_identity_mismatch_rejected (test_controlled_store_adapter.B06SessionAndShopIdentityTests.test_b06_shop_identity_mismatch_rejected) ... FAIL
+test_b07_v2_missing_end_flag_is_structure_error_not_true_zero (test_controlled_store_adapter.B07MissingEndFlagV2Tests.test_b07_v2_missing_end_flag_is_structure_error_not_true_zero) ... FAIL
+test_b07_selector_drift_reports_structure_error (test_controlled_store_adapter.B07SelectorDriftTests.test_b07_selector_drift_reports_structure_error) ... FAIL
+test_b10_external_redirect_blocked_without_following (test_controlled_store_adapter.B10RedirectAndDownloadTests.test_b10_external_redirect_blocked_without_following) ... FAIL
+test_b10_v2_download_attempt_blocked_without_writing_file (test_controlled_store_adapter.B10RedirectDownloadPopupV2Tests.test_b10_v2_download_attempt_blocked_without_writing_file) ... FAIL
+test_b10_v2_popup_attempt_blocked_without_escaping_scope (test_controlled_store_adapter.B10RedirectDownloadPopupV2Tests.test_b10_v2_popup_attempt_blocked_without_escaping_scope) ... FAIL
+test_b12_active_run_id_must_be_unique_but_reusable_after_close (test_controlled_store_adapter.B12RunIsolationTests.test_b12_active_run_id_must_be_unique_but_reusable_after_close) ... FAIL
+test_b12_cross_run_handle_is_rejected (test_controlled_store_adapter.B12RunIsolationTests.test_b12_cross_run_handle_is_rejected) ... FAIL
+test_b12_runs_have_independent_origin_profile_and_lifecycle (test_controlled_store_adapter.B12RunIsolationTests.test_b12_runs_have_independent_origin_profile_and_lifecycle) ... FAIL
+test_b13_manual_clock_and_cancel_signal_are_thread_safe (test_controlled_store_adapter.B13BudgetAndInterruptTests.test_b13_manual_clock_and_cancel_signal_are_thread_safe) ... FAIL
+test_b13_max_browser_processes_policy_range (test_controlled_store_adapter.B13BudgetAndInterruptTests.test_b13_max_browser_processes_policy_range) ... FAIL
+test_b13_page_budget_and_strict_total_time_boundary (test_controlled_store_adapter.B13BudgetAndInterruptTests.test_b13_page_budget_and_strict_total_time_boundary) ... FAIL
+test_b13_pre_cancelled_start_and_cancel_during_probe_wait (test_controlled_store_adapter.B13BudgetAndInterruptTests.test_b13_pre_cancelled_start_and_cancel_during_probe_wait) ... FAIL
+test_b13_v2_max_browser_processes_rejection_is_deterministic (test_controlled_store_adapter.B13FaultProcessLimitV2Tests.test_b13_v2_max_browser_processes_rejection_is_deterministic) ... FAIL
+test_b14_v2_browser_launch_failure_reports_and_cleans_up (test_controlled_store_adapter.B14FaultInjectionV2Tests.test_b14_v2_browser_launch_failure_reports_and_cleans_up) ... FAIL
+test_b14_v2_cleanup_clock_invalid_stops_cleanup_and_reports_remaining (test_controlled_store_adapter.B14FaultInjectionV2Tests.test_b14_v2_cleanup_clock_invalid_stops_cleanup_and_reports_remaining) ... FAIL
+test_b14_v2_cleanup_partial_temp_profile_is_incomplete_and_idempotent (test_controlled_store_adapter.B14FaultInjectionV2Tests.test_b14_v2_cleanup_partial_temp_profile_is_incomplete_and_idempotent) ... FAIL
+test_b14_v2_harness_bind_failure_reports_and_cleans_up (test_controlled_store_adapter.B14FaultInjectionV2Tests.test_b14_v2_harness_bind_failure_reports_and_cleans_up) ... FAIL
+test_b14_closed_run_state_matrix (test_controlled_store_adapter.B14StartValidationAndClosedStateTests.test_b14_closed_run_state_matrix) ... FAIL
+test_b14_invalid_handle_and_navigation_input_mapping (test_controlled_store_adapter.B14StartValidationAndClosedStateTests.test_b14_invalid_handle_and_navigation_input_mapping) ... FAIL
+test_b14_invalid_inputs_and_policies_fail_before_resources (test_controlled_store_adapter.B14StartValidationAndClosedStateTests.test_b14_invalid_inputs_and_policies_fail_before_resources) ... FAIL
+test_b14_result_and_run_types_are_not_constructible (test_controlled_store_adapter.B14StartValidationAndClosedStateTests.test_b14_result_and_run_types_are_not_constructible) ... FAIL
+test_b15_results_do_not_leak_urls_paths_or_raw_content (test_controlled_store_adapter.B15RedactionTests.test_b15_results_do_not_leak_urls_paths_or_raw_content) ... FAIL
+
+======================================================================
+FAIL: test_b01_start_navigate_close_ipv4_harness (test_controlled_store_adapter.B01HarnessLifecycleTests.test_b01_start_navigate_close_ipv4_harness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 124, in test_b01_start_navigate_close_ipv4_harness
+    result, scope, run = self.start_ok(host="127.0.0.1", case_id="baseline")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b02_start_navigate_close_ipv6_harness (test_controlled_store_adapter.B02IPv6HarnessTests.test_b02_start_navigate_close_ipv6_harness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 158, in test_b02_start_navigate_close_ipv6_harness
+    self.boundary()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b03_reopening_same_page_fails_without_handle (test_controlled_store_adapter.B03BaselinePagesTests.test_b03_reopening_same_page_fails_without_handle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 212, in test_b03_reopening_same_page_fails_without_handle
+    _, _, run = self.start_ok(case_id="baseline")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b03_two_pages_match_fixture_partition_and_end_flag (test_controlled_store_adapter.B03BaselinePagesTests.test_b03_two_pages_match_fixture_partition_and_end_flag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 181, in test_b03_two_pages_match_fixture_partition_and_end_flag
+    _, _, run = self.start_ok(case_id="baseline")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b04_delayed_load_timeout_is_not_true_zero (test_controlled_store_adapter.B04IframeAndDelayedLoadTests.test_b04_delayed_load_timeout_is_not_true_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 256, in test_b04_delayed_load_timeout_is_not_true_zero
+    policy=self.make_policy(max_load_wait_ms=timeout, max_probe_ms=3000),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 69, in make_policy
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b04_delayed_load_waits_for_rows (test_controlled_store_adapter.B04IframeAndDelayedLoadTests.test_b04_delayed_load_waits_for_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 239, in test_b04_delayed_load_waits_for_rows
+    policy=self.make_policy(max_load_wait_ms=3000, max_probe_ms=5000),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 69, in make_policy
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b04_iframe_rows_read_from_same_origin_iframe (test_controlled_store_adapter.B04IframeAndDelayedLoadTests.test_b04_iframe_rows_read_from_same_origin_iframe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 224, in test_b04_iframe_rows_read_from_same_origin_iframe
+    _, _, run = self.start_ok(case_id="iframe_rows")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b05_empty_page_is_true_zero_only_when_fully_qualified (test_controlled_store_adapter.B05TrueZeroTests.test_b05_empty_page_is_true_zero_only_when_fully_qualified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 273, in test_b05_empty_page_is_true_zero_only_when_fully_qualified
+    _, _, run = self.start_ok(case_id="empty_page")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b05_unloaded_or_failed_page_is_not_true_zero (test_controlled_store_adapter.B05TrueZeroTests.test_b05_unloaded_or_failed_page_is_not_true_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 290, in test_b05_unloaded_or_failed_page_is_not_true_zero
+    _, _, run = self.start_ok(case_id="empty_page")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b06_session_invalid_waiting_human_login (test_controlled_store_adapter.B06SessionAndShopIdentityTests.test_b06_session_invalid_waiting_human_login)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 304, in test_b06_session_invalid_waiting_human_login
+    _, _, run = self.start_ok(case_id="session_invalid")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b06_shop_identity_mismatch_rejected (test_controlled_store_adapter.B06SessionAndShopIdentityTests.test_b06_shop_identity_mismatch_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 322, in test_b06_shop_identity_mismatch_rejected
+    scope = self.make_scope(shop_external_id="SYN-SHOP-OTHER")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 55, in make_scope
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b07_v2_missing_end_flag_is_structure_error_not_true_zero (test_controlled_store_adapter.B07MissingEndFlagV2Tests.test_b07_v2_missing_end_flag_is_structure_error_not_true_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 763, in test_b07_v2_missing_end_flag_is_structure_error_not_true_zero
+    _, _, run = self.start_ok(
+                ^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b07_selector_drift_reports_structure_error (test_controlled_store_adapter.B07SelectorDriftTests.test_b07_selector_drift_reports_structure_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 342, in test_b07_selector_drift_reports_structure_error
+    _, _, run = self.start_ok(case_id="selector_drift")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b10_external_redirect_blocked_without_following (test_controlled_store_adapter.B10RedirectAndDownloadTests.test_b10_external_redirect_blocked_without_following)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 362, in test_b10_external_redirect_blocked_without_following
+    _, _, run = self.start_ok(case_id="blocked_external_egress")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b10_v2_download_attempt_blocked_without_writing_file (test_controlled_store_adapter.B10RedirectDownloadPopupV2Tests.test_b10_v2_download_attempt_blocked_without_writing_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 785, in test_b10_v2_download_attempt_blocked_without_writing_file
+    _, _, run = self.start_ok(
+                ^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b10_v2_popup_attempt_blocked_without_escaping_scope (test_controlled_store_adapter.B10RedirectDownloadPopupV2Tests.test_b10_v2_popup_attempt_blocked_without_escaping_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 812, in test_b10_v2_popup_attempt_blocked_without_escaping_scope
+    _, _, run = self.start_ok(
+                ^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b12_active_run_id_must_be_unique_but_reusable_after_close (test_controlled_store_adapter.B12RunIsolationTests.test_b12_active_run_id_must_be_unique_but_reusable_after_close)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 429, in test_b12_active_run_id_must_be_unique_but_reusable_after_close
+    scope = self.make_scope()
+            ^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 55, in make_scope
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b12_cross_run_handle_is_rejected (test_controlled_store_adapter.B12RunIsolationTests.test_b12_cross_run_handle_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 413, in test_b12_cross_run_handle_is_rejected
+    _, _, run_a = self.start_ok(case_id="baseline")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b12_runs_have_independent_origin_profile_and_lifecycle (test_controlled_store_adapter.B12RunIsolationTests.test_b12_runs_have_independent_origin_profile_and_lifecycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 387, in test_b12_runs_have_independent_origin_profile_and_lifecycle
+    _, scope_a, run_a = self.start_ok(case_id="baseline")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b13_manual_clock_and_cancel_signal_are_thread_safe (test_controlled_store_adapter.B13BudgetAndInterruptTests.test_b13_manual_clock_and_cancel_signal_are_thread_safe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 455, in test_b13_manual_clock_and_cancel_signal_are_thread_safe
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b13_max_browser_processes_policy_range (test_controlled_store_adapter.B13BudgetAndInterruptTests.test_b13_max_browser_processes_policy_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 556, in test_b13_max_browser_processes_policy_range
+    policy=self.make_policy(max_browser_processes=1),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 69, in make_policy
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b13_page_budget_and_strict_total_time_boundary (test_controlled_store_adapter.B13BudgetAndInterruptTests.test_b13_page_budget_and_strict_total_time_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 494, in test_b13_page_budget_and_strict_total_time_boundary
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b13_pre_cancelled_start_and_cancel_during_probe_wait (test_controlled_store_adapter.B13BudgetAndInterruptTests.test_b13_pre_cancelled_start_and_cancel_during_probe_wait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 519, in test_b13_pre_cancelled_start_and_cancel_during_probe_wait
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b13_v2_max_browser_processes_rejection_is_deterministic (test_controlled_store_adapter.B13FaultProcessLimitV2Tests.test_b13_v2_max_browser_processes_rejection_is_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 845, in test_b13_v2_max_browser_processes_rejection_is_deterministic
+    faults = self.faults()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 835, in faults
+    self.boundary()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b14_v2_browser_launch_failure_reports_and_cleans_up (test_controlled_store_adapter.B14FaultInjectionV2Tests.test_b14_v2_browser_launch_failure_reports_and_cleans_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 888, in test_b14_v2_browser_launch_failure_reports_and_cleans_up
+    faults = self.faults()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 864, in faults
+    self.boundary()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b14_v2_cleanup_clock_invalid_stops_cleanup_and_reports_remaining (test_controlled_store_adapter.B14FaultInjectionV2Tests.test_b14_v2_cleanup_clock_invalid_stops_cleanup_and_reports_remaining)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 914, in test_b14_v2_cleanup_clock_invalid_stops_cleanup_and_reports_remaining
+    faults = self.faults()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 864, in faults
+    self.boundary()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b14_v2_cleanup_partial_temp_profile_is_incomplete_and_idempotent (test_controlled_store_adapter.B14FaultInjectionV2Tests.test_b14_v2_cleanup_partial_temp_profile_is_incomplete_and_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 902, in test_b14_v2_cleanup_partial_temp_profile_is_incomplete_and_idempotent
+    faults = self.faults()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 864, in faults
+    self.boundary()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b14_v2_harness_bind_failure_reports_and_cleans_up (test_controlled_store_adapter.B14FaultInjectionV2Tests.test_b14_v2_harness_bind_failure_reports_and_cleans_up)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 874, in test_b14_v2_harness_bind_failure_reports_and_cleans_up
+    faults = self.faults()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 864, in faults
+    self.boundary()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b14_closed_run_state_matrix (test_controlled_store_adapter.B14StartValidationAndClosedStateTests.test_b14_closed_run_state_matrix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 675, in test_b14_closed_run_state_matrix
+    _, _, run = self.start_ok(case_id="baseline")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b14_invalid_handle_and_navigation_input_mapping (test_controlled_store_adapter.B14StartValidationAndClosedStateTests.test_b14_invalid_handle_and_navigation_input_mapping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 703, in test_b14_invalid_handle_and_navigation_input_mapping
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b14_invalid_inputs_and_policies_fail_before_resources (test_controlled_store_adapter.B14StartValidationAndClosedStateTests.test_b14_invalid_inputs_and_policies_fail_before_resources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 568, in test_b14_invalid_inputs_and_policies_fail_before_resources
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b14_result_and_run_types_are_not_constructible (test_controlled_store_adapter.B14StartValidationAndClosedStateTests.test_b14_result_and_run_types_are_not_constructible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 651, in test_b14_result_and_run_types_are_not_constructible
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b15_results_do_not_leak_urls_paths_or_raw_content (test_controlled_store_adapter.B15RedactionTests.test_b15_results_do_not_leak_urls_paths_or_raw_content)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 725, in test_b15_results_do_not_leak_urls_paths_or_raw_content
+    _, _, run = self.start_ok(case_id="baseline")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 102, in start_ok
+    result, scope = self.start(**kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 85, in start
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/browser/test_controlled_store_adapter.py", line 51, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.005s
+
+FAILED (failures=33)
+
+$ .venv/bin/python -B -m unittest discover -s tests/security -v
+test_b08_v2_background_fetch_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_background_fetch_external_egress_blocked) ... FAIL
+test_b08_v2_iframe_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_iframe_external_egress_blocked) ... FAIL
+test_b08_v2_service_worker_registration_blocked_no_leak_row (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_service_worker_registration_blocked_no_leak_row) ... FAIL
+test_b08_v2_subresource_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_subresource_external_egress_blocked) ... FAIL
+test_b08_v2_websocket_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_websocket_external_egress_blocked) ... FAIL
+test_b08_blocked_external_egress_redirect_is_recorded (test_restricted_execution.B08ExternalEgressTests.test_b08_blocked_external_egress_redirect_is_recorded) ... FAIL
+test_b09_v2_ambiguous_redirect_target_is_rejected_as_redirect (test_restricted_execution.B09RedirectVariantsV2Tests.test_b09_v2_ambiguous_redirect_target_is_rejected_as_redirect) ... FAIL
+test_b09_v2_same_origin_redirect_is_rejected (test_restricted_execution.B09RedirectVariantsV2Tests.test_b09_v2_same_origin_redirect_is_rejected) ... FAIL
+test_b09_check_network_target_fixed_vectors (test_restricted_execution.B09TargetAdmissionTests.test_b09_check_network_target_fixed_vectors) ... FAIL
+test_b09_navigate_input_type_and_length_errors_do_not_add_attempts (test_restricted_execution.B09TargetAdmissionTests.test_b09_navigate_input_type_and_length_errors_do_not_add_attempts) ... FAIL
+test_b09_navigate_pre_admission_rejects_confused_and_out_of_origin_targets (test_restricted_execution.B09TargetAdmissionTests.test_b09_navigate_pre_admission_rejects_confused_and_out_of_origin_targets) ... FAIL
+test_b11_ordinary_and_production_reject_loopback_and_fixture_injection_vectors (test_restricted_execution.B11LoopbackAllowanceInjectionTests.test_b11_ordinary_and_production_reject_loopback_and_fixture_injection_vectors) ... FAIL
+test_b11_public_api_has_no_loopback_allowance_switch (test_restricted_execution.B11LoopbackAllowanceInjectionTests.test_b11_public_api_has_no_loopback_allowance_switch) ... FAIL
+
+======================================================================
+FAIL: test_b08_v2_background_fetch_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_background_fetch_external_egress_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 381, in test_b08_v2_background_fetch_external_egress_blocked
+    self.assert_navigation_blocked("egress_background")
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 345, in assert_navigation_blocked
+    run = self.start_ok(fixture_id="controlled-orders-v2", case_id=case_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 78, in start_ok
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b08_v2_iframe_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_iframe_external_egress_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 372, in test_b08_v2_iframe_external_egress_blocked
+    self.assert_navigation_blocked("egress_iframe")
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 345, in assert_navigation_blocked
+    run = self.start_ok(fixture_id="controlled-orders-v2", case_id=case_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 78, in start_ok
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b08_v2_service_worker_registration_blocked_no_leak_row (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_service_worker_registration_blocked_no_leak_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 385, in test_b08_v2_service_worker_registration_blocked_no_leak_row
+    run = self.start_ok(
+          ^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 78, in start_ok
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b08_v2_subresource_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_subresource_external_egress_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 375, in test_b08_v2_subresource_external_egress_blocked
+    self.assert_navigation_blocked("egress_subresource")
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 345, in assert_navigation_blocked
+    run = self.start_ok(fixture_id="controlled-orders-v2", case_id=case_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 78, in start_ok
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b08_v2_websocket_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_websocket_external_egress_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 378, in test_b08_v2_websocket_external_egress_blocked
+    self.assert_navigation_blocked("egress_websocket")
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 345, in assert_navigation_blocked
+    run = self.start_ok(fixture_id="controlled-orders-v2", case_id=case_id)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 78, in start_ok
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b08_blocked_external_egress_redirect_is_recorded (test_restricted_execution.B08ExternalEgressTests.test_b08_blocked_external_egress_redirect_is_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 99, in test_b08_blocked_external_egress_redirect_is_recorded
+    run = self.start_ok(case_id="blocked_external_egress")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 78, in start_ok
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b09_v2_ambiguous_redirect_target_is_rejected_as_redirect (test_restricted_execution.B09RedirectVariantsV2Tests.test_b09_v2_ambiguous_redirect_target_is_rejected_as_redirect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 428, in test_b09_v2_ambiguous_redirect_target_is_rejected_as_redirect
+    run = self.start_ok(
+          ^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 78, in start_ok
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b09_v2_same_origin_redirect_is_rejected (test_restricted_execution.B09RedirectVariantsV2Tests.test_b09_v2_same_origin_redirect_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 408, in test_b09_v2_same_origin_redirect_is_rejected
+    run = self.start_ok(
+          ^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 78, in start_ok
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b09_check_network_target_fixed_vectors (test_restricted_execution.B09TargetAdmissionTests.test_b09_check_network_target_fixed_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 125, in test_b09_check_network_target_fixed_vectors
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b09_navigate_input_type_and_length_errors_do_not_add_attempts (test_restricted_execution.B09TargetAdmissionTests.test_b09_navigate_input_type_and_length_errors_do_not_add_attempts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 260, in test_b09_navigate_input_type_and_length_errors_do_not_add_attempts
+    run = self.start_ok(case_id="baseline")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 78, in start_ok
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b09_navigate_pre_admission_rejects_confused_and_out_of_origin_targets (test_restricted_execution.B09TargetAdmissionTests.test_b09_navigate_pre_admission_rejects_confused_and_out_of_origin_targets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 194, in test_b09_navigate_pre_admission_rejects_confused_and_out_of_origin_targets
+    run = self.start_ok(case_id="baseline")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 78, in start_ok
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b11_ordinary_and_production_reject_loopback_and_fixture_injection_vectors (test_restricted_execution.B11LoopbackAllowanceInjectionTests.test_b11_ordinary_and_production_reject_loopback_and_fixture_injection_vectors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 311, in test_b11_ordinary_and_production_reject_loopback_and_fixture_injection_vectors
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+======================================================================
+FAIL: test_b11_public_api_has_no_loopback_allowance_switch (test_restricted_execution.B11LoopbackAllowanceInjectionTests.test_b11_public_api_has_no_loopback_allowance_switch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 276, in test_b11_public_api_has_no_loopback_allowance_switch
+    B = self.boundary()
+        ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/security/test_restricted_execution.py", line 45, in boundary
+    self.fail(MISSING_MESSAGE)
+AssertionError: RED: target module shadow_rpa.browser.boundary is not implemented; environment Ready is recorded in ADR-0047, implementation must follow ADR-0045
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.002s
+
+FAILED (failures=13)

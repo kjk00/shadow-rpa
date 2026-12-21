@@ -1,0 +1,149 @@
+test_e01_first_run_success (test_headless_core_pipeline.CliE2ETests.test_e01_first_run_success) ... FAIL
+test_e02_identical_rerun_is_noop (test_headless_core_pipeline.CliE2ETests.test_e02_identical_rerun_is_noop) ... FAIL
+test_e03_rerun_with_new_identity (test_headless_core_pipeline.CliE2ETests.test_e03_rerun_with_new_identity) ... FAIL
+test_e04_selector_drift (test_headless_core_pipeline.CliE2ETests.test_e04_selector_drift) ... FAIL
+test_e05_session_invalid (test_headless_core_pipeline.CliE2ETests.test_e05_session_invalid) ... FAIL
+test_e06_empty_page (test_headless_core_pipeline.CliE2ETests.test_e06_empty_page) ... FAIL
+test_e07_invalid_input_before_side_effects (test_headless_core_pipeline.CliE2ETests.test_e07_invalid_input_before_side_effects) ... FAIL
+test_e08_cleanup_failure_blocks_ingestion (test_headless_core_pipeline.CliE2ETests.test_e08_cleanup_failure_blocks_ingestion) ... FAIL
+test_e09_startup_failure (test_headless_core_pipeline.CliE2ETests.test_e09_startup_failure) ... FAIL
+test_e10_migration_checksum_mismatch (test_headless_core_pipeline.CliE2ETests.test_e10_migration_checksum_mismatch) ... FAIL
+test_e11_ingestion_conflict_rolls_back (test_headless_core_pipeline.CliE2ETests.test_e11_ingestion_conflict_rolls_back) ... FAIL
+test_e12_blocked_external_egress (test_headless_core_pipeline.CliE2ETests.test_e12_blocked_external_egress) ... FAIL
+test_e13_delayed_load_success (test_headless_core_pipeline.CliE2ETests.test_e13_delayed_load_success) ... FAIL
+test_e14_iframe_rows_success (test_headless_core_pipeline.CliE2ETests.test_e14_iframe_rows_success) ... FAIL
+test_e15_migration_newer_than_code (test_headless_core_pipeline.CliE2ETests.test_e15_migration_newer_than_code) ... FAIL
+test_e16_migration_connection_failure (test_headless_core_pipeline.CliE2ETests.test_e16_migration_connection_failure) ... FAIL
+
+======================================================================
+FAIL: test_e01_first_run_success (test_headless_core_pipeline.CliE2ETests.test_e01_first_run_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e02_identical_rerun_is_noop (test_headless_core_pipeline.CliE2ETests.test_e02_identical_rerun_is_noop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e03_rerun_with_new_identity (test_headless_core_pipeline.CliE2ETests.test_e03_rerun_with_new_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e04_selector_drift (test_headless_core_pipeline.CliE2ETests.test_e04_selector_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e05_session_invalid (test_headless_core_pipeline.CliE2ETests.test_e05_session_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e06_empty_page (test_headless_core_pipeline.CliE2ETests.test_e06_empty_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e07_invalid_input_before_side_effects (test_headless_core_pipeline.CliE2ETests.test_e07_invalid_input_before_side_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e08_cleanup_failure_blocks_ingestion (test_headless_core_pipeline.CliE2ETests.test_e08_cleanup_failure_blocks_ingestion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e09_startup_failure (test_headless_core_pipeline.CliE2ETests.test_e09_startup_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e10_migration_checksum_mismatch (test_headless_core_pipeline.CliE2ETests.test_e10_migration_checksum_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e11_ingestion_conflict_rolls_back (test_headless_core_pipeline.CliE2ETests.test_e11_ingestion_conflict_rolls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e12_blocked_external_egress (test_headless_core_pipeline.CliE2ETests.test_e12_blocked_external_egress)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e13_delayed_load_success (test_headless_core_pipeline.CliE2ETests.test_e13_delayed_load_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e14_iframe_rows_success (test_headless_core_pipeline.CliE2ETests.test_e14_iframe_rows_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e15_migration_newer_than_code (test_headless_core_pipeline.CliE2ETests.test_e15_migration_newer_than_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+======================================================================
+FAIL: test_e16_migration_connection_failure (test_headless_core_pipeline.CliE2ETests.test_e16_migration_connection_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tests/e2e/test_headless_core_pipeline.py", line 274, in setUp
+    self.fail(MISSING_CLI)
+AssertionError: RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.002s
+
+FAILED (failures=16)

@@ -1,0 +1,18 @@
+test_b08_v2_background_fetch_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_background_fetch_external_egress_blocked) ... ok
+test_b08_v2_iframe_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_iframe_external_egress_blocked) ... ok
+test_b08_v2_service_worker_registration_blocked_no_leak_row (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_service_worker_registration_blocked_no_leak_row) ... ok
+test_b08_v2_subresource_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_subresource_external_egress_blocked) ... ok
+test_b08_v2_websocket_external_egress_blocked (test_restricted_execution.B08ChannelTriggersV2Tests.test_b08_v2_websocket_external_egress_blocked) ... ok
+test_b08_blocked_external_egress_redirect_is_recorded (test_restricted_execution.B08ExternalEgressTests.test_b08_blocked_external_egress_redirect_is_recorded) ... ok
+test_b09_v2_ambiguous_redirect_target_is_rejected_as_redirect (test_restricted_execution.B09RedirectVariantsV2Tests.test_b09_v2_ambiguous_redirect_target_is_rejected_as_redirect) ... ok
+test_b09_v2_same_origin_redirect_is_rejected (test_restricted_execution.B09RedirectVariantsV2Tests.test_b09_v2_same_origin_redirect_is_rejected) ... ok
+test_b09_check_network_target_fixed_vectors (test_restricted_execution.B09TargetAdmissionTests.test_b09_check_network_target_fixed_vectors) ... ok
+test_b09_navigate_input_type_and_length_errors_do_not_add_attempts (test_restricted_execution.B09TargetAdmissionTests.test_b09_navigate_input_type_and_length_errors_do_not_add_attempts) ... ok
+test_b09_navigate_pre_admission_rejects_confused_and_out_of_origin_targets (test_restricted_execution.B09TargetAdmissionTests.test_b09_navigate_pre_admission_rejects_confused_and_out_of_origin_targets) ... ok
+test_b11_ordinary_and_production_reject_loopback_and_fixture_injection_vectors (test_restricted_execution.B11LoopbackAllowanceInjectionTests.test_b11_ordinary_and_production_reject_loopback_and_fixture_injection_vectors) ... ok
+test_b11_public_api_has_no_loopback_allowance_switch (test_restricted_execution.B11LoopbackAllowanceInjectionTests.test_b11_public_api_has_no_loopback_allowance_switch) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.119s
+
+OK

@@ -1,0 +1,16 @@
+{
+  "command": ".venv/bin/python -B -m unittest tests.unit.test_synthetic_source_reader -v",
+  "started_utc": "2026-12-18T03:32:20.389428+00:00",
+  "exit_code": 1,
+  "result": "FAILED (failures=1, errors=23)",
+  "python": "3.12.15",
+  "input_sha256": {
+    "docs/adr/0054-synthetic-reader-minimal-slice.md": "1bb65475165f9958c138b356badf6d9ea4b73a23357421644798ef0155c095d8",
+    "docs/test-plans/s3-synthetic-reader-minimal-v1.md": "2450406917259aea6d6bbf05f7d4584e2e221a70a467a72610579982cd865f7c",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "tests/unit/test_synthetic_source_reader.py": "9d3dcca2c0afadd473f2b19910c9a62aff311690b426cc3e3612facea98a6a7d",
+    "src/shadow_rpa/execution/synthetic_source.py": "3846e4ed42828f2553c70e06a9d406cfb7769feddb2a388968916ef527996495"
+  },
+  "evidence_sha256": "d87c96442aca94a0e1e44b59961bd33e465018222b06039e6114db4fde757e1d",
+  "note": "Behavior Red against the authorized skeleton: one private-core assertion failure and 23 constructor/reader behavior errors. No import/environment failure; implementation Ready is NOT granted by this Red."
+}

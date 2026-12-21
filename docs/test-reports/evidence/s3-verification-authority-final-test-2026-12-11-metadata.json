@@ -1,0 +1,237 @@
+{
+  "classification": "independent_local_checks_not_business_tdd_or_production_acceptance",
+  "started_utc": "2026-12-11T04:08:48.132825+00:00",
+  "inputs": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "29b02c1ffe42e576abcad262fbe295db8329123d8acef07135b5285f96124f20",
+    "docs/test-plans/s3-verification-authority-v1.md": "7688b62d1d523d12bfda249740fc2781f46765493fbdc9c485e3c73815c8b771",
+    "docs/traceability.csv": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c",
+    "src/shadow_rpa/__init__.py": "39c4c3de235e8ea6bb10707c05142b7d49e0a6b560dbf60c21f421374bf22f4d",
+    "src/shadow_rpa/domain/__init__.py": "ed94f6feac2bd4672692ccc82966b6654cd3170ea7f0721bab4a8cf90eb63f3b",
+    "src/shadow_rpa/domain/common.py": "5254b2f4a5130a9b50e6473a21bb7e1013838e0f245065243b567aae159141de",
+    "src/shadow_rpa/domain/orders.py": "4e9d1e975256ea91b2fd666d59958dd94e5c66e1ef02ce1c7ae3aaf4b4260e13",
+    "src/shadow_rpa/domain/products.py": "6a33ee816439ac622d6887cfb5efd8be7882b38d3b76b31817a45fc6e0c998e3",
+    "src/shadow_rpa/execution/__init__.py": "27ed8f8d11d27f482746aa64ac632943e05b3e544d19edcea9bc337cb820dd11",
+    "src/shadow_rpa/execution/event_sequence.py": "581d5e1ca081c9c27d65602877193ee4004e35be54839d7cbf78d372ce0a4091",
+    "src/shadow_rpa/execution/persist_coverage.py": "51605bcf59e4cf96723f250217c237e875d4f29eebb3b5621e58af985cfba370",
+    "src/shadow_rpa/execution/state_machine.py": "6873fbeb7d1fe92ebf4a0b7915ad0aa50a9e13d8e980893ff672a8b0e40e7f18",
+    "src/shadow_rpa/execution/step_batch.py": "f945b69fe64e9b405cd6c9f9758363a87d1c0075610f4f489ee34c4a87a758a5",
+    "src/shadow_rpa/execution/step_event.py": "d1917374d7d2f86bc29f5bf10143b0478bafa8a1bc57fef729814796509271e1",
+    "src/shadow_rpa/workflow/__init__.py": "dd6cdc033c03ac3e253aaee594fa4f1a5eed3789c9b0e7f62c2fe50e99f67f45",
+    "src/shadow_rpa/workflow/validation.py": "8201519443b0aed0c69ee51812598fc76d89c08df6bf460b36f2e2dbd631551e",
+    "tests/spec/test_attempt_event_matrix_spec.py": "02666c3f6c30d05d689bc0c9d83973440ea0fdba784a7744edfaf70ad5ced36d",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "1022594427507e763bb63d4b72c99a165ac93728afd41fe73dbcee3b639770fb",
+    "tests/spec/test_cancel_observation_contract.py": "8a64aecbeb6b028a48e59b1744531d2f45f1acc219a498293b9b1dc37a475c3d",
+    "tests/spec/test_docker_contract.py": "50c1b457f229380261a5e11db832ba69bf5fffc3b43785a4ff15c8cb134f0884",
+    "tests/spec/test_dsl_schema_ready.py": "e6aba243ba5c37714f6055ec020bbcdf7f9db45427cdf89f6953123ea22c2f50",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "f091a08277e9ff18f09e9efafb6ed95655c8473dcae01506bafc841b6964de27",
+    "tests/spec/test_event_batch_contract.py": "d8fa89ecd6f285461f10531c48e41239190a62c5fd906cbed4aef63890d570ac",
+    "tests/spec/test_event_sequence_spec.py": "d307b52d32feaa749c3de7ec9523c659d455c430b67c61ad08ae8f99344320ef",
+    "tests/spec/test_execution_event_edge_contract.py": "f2790279f082c0ced7488fef98a3a9350cab315c6f8128b419f255ece9e252f0",
+    "tests/spec/test_execution_evidence_contract.py": "2eb2b380eaad832a14e7d1a6241121de22e5b4cad7d4559fd06f6b3cdd1a2b65",
+    "tests/spec/test_fencing_token_contract.py": "1bf3b164db050d04cc55a43df12dd0f9f5773e005e39dc8a1cce39795dbdb54b",
+    "tests/spec/test_m0_json_scan_boundary.py": "35b2767a5c206bfe10e81e96841ff99feaea37c0394666c5bc785c7b605ee1cd",
+    "tests/spec/test_m0_static_checks.py": "5882aee45cea01ae1d7f6168ac3259c4e7612b4f652cfa3daeb35cd796992303",
+    "tests/spec/test_origin_context_grant_spec.py": "c24f42827581b10fd3daa9f0e33254629775b5f0bd386e59d4bcb8314dbeeca9",
+    "tests/spec/test_product_record_contract.py": "79b6446476a1e3a979f153449e26c3da22b1eb14209dbb43d2a3f79e7d486d74",
+    "tests/spec/test_receipt_persist_provenance_spec.py": "4ee594d5fe92d8711ea816d5a36d302ea28f50614e02e91663bade6e11107a7a",
+    "tests/spec/test_rejected_batch_stop_spec.py": "ef04f32cce9520432a74e9cc1d9e46c3d85aa38cd37280cc1fc106f25812ec39",
+    "tests/spec/test_s1_readiness_spec.py": "cd3d2cafe163beec5e05a57009ba199cccdcc0c9b3377173b128beef3f21e399",
+    "tests/spec/test_safety_incident_spec.py": "2d18e17fbe2e7378013226bd277cef6f676671b1f098cc21b3de857806c1b5db",
+    "tests/spec/test_step_batch_spec.py": "919cc69539c2ded6606d1a380b403ebb1313a320f8fd5d418c010a84c5c6f690",
+    "tests/spec/test_step_event_spec.py": "ee1887b6c836c3a16e46a30a3af4a090ca93bff33cb45dd8211a8ace8b6a2776",
+    "tests/spec/test_step_service_linkage_spec.py": "85c83b825f9a9a6a97c4c4439c7ea1cb459799fe4307902eb8f050e436a4e429",
+    "tests/spec/test_successful_completion_evidence_spec.py": "690eb176cb98389fc8e72f4ec4d94200d720b524396f909eadb3d51f1f130be6",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "be12a08433bbfeeb8a1f63f8946aa5be680678b06e79f035c77c88570f91b8cf",
+    "tests/spec/test_terminal_attempt_confirmation_spec.py": "de165661d245010b35aac866897ea4441cd1ddf9855ce1bcbd9691d20aa81bad",
+    "tests/spec/test_verification_authority_spec.py": "dbd33204944ff28890bdf724a609807bf2362260d4f8957172ff3fa282e5966c",
+    "tests/unit/test_canonical_data_contract.py": "0d0932d543aec6c7b49080ee2b2da671b860d380a8df96a847b84209a2ab7702",
+    "tests/unit/test_canonical_product_contract.py": "aea86b69d692c8f1efb2184a0571e564adad881eae239c0ab250b5f0edb8c06b",
+    "tests/unit/test_dsl_validation_and_semantics.py": "32046818f61ed7f866054314e89147b8d54512cc528ecb36fb00a0d27e6ba128",
+    "tests/unit/test_event_sequence.py": "24a434607f143bd23d7bf2ef3ba248d3e0e8a78cecc8ec2a5f53be0573a72ef7",
+    "tests/unit/test_execution_state_machine.py": "5636813734d5f7314d816cba49d03f3561881c23f95927cdd3448d5eb3f89c97",
+    "tests/unit/test_persist_member_coverage.py": "fb44b92ac3d7a78d650af90b8f196cf41d6749f2e0ea3954423cca506918c3c9",
+    "tests/unit/test_s1_order_boundaries.py": "a1fc733f5efe964ed8420878c36341d19184cb7f9e9d53e39efe75004460b02c",
+    "tests/unit/test_step_batch_projection.py": "71a44d02374bce680fbd6b067f51dec33f504764920e8d26a375dc2634f3e311",
+    "tests/unit/test_step_event_projection.py": "0c035a3a5c84a5fa10b2f6395ad2fc2a872b0d9f3d9fc8a1d64302749032bfda"
+  },
+  "commands": [
+    {
+      "label": "target",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-p",
+        "test_verification_authority_spec.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T04:08:48.147108+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-12-11T04:08:48.198304+00:00",
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-target.txt",
+      "output_sha256": "6ac88d194c4c7b5a15a5b1c9da32f6bce7a2014b9a899294288172a08731d0a6"
+    },
+    {
+      "label": "full-spec",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-q"
+      ],
+      "started_utc": "2026-12-11T04:08:48.198453+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-12-11T04:08:49.717210+00:00",
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-full-spec.txt",
+      "output_sha256": "09aecc762c763ebe1aabc2c670be57caca47e35059226a837936df9fc7dddd98"
+    },
+    {
+      "label": "unit",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-q"
+      ],
+      "started_utc": "2026-12-11T04:08:49.717324+00:00",
+      "exit_code": 0,
+      "finished_utc": "2026-12-11T04:08:50.058350+00:00",
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-unit.txt",
+      "output_sha256": "c1f709d7e5d30f891a75c9fee73db0856b2cf1169e737db248fb49b26ef2a7a5"
+    }
+  ],
+  "previous_final_evidence": {
+    "path": "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final.metadata.json",
+    "sha256": "4c7309a5c9f1ab4e34df0f1009ac35c055ce83f0d0d3f82e79097f6af2407fea",
+    "core_inputs_match_current": {
+      "docs/adr/0031-verification-authority-and-witness-binding.md": true,
+      "docs/test-fixtures/s3-verification-authority-v1.json": true,
+      "tests/spec/test_verification_authority_spec.py": true,
+      "docs/test-plans/s3-verification-authority-v1.md": true
+    },
+    "input_stability_recorded": true,
+    "raw_outputs_match_recorded_sha": {
+      "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final-target.txt": true,
+      "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final-full-spec.txt": true,
+      "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final-m0.txt": true,
+      "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final-poetry.txt": true,
+      "docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final-diff.txt": true
+    }
+  },
+  "inventory": {
+    "case_counts": {
+      "cases": 52,
+      "histories": 8,
+      "binding_cases": 5,
+      "trust_cases": 7,
+      "replay_cases": 4,
+      "registration_linkage": 5,
+      "admission_operations": 5,
+      "successor_cases": 35,
+      "submission_unknown_cases": 20
+    },
+    "case_total": 141,
+    "case_ids_unique": true,
+    "trace_rows": 42,
+    "trace_all_planned_not_run": true,
+    "runtime_contexts": [
+      {
+        "name": "real_source_root_and_platform_truth",
+        "status": "planned/not_run"
+      },
+      {
+        "name": "canonical_required_field_policy",
+        "status": "planned/not_run"
+      },
+      {
+        "name": "authority_store_and_revocation",
+        "status": "planned/not_run"
+      },
+      {
+        "name": "wire_identity_and_errors",
+        "status": "planned/not_run"
+      },
+      {
+        "name": "mysql_atomicity_uniqueness_concurrency",
+        "status": "planned/not_run"
+      },
+      {
+        "name": "crash_and_unknown_commit",
+        "status": "planned/not_run"
+      },
+      {
+        "name": "browser_merchant_uat_and_production",
+        "status": "planned/not_run"
+      }
+    ]
+  },
+  "inputs_after": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "29b02c1ffe42e576abcad262fbe295db8329123d8acef07135b5285f96124f20",
+    "docs/test-plans/s3-verification-authority-v1.md": "7688b62d1d523d12bfda249740fc2781f46765493fbdc9c485e3c73815c8b771",
+    "docs/traceability.csv": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c",
+    "src/shadow_rpa/__init__.py": "39c4c3de235e8ea6bb10707c05142b7d49e0a6b560dbf60c21f421374bf22f4d",
+    "src/shadow_rpa/domain/__init__.py": "ed94f6feac2bd4672692ccc82966b6654cd3170ea7f0721bab4a8cf90eb63f3b",
+    "src/shadow_rpa/domain/common.py": "5254b2f4a5130a9b50e6473a21bb7e1013838e0f245065243b567aae159141de",
+    "src/shadow_rpa/domain/orders.py": "4e9d1e975256ea91b2fd666d59958dd94e5c66e1ef02ce1c7ae3aaf4b4260e13",
+    "src/shadow_rpa/domain/products.py": "6a33ee816439ac622d6887cfb5efd8be7882b38d3b76b31817a45fc6e0c998e3",
+    "src/shadow_rpa/execution/__init__.py": "27ed8f8d11d27f482746aa64ac632943e05b3e544d19edcea9bc337cb820dd11",
+    "src/shadow_rpa/execution/event_sequence.py": "581d5e1ca081c9c27d65602877193ee4004e35be54839d7cbf78d372ce0a4091",
+    "src/shadow_rpa/execution/persist_coverage.py": "51605bcf59e4cf96723f250217c237e875d4f29eebb3b5621e58af985cfba370",
+    "src/shadow_rpa/execution/state_machine.py": "6873fbeb7d1fe92ebf4a0b7915ad0aa50a9e13d8e980893ff672a8b0e40e7f18",
+    "src/shadow_rpa/execution/step_batch.py": "f945b69fe64e9b405cd6c9f9758363a87d1c0075610f4f489ee34c4a87a758a5",
+    "src/shadow_rpa/execution/step_event.py": "d1917374d7d2f86bc29f5bf10143b0478bafa8a1bc57fef729814796509271e1",
+    "src/shadow_rpa/workflow/__init__.py": "dd6cdc033c03ac3e253aaee594fa4f1a5eed3789c9b0e7f62c2fe50e99f67f45",
+    "src/shadow_rpa/workflow/validation.py": "8201519443b0aed0c69ee51812598fc76d89c08df6bf460b36f2e2dbd631551e",
+    "tests/spec/test_attempt_event_matrix_spec.py": "02666c3f6c30d05d689bc0c9d83973440ea0fdba784a7744edfaf70ad5ced36d",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "1022594427507e763bb63d4b72c99a165ac93728afd41fe73dbcee3b639770fb",
+    "tests/spec/test_cancel_observation_contract.py": "8a64aecbeb6b028a48e59b1744531d2f45f1acc219a498293b9b1dc37a475c3d",
+    "tests/spec/test_docker_contract.py": "50c1b457f229380261a5e11db832ba69bf5fffc3b43785a4ff15c8cb134f0884",
+    "tests/spec/test_dsl_schema_ready.py": "e6aba243ba5c37714f6055ec020bbcdf7f9db45427cdf89f6953123ea22c2f50",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "f091a08277e9ff18f09e9efafb6ed95655c8473dcae01506bafc841b6964de27",
+    "tests/spec/test_event_batch_contract.py": "d8fa89ecd6f285461f10531c48e41239190a62c5fd906cbed4aef63890d570ac",
+    "tests/spec/test_event_sequence_spec.py": "d307b52d32feaa749c3de7ec9523c659d455c430b67c61ad08ae8f99344320ef",
+    "tests/spec/test_execution_event_edge_contract.py": "f2790279f082c0ced7488fef98a3a9350cab315c6f8128b419f255ece9e252f0",
+    "tests/spec/test_execution_evidence_contract.py": "2eb2b380eaad832a14e7d1a6241121de22e5b4cad7d4559fd06f6b3cdd1a2b65",
+    "tests/spec/test_fencing_token_contract.py": "1bf3b164db050d04cc55a43df12dd0f9f5773e005e39dc8a1cce39795dbdb54b",
+    "tests/spec/test_m0_json_scan_boundary.py": "35b2767a5c206bfe10e81e96841ff99feaea37c0394666c5bc785c7b605ee1cd",
+    "tests/spec/test_m0_static_checks.py": "5882aee45cea01ae1d7f6168ac3259c4e7612b4f652cfa3daeb35cd796992303",
+    "tests/spec/test_origin_context_grant_spec.py": "c24f42827581b10fd3daa9f0e33254629775b5f0bd386e59d4bcb8314dbeeca9",
+    "tests/spec/test_product_record_contract.py": "79b6446476a1e3a979f153449e26c3da22b1eb14209dbb43d2a3f79e7d486d74",
+    "tests/spec/test_receipt_persist_provenance_spec.py": "4ee594d5fe92d8711ea816d5a36d302ea28f50614e02e91663bade6e11107a7a",
+    "tests/spec/test_rejected_batch_stop_spec.py": "ef04f32cce9520432a74e9cc1d9e46c3d85aa38cd37280cc1fc106f25812ec39",
+    "tests/spec/test_s1_readiness_spec.py": "cd3d2cafe163beec5e05a57009ba199cccdcc0c9b3377173b128beef3f21e399",
+    "tests/spec/test_safety_incident_spec.py": "2d18e17fbe2e7378013226bd277cef6f676671b1f098cc21b3de857806c1b5db",
+    "tests/spec/test_step_batch_spec.py": "919cc69539c2ded6606d1a380b403ebb1313a320f8fd5d418c010a84c5c6f690",
+    "tests/spec/test_step_event_spec.py": "ee1887b6c836c3a16e46a30a3af4a090ca93bff33cb45dd8211a8ace8b6a2776",
+    "tests/spec/test_step_service_linkage_spec.py": "85c83b825f9a9a6a97c4c4439c7ea1cb459799fe4307902eb8f050e436a4e429",
+    "tests/spec/test_successful_completion_evidence_spec.py": "690eb176cb98389fc8e72f4ec4d94200d720b524396f909eadb3d51f1f130be6",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "be12a08433bbfeeb8a1f63f8946aa5be680678b06e79f035c77c88570f91b8cf",
+    "tests/spec/test_terminal_attempt_confirmation_spec.py": "de165661d245010b35aac866897ea4441cd1ddf9855ce1bcbd9691d20aa81bad",
+    "tests/spec/test_verification_authority_spec.py": "dbd33204944ff28890bdf724a609807bf2362260d4f8957172ff3fa282e5966c",
+    "tests/unit/test_canonical_data_contract.py": "0d0932d543aec6c7b49080ee2b2da671b860d380a8df96a847b84209a2ab7702",
+    "tests/unit/test_canonical_product_contract.py": "aea86b69d692c8f1efb2184a0571e564adad881eae239c0ab250b5f0edb8c06b",
+    "tests/unit/test_dsl_validation_and_semantics.py": "32046818f61ed7f866054314e89147b8d54512cc528ecb36fb00a0d27e6ba128",
+    "tests/unit/test_event_sequence.py": "24a434607f143bd23d7bf2ef3ba248d3e0e8a78cecc8ec2a5f53be0573a72ef7",
+    "tests/unit/test_execution_state_machine.py": "5636813734d5f7314d816cba49d03f3561881c23f95927cdd3448d5eb3f89c97",
+    "tests/unit/test_persist_member_coverage.py": "fb44b92ac3d7a78d650af90b8f196cf41d6749f2e0ea3954423cca506918c3c9",
+    "tests/unit/test_s1_order_boundaries.py": "a1fc733f5efe964ed8420878c36341d19184cb7f9e9d53e39efe75004460b02c",
+    "tests/unit/test_step_batch_projection.py": "71a44d02374bce680fbd6b067f51dec33f504764920e8d26a375dc2634f3e311",
+    "tests/unit/test_step_event_projection.py": "0c035a3a5c84a5fa10b2f6395ad2fc2a872b0d9f3d9fc8a1d64302749032bfda"
+  },
+  "inputs_unchanged": true,
+  "finished_utc": "2026-12-11T04:08:50.059810+00:00"
+}

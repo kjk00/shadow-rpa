@@ -1,0 +1,7558 @@
+{
+  "fixture_id": "s3-content-read-boundary-v1",
+  "classification": "synthetic_only",
+  "requirement_chain": [
+    "REQ-DATA-002",
+    "AC-DATA-002-01",
+    "T-DATA-002-01"
+  ],
+  "external_preconditions": [
+    "Service-controlled committed directories, publisher/reader/mapping registries, source evidence and format closure proofs below are independently established synthetic premises, not implemented trust roots or Agent claims.",
+    "No snapshot, manifest, registry, type mapping or storage protocol in this fixture is a production DTO or a public API.",
+    "Only pre-existing pure content functions execute; no real source, service transaction, HTTP, database or browser is exercised."
+  ],
+  "baseline": {
+    "fixed": {
+      "slot": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "definition": "D1",
+      "source_ref": "steps.normalize.rows",
+      "check": "required_fields",
+      "entity": "order",
+      "policy_version": "order_canonical_utc_v1",
+      "required_fields": [
+        "external_id",
+        "status",
+        "total_amount",
+        "currency",
+        "source_created_at",
+        "source_created_at_raw",
+        "source_updated_at",
+        "source_updated_at_raw",
+        "source_timezone"
+      ],
+      "persisted": "steps.save.accepted_count",
+      "adapter": "mapping1",
+      "format": "native-canonical-v1"
+    },
+    "request": {
+      "slot": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "definition": "D1",
+      "source_ref": "steps.normalize.rows",
+      "check": "required_fields",
+      "authenticated_subject": "control1",
+      "tenant": "t1"
+    },
+    "directory": {
+      "slot": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "output_id": "out1",
+      "revision": 1,
+      "producer_record": "producer1",
+      "manifest_id": "manifest1",
+      "manifest_revision": 1
+    },
+    "producer": {
+      "id": "producer1",
+      "slot": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "state": "committed_succeeded",
+      "output_id": "out1",
+      "revision": 1
+    },
+    "publisher_registry": {
+      "subject": "publisher1",
+      "scope": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "implementation": "pubimpl1",
+      "evidence_state": "eligible",
+      "evidence_epoch": 1,
+      "operation_state": "authorized"
+    },
+    "publication": {
+      "subject": "publisher1",
+      "scope": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "implementation": "pubimpl1",
+      "manifest_id": "manifest1",
+      "revision": 1,
+      "committed_record": "published1"
+    },
+    "manifest": {
+      "id": "manifest1",
+      "revision": 1,
+      "slot": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "output_id": "out1",
+      "output_revision": 1,
+      "format": "native-canonical-v1",
+      "fragments": [
+        {
+          "id": "f1",
+          "revision": 1
+        },
+        {
+          "id": "f2",
+          "revision": 1
+        }
+      ],
+      "members": [
+        "00000001-0000-0000-0000-000000000000",
+        "00000002-0000-0000-0000-000000000000"
+      ],
+      "order": [
+        "f1",
+        "f2"
+      ],
+      "empty_representation": "zero_fragments",
+      "publication_record": "published1"
+    },
+    "originals": [
+      {
+        "id": "f1",
+        "revision": 1,
+        "slot": {
+          "tenant": "t1",
+          "account": "a1",
+          "job": "j1",
+          "attempt": "at1",
+          "fencing": "7",
+          "definition": "D1",
+          "producer": "normalize",
+          "ordinal": 2,
+          "output": "rows",
+          "source_kind": "standard",
+          "entity": "order"
+        },
+        "output_id": "out1",
+        "output_revision": 1,
+        "rows": [
+          {
+            "occurrence_id": "00000001-0000-0000-0000-000000000000",
+            "value": {
+              "external_id": "SYN-ORDER",
+              "status": "other",
+              "total_amount": "12.3400",
+              "currency": "CNY",
+              "source_created_at": "2026-12-11T00:00:00Z",
+              "source_created_at_raw": "2026-12-11T00:00:00Z",
+              "source_updated_at": "2026-12-11T00:00:00Z",
+              "source_updated_at_raw": "2026-12-11T00:00:00Z",
+              "source_timezone": "UTC",
+              "tenant_id": "t1",
+              "account_id": "a1",
+              "provenance": {
+                "page": null
+              },
+              "extra": {
+                "flag": true,
+                "integer": 1,
+                "floating": 1.0,
+                "signed_zero": -0.0
+              }
+            }
+          }
+        ],
+        "boundary": "end-f1-v1"
+      },
+      {
+        "id": "f2",
+        "revision": 1,
+        "slot": {
+          "tenant": "t1",
+          "account": "a1",
+          "job": "j1",
+          "attempt": "at1",
+          "fencing": "7",
+          "definition": "D1",
+          "producer": "normalize",
+          "ordinal": 2,
+          "output": "rows",
+          "source_kind": "standard",
+          "entity": "order"
+        },
+        "output_id": "out1",
+        "output_revision": 1,
+        "rows": [
+          {
+            "occurrence_id": "00000002-0000-0000-0000-000000000000",
+            "value": {
+              "external_id": "SYN-ORDER",
+              "status": "other",
+              "total_amount": "12.3400",
+              "currency": "CNY",
+              "source_created_at": "2026-12-11T00:00:00Z",
+              "source_created_at_raw": "2026-12-11T00:00:00Z",
+              "source_updated_at": "2026-12-11T00:00:00Z",
+              "source_updated_at_raw": "2026-12-11T00:00:00Z",
+              "source_timezone": "UTC",
+              "tenant_id": "t1",
+              "account_id": "a1",
+              "provenance": {
+                "page": null
+              },
+              "extra": {
+                "flag": true,
+                "integer": 1,
+                "floating": 1.0,
+                "signed_zero": -0.0
+              }
+            }
+          }
+        ],
+        "boundary": "end-f2-v1"
+      }
+    ],
+    "storage_closure": {
+      "output_id": "out1",
+      "revision": 1,
+      "fragment_ids": [
+        "f1",
+        "f2"
+      ],
+      "end_token": "enumeration-end1"
+    },
+    "admission": {
+      "slot": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "output_id": "out1",
+      "output_revision": 1,
+      "members": [
+        "00000001-0000-0000-0000-000000000000",
+        "00000002-0000-0000-0000-000000000000"
+      ],
+      "values": [
+        {
+          "external_id": "SYN-ORDER",
+          "status": "other",
+          "total_amount": "12.3400",
+          "currency": "CNY",
+          "source_created_at": "2026-12-11T00:00:00Z",
+          "source_created_at_raw": "2026-12-11T00:00:00Z",
+          "source_updated_at": "2026-12-11T00:00:00Z",
+          "source_updated_at_raw": "2026-12-11T00:00:00Z",
+          "source_timezone": "UTC",
+          "tenant_id": "t1",
+          "account_id": "a1",
+          "provenance": {
+            "page": null
+          },
+          "extra": {
+            "flag": true,
+            "integer": 1,
+            "floating": 1.0,
+            "signed_zero": -0.0
+          }
+        },
+        {
+          "external_id": "SYN-ORDER",
+          "status": "other",
+          "total_amount": "12.3400",
+          "currency": "CNY",
+          "source_created_at": "2026-12-11T00:00:00Z",
+          "source_created_at_raw": "2026-12-11T00:00:00Z",
+          "source_updated_at": "2026-12-11T00:00:00Z",
+          "source_updated_at_raw": "2026-12-11T00:00:00Z",
+          "source_timezone": "UTC",
+          "tenant_id": "t1",
+          "account_id": "a1",
+          "provenance": {
+            "page": null
+          },
+          "extra": {
+            "flag": true,
+            "integer": 1,
+            "floating": 1.0,
+            "signed_zero": -0.0
+          }
+        }
+      ],
+      "root": "root1",
+      "rule": "rule1",
+      "assertions": [
+        "execution_origin",
+        "platform_authenticity",
+        "pagination_end"
+      ],
+      "trust_state": "eligible",
+      "trust_epoch": 1
+    },
+    "root": {
+      "id": "root1",
+      "rule": "rule1",
+      "scope": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "required_assertions": [
+        "execution_origin",
+        "platform_authenticity",
+        "pagination_end"
+      ],
+      "evidence_state": "eligible",
+      "evidence_epoch": 1,
+      "operation_state": "authorized"
+    },
+    "registration": {
+      "slot": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "origin_id": "0000000a-0000-0000-0000-000000000000",
+      "id": "0000000b-0000-0000-0000-000000000000",
+      "revision": 1,
+      "members": [
+        "00000001-0000-0000-0000-000000000000",
+        "00000002-0000-0000-0000-000000000000"
+      ],
+      "values": [
+        {
+          "external_id": "SYN-ORDER",
+          "status": "other",
+          "total_amount": "12.3400",
+          "currency": "CNY",
+          "source_created_at": "2026-12-11T00:00:00Z",
+          "source_created_at_raw": "2026-12-11T00:00:00Z",
+          "source_updated_at": "2026-12-11T00:00:00Z",
+          "source_updated_at_raw": "2026-12-11T00:00:00Z",
+          "source_timezone": "UTC",
+          "tenant_id": "t1",
+          "account_id": "a1",
+          "provenance": {
+            "page": null
+          },
+          "extra": {
+            "flag": true,
+            "integer": 1,
+            "floating": 1.0,
+            "signed_zero": -0.0
+          }
+        },
+        {
+          "external_id": "SYN-ORDER",
+          "status": "other",
+          "total_amount": "12.3400",
+          "currency": "CNY",
+          "source_created_at": "2026-12-11T00:00:00Z",
+          "source_created_at_raw": "2026-12-11T00:00:00Z",
+          "source_updated_at": "2026-12-11T00:00:00Z",
+          "source_updated_at_raw": "2026-12-11T00:00:00Z",
+          "source_timezone": "UTC",
+          "tenant_id": "t1",
+          "account_id": "a1",
+          "provenance": {
+            "page": null
+          },
+          "extra": {
+            "flag": true,
+            "integer": 1,
+            "floating": 1.0,
+            "signed_zero": -0.0
+          }
+        }
+      ],
+      "trust_state": "eligible",
+      "trust_epoch": 1
+    },
+    "reader_registry": {
+      "subject": "reader1",
+      "scope": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "implementation": "readimpl1",
+      "operation_state": "authorized",
+      "evidence_state": "eligible"
+    },
+    "mapping_registry": {
+      "id": "mapping1",
+      "scope": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "format": "native-canonical-v1",
+      "operation_state": "authorized",
+      "evidence_state": "eligible"
+    },
+    "format_registry": {
+      "id": "native-canonical-v1",
+      "scope": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "evidence_state": "eligible",
+      "mapping": "mapping1",
+      "empty_representation": "zero_fragments",
+      "row_order": "manifest_then_fragment"
+    },
+    "read": {
+      "subject": "reader1",
+      "implementation": "readimpl1",
+      "manifest_id": "manifest1",
+      "manifest_revision": 1,
+      "fragments": [
+        {
+          "id": "f1",
+          "revision": 1,
+          "slot": {
+            "tenant": "t1",
+            "account": "a1",
+            "job": "j1",
+            "attempt": "at1",
+            "fencing": "7",
+            "definition": "D1",
+            "producer": "normalize",
+            "ordinal": 2,
+            "output": "rows",
+            "source_kind": "standard",
+            "entity": "order"
+          },
+          "output_id": "out1",
+          "output_revision": 1,
+          "rows": [
+            {
+              "occurrence_id": "00000001-0000-0000-0000-000000000000",
+              "value": {
+                "external_id": "SYN-ORDER",
+                "status": "other",
+                "total_amount": "12.3400",
+                "currency": "CNY",
+                "source_created_at": "2026-12-11T00:00:00Z",
+                "source_created_at_raw": "2026-12-11T00:00:00Z",
+                "source_updated_at": "2026-12-11T00:00:00Z",
+                "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                "source_timezone": "UTC",
+                "tenant_id": "t1",
+                "account_id": "a1",
+                "provenance": {
+                  "page": null
+                },
+                "extra": {
+                  "flag": true,
+                  "integer": 1,
+                  "floating": 1.0,
+                  "signed_zero": -0.0
+                }
+              }
+            }
+          ],
+          "boundary": "end-f1-v1"
+        },
+        {
+          "id": "f2",
+          "revision": 1,
+          "slot": {
+            "tenant": "t1",
+            "account": "a1",
+            "job": "j1",
+            "attempt": "at1",
+            "fencing": "7",
+            "definition": "D1",
+            "producer": "normalize",
+            "ordinal": 2,
+            "output": "rows",
+            "source_kind": "standard",
+            "entity": "order"
+          },
+          "output_id": "out1",
+          "output_revision": 1,
+          "rows": [
+            {
+              "occurrence_id": "00000002-0000-0000-0000-000000000000",
+              "value": {
+                "external_id": "SYN-ORDER",
+                "status": "other",
+                "total_amount": "12.3400",
+                "currency": "CNY",
+                "source_created_at": "2026-12-11T00:00:00Z",
+                "source_created_at_raw": "2026-12-11T00:00:00Z",
+                "source_updated_at": "2026-12-11T00:00:00Z",
+                "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                "source_timezone": "UTC",
+                "tenant_id": "t1",
+                "account_id": "a1",
+                "provenance": {
+                  "page": null
+                },
+                "extra": {
+                  "flag": true,
+                  "integer": 1,
+                  "floating": 1.0,
+                  "signed_zero": -0.0
+                }
+              }
+            }
+          ],
+          "boundary": "end-f2-v1"
+        }
+      ],
+      "fragment_status": [
+        "ok",
+        "ok"
+      ],
+      "end_token": "enumeration-end1",
+      "read_start": {
+        "output": 1,
+        "manifest": 1,
+        "fragments": 1,
+        "admission": 1,
+        "registration": 1,
+        "root_implementation": 1,
+        "reader_implementation": 1,
+        "mapping_implementation": 1,
+        "publication_implementation": 1,
+        "format_implementation": 1,
+        "field_policy": 1,
+        "persist": 1,
+        "receipt_set": 1,
+        "receipts": 1
+      },
+      "read_end": {
+        "output": 1,
+        "manifest": 1,
+        "fragments": 1,
+        "admission": 1,
+        "registration": 1,
+        "root_implementation": 1,
+        "reader_implementation": 1,
+        "mapping_implementation": 1,
+        "publication_implementation": 1,
+        "format_implementation": 1,
+        "field_policy": 1,
+        "persist": 1,
+        "receipt_set": 1,
+        "receipts": 1
+      }
+    },
+    "adapted": {
+      "mapping": "mapping1",
+      "snapshot": {
+        "source_ref": "steps.normalize.rows",
+        "member_ids": [
+          "00000001-0000-0000-0000-000000000000",
+          "00000002-0000-0000-0000-000000000000"
+        ],
+        "rows": [
+          {
+            "occurrence_id": "00000001-0000-0000-0000-000000000000",
+            "value": {
+              "external_id": "SYN-ORDER",
+              "status": "other",
+              "total_amount": "12.3400",
+              "currency": "CNY",
+              "source_created_at": "2026-12-11T00:00:00Z",
+              "source_created_at_raw": "2026-12-11T00:00:00Z",
+              "source_updated_at": "2026-12-11T00:00:00Z",
+              "source_updated_at_raw": "2026-12-11T00:00:00Z",
+              "source_timezone": "UTC",
+              "tenant_id": "t1",
+              "account_id": "a1",
+              "provenance": {
+                "page": null
+              },
+              "extra": {
+                "flag": true,
+                "integer": 1,
+                "floating": 1.0,
+                "signed_zero": -0.0
+              }
+            }
+          },
+          {
+            "occurrence_id": "00000002-0000-0000-0000-000000000000",
+            "value": {
+              "external_id": "SYN-ORDER",
+              "status": "other",
+              "total_amount": "12.3400",
+              "currency": "CNY",
+              "source_created_at": "2026-12-11T00:00:00Z",
+              "source_created_at_raw": "2026-12-11T00:00:00Z",
+              "source_updated_at": "2026-12-11T00:00:00Z",
+              "source_updated_at_raw": "2026-12-11T00:00:00Z",
+              "source_timezone": "UTC",
+              "tenant_id": "t1",
+              "account_id": "a1",
+              "provenance": {
+                "page": null
+              },
+              "extra": {
+                "flag": true,
+                "integer": 1,
+                "floating": 1.0,
+                "signed_zero": -0.0
+              }
+            }
+          }
+        ]
+      },
+      "persist": {
+        "step_id": "save",
+        "source_ref": "steps.normalize.rows",
+        "origin_id": "0000000a-0000-0000-0000-000000000000",
+        "registration_id": "0000000b-0000-0000-0000-000000000000",
+        "registration_revision": 1,
+        "trust_epoch": 1,
+        "member_ids": [
+          "00000001-0000-0000-0000-000000000000",
+          "00000002-0000-0000-0000-000000000000"
+        ]
+      },
+      "receipts": [
+        {
+          "receipt_id": "00000014-0000-0000-0000-000000000000",
+          "step_id": "save",
+          "origin_id": "0000000a-0000-0000-0000-000000000000",
+          "registration_id": "0000000b-0000-0000-0000-000000000000",
+          "registration_revision": 1,
+          "trust_epoch": 1,
+          "member_ids": [
+            "00000001-0000-0000-0000-000000000000"
+          ],
+          "accepted_count": 1,
+          "inserted_count": 1,
+          "updated_count": 0,
+          "unchanged_count": 0
+        },
+        {
+          "receipt_id": "00000015-0000-0000-0000-000000000000",
+          "step_id": "save",
+          "origin_id": "0000000a-0000-0000-0000-000000000000",
+          "registration_id": "0000000b-0000-0000-0000-000000000000",
+          "registration_revision": 1,
+          "trust_epoch": 1,
+          "member_ids": [
+            "00000002-0000-0000-0000-000000000000"
+          ],
+          "accepted_count": 1,
+          "inserted_count": 1,
+          "updated_count": 0,
+          "unchanged_count": 0
+        }
+      ],
+      "output": {
+        "step_id": "save",
+        "receipt_ids": [
+          "00000014-0000-0000-0000-000000000000",
+          "00000015-0000-0000-0000-000000000000"
+        ],
+        "accepted_count": 2
+      },
+      "envelope_metadata": {
+        "tenant": "t1",
+        "account": "a1",
+        "output_id": "out1"
+      }
+    },
+    "resources": {
+      "policy": "read-policy1",
+      "configured_subject": "config1",
+      "allowed_subjects": [
+        "config1"
+      ],
+      "scope": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "limits": {
+        "raw_bytes": 200000,
+        "fragments": 10,
+        "enumerations": 10,
+        "rows": 10,
+        "nodes": 20000,
+        "text": 20000,
+        "depth": 20,
+        "integer_bits": 100,
+        "members": 100
+      },
+      "used": {
+        "raw_bytes": 2000,
+        "fragments": 2,
+        "enumerations": 2
+      }
+    },
+    "count": {
+      "persist": {
+        "step_id": "save",
+        "source_ref": "steps.normalize.rows",
+        "origin_id": "0000000a-0000-0000-0000-000000000000",
+        "registration_id": "0000000b-0000-0000-0000-000000000000",
+        "registration_revision": 1,
+        "trust_epoch": 1,
+        "member_ids": [
+          "00000001-0000-0000-0000-000000000000",
+          "00000002-0000-0000-0000-000000000000"
+        ]
+      },
+      "persist_output": {
+        "step_id": "save",
+        "receipt_ids": [
+          "00000014-0000-0000-0000-000000000000",
+          "00000015-0000-0000-0000-000000000000"
+        ],
+        "accepted_count": 2
+      },
+      "receipt_index": {
+        "slot": {
+          "tenant": "t1",
+          "account": "a1",
+          "job": "j1",
+          "attempt": "at1",
+          "fencing": "7",
+          "definition": "D1",
+          "producer": "normalize",
+          "ordinal": 2,
+          "output": "rows",
+          "source_kind": "standard",
+          "entity": "order"
+        },
+        "step_id": "save",
+        "origin_id": "0000000a-0000-0000-0000-000000000000",
+        "revision": 1,
+        "members": [
+          "00000014-0000-0000-0000-000000000000",
+          "00000015-0000-0000-0000-000000000000"
+        ],
+        "end_token": "receipt-end1"
+      },
+      "original_receipts": [
+        {
+          "receipt_id": "00000014-0000-0000-0000-000000000000",
+          "step_id": "save",
+          "origin_id": "0000000a-0000-0000-0000-000000000000",
+          "registration_id": "0000000b-0000-0000-0000-000000000000",
+          "registration_revision": 1,
+          "trust_epoch": 1,
+          "member_ids": [
+            "00000001-0000-0000-0000-000000000000"
+          ],
+          "accepted_count": 1,
+          "inserted_count": 1,
+          "updated_count": 0,
+          "unchanged_count": 0
+        },
+        {
+          "receipt_id": "00000015-0000-0000-0000-000000000000",
+          "step_id": "save",
+          "origin_id": "0000000a-0000-0000-0000-000000000000",
+          "registration_id": "0000000b-0000-0000-0000-000000000000",
+          "registration_revision": 1,
+          "trust_epoch": 1,
+          "member_ids": [
+            "00000002-0000-0000-0000-000000000000"
+          ],
+          "accepted_count": 1,
+          "inserted_count": 1,
+          "updated_count": 0,
+          "unchanged_count": 0
+        }
+      ],
+      "read_receipts": [
+        {
+          "receipt_id": "00000014-0000-0000-0000-000000000000",
+          "step_id": "save",
+          "origin_id": "0000000a-0000-0000-0000-000000000000",
+          "registration_id": "0000000b-0000-0000-0000-000000000000",
+          "registration_revision": 1,
+          "trust_epoch": 1,
+          "member_ids": [
+            "00000001-0000-0000-0000-000000000000"
+          ],
+          "accepted_count": 1,
+          "inserted_count": 1,
+          "updated_count": 0,
+          "unchanged_count": 0
+        },
+        {
+          "receipt_id": "00000015-0000-0000-0000-000000000000",
+          "step_id": "save",
+          "origin_id": "0000000a-0000-0000-0000-000000000000",
+          "registration_id": "0000000b-0000-0000-0000-000000000000",
+          "registration_revision": 1,
+          "trust_epoch": 1,
+          "member_ids": [
+            "00000002-0000-0000-0000-000000000000"
+          ],
+          "accepted_count": 1,
+          "inserted_count": 1,
+          "updated_count": 0,
+          "unchanged_count": 0
+        }
+      ],
+      "read_end_token": "receipt-end1",
+      "producer_state": "committed_succeeded"
+    },
+    "authority": {
+      "subject": "recompute1",
+      "scope": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "check": "required_fields",
+      "prepare": "authorized",
+      "bind": "authorized",
+      "evidence_state": "eligible",
+      "implementation": "recomputeimpl1"
+    },
+    "commit": {
+      "auth": "current",
+      "tenant": "t1",
+      "lease": "current",
+      "held": "exact",
+      "fencing": "7",
+      "step": "running",
+      "ordinary": "accepted",
+      "write_result": "committed",
+      "current_readset": {
+        "output": 1,
+        "manifest": 1,
+        "fragments": 1,
+        "admission": 1,
+        "registration": 1,
+        "root_implementation": 1,
+        "reader_implementation": 1,
+        "mapping_implementation": 1,
+        "publication_implementation": 1,
+        "format_implementation": 1,
+        "field_policy": 1,
+        "persist": 1,
+        "receipt_set": 1,
+        "receipts": 1
+      },
+      "current_operation": {
+        "reader": "authorized",
+        "mapping": "authorized",
+        "recompute": "authorized",
+        "publisher": "authorized",
+        "source_root": "authorized",
+        "grant_group": "open"
+      },
+      "current_trust": {
+        "admission": "eligible",
+        "registration": "eligible",
+        "root_implementation": "eligible",
+        "reader_implementation": "eligible",
+        "mapping_implementation": "eligible",
+        "publication_implementation": "eligible",
+        "format_implementation": "eligible",
+        "recompute_implementation": "eligible"
+      },
+      "global_watermark": 10,
+      "other_p_receipts": []
+    },
+    "recovery": {
+      "configured_subject": "config1",
+      "allowed_subjects": [
+        "config1"
+      ],
+      "max_attempts": 2,
+      "total_time": 10,
+      "elapsed": 0,
+      "attempts": 0,
+      "key": "original",
+      "lookup": "not_started"
+    },
+    "client_claims": {
+      "trusted": true,
+      "complete": true,
+      "count": 2,
+      "hash": "agent-hash",
+      "receipt_ids": [
+        "00000014-0000-0000-0000-000000000000",
+        "00000015-0000-0000-0000-000000000000"
+      ]
+    },
+    "definition_record": {
+      "slot": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "definition": "D1",
+      "source_ref": "steps.normalize.rows",
+      "check": "required_fields",
+      "entity": "order",
+      "policy_version": "order_canonical_utc_v1",
+      "required_fields": [
+        "external_id",
+        "status",
+        "total_amount",
+        "currency",
+        "source_created_at",
+        "source_created_at_raw",
+        "source_updated_at",
+        "source_updated_at_raw",
+        "source_timezone"
+      ],
+      "persisted": "steps.save.accepted_count",
+      "adapter": "mapping1",
+      "format": "native-canonical-v1"
+    },
+    "lineage_rule": {
+      "definition": "D1",
+      "source_ref": "steps.normalize.rows",
+      "required_assertions": [
+        "execution_origin",
+        "platform_authenticity",
+        "pagination_end"
+      ]
+    },
+    "authority_registry": {
+      "subject": "recompute1",
+      "implementation": "recomputeimpl1",
+      "scope": {
+        "tenant": "t1",
+        "account": "a1",
+        "job": "j1",
+        "attempt": "at1",
+        "fencing": "7",
+        "definition": "D1",
+        "producer": "normalize",
+        "ordinal": 2,
+        "output": "rows",
+        "source_kind": "standard",
+        "entity": "order"
+      },
+      "configurations": [
+        {
+          "slot": {
+            "tenant": "t1",
+            "account": "a1",
+            "job": "j1",
+            "attempt": "at1",
+            "fencing": "7",
+            "definition": "D1",
+            "producer": "normalize",
+            "ordinal": 2,
+            "output": "rows",
+            "source_kind": "standard",
+            "entity": "order"
+          },
+          "definition": "D1",
+          "source_ref": "steps.normalize.rows",
+          "check": "required_fields",
+          "entity": "order",
+          "policy_version": "order_canonical_utc_v1",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ],
+          "persisted": "steps.save.accepted_count",
+          "adapter": "mapping1",
+          "format": "native-canonical-v1"
+        },
+        {
+          "slot": {
+            "tenant": "t1",
+            "account": "a1",
+            "job": "j1",
+            "attempt": "at1",
+            "fencing": "7",
+            "definition": "D1",
+            "producer": "normalize",
+            "ordinal": 2,
+            "output": "rows",
+            "source_kind": "standard",
+            "entity": "order"
+          },
+          "definition": "D1",
+          "source_ref": "steps.normalize.rows",
+          "check": "non_empty",
+          "entity": "order",
+          "policy_version": "order_canonical_utc_v1",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ],
+          "persisted": "steps.save.accepted_count",
+          "adapter": "mapping1",
+          "format": "native-canonical-v1"
+        },
+        {
+          "slot": {
+            "tenant": "t1",
+            "account": "a1",
+            "job": "j1",
+            "attempt": "at1",
+            "fencing": "7",
+            "definition": "D1",
+            "producer": "normalize",
+            "ordinal": 2,
+            "output": "rows",
+            "source_kind": "standard",
+            "entity": "order"
+          },
+          "definition": "D1",
+          "source_ref": "steps.normalize.rows",
+          "check": "persist_count_equals_source",
+          "entity": "order",
+          "policy_version": "order_canonical_utc_v1",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ],
+          "persisted": "steps.save.accepted_count",
+          "adapter": "mapping1",
+          "format": "native-canonical-v1"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case_id": "complete_two_equal_value_occurrences",
+      "category": "positive",
+      "input_changes": [],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "different_definition",
+      "category": "identity",
+      "input_changes": [
+        {
+          "path": [
+            "request",
+            "definition"
+          ],
+          "value": "D2"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "different_attempt",
+      "category": "identity",
+      "input_changes": [
+        {
+          "path": [
+            "request",
+            "slot",
+            "attempt"
+          ],
+          "value": "at2"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "different_source",
+      "category": "identity",
+      "input_changes": [
+        {
+          "path": [
+            "request",
+            "source_ref"
+          ],
+          "value": "steps.other.rows"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "unsubmitted_producer",
+      "category": "identity",
+      "input_changes": [
+        {
+          "path": [
+            "producer",
+            "state"
+          ],
+          "value": "scratch"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "wrong_producer_output",
+      "category": "identity",
+      "input_changes": [
+        {
+          "path": [
+            "producer",
+            "output_id"
+          ],
+          "value": "out2"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "wrong_manifest_slot",
+      "category": "identity",
+      "input_changes": [
+        {
+          "path": [
+            "manifest",
+            "slot",
+            "tenant"
+          ],
+          "value": "t2"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "client_chosen_manifest",
+      "category": "identity",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "manifest_id"
+          ],
+          "value": "agent-list"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "missing_admission",
+      "category": "source",
+      "input_changes": [
+        {
+          "path": [
+            "admission",
+            "root"
+          ],
+          "value": "missing"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "missing_pagination_assertion",
+      "category": "source",
+      "input_changes": [
+        {
+          "path": [
+            "admission",
+            "assertions"
+          ],
+          "value": [
+            "execution_origin",
+            "platform_authenticity"
+          ]
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "admission_wrong_members",
+      "category": "source",
+      "input_changes": [
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": [
+            "00000001-0000-0000-0000-000000000000",
+            "00000003-0000-0000-0000-000000000000"
+          ]
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "root_wrong_scope",
+      "category": "source",
+      "input_changes": [
+        {
+          "path": [
+            "root",
+            "scope",
+            "account"
+          ],
+          "value": "a2"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "admission_revoked",
+      "category": "source",
+      "input_changes": [
+        {
+          "path": [
+            "admission",
+            "trust_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "registration_revoked",
+      "category": "source",
+      "input_changes": [
+        {
+          "path": [
+            "registration",
+            "trust_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "source_root_operation_revoked_keeps_history",
+      "category": "source",
+      "input_changes": [
+        {
+          "path": [
+            "root",
+            "operation_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "publisher_operation_revoked_keeps_manifest",
+      "category": "publication",
+      "input_changes": [
+        {
+          "path": [
+            "publisher_registry",
+            "operation_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "publisher_scope_mismatch",
+      "category": "publication",
+      "input_changes": [
+        {
+          "path": [
+            "publisher_registry",
+            "scope",
+            "account"
+          ],
+          "value": "a2"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "publication_unregistered",
+      "category": "publication",
+      "input_changes": [
+        {
+          "path": [
+            "publication",
+            "committed_record"
+          ],
+          "value": "absent"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "publication_implementation_mismatch",
+      "category": "publication",
+      "input_changes": [
+        {
+          "path": [
+            "publication",
+            "implementation"
+          ],
+          "value": "agentimpl"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "publication_trust_revoked",
+      "category": "publication",
+      "input_changes": [
+        {
+          "path": [
+            "publisher_registry",
+            "evidence_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "format_trust_revoked",
+      "category": "publication",
+      "input_changes": [
+        {
+          "path": [
+            "format_registry",
+            "evidence_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "manifest_members_same_count_different",
+      "category": "publication",
+      "input_changes": [
+        {
+          "path": [
+            "manifest",
+            "members"
+          ],
+          "value": [
+            "00000001-0000-0000-0000-000000000000",
+            "00000003-0000-0000-0000-000000000000"
+          ]
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "manifest_from_returned_subset",
+      "category": "publication",
+      "input_changes": [
+        {
+          "path": [
+            "manifest",
+            "fragments"
+          ],
+          "value": [
+            {
+              "id": "f1",
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "missing_fragment",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragments"
+          ],
+          "value": [
+            {
+              "id": "f1",
+              "revision": 1,
+              "slot": {
+                "tenant": "t1",
+                "account": "a1",
+                "job": "j1",
+                "attempt": "at1",
+                "fencing": "7",
+                "definition": "D1",
+                "producer": "normalize",
+                "ordinal": 2,
+                "output": "rows",
+                "source_kind": "standard",
+                "entity": "order"
+              },
+              "output_id": "out1",
+              "output_revision": 1,
+              "rows": [
+                {
+                  "occurrence_id": "00000001-0000-0000-0000-000000000000",
+                  "value": {
+                    "external_id": "SYN-ORDER",
+                    "status": "other",
+                    "total_amount": "12.3400",
+                    "currency": "CNY",
+                    "source_created_at": "2026-12-11T00:00:00Z",
+                    "source_created_at_raw": "2026-12-11T00:00:00Z",
+                    "source_updated_at": "2026-12-11T00:00:00Z",
+                    "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                    "source_timezone": "UTC",
+                    "tenant_id": "t1",
+                    "account_id": "a1",
+                    "provenance": {
+                      "page": null
+                    },
+                    "extra": {
+                      "flag": true,
+                      "integer": 1,
+                      "floating": 1.0,
+                      "signed_zero": -0.0
+                    }
+                  }
+                }
+              ],
+              "boundary": "end-f1-v1"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "extra_fragment",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragments"
+          ],
+          "value": [
+            {
+              "id": "f1",
+              "revision": 1,
+              "slot": {
+                "tenant": "t1",
+                "account": "a1",
+                "job": "j1",
+                "attempt": "at1",
+                "fencing": "7",
+                "definition": "D1",
+                "producer": "normalize",
+                "ordinal": 2,
+                "output": "rows",
+                "source_kind": "standard",
+                "entity": "order"
+              },
+              "output_id": "out1",
+              "output_revision": 1,
+              "rows": [
+                {
+                  "occurrence_id": "00000001-0000-0000-0000-000000000000",
+                  "value": {
+                    "external_id": "SYN-ORDER",
+                    "status": "other",
+                    "total_amount": "12.3400",
+                    "currency": "CNY",
+                    "source_created_at": "2026-12-11T00:00:00Z",
+                    "source_created_at_raw": "2026-12-11T00:00:00Z",
+                    "source_updated_at": "2026-12-11T00:00:00Z",
+                    "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                    "source_timezone": "UTC",
+                    "tenant_id": "t1",
+                    "account_id": "a1",
+                    "provenance": {
+                      "page": null
+                    },
+                    "extra": {
+                      "flag": true,
+                      "integer": 1,
+                      "floating": 1.0,
+                      "signed_zero": -0.0
+                    }
+                  }
+                }
+              ],
+              "boundary": "end-f1-v1"
+            },
+            {
+              "id": "f2",
+              "revision": 1,
+              "slot": {
+                "tenant": "t1",
+                "account": "a1",
+                "job": "j1",
+                "attempt": "at1",
+                "fencing": "7",
+                "definition": "D1",
+                "producer": "normalize",
+                "ordinal": 2,
+                "output": "rows",
+                "source_kind": "standard",
+                "entity": "order"
+              },
+              "output_id": "out1",
+              "output_revision": 1,
+              "rows": [
+                {
+                  "occurrence_id": "00000002-0000-0000-0000-000000000000",
+                  "value": {
+                    "external_id": "SYN-ORDER",
+                    "status": "other",
+                    "total_amount": "12.3400",
+                    "currency": "CNY",
+                    "source_created_at": "2026-12-11T00:00:00Z",
+                    "source_created_at_raw": "2026-12-11T00:00:00Z",
+                    "source_updated_at": "2026-12-11T00:00:00Z",
+                    "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                    "source_timezone": "UTC",
+                    "tenant_id": "t1",
+                    "account_id": "a1",
+                    "provenance": {
+                      "page": null
+                    },
+                    "extra": {
+                      "flag": true,
+                      "integer": 1,
+                      "floating": 1.0,
+                      "signed_zero": -0.0
+                    }
+                  }
+                }
+              ],
+              "boundary": "end-f2-v1"
+            },
+            {
+              "id": "f3",
+              "revision": 1,
+              "slot": {
+                "tenant": "t1",
+                "account": "a1",
+                "job": "j1",
+                "attempt": "at1",
+                "fencing": "7",
+                "definition": "D1",
+                "producer": "normalize",
+                "ordinal": 2,
+                "output": "rows",
+                "source_kind": "standard",
+                "entity": "order"
+              },
+              "output_id": "out1",
+              "output_revision": 1,
+              "rows": [
+                {
+                  "occurrence_id": "00000001-0000-0000-0000-000000000000",
+                  "value": {
+                    "external_id": "SYN-ORDER",
+                    "status": "other",
+                    "total_amount": "12.3400",
+                    "currency": "CNY",
+                    "source_created_at": "2026-12-11T00:00:00Z",
+                    "source_created_at_raw": "2026-12-11T00:00:00Z",
+                    "source_updated_at": "2026-12-11T00:00:00Z",
+                    "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                    "source_timezone": "UTC",
+                    "tenant_id": "t1",
+                    "account_id": "a1",
+                    "provenance": {
+                      "page": null
+                    },
+                    "extra": {
+                      "flag": true,
+                      "integer": 1,
+                      "floating": 1.0,
+                      "signed_zero": -0.0
+                    }
+                  }
+                }
+              ],
+              "boundary": "end-f1-v1"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "duplicate_fragment",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragments"
+          ],
+          "value": [
+            {
+              "id": "f1",
+              "revision": 1,
+              "slot": {
+                "tenant": "t1",
+                "account": "a1",
+                "job": "j1",
+                "attempt": "at1",
+                "fencing": "7",
+                "definition": "D1",
+                "producer": "normalize",
+                "ordinal": 2,
+                "output": "rows",
+                "source_kind": "standard",
+                "entity": "order"
+              },
+              "output_id": "out1",
+              "output_revision": 1,
+              "rows": [
+                {
+                  "occurrence_id": "00000001-0000-0000-0000-000000000000",
+                  "value": {
+                    "external_id": "SYN-ORDER",
+                    "status": "other",
+                    "total_amount": "12.3400",
+                    "currency": "CNY",
+                    "source_created_at": "2026-12-11T00:00:00Z",
+                    "source_created_at_raw": "2026-12-11T00:00:00Z",
+                    "source_updated_at": "2026-12-11T00:00:00Z",
+                    "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                    "source_timezone": "UTC",
+                    "tenant_id": "t1",
+                    "account_id": "a1",
+                    "provenance": {
+                      "page": null
+                    },
+                    "extra": {
+                      "flag": true,
+                      "integer": 1,
+                      "floating": 1.0,
+                      "signed_zero": -0.0
+                    }
+                  }
+                }
+              ],
+              "boundary": "end-f1-v1"
+            },
+            {
+              "id": "f1",
+              "revision": 1,
+              "slot": {
+                "tenant": "t1",
+                "account": "a1",
+                "job": "j1",
+                "attempt": "at1",
+                "fencing": "7",
+                "definition": "D1",
+                "producer": "normalize",
+                "ordinal": 2,
+                "output": "rows",
+                "source_kind": "standard",
+                "entity": "order"
+              },
+              "output_id": "out1",
+              "output_revision": 1,
+              "rows": [
+                {
+                  "occurrence_id": "00000001-0000-0000-0000-000000000000",
+                  "value": {
+                    "external_id": "SYN-ORDER",
+                    "status": "other",
+                    "total_amount": "12.3400",
+                    "currency": "CNY",
+                    "source_created_at": "2026-12-11T00:00:00Z",
+                    "source_created_at_raw": "2026-12-11T00:00:00Z",
+                    "source_updated_at": "2026-12-11T00:00:00Z",
+                    "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                    "source_timezone": "UTC",
+                    "tenant_id": "t1",
+                    "account_id": "a1",
+                    "provenance": {
+                      "page": null
+                    },
+                    "extra": {
+                      "flag": true,
+                      "integer": 1,
+                      "floating": 1.0,
+                      "signed_zero": -0.0
+                    }
+                  }
+                }
+              ],
+              "boundary": "end-f1-v1"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "fragment_revision_mixed",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragments",
+            1,
+            "revision"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "tail_fragment_timeout",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "client_false_end_token",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "end_token"
+          ],
+          "value": "client-has-more-false"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "fragment_truncated",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragments",
+            1,
+            "rows"
+          ],
+          "value": []
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "same_count_wrong_occurrence",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragments",
+            1,
+            "rows",
+            0,
+            "occurrence_id"
+          ],
+          "value": "00000003-0000-0000-0000-000000000000"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "duplicate_occurrence",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragments",
+            1,
+            "rows",
+            0,
+            "occurrence_id"
+          ],
+          "value": "00000001-0000-0000-0000-000000000000"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "returned_value_changed",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragments",
+            1,
+            "rows",
+            0,
+            "value",
+            "status"
+          ],
+          "value": "modified"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "read_mixed_revisions",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "read_end",
+            "manifest"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "arrival_reordered_reassembled_fixed_order",
+      "category": "fragments",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragments"
+          ],
+          "value": [
+            {
+              "id": "f2",
+              "revision": 1,
+              "slot": {
+                "tenant": "t1",
+                "account": "a1",
+                "job": "j1",
+                "attempt": "at1",
+                "fencing": "7",
+                "definition": "D1",
+                "producer": "normalize",
+                "ordinal": 2,
+                "output": "rows",
+                "source_kind": "standard",
+                "entity": "order"
+              },
+              "output_id": "out1",
+              "output_revision": 1,
+              "rows": [
+                {
+                  "occurrence_id": "00000002-0000-0000-0000-000000000000",
+                  "value": {
+                    "external_id": "SYN-ORDER",
+                    "status": "other",
+                    "total_amount": "12.3400",
+                    "currency": "CNY",
+                    "source_created_at": "2026-12-11T00:00:00Z",
+                    "source_created_at_raw": "2026-12-11T00:00:00Z",
+                    "source_updated_at": "2026-12-11T00:00:00Z",
+                    "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                    "source_timezone": "UTC",
+                    "tenant_id": "t1",
+                    "account_id": "a1",
+                    "provenance": {
+                      "page": null
+                    },
+                    "extra": {
+                      "flag": true,
+                      "integer": 1,
+                      "floating": 1.0,
+                      "signed_zero": -0.0
+                    }
+                  }
+                }
+              ],
+              "boundary": "end-f2-v1"
+            },
+            {
+              "id": "f1",
+              "revision": 1,
+              "slot": {
+                "tenant": "t1",
+                "account": "a1",
+                "job": "j1",
+                "attempt": "at1",
+                "fencing": "7",
+                "definition": "D1",
+                "producer": "normalize",
+                "ordinal": 2,
+                "output": "rows",
+                "source_kind": "standard",
+                "entity": "order"
+              },
+              "output_id": "out1",
+              "output_revision": 1,
+              "rows": [
+                {
+                  "occurrence_id": "00000001-0000-0000-0000-000000000000",
+                  "value": {
+                    "external_id": "SYN-ORDER",
+                    "status": "other",
+                    "total_amount": "12.3400",
+                    "currency": "CNY",
+                    "source_created_at": "2026-12-11T00:00:00Z",
+                    "source_created_at_raw": "2026-12-11T00:00:00Z",
+                    "source_updated_at": "2026-12-11T00:00:00Z",
+                    "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                    "source_timezone": "UTC",
+                    "tenant_id": "t1",
+                    "account_id": "a1",
+                    "provenance": {
+                      "page": null
+                    },
+                    "extra": {
+                      "flag": true,
+                      "integer": 1,
+                      "floating": 1.0,
+                      "signed_zero": -0.0
+                    }
+                  }
+                }
+              ],
+              "boundary": "end-f1-v1"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "agent_claims_ignored",
+      "category": "publication",
+      "input_changes": [
+        {
+          "path": [
+            "client_claims",
+            "trusted"
+          ],
+          "value": false
+        },
+        {
+          "path": [
+            "client_claims",
+            "complete"
+          ],
+          "value": false
+        },
+        {
+          "path": [
+            "client_claims",
+            "count"
+          ],
+          "value": 999
+        },
+        {
+          "path": [
+            "client_claims",
+            "hash"
+          ],
+          "value": "other"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "bool_to_int",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows",
+            0,
+            "value",
+            "extra",
+            "flag"
+          ],
+          "value": 1
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "int_to_float",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows",
+            0,
+            "value",
+            "extra",
+            "integer"
+          ],
+          "value": 1.0
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "signed_zero_changed",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows",
+            0,
+            "value",
+            "extra",
+            "signed_zero"
+          ],
+          "value": 0.0
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "dict_order_changed",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows",
+            0,
+            "value",
+            "extra"
+          ],
+          "value": {
+            "signed_zero": -0.0,
+            "floating": 1.0,
+            "integer": 1,
+            "flag": true
+          }
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "row_order_changed",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows"
+          ],
+          "value": [
+            {
+              "occurrence_id": "00000002-0000-0000-0000-000000000000",
+              "value": {
+                "external_id": "SYN-ORDER",
+                "status": "other",
+                "total_amount": "12.3400",
+                "currency": "CNY",
+                "source_created_at": "2026-12-11T00:00:00Z",
+                "source_created_at_raw": "2026-12-11T00:00:00Z",
+                "source_updated_at": "2026-12-11T00:00:00Z",
+                "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                "source_timezone": "UTC",
+                "tenant_id": "t1",
+                "account_id": "a1",
+                "provenance": {
+                  "page": null
+                },
+                "extra": {
+                  "flag": true,
+                  "integer": 1,
+                  "floating": 1.0,
+                  "signed_zero": -0.0
+                }
+              }
+            },
+            {
+              "occurrence_id": "00000001-0000-0000-0000-000000000000",
+              "value": {
+                "external_id": "SYN-ORDER",
+                "status": "other",
+                "total_amount": "12.3400",
+                "currency": "CNY",
+                "source_created_at": "2026-12-11T00:00:00Z",
+                "source_created_at_raw": "2026-12-11T00:00:00Z",
+                "source_updated_at": "2026-12-11T00:00:00Z",
+                "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                "source_timezone": "UTC",
+                "tenant_id": "t1",
+                "account_id": "a1",
+                "provenance": {
+                  "page": null
+                },
+                "extra": {
+                  "flag": true,
+                  "integer": 1,
+                  "floating": 1.0,
+                  "signed_zero": -0.0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "occurrence_order_changed",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "member_ids"
+          ],
+          "value": [
+            "00000002-0000-0000-0000-000000000000",
+            "00000001-0000-0000-0000-000000000000"
+          ]
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "tail_row_removed",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows"
+          ],
+          "value": [
+            {
+              "occurrence_id": "00000001-0000-0000-0000-000000000000",
+              "value": {
+                "external_id": "SYN-ORDER",
+                "status": "other",
+                "total_amount": "12.3400",
+                "currency": "CNY",
+                "source_created_at": "2026-12-11T00:00:00Z",
+                "source_created_at_raw": "2026-12-11T00:00:00Z",
+                "source_updated_at": "2026-12-11T00:00:00Z",
+                "source_updated_at_raw": "2026-12-11T00:00:00Z",
+                "source_timezone": "UTC",
+                "tenant_id": "t1",
+                "account_id": "a1",
+                "provenance": {
+                  "page": null
+                },
+                "extra": {
+                  "flag": true,
+                  "integer": 1,
+                  "floating": 1.0,
+                  "signed_zero": -0.0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "member_ids"
+          ],
+          "value": [
+            "00000001-0000-0000-0000-000000000000"
+          ]
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "unknown_field_removed",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows",
+            0,
+            "value"
+          ],
+          "value": {
+            "external_id": "SYN-ORDER",
+            "status": "other",
+            "total_amount": "12.3400",
+            "currency": "CNY",
+            "source_created_at": "2026-12-11T00:00:00Z",
+            "source_created_at_raw": "2026-12-11T00:00:00Z",
+            "source_updated_at": "2026-12-11T00:00:00Z",
+            "source_updated_at_raw": "2026-12-11T00:00:00Z",
+            "source_timezone": "UTC",
+            "tenant_id": "t1",
+            "account_id": "a1",
+            "provenance": {
+              "page": null
+            }
+          }
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "metadata_removed",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows",
+            0,
+            "value"
+          ],
+          "value": {
+            "external_id": "SYN-ORDER",
+            "status": "other",
+            "total_amount": "12.3400",
+            "currency": "CNY",
+            "source_created_at": "2026-12-11T00:00:00Z",
+            "source_created_at_raw": "2026-12-11T00:00:00Z",
+            "source_updated_at": "2026-12-11T00:00:00Z",
+            "source_updated_at_raw": "2026-12-11T00:00:00Z",
+            "source_timezone": "UTC",
+            "tenant_id": "t1",
+            "account_id": "a1",
+            "extra": {
+              "flag": true,
+              "integer": 1,
+              "floating": 1.0,
+              "signed_zero": -0.0
+            }
+          }
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "value_metadata_moved_outside",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows",
+            0,
+            "value"
+          ],
+          "value": {
+            "external_id": "SYN-ORDER",
+            "status": "other",
+            "total_amount": "12.3400",
+            "currency": "CNY",
+            "source_created_at": "2026-12-11T00:00:00Z",
+            "source_created_at_raw": "2026-12-11T00:00:00Z",
+            "source_updated_at": "2026-12-11T00:00:00Z",
+            "source_updated_at_raw": "2026-12-11T00:00:00Z",
+            "source_timezone": "UTC",
+            "tenant_id": "t1",
+            "account_id": "a1",
+            "extra": {
+              "flag": true,
+              "integer": 1,
+              "floating": 1.0,
+              "signed_zero": -0.0
+            }
+          }
+        },
+        {
+          "path": [
+            "adapted",
+            "envelope_metadata",
+            "provenance"
+          ],
+          "value": {
+            "page": null
+          }
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "amount_rewritten",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows",
+            0,
+            "value",
+            "total_amount"
+          ],
+          "value": "99.0000"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "unknown_mapping",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "mapping"
+          ],
+          "value": "unregistered"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "unknown_format",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "format_registry",
+            "id"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "wrong_envelope_tenant",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "envelope_metadata",
+            "tenant"
+          ],
+          "value": "t2"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "illegal_value_defaulted",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows",
+            0,
+            "value",
+            "status"
+          ],
+          "value": null
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": false,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "resource_policy_missing",
+      "category": "resources",
+      "input_changes": [
+        {
+          "path": [
+            "resources",
+            "policy"
+          ],
+          "value": null
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "resource_policy_unowned",
+      "category": "resources",
+      "input_changes": [
+        {
+          "path": [
+            "resources",
+            "configured_subject"
+          ],
+          "value": "agent"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "raw_bytes_exceeded",
+      "category": "resources",
+      "input_changes": [
+        {
+          "path": [
+            "resources",
+            "used",
+            "raw_bytes"
+          ],
+          "value": 200001
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "enumeration_budget_exceeded",
+      "category": "resources",
+      "input_changes": [
+        {
+          "path": [
+            "resources",
+            "used",
+            "enumerations"
+          ],
+          "value": 11
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "fragment_budget_exceeded",
+      "category": "resources",
+      "input_changes": [
+        {
+          "path": [
+            "resources",
+            "used",
+            "fragments"
+          ],
+          "value": 11
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "node_budget_exceeded",
+      "category": "resources",
+      "input_changes": [
+        {
+          "path": [
+            "resources",
+            "limits",
+            "nodes"
+          ],
+          "value": 0
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": false,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "authoritative_zero_required_fields",
+      "category": "empty",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "manifest",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "manifest",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "manifest",
+            "order"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "originals"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "storage_closure",
+            "fragment_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "registration",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "registration",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragment_status"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist_output",
+            "receipt_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist_output",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "count",
+            "receipt_index",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "persist",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "receipt_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "required_fields"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "authoritative_zero_non_empty_content_fails",
+      "category": "empty",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "non_empty"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "non_empty"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "non_empty"
+        },
+        {
+          "path": [
+            "manifest",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "manifest",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "manifest",
+            "order"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "originals"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "storage_closure",
+            "fragment_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "registration",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "registration",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragment_status"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist_output",
+            "receipt_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist_output",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "count",
+            "receipt_index",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "persist",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "receipt_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "non_empty"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": false,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "authoritative_zero_count",
+      "category": "empty",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "manifest",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "manifest",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "manifest",
+            "order"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "originals"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "storage_closure",
+            "fragment_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "registration",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "registration",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragment_status"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist_output",
+            "receipt_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist_output",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "count",
+            "receipt_index",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "persist",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "receipt_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "zero_source_missing_pagination_proof",
+      "category": "empty",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "manifest",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "manifest",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "manifest",
+            "order"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "originals"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "storage_closure",
+            "fragment_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "registration",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "registration",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragment_status"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist_output",
+            "receipt_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist_output",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "count",
+            "receipt_index",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "persist",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "receipt_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "admission",
+            "assertions"
+          ],
+          "value": [
+            "execution_origin"
+          ]
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "required_fields"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "zero_unconfirmed_producer",
+      "category": "empty",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "manifest",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "manifest",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "manifest",
+            "order"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "originals"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "storage_closure",
+            "fragment_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "registration",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "registration",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragment_status"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist_output",
+            "receipt_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "persist_output",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "count",
+            "receipt_index",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "persist",
+            "member_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "receipt_ids"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "producer",
+            "state"
+          ],
+          "value": "not_found"
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "required_fields"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "empty_query_does_not_prove_zero",
+      "category": "empty",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragments"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "read",
+            "fragment_status"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "rows"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "adapted",
+            "snapshot",
+            "member_ids"
+          ],
+          "value": []
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_complete_includes_lost_response_receipt",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "client_claims",
+            "receipt_ids"
+          ],
+          "value": [
+            "00000014-0000-0000-0000-000000000000"
+          ]
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "count_missed_receipt",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts"
+          ],
+          "value": [
+            {
+              "receipt_id": "00000014-0000-0000-0000-000000000000",
+              "step_id": "save",
+              "origin_id": "0000000a-0000-0000-0000-000000000000",
+              "registration_id": "0000000b-0000-0000-0000-000000000000",
+              "registration_revision": 1,
+              "trust_epoch": 1,
+              "member_ids": [
+                "00000001-0000-0000-0000-000000000000"
+              ],
+              "accepted_count": 1,
+              "inserted_count": 1,
+              "updated_count": 0,
+              "unchanged_count": 0
+            }
+          ]
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_extra_receipt",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts"
+          ],
+          "value": [
+            {
+              "receipt_id": "00000014-0000-0000-0000-000000000000",
+              "step_id": "save",
+              "origin_id": "0000000a-0000-0000-0000-000000000000",
+              "registration_id": "0000000b-0000-0000-0000-000000000000",
+              "registration_revision": 1,
+              "trust_epoch": 1,
+              "member_ids": [
+                "00000001-0000-0000-0000-000000000000"
+              ],
+              "accepted_count": 1,
+              "inserted_count": 1,
+              "updated_count": 0,
+              "unchanged_count": 0
+            },
+            {
+              "receipt_id": "00000015-0000-0000-0000-000000000000",
+              "step_id": "save",
+              "origin_id": "0000000a-0000-0000-0000-000000000000",
+              "registration_id": "0000000b-0000-0000-0000-000000000000",
+              "registration_revision": 1,
+              "trust_epoch": 1,
+              "member_ids": [
+                "00000002-0000-0000-0000-000000000000"
+              ],
+              "accepted_count": 1,
+              "inserted_count": 1,
+              "updated_count": 0,
+              "unchanged_count": 0
+            },
+            {
+              "receipt_id": "00000063-0000-0000-0000-000000000000",
+              "step_id": "save",
+              "origin_id": "0000000a-0000-0000-0000-000000000000",
+              "registration_id": "0000000b-0000-0000-0000-000000000000",
+              "registration_revision": 1,
+              "trust_epoch": 1,
+              "member_ids": [
+                "00000001-0000-0000-0000-000000000000"
+              ],
+              "accepted_count": 1,
+              "inserted_count": 1,
+              "updated_count": 0,
+              "unchanged_count": 0
+            }
+          ]
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_duplicate_receipt",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts"
+          ],
+          "value": [
+            {
+              "receipt_id": "00000014-0000-0000-0000-000000000000",
+              "step_id": "save",
+              "origin_id": "0000000a-0000-0000-0000-000000000000",
+              "registration_id": "0000000b-0000-0000-0000-000000000000",
+              "registration_revision": 1,
+              "trust_epoch": 1,
+              "member_ids": [
+                "00000001-0000-0000-0000-000000000000"
+              ],
+              "accepted_count": 1,
+              "inserted_count": 1,
+              "updated_count": 0,
+              "unchanged_count": 0
+            },
+            {
+              "receipt_id": "00000014-0000-0000-0000-000000000000",
+              "step_id": "save",
+              "origin_id": "0000000a-0000-0000-0000-000000000000",
+              "registration_id": "0000000b-0000-0000-0000-000000000000",
+              "registration_revision": 1,
+              "trust_epoch": 1,
+              "member_ids": [
+                "00000001-0000-0000-0000-000000000000"
+              ],
+              "accepted_count": 1,
+              "inserted_count": 1,
+              "updated_count": 0,
+              "unchanged_count": 0
+            }
+          ]
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_index_wrong_p",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "receipt_index",
+            "step_id"
+          ],
+          "value": "other"
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_index_wrong_origin",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "receipt_index",
+            "origin_id"
+          ],
+          "value": "00000063-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_index_same_count_wrong_member",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "receipt_index",
+            "members"
+          ],
+          "value": [
+            "00000014-0000-0000-0000-000000000000",
+            "00000063-0000-0000-0000-000000000000"
+          ]
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_scan_not_complete",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "read_end_token"
+          ],
+          "value": "query-empty"
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_original_output_missing",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "producer_state"
+          ],
+          "value": "not_found"
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_original_counter_changed",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts",
+            0,
+            "inserted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_adapter_counter_rewritten",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts",
+            0,
+            "inserted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": false,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_output_rebuilt_from_subset",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "receipt_ids"
+          ],
+          "value": [
+            "00000014-0000-0000-0000-000000000000"
+          ]
+        },
+        {
+          "path": [
+            "adapted",
+            "output",
+            "accepted_count"
+          ],
+          "value": 1
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": false,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_original_bad_decomposition",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts",
+            0,
+            "inserted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts",
+            0,
+            "inserted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts",
+            0,
+            "inserted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": false,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_read_order_irrelevant_fixed_adapter_order",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts"
+          ],
+          "value": [
+            {
+              "receipt_id": "00000015-0000-0000-0000-000000000000",
+              "step_id": "save",
+              "origin_id": "0000000a-0000-0000-0000-000000000000",
+              "registration_id": "0000000b-0000-0000-0000-000000000000",
+              "registration_revision": 1,
+              "trust_epoch": 1,
+              "member_ids": [
+                "00000002-0000-0000-0000-000000000000"
+              ],
+              "accepted_count": 1,
+              "inserted_count": 1,
+              "updated_count": 0,
+              "unchanged_count": 0
+            },
+            {
+              "receipt_id": "00000014-0000-0000-0000-000000000000",
+              "step_id": "save",
+              "origin_id": "0000000a-0000-0000-0000-000000000000",
+              "registration_id": "0000000b-0000-0000-0000-000000000000",
+              "registration_revision": 1,
+              "trust_epoch": 1,
+              "member_ids": [
+                "00000001-0000-0000-0000-000000000000"
+              ],
+              "accepted_count": 1,
+              "inserted_count": 1,
+              "updated_count": 0,
+              "unchanged_count": 0
+            }
+          ]
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "required_fields_does_not_need_future_receipts",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "count",
+            "receipt_index",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts"
+          ],
+          "value": []
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "commit_changed_output",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "output"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_changed_manifest",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "manifest"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_changed_fragments",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "fragments"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_changed_admission",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "admission"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_changed_registration",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "registration"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_changed_root_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "root_implementation"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_changed_reader_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "reader_implementation"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_changed_mapping_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "mapping_implementation"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_changed_publication_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "publication_implementation"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_changed_format_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "format_implementation"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_changed_field_policy",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "field_policy"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_commit_changed_persist",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "persist"
+          ],
+          "value": 2
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_commit_changed_receipt_set",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "receipt_set"
+          ],
+          "value": 2
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_commit_changed_receipts",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "receipts"
+          ],
+          "value": 2
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "unrelated_watermark_other_p_changes",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "global_watermark"
+          ],
+          "value": 999
+        },
+        {
+          "path": [
+            "commit",
+            "other_p_receipts"
+          ],
+          "value": [
+            "00000063-0000-0000-0000-000000000000"
+          ]
+        },
+        {
+          "path": [
+            "commit",
+            "current_readset",
+            "receipt_set"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "commit_operation_revoked_reader",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_operation",
+            "reader"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_operation_revoked_mapping",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_operation",
+            "mapping"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_operation_revoked_recompute",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_operation",
+            "recompute"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_historical_operation_only_publisher",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_operation",
+            "publisher"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "commit_historical_operation_only_source_root",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_operation",
+            "source_root"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "commit_historical_operation_only_grant_group",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_operation",
+            "grant_group"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": true,
+        "recovery": "none",
+        "ordinary_writes": 1
+      }
+    },
+    {
+      "case_id": "commit_evidence_revoked_admission",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_trust",
+            "admission"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_evidence_revoked_registration",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_trust",
+            "registration"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_evidence_revoked_root_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_trust",
+            "root_implementation"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_evidence_revoked_reader_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_trust",
+            "reader_implementation"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_evidence_revoked_mapping_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_trust",
+            "mapping_implementation"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_evidence_revoked_publication_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_trust",
+            "publication_implementation"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_evidence_revoked_format_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_trust",
+            "format_implementation"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_evidence_revoked_recompute_implementation",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_trust",
+            "recompute_implementation"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_auth_revoked",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "auth"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_tenant_changed",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "tenant"
+          ],
+          "value": "t2"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_lease_expired",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "lease"
+          ],
+          "value": "expired"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_held_changed",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "held"
+          ],
+          "value": "other"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_fencing_changed",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "fencing"
+          ],
+          "value": "8"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_step_terminal",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "step"
+          ],
+          "value": "succeeded"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "later_event_rejected",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "ordinary"
+          ],
+          "value": "rejected"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "mandatory_write_rolled_back",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "write_result"
+          ],
+          "value": "rollback"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "commit_unknown_reconcile_same_key",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "write_result"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "reconcile_original_key",
+        "ordinary_writes": null
+      }
+    },
+    {
+      "case_id": "read_failed_bounded_retry",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "read_retry_requested"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "bounded_full_read_original_key",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "read_failed_no_retry_budget",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "read_retry_requested"
+        },
+        {
+          "path": [
+            "recovery",
+            "max_attempts"
+          ],
+          "value": 0
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "authorized_reconciliation",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "unknown_lookup_not_found_no_new_key",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "write_result"
+          ],
+          "value": "unknown"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "not_found"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "reconcile_original_key",
+        "ordinary_writes": null
+      }
+    },
+    {
+      "case_id": "root_and_admission_omit_required_pagination",
+      "category": "source",
+      "input_changes": [
+        {
+          "path": [
+            "root",
+            "required_assertions"
+          ],
+          "value": [
+            "execution_origin"
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "assertions"
+          ],
+          "value": [
+            "execution_origin"
+          ]
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "fixed_source_not_from_published_D",
+      "category": "identity",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "source_ref"
+          ],
+          "value": "steps.other.rows"
+        },
+        {
+          "path": [
+            "request",
+            "source_ref"
+          ],
+          "value": "steps.other.rows"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": false,
+        "adapt": false,
+        "content": false,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "fixed_entity_not_from_published_D",
+      "category": "identity",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "entity"
+          ],
+          "value": "product"
+        },
+        {
+          "path": [
+            "fixed",
+            "policy_version"
+          ],
+          "value": "product_canonical_utc_v1"
+        }
+      ],
+      "expected": {
+        "source": false,
+        "read": false,
+        "adapt": false,
+        "content": false,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_all_consistent_but_wrong_source_origin",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "persist",
+            "origin_id"
+          ],
+          "value": "0000005a-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "count",
+            "receipt_index",
+            "origin_id"
+          ],
+          "value": "0000005a-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "adapted",
+            "persist",
+            "origin_id"
+          ],
+          "value": "0000005a-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts",
+            0,
+            "origin_id"
+          ],
+          "value": "0000005a-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts",
+            0,
+            "origin_id"
+          ],
+          "value": "0000005a-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts",
+            0,
+            "origin_id"
+          ],
+          "value": "0000005a-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts",
+            1,
+            "origin_id"
+          ],
+          "value": "0000005a-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts",
+            1,
+            "origin_id"
+          ],
+          "value": "0000005a-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts",
+            1,
+            "origin_id"
+          ],
+          "value": "0000005a-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "count_all_consistent_but_wrong_registration",
+      "category": "count",
+      "input_changes": [
+        {
+          "path": [
+            "fixed",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "authority",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "count",
+            "persist",
+            "registration_id"
+          ],
+          "value": "0000005b-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "adapted",
+            "persist",
+            "registration_id"
+          ],
+          "value": "0000005b-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts",
+            0,
+            "registration_id"
+          ],
+          "value": "0000005b-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts",
+            0,
+            "registration_id"
+          ],
+          "value": "0000005b-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts",
+            0,
+            "registration_id"
+          ],
+          "value": "0000005b-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "count",
+            "original_receipts",
+            1,
+            "registration_id"
+          ],
+          "value": "0000005b-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "count",
+            "read_receipts",
+            1,
+            "registration_id"
+          ],
+          "value": "0000005b-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "adapted",
+            "receipts",
+            1,
+            "registration_id"
+          ],
+          "value": "0000005b-0000-0000-0000-000000000000"
+        },
+        {
+          "path": [
+            "definition_record",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "authority_unregistered_subject",
+      "category": "authority",
+      "input_changes": [
+        {
+          "path": [
+            "authority",
+            "subject"
+          ],
+          "value": "agent"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "authority_unknown_implementation",
+      "category": "authority",
+      "input_changes": [
+        {
+          "path": [
+            "authority",
+            "implementation"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "authority_wrong_config_policy",
+      "category": "authority",
+      "input_changes": [
+        {
+          "path": [
+            "authority_registry",
+            "configurations",
+            0,
+            "policy_version"
+          ],
+          "value": "other"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "all_trust_missing",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_trust"
+          ],
+          "value": {}
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "publication_trust_missing",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_trust"
+          ],
+          "value": {
+            "admission": "eligible",
+            "registration": "eligible",
+            "root_implementation": "eligible",
+            "reader_implementation": "eligible",
+            "mapping_implementation": "eligible",
+            "format_implementation": "eligible",
+            "recompute_implementation": "eligible"
+          }
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "reader_operation_missing",
+      "category": "commit",
+      "input_changes": [
+        {
+          "path": [
+            "commit",
+            "current_operation"
+          ],
+          "value": {
+            "mapping": "authorized",
+            "recompute": "authorized",
+            "publisher": "authorized",
+            "source_root": "authorized",
+            "grant_group": "open"
+          }
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": true,
+        "content": true,
+        "candidate": true,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "all_costs_missing",
+      "category": "resources",
+      "input_changes": [
+        {
+          "path": [
+            "resources",
+            "used"
+          ],
+          "value": {}
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "fragment_cost_missing",
+      "category": "resources",
+      "input_changes": [
+        {
+          "path": [
+            "resources",
+            "used"
+          ],
+          "value": {
+            "raw_bytes": 2000,
+            "enumerations": 2
+          }
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "cost_bool",
+      "category": "resources",
+      "input_changes": [
+        {
+          "path": [
+            "resources",
+            "used"
+          ],
+          "value": {
+            "raw_bytes": true,
+            "fragments": 2,
+            "enumerations": 2
+          }
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "fragment_cost_underreported",
+      "category": "resources",
+      "input_changes": [
+        {
+          "path": [
+            "resources",
+            "used"
+          ],
+          "value": {
+            "raw_bytes": 2000,
+            "fragments": 1,
+            "enumerations": 2
+          }
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "retry_auth_revoked",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "read_retry_requested"
+        },
+        {
+          "path": [
+            "commit",
+            "auth"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "authorized_reconciliation",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "retry_wrong_tenant",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "read_retry_requested"
+        },
+        {
+          "path": [
+            "commit",
+            "tenant"
+          ],
+          "value": "t2"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "authorized_reconciliation",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "retry_expired_lease",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "read_retry_requested"
+        },
+        {
+          "path": [
+            "commit",
+            "lease"
+          ],
+          "value": "expired"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "authorized_reconciliation",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "retry_reader_operation_revoked",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "read_retry_requested"
+        },
+        {
+          "path": [
+            "commit",
+            "current_operation",
+            "reader"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "authorized_reconciliation",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "retry_reader_registry_revoked",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "read_retry_requested"
+        },
+        {
+          "path": [
+            "reader_registry",
+            "operation_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "authorized_reconciliation",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "retry_budget_exhausted",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "read_retry_requested"
+        },
+        {
+          "path": [
+            "recovery",
+            "attempts"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "authorized_reconciliation",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "retry_time_exhausted",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "read_retry_requested"
+        },
+        {
+          "path": [
+            "recovery",
+            "elapsed"
+          ],
+          "value": 10
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "authorized_reconciliation",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "retry_new_key_denied",
+      "category": "recovery",
+      "input_changes": [
+        {
+          "path": [
+            "read",
+            "fragment_status",
+            1
+          ],
+          "value": "timeout"
+        },
+        {
+          "path": [
+            "recovery",
+            "lookup"
+          ],
+          "value": "read_retry_requested"
+        },
+        {
+          "path": [
+            "recovery",
+            "key"
+          ],
+          "value": "new"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": false,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "authorized_reconciliation",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "offset_original_rewritten_to_Z",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "originals",
+            0,
+            "rows",
+            0,
+            "value",
+            "source_updated_at_raw"
+          ],
+          "value": "2026-12-11T00:00:00+00:00"
+        },
+        {
+          "path": [
+            "read",
+            "fragments",
+            0,
+            "rows",
+            0,
+            "value",
+            "source_updated_at_raw"
+          ],
+          "value": "2026-12-11T00:00:00+00:00"
+        },
+        {
+          "path": [
+            "admission",
+            "values",
+            0,
+            "source_updated_at_raw"
+          ],
+          "value": "2026-12-11T00:00:00+00:00"
+        },
+        {
+          "path": [
+            "registration",
+            "values",
+            0,
+            "source_updated_at_raw"
+          ],
+          "value": "2026-12-11T00:00:00+00:00"
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    },
+    {
+      "case_id": "original_None_defaulted_to_valid_status",
+      "category": "adaptation",
+      "input_changes": [
+        {
+          "path": [
+            "originals",
+            0,
+            "rows",
+            0,
+            "value",
+            "status"
+          ],
+          "value": null
+        },
+        {
+          "path": [
+            "read",
+            "fragments",
+            0,
+            "rows",
+            0,
+            "value",
+            "status"
+          ],
+          "value": null
+        },
+        {
+          "path": [
+            "admission",
+            "values",
+            0,
+            "status"
+          ],
+          "value": null
+        },
+        {
+          "path": [
+            "registration",
+            "values",
+            0,
+            "status"
+          ],
+          "value": null
+        }
+      ],
+      "expected": {
+        "source": true,
+        "read": true,
+        "adapt": false,
+        "content": true,
+        "candidate": false,
+        "bind": false,
+        "recovery": "none",
+        "ordinary_writes": 0
+      }
+    }
+  ],
+  "schedules": [
+    {
+      "case_id": "source_trust_revocation_first",
+      "operations": [
+        "revoke_source_trust",
+        "bind"
+      ],
+      "expected": {
+        "bound": false,
+        "historical_events": 0,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "source_trust_binding_first",
+      "operations": [
+        "bind",
+        "revoke_source_trust"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "publication_trust_revocation_first",
+      "operations": [
+        "revoke_publication_trust",
+        "bind"
+      ],
+      "expected": {
+        "bound": false,
+        "historical_events": 0,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "publication_trust_binding_first",
+      "operations": [
+        "bind",
+        "revoke_publication_trust"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "reader_trust_revocation_first",
+      "operations": [
+        "revoke_reader_trust",
+        "bind"
+      ],
+      "expected": {
+        "bound": false,
+        "historical_events": 0,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "reader_trust_binding_first",
+      "operations": [
+        "bind",
+        "revoke_reader_trust"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "mapping_trust_revocation_first",
+      "operations": [
+        "revoke_mapping_trust",
+        "bind"
+      ],
+      "expected": {
+        "bound": false,
+        "historical_events": 0,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "mapping_trust_binding_first",
+      "operations": [
+        "bind",
+        "revoke_mapping_trust"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "format_trust_revocation_first",
+      "operations": [
+        "revoke_format_trust",
+        "bind"
+      ],
+      "expected": {
+        "bound": false,
+        "historical_events": 0,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "format_trust_binding_first",
+      "operations": [
+        "bind",
+        "revoke_format_trust"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "reader_operation_revocation_first",
+      "operations": [
+        "revoke_reader_operation",
+        "bind"
+      ],
+      "expected": {
+        "bound": false,
+        "historical_events": 0,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "reader_operation_binding_first",
+      "operations": [
+        "bind",
+        "revoke_reader_operation"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": true
+      }
+    },
+    {
+      "case_id": "mapping_operation_revocation_first",
+      "operations": [
+        "revoke_mapping_operation",
+        "bind"
+      ],
+      "expected": {
+        "bound": false,
+        "historical_events": 0,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "mapping_operation_binding_first",
+      "operations": [
+        "bind",
+        "revoke_mapping_operation"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": true
+      }
+    },
+    {
+      "case_id": "recompute_operation_revocation_first",
+      "operations": [
+        "revoke_recompute_operation",
+        "bind"
+      ],
+      "expected": {
+        "bound": false,
+        "historical_events": 0,
+        "new_complete": false
+      }
+    },
+    {
+      "case_id": "recompute_operation_binding_first",
+      "operations": [
+        "bind",
+        "revoke_recompute_operation"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": true
+      }
+    },
+    {
+      "case_id": "publisher_operation_revocation_first",
+      "operations": [
+        "revoke_publisher_operation",
+        "bind"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": true
+      }
+    },
+    {
+      "case_id": "publisher_operation_binding_first",
+      "operations": [
+        "bind",
+        "revoke_publisher_operation"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": true
+      }
+    },
+    {
+      "case_id": "source_root_operation_revocation_first",
+      "operations": [
+        "revoke_source_root_operation",
+        "bind"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": true
+      }
+    },
+    {
+      "case_id": "source_root_operation_binding_first",
+      "operations": [
+        "bind",
+        "revoke_source_root_operation"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": true
+      }
+    },
+    {
+      "case_id": "grant_group_operation_revocation_first",
+      "operations": [
+        "revoke_grant_group_operation",
+        "bind"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": true
+      }
+    },
+    {
+      "case_id": "grant_group_operation_binding_first",
+      "operations": [
+        "bind",
+        "revoke_grant_group_operation"
+      ],
+      "expected": {
+        "bound": true,
+        "historical_events": 1,
+        "new_complete": true
+      }
+    }
+  ],
+  "unrun": [
+    "real_manifest_publication",
+    "storage_reader_and_enumeration",
+    "lossless_codec",
+    "stable_empty_Rp",
+    "platform_and_pagination_roots",
+    "metadata_authorization",
+    "transaction_CAS_and_concurrency",
+    "crash_outbox_and_recovery",
+    "HTTP_and_complete",
+    "Agent_browser_UAT",
+    "Docker_new_build",
+    "production_acceptance"
+  ]
+}

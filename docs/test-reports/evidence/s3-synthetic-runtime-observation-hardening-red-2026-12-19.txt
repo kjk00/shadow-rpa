@@ -1,0 +1,218 @@
+UTC_START=2026-12-19T04:55:48Z
+COMMAND=.venv/bin/python -B -m unittest discover -s tests/unit -p test_synthetic_source_observation_hardening.py -v
+test_o01_root_ok_closed_root_fd_is_snapshot_changed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o01_root_ok_closed_root_fd_is_snapshot_changed) ... 
+  test_o01_root_ok_closed_root_fd_is_snapshot_changed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o01_root_ok_closed_root_fd_is_snapshot_changed) (root_index=0) ... FAIL
+  test_o01_root_ok_closed_root_fd_is_snapshot_changed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o01_root_ok_closed_root_fd_is_snapshot_changed) (root_index=1) ... FAIL
+test_o02_recover_catches_arbitrary_verify_exception (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o02_recover_catches_arbitrary_verify_exception) ... 
+  test_o02_recover_catches_arbitrary_verify_exception (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o02_recover_catches_arbitrary_verify_exception) (exc='AssertionError') ... FAIL
+  test_o02_recover_catches_arbitrary_verify_exception (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o02_recover_catches_arbitrary_verify_exception) (exc='RuntimeError') ... FAIL
+test_o03_write_staged_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o03_write_staged_close_error_is_swallowed) ... 
+  test_o03_write_staged_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o03_write_staged_close_error_is_swallowed) (role='manifest') ... FAIL
+  test_o03_write_staged_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o03_write_staged_close_error_is_swallowed) (role='catalog') ... FAIL
+test_o04_stage_package_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o04_stage_package_close_error_is_swallowed) ... FAIL
+test_o05_verify_published_facts_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o05_verify_published_facts_close_error_is_swallowed) ... 
+  test_o05_verify_published_facts_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o05_verify_published_facts_close_error_is_swallowed) (action='recover') ... FAIL
+  test_o05_verify_published_facts_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o05_verify_published_facts_close_error_is_swallowed) (action='reuse') ... FAIL
+test_o06_nested_cleanup_and_symlink_safety (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o06_nested_cleanup_and_symlink_safety) ... FAIL
+test_o07_cleanup_depth_boundary (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o07_cleanup_depth_boundary) ... 
+  test_o07_cleanup_depth_boundary (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o07_cleanup_depth_boundary) (case='depth8') ... FAIL
+test_o08_retry_ledger_regression_guard (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o08_retry_ledger_regression_guard) ... ok
+test_o09_second_ensure_parent_failure_leaks_no_fd (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o09_second_ensure_parent_failure_leaks_no_fd) ... ok
+
+======================================================================
+FAIL: test_o01_root_ok_closed_root_fd_is_snapshot_changed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o01_root_ok_closed_root_fd_is_snapshot_changed) (root_index=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 314, in test_o01_root_ok_closed_root_fd_is_snapshot_changed
+    self._assert_decision(
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_SNAPSHOT_CHANGED'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                 -------  ^ ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+?                                   ^^^^^^^^ ^^ +
+
+
+======================================================================
+FAIL: test_o01_root_ok_closed_root_fd_is_snapshot_changed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o01_root_ok_closed_root_fd_is_snapshot_changed) (root_index=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 314, in test_o01_root_ok_closed_root_fd_is_snapshot_changed
+    self._assert_decision(
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_SNAPSHOT_CHANGED'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                 -------  ^ ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+?                                   ^^^^^^^^ ^^ +
+
+
+======================================================================
+FAIL: test_o02_recover_catches_arbitrary_verify_exception (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o02_recover_catches_arbitrary_verify_exception) (exc='AssertionError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 343, in test_o02_recover_catches_arbitrary_verify_exception
+    decision = context["runtime"].recover_original(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 1062, in recover_original
+    return self._recover(subject_id, output_handle)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 1669, in _recover
+    self._verify_published_facts(
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 337, in fake
+    raise _exc("injected verify failure")
+AssertionError: injected verify failure
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 347, in test_o02_recover_catches_arbitrary_verify_exception
+    self.fail("recover_original leaked %r" % (error,))
+AssertionError: recover_original leaked AssertionError('injected verify failure')
+
+======================================================================
+FAIL: test_o02_recover_catches_arbitrary_verify_exception (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o02_recover_catches_arbitrary_verify_exception) (exc='RuntimeError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 343, in test_o02_recover_catches_arbitrary_verify_exception
+    decision = context["runtime"].recover_original(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 1062, in recover_original
+    return self._recover(subject_id, output_handle)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 1669, in _recover
+    self._verify_published_facts(
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 337, in fake
+    raise _exc("injected verify failure")
+RuntimeError: injected verify failure
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 347, in test_o02_recover_catches_arbitrary_verify_exception
+    self.fail("recover_original leaked %r" % (error,))
+AssertionError: recover_original leaked RuntimeError('injected verify failure')
+
+======================================================================
+FAIL: test_o03_write_staged_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o03_write_staged_close_error_is_swallowed) (role='manifest')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 389, in test_o03_write_staged_close_error_is_swallowed
+    self._assert_decision(
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_o03_write_staged_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o03_write_staged_close_error_is_swallowed) (role='catalog')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 389, in test_o03_write_staged_close_error_is_swallowed
+    self._assert_decision(
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'unknown'
+'published'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_o04_stage_package_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o04_stage_package_close_error_is_swallowed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 426, in test_o04_stage_package_close_error_is_swallowed
+    self._assert_decision(decision, ("published", True, None, False))
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_o05_verify_published_facts_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o05_verify_published_facts_close_error_is_swallowed) (action='recover')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 474, in test_o05_verify_published_facts_close_error_is_swallowed
+    self._assert_decision(
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('committed_same', True, None, False)
+
+First differing element 0:
+'unknown'
+'committed_same'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('committed_same', True, None, False)
+
+======================================================================
+FAIL: test_o05_verify_published_facts_close_error_is_swallowed (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o05_verify_published_facts_close_error_is_swallowed) (action='reuse')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 477, in test_o05_verify_published_facts_close_error_is_swallowed
+    self._assert_decision(
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 171, in _assert_decision
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('reused', True, None, False)
+
+First differing element 0:
+'rejected'
+'reused'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('reused', True, None, False)
+
+======================================================================
+FAIL: test_o06_nested_cleanup_and_symlink_safety (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o06_nested_cleanup_and_symlink_safety)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 518, in test_o06_nested_cleanup_and_symlink_safety
+    self._assert_no_stage_residue(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 225, in _assert_no_stage_residue
+    self.assertFalse(name.startswith(".stage-"),
+AssertionError: True is not false : /private/var/folders/fm/gl__g7m93x903dgzybq56x5w0000gn/T/shadow-rpa-observation-test-xuwu8k3d/package-dda022b067214220aa01d8856edef190/10000000-0000-4000-8000-000000000001/.stage-8fecd95aa8d640829260caf9a4d4f6fc
+
+======================================================================
+FAIL: test_o07_cleanup_depth_boundary (test_synthetic_source_observation_hardening.ObservationHardeningTests.test_o07_cleanup_depth_boundary) (case='depth8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 559, in test_o07_cleanup_depth_boundary
+    self._assert_no_stage_residue(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_observation_hardening.py", line 225, in _assert_no_stage_residue
+    self.assertFalse(name.startswith(".stage-"),
+AssertionError: True is not false : /private/var/folders/fm/gl__g7m93x903dgzybq56x5w0000gn/T/shadow-rpa-observation-test-aq6fknjj/package-89a1484fe3f44c0a866b371127fa7c97/10000000-0000-4000-8000-000000000001/.stage-91dd94ae6a4a45f19627ff3e867add9a
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.099s
+
+FAILED (failures=11)

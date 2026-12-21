@@ -1,0 +1,5070 @@
+{
+  "classification": "synthetic_only",
+  "requirement_chain": [
+    "REQ-DATA-002",
+    "AC-DATA-002-01",
+    "T-DATA-002-01"
+  ],
+  "symbols_are_independently_verified_model_not_wire": true,
+  "identity": [
+    {
+      "case_id": "new_current",
+      "facts": {
+        "auth": "current",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "key": "new",
+        "digest": "same",
+        "ordinary": "eligible"
+      },
+      "expected": "current_evidence_required"
+    },
+    {
+      "case_id": "saved_after_lease_expired",
+      "facts": {
+        "auth": "current",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "key": "committed",
+        "digest": "same",
+        "ordinary": "expired"
+      },
+      "expected": "saved_response"
+    },
+    {
+      "case_id": "saved_after_trust_revoked",
+      "facts": {
+        "auth": "current",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "key": "committed",
+        "digest": "same",
+        "ordinary": "trust_revoked"
+      },
+      "expected": "saved_response"
+    },
+    {
+      "case_id": "saved_same_key_changed_request",
+      "facts": {
+        "auth": "current",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "key": "committed",
+        "digest": "different",
+        "ordinary": "eligible"
+      },
+      "expected": "key_conflict"
+    },
+    {
+      "case_id": "saved_revoked_agent",
+      "facts": {
+        "auth": "revoked",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "key": "committed",
+        "digest": "same",
+        "ordinary": "eligible"
+      },
+      "expected": "identity_denied"
+    },
+    {
+      "case_id": "saved_foreign_tenant",
+      "facts": {
+        "auth": "current",
+        "tenant": "foreign",
+        "agent": "original",
+        "attempt": "original",
+        "key": "committed",
+        "digest": "same",
+        "ordinary": "eligible"
+      },
+      "expected": "identity_denied"
+    },
+    {
+      "case_id": "saved_other_agent",
+      "facts": {
+        "auth": "current",
+        "tenant": "original",
+        "agent": "other",
+        "attempt": "original",
+        "key": "committed",
+        "digest": "same",
+        "ordinary": "eligible"
+      },
+      "expected": "identity_denied"
+    },
+    {
+      "case_id": "saved_foreign_attempt",
+      "facts": {
+        "auth": "current",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "foreign",
+        "key": "committed",
+        "digest": "same",
+        "ordinary": "eligible"
+      },
+      "expected": "identity_denied"
+    },
+    {
+      "case_id": "new_expired",
+      "facts": {
+        "auth": "current",
+        "tenant": "original",
+        "agent": "original",
+        "attempt": "original",
+        "key": "new",
+        "digest": "same",
+        "ordinary": "expired"
+      },
+      "expected": "current_admission_denied"
+    }
+  ],
+  "steps": [
+    {
+      "case_id": "all_steps",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": true
+    },
+    {
+      "case_id": "last_success_only",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "extra_step",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "extra",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "duplicate_step",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "wrong_definition",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v2",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "stale_watermark",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 8,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "future_watermark",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 10,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "active_operation",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 1
+      },
+      "expected": false
+    },
+    {
+      "case_id": "non_verify_final",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "persist",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "step_pending",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "pending"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "step_running",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "running"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "step_waiting_human",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "waiting_human"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "step_failed",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "failed"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "step_cancelled",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "cancelled"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    },
+    {
+      "case_id": "step_uncertain",
+      "facts": {
+        "fixed": [
+          "normalize",
+          "fields",
+          "persist",
+          "count"
+        ],
+        "actual": [
+          {
+            "step_id": "normalize",
+            "state": "uncertain"
+          },
+          {
+            "step_id": "fields",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "persist",
+            "state": "succeeded"
+          },
+          {
+            "step_id": "count",
+            "state": "succeeded"
+          }
+        ],
+        "final_step_type": "verify",
+        "published_definition": "fixed-v1",
+        "attempt_definition": "fixed-v1",
+        "reported_sequence": 9,
+        "watermark": 9,
+        "active_operations": 0
+      },
+      "expected": false
+    }
+  ],
+  "receipts": [
+    {
+      "case_id": "exact_reordered",
+      "facts": {
+        "authoritative": [
+          "r1",
+          "r2"
+        ],
+        "submitted": [
+          "r2",
+          "r1"
+        ],
+        "owned": [
+          "r1",
+          "r2"
+        ],
+        "partitions": {
+          "p1": [
+            "r1"
+          ],
+          "p2": [
+            "r2"
+          ]
+        },
+        "coverage": "eligible",
+        "input_trust": "current",
+        "group_authorization": "closed"
+      },
+      "expected": true
+    },
+    {
+      "case_id": "same_count_different_member",
+      "facts": {
+        "authoritative": [
+          "r1",
+          "r2"
+        ],
+        "submitted": [
+          "r1",
+          "r3"
+        ],
+        "owned": [
+          "r1",
+          "r2"
+        ],
+        "partitions": {
+          "p1": [
+            "r1"
+          ],
+          "p2": [
+            "r2"
+          ]
+        },
+        "coverage": "eligible",
+        "input_trust": "current",
+        "group_authorization": "closed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "lost_response_omitted",
+      "facts": {
+        "authoritative": [
+          "r1",
+          "r2"
+        ],
+        "submitted": [
+          "r1"
+        ],
+        "owned": [
+          "r1",
+          "r2"
+        ],
+        "partitions": {
+          "p1": [
+            "r1"
+          ],
+          "p2": [
+            "r2"
+          ]
+        },
+        "coverage": "eligible",
+        "input_trust": "current",
+        "group_authorization": "closed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "foreign_receipt",
+      "facts": {
+        "authoritative": [
+          "r1",
+          "r2"
+        ],
+        "submitted": [
+          "r2",
+          "r1"
+        ],
+        "owned": [
+          "r1"
+        ],
+        "partitions": {
+          "p1": [
+            "r1"
+          ],
+          "p2": [
+            "r2"
+          ]
+        },
+        "coverage": "eligible",
+        "input_trust": "current",
+        "group_authorization": "closed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "duplicate_submitted",
+      "facts": {
+        "authoritative": [
+          "r1",
+          "r2"
+        ],
+        "submitted": [
+          "r1",
+          "r1"
+        ],
+        "owned": [
+          "r1",
+          "r2"
+        ],
+        "partitions": {
+          "p1": [
+            "r1"
+          ],
+          "p2": [
+            "r2"
+          ]
+        },
+        "coverage": "eligible",
+        "input_trust": "current",
+        "group_authorization": "closed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "shared_receipt_between_steps",
+      "facts": {
+        "authoritative": [
+          "r1",
+          "r2"
+        ],
+        "submitted": [
+          "r2",
+          "r1"
+        ],
+        "owned": [
+          "r1",
+          "r2"
+        ],
+        "partitions": {
+          "p1": [
+            "r1",
+            "r2"
+          ],
+          "p2": [
+            "r2"
+          ]
+        },
+        "coverage": "eligible",
+        "input_trust": "current",
+        "group_authorization": "closed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "unassigned_receipt",
+      "facts": {
+        "authoritative": [
+          "r1",
+          "r2"
+        ],
+        "submitted": [
+          "r2",
+          "r1"
+        ],
+        "owned": [
+          "r1",
+          "r2"
+        ],
+        "partitions": {
+          "p1": [
+            "r1"
+          ],
+          "p2": []
+        },
+        "coverage": "eligible",
+        "input_trust": "current",
+        "group_authorization": "closed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "occurrence_mismatch",
+      "facts": {
+        "authoritative": [
+          "r1",
+          "r2"
+        ],
+        "submitted": [
+          "r2",
+          "r1"
+        ],
+        "owned": [
+          "r1",
+          "r2"
+        ],
+        "partitions": {
+          "p1": [
+            "r1"
+          ],
+          "p2": [
+            "r2"
+          ]
+        },
+        "coverage": "denied",
+        "input_trust": "current",
+        "group_authorization": "closed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "input_trust_revoked",
+      "facts": {
+        "authoritative": [
+          "r1",
+          "r2"
+        ],
+        "submitted": [
+          "r2",
+          "r1"
+        ],
+        "owned": [
+          "r1",
+          "r2"
+        ],
+        "partitions": {
+          "p1": [
+            "r1"
+          ],
+          "p2": [
+            "r2"
+          ]
+        },
+        "coverage": "eligible",
+        "input_trust": "revoked",
+        "group_authorization": "closed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "group_revoked_preserves_evidence",
+      "facts": {
+        "authoritative": [
+          "r1",
+          "r2"
+        ],
+        "submitted": [
+          "r2",
+          "r1"
+        ],
+        "owned": [
+          "r1",
+          "r2"
+        ],
+        "partitions": {
+          "p1": [
+            "r1"
+          ],
+          "p2": [
+            "r2"
+          ]
+        },
+        "coverage": "eligible",
+        "input_trust": "current",
+        "group_authorization": "revoked"
+      },
+      "expected": true
+    },
+    {
+      "case_id": "real_zero",
+      "facts": {
+        "authoritative": [],
+        "submitted": [],
+        "owned": [],
+        "partitions": {
+          "p1": []
+        },
+        "coverage": "eligible",
+        "input_trust": "current",
+        "group_authorization": "closed"
+      },
+      "expected": true
+    }
+  ],
+  "witnesses": [
+    {
+      "case_id": "count_valid_local_readset",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": true
+    },
+    {
+      "case_id": "changed_source_members",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m3"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "changed_source_content_same_members",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-B",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "changed_source_registration",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 2,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "changed_current_trust",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 2,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "same_count_new_Rp",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r9"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "same_Rp_changed_original_count",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "changed_occurrence",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m2"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "other_persist_same_source",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p2",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "changed_origin",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o2",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "changed_config",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p2.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "unverified_agent_payload",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "agent_claim",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "failed_verify_result",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "fail",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "missing_event_binding",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "missing",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "wrong_success_event",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e8",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "wrong_verify_step",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "other_count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "impossible_check_after_event",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": false,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "revoked_witness_trust",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "revoked",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "unrelated_later_receipt_and_events",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [
+            "r1",
+            "r2"
+          ],
+          "counts": {
+            "r1": [
+              1,
+              1,
+              0,
+              0
+            ],
+            "r2": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          "occurrences": {
+            "r1": [
+              "m1"
+            ],
+            "r2": [
+              "m2"
+            ]
+          },
+          "accepted_count": 2
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 15,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3",
+          "r4"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": true
+    },
+    {
+      "case_id": "required_fields_precedes_future_events",
+      "facts": {
+        "check": "required_fields",
+        "check_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": null,
+        "read_persist": null,
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": true
+    },
+    {
+      "case_id": "required_fields_changed_content",
+      "facts": {
+        "check": "required_fields",
+        "check_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "changed",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": null,
+        "read_persist": null,
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "non_empty_precedes_future_events",
+      "facts": {
+        "check": "non_empty",
+        "check_config": {
+          "source": "normalize.rows"
+        },
+        "witness_config": {
+          "source": "normalize.rows"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": null,
+        "read_persist": null,
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": true
+    },
+    {
+      "case_id": "non_empty_changed_content",
+      "facts": {
+        "check": "non_empty",
+        "check_config": {
+          "source": "normalize.rows"
+        },
+        "witness_config": {
+          "source": "normalize.rows"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "changed",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": null,
+        "read_persist": null,
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "zero_count_verified",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [],
+          "counts": {},
+          "occurrences": {},
+          "accepted_count": 0
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [],
+          "counts": {},
+          "occurrences": {},
+          "accepted_count": 0
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "independently_verified",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": true
+    },
+    {
+      "case_id": "zero_receipts_not_zero_proof",
+      "facts": {
+        "check": "persist_count_equals_source",
+        "check_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "persisted": "p1.accepted_count"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [],
+          "counts": {},
+          "occurrences": {},
+          "accepted_count": 0
+        },
+        "read_persist": {
+          "step": "p1",
+          "origin": "o1",
+          "source_slot": "normalize.rows",
+          "receipts": [],
+          "counts": {},
+          "occurrences": {},
+          "accepted_count": 0
+        },
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "missing",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "non_empty_rejects_real_zero",
+      "facts": {
+        "check": "non_empty",
+        "check_config": {
+          "source": "normalize.rows"
+        },
+        "witness_config": {
+          "source": "normalize.rows"
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": null,
+        "read_persist": null,
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "independently_verified",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "required_fields_valid_nullable",
+      "facts": {
+        "check": "required_fields",
+        "check_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": null,
+        "read_persist": null,
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": true
+    },
+    {
+      "case_id": "required_fields_illegal_actual_value",
+      "facts": {
+        "check": "required_fields",
+        "check_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": null,
+        "read_persist": null,
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "illegal_value",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "required_fields_all_rows_checked",
+      "facts": {
+        "check": "required_fields",
+        "check_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [
+            "m1",
+            "m2"
+          ],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": null,
+        "read_persist": null,
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "not_needed",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "unverified_later_row",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": false
+    },
+    {
+      "case_id": "required_fields_empty_same_source",
+      "facts": {
+        "check": "required_fields",
+        "check_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "witness_config": {
+          "source": "normalize.rows",
+          "required_fields": [
+            "external_id",
+            "status",
+            "total_amount",
+            "currency",
+            "source_created_at",
+            "source_created_at_raw",
+            "source_updated_at",
+            "source_updated_at_raw",
+            "source_timezone"
+          ]
+        },
+        "source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [],
+          "complete_input_evidence": "independently_verified"
+        },
+        "read_source": {
+          "slot": "normalize.rows",
+          "attempt": "a1",
+          "definition": "v1",
+          "registration": "reg1",
+          "revision": 1,
+          "trust_epoch": 1,
+          "content": "content-A",
+          "members": [],
+          "complete_input_evidence": "independently_verified"
+        },
+        "persist": null,
+        "read_persist": null,
+        "trust": "current",
+        "verifier": "independently_verified",
+        "result": "pass",
+        "witness_step": "count",
+        "success_step": "count",
+        "bound_success_event": "e9",
+        "success_event": "e9",
+        "event_binding": "authority_validated",
+        "success_sequence": 9,
+        "final_sequence": 12,
+        "upstream_zero_evidence": "independently_verified",
+        "other_persist_receipts": [
+          "r3"
+        ],
+        "checked_before_success_acceptance": true,
+        "success_event_preexists_check": false,
+        "entity_field_validation": "independently_passed",
+        "required_values": {
+          "source_updated_at": null
+        }
+      },
+      "expected": true
+    }
+  ],
+  "cancellation": [
+    {
+      "case_id": "no_cancel",
+      "facts": {
+        "cancel_requested": false,
+        "observation": "none",
+        "command_binding": "exact",
+        "observation_binding": "exact",
+        "all_success_sequences": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "observed_sequence": 8,
+        "trusted_before_observation": "verified",
+        "final_sequence": 8
+      },
+      "expected": true
+    },
+    {
+      "case_id": "cancel_valid_preobservation",
+      "facts": {
+        "cancel_requested": true,
+        "observation": "confirmed",
+        "command_binding": "exact",
+        "observation_binding": "exact",
+        "all_success_sequences": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "observed_sequence": 8,
+        "trusted_before_observation": "verified",
+        "final_sequence": 8
+      },
+      "expected": true
+    },
+    {
+      "case_id": "cancel_missing_observation",
+      "facts": {
+        "cancel_requested": true,
+        "observation": "none",
+        "command_binding": "exact",
+        "observation_binding": "exact",
+        "all_success_sequences": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "observed_sequence": 8,
+        "trusted_before_observation": "verified",
+        "final_sequence": 8
+      },
+      "expected": false
+    },
+    {
+      "case_id": "cancel_wrong_command",
+      "facts": {
+        "cancel_requested": true,
+        "observation": "confirmed",
+        "command_binding": "foreign",
+        "observation_binding": "exact",
+        "all_success_sequences": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "observed_sequence": 8,
+        "trusted_before_observation": "verified",
+        "final_sequence": 8
+      },
+      "expected": false
+    },
+    {
+      "case_id": "cancel_wrong_attempt_token",
+      "facts": {
+        "cancel_requested": true,
+        "observation": "confirmed",
+        "command_binding": "exact",
+        "observation_binding": "foreign",
+        "all_success_sequences": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "observed_sequence": 8,
+        "trusted_before_observation": "verified",
+        "final_sequence": 8
+      },
+      "expected": false
+    },
+    {
+      "case_id": "cancel_success_after_observation",
+      "facts": {
+        "cancel_requested": true,
+        "observation": "confirmed",
+        "command_binding": "exact",
+        "observation_binding": "exact",
+        "all_success_sequences": [
+          2,
+          4,
+          6,
+          9
+        ],
+        "observed_sequence": 8,
+        "trusted_before_observation": "verified",
+        "final_sequence": 9
+      },
+      "expected": false
+    },
+    {
+      "case_id": "cancel_client_timestamp_only",
+      "facts": {
+        "cancel_requested": true,
+        "observation": "confirmed",
+        "command_binding": "exact",
+        "observation_binding": "exact",
+        "all_success_sequences": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "observed_sequence": 8,
+        "trusted_before_observation": "client_timestamp",
+        "final_sequence": 8
+      },
+      "expected": false
+    }
+  ],
+  "schedules": [
+    {
+      "case_id": "records_first",
+      "facts": {
+        "actions": [
+          "records_commit",
+          "complete_attempt"
+        ],
+        "initial_candidate": "early_snapshot_not_submitted_or_finally_ready",
+        "records_at_current_persist": "eligible_before_step_terminal",
+        "other_completion_gates": "assumed_independently_satisfied_at_completion_for_partial_order_only"
+      },
+      "expected": [
+        "receipt_added",
+        "reject_stale_readset"
+      ]
+    },
+    {
+      "case_id": "complete_first",
+      "facts": {
+        "actions": [
+          "complete_attempt",
+          "records_commit"
+        ],
+        "initial_candidate": "early_snapshot_not_submitted_or_finally_ready",
+        "other_completion_gates": "assumed_independently_satisfied_at_completion_for_partial_order_only"
+      },
+      "expected": [
+        "success_committed",
+        "records_denied_closed"
+      ]
+    },
+    {
+      "case_id": "trust_first",
+      "facts": {
+        "actions": [
+          "trust_revoke",
+          "complete_attempt"
+        ],
+        "initial_candidate": "early_snapshot_not_submitted_or_finally_ready",
+        "other_completion_gates": "assumed_independently_satisfied_at_completion_for_partial_order_only"
+      },
+      "expected": [
+        "trust_revoked",
+        "success_denied_trust"
+      ]
+    },
+    {
+      "case_id": "success_before_trust",
+      "facts": {
+        "actions": [
+          "complete_attempt",
+          "trust_revoke"
+        ],
+        "initial_candidate": "early_snapshot_not_submitted_or_finally_ready",
+        "other_completion_gates": "assumed_independently_satisfied_at_completion_for_partial_order_only"
+      },
+      "expected": [
+        "success_committed",
+        "historical_success_preserved"
+      ]
+    },
+    {
+      "case_id": "group_first",
+      "facts": {
+        "actions": [
+          "group_revoke",
+          "complete_attempt"
+        ],
+        "initial_candidate": "early_snapshot_not_submitted_or_finally_ready",
+        "other_completion_gates": "assumed_independently_satisfied_at_completion_for_partial_order_only"
+      },
+      "expected": [
+        "group_revoked",
+        "success_committed"
+      ]
+    },
+    {
+      "case_id": "lease_first",
+      "facts": {
+        "actions": [
+          "lease_expire",
+          "complete_attempt"
+        ],
+        "initial_candidate": "early_snapshot_not_submitted_or_finally_ready",
+        "other_completion_gates": "assumed_independently_satisfied_at_completion_for_partial_order_only"
+      },
+      "expected": [
+        "lease_expired",
+        "success_denied_lease"
+      ]
+    },
+    {
+      "case_id": "unrelated_event_first",
+      "facts": {
+        "actions": [
+          "unrelated_event",
+          "complete_attempt"
+        ],
+        "initial_candidate": "early_snapshot_not_submitted_or_finally_ready",
+        "other_completion_gates": "assumed_independently_satisfied_at_completion_for_partial_order_only"
+      },
+      "expected": [
+        "watermark_advanced",
+        "reject_stale_watermark"
+      ]
+    },
+    {
+      "case_id": "refresh_unrelated_watermark",
+      "facts": {
+        "actions": [
+          "unrelated_event",
+          "refresh_watermark",
+          "complete_attempt"
+        ],
+        "initial_candidate": "early_snapshot_not_submitted_or_finally_ready",
+        "other_completion_gates": "assumed_independently_satisfied_at_completion_for_partial_order_only"
+      },
+      "expected": [
+        "watermark_advanced",
+        "watermark_refreshed",
+        "success_committed"
+      ]
+    }
+  ],
+  "recovery": [
+    {
+      "case_id": "rollback",
+      "facts": {
+        "commit": "rolled_back",
+        "response": "lost"
+      },
+      "expected": "no_success_persisted"
+    },
+    {
+      "case_id": "unknown",
+      "facts": {
+        "commit": "unknown",
+        "response": "lost"
+      },
+      "expected": "reconcile_original_identity"
+    },
+    {
+      "case_id": "committed_response_lost",
+      "facts": {
+        "commit": "committed",
+        "response": "lost"
+      },
+      "expected": "recover_original_response"
+    },
+    {
+      "case_id": "not_found_not_proof",
+      "facts": {
+        "commit": "unknown",
+        "response": "not_found_once"
+      },
+      "expected": "reconcile_original_identity"
+    }
+  ],
+  "runtime_contexts": [
+    {
+      "name": "trusted_execution_and_verify_root",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "verify_actual_content_algorithms",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "http_identity_and_normalization",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "mysql_atomicity_and_outbox",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "real_member_and_revocation_concurrency",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "crash_and_unknown_commit_recovery",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "agent_browser_and_merchant_uat",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "docker_new_build_and_production",
+      "status": "planned/not_run"
+    }
+  ],
+  "admission": [
+    {
+      "case_id": "ordinary_running",
+      "facts": {
+        "attempt": "running",
+        "job": "running",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": true
+    },
+    {
+      "case_id": "lease_at_boundary",
+      "facts": {
+        "attempt": "running",
+        "job": "running",
+        "now": 100,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "expired_lease",
+      "facts": {
+        "attempt": "running",
+        "job": "running",
+        "now": 101,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "wrong_holder",
+      "facts": {
+        "attempt": "running",
+        "job": "running",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "new_holder",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "old_fence",
+      "facts": {
+        "attempt": "running",
+        "job": "running",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "stale",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "persistent_stop",
+      "facts": {
+        "attempt": "running",
+        "job": "running",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": true,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "unknown_incident",
+      "facts": {
+        "attempt": "running",
+        "job": "running",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "unresolved",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "not_safely_stopped",
+      "facts": {
+        "attempt": "running",
+        "job": "running",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "agent_claim",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "activity_unresolved",
+      "facts": {
+        "attempt": "running",
+        "job": "running",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 1,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "attempt_already_failed",
+      "facts": {
+        "attempt": "failed",
+        "job": "running",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "attempt_waiting",
+      "facts": {
+        "attempt": "waiting_human",
+        "job": "running",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "job_waiting",
+      "facts": {
+        "attempt": "running",
+        "job": "waiting_human",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "cancel_without_exception",
+      "facts": {
+        "attempt": "running",
+        "job": "cancel_requested",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "not_needed"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "cancel_with_full_exception",
+      "facts": {
+        "attempt": "running",
+        "job": "cancel_requested",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": false,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "verified"
+      },
+      "expected": true
+    },
+    {
+      "case_id": "stop_plus_cancel_exception",
+      "facts": {
+        "attempt": "running",
+        "job": "cancel_requested",
+        "now": 99,
+        "lease_expires": 100,
+        "held_binding": "exact",
+        "fencing": "current",
+        "stop_required": true,
+        "incident": "none",
+        "active_operations": 0,
+        "safety": "independently_settled",
+        "cancel_exception": "verified"
+      },
+      "expected": false
+    }
+  ],
+  "verify_inventory": [
+    {
+      "case_id": "all_verify_required",
+      "facts": {
+        "declared": [
+          "fields",
+          "count1",
+          "count2"
+        ],
+        "witnesses": [
+          "fields",
+          "count1",
+          "count2"
+        ],
+        "events": [
+          "fields",
+          "count1",
+          "count2"
+        ],
+        "checks": [
+          "required_fields",
+          "persist_count_equals_source",
+          "persist_count_equals_source"
+        ],
+        "persists": [
+          "p1",
+          "p2"
+        ],
+        "receipts": [
+          "r1",
+          "r2"
+        ],
+        "final_step": "count2"
+      },
+      "expected": true
+    },
+    {
+      "case_id": "only_final_verify",
+      "facts": {
+        "declared": [
+          "fields",
+          "count1",
+          "count2"
+        ],
+        "witnesses": [
+          "count2"
+        ],
+        "events": [
+          "fields",
+          "count1",
+          "count2"
+        ],
+        "checks": [
+          "required_fields",
+          "persist_count_equals_source",
+          "persist_count_equals_source"
+        ],
+        "persists": [
+          "p1",
+          "p2"
+        ],
+        "receipts": [
+          "r1",
+          "r2"
+        ],
+        "final_step": "count2"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "missing_nonfinal_event_binding",
+      "facts": {
+        "declared": [
+          "fields",
+          "count1",
+          "count2"
+        ],
+        "witnesses": [
+          "fields",
+          "count1",
+          "count2"
+        ],
+        "events": [
+          "count1",
+          "count2"
+        ],
+        "checks": [
+          "required_fields",
+          "persist_count_equals_source",
+          "persist_count_equals_source"
+        ],
+        "persists": [
+          "p1",
+          "p2"
+        ],
+        "receipts": [
+          "r1",
+          "r2"
+        ],
+        "final_step": "count2"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "duplicate_verify_witness",
+      "facts": {
+        "declared": [
+          "fields",
+          "count1",
+          "count2"
+        ],
+        "witnesses": [
+          "fields",
+          "count1",
+          "count2",
+          "count2"
+        ],
+        "events": [
+          "fields",
+          "count1",
+          "count2"
+        ],
+        "checks": [
+          "required_fields",
+          "persist_count_equals_source",
+          "persist_count_equals_source"
+        ],
+        "persists": [
+          "p1",
+          "p2"
+        ],
+        "receipts": [
+          "r1",
+          "r2"
+        ],
+        "final_step": "count2"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "nonpersist_final_verify",
+      "facts": {
+        "declared": [
+          "final"
+        ],
+        "witnesses": [
+          "final"
+        ],
+        "events": [
+          "final"
+        ],
+        "checks": [
+          "non_empty"
+        ],
+        "persists": [],
+        "receipts": [],
+        "final_step": "final"
+      },
+      "expected": true
+    },
+    {
+      "case_id": "nonpersist_receipt_not_allowed",
+      "facts": {
+        "declared": [
+          "final"
+        ],
+        "witnesses": [
+          "final"
+        ],
+        "events": [
+          "final"
+        ],
+        "checks": [
+          "non_empty"
+        ],
+        "persists": [],
+        "receipts": [
+          "r1"
+        ],
+        "final_step": "final"
+      },
+      "expected": false
+    },
+    {
+      "case_id": "nonpersist_no_verify",
+      "facts": {
+        "declared": [],
+        "witnesses": [],
+        "events": [],
+        "checks": [],
+        "persists": [],
+        "receipts": [],
+        "final_step": "navigate"
+      },
+      "expected": false
+    }
+  ],
+  "resource_effects": [
+    {
+      "case_id": "first_success",
+      "facts": {
+        "mode": "new_committed",
+        "original_held_lock": "safe"
+      },
+      "expected": {
+        "job_version": 1,
+        "attempt_version": 1,
+        "lock_version": 1,
+        "step_version": 0,
+        "watermark": 0,
+        "receipt_members": 0,
+        "receipt_budget": 0,
+        "business_rows": 0,
+        "trust_epoch": 0,
+        "attempts_started": 0,
+        "completion_record": 1,
+        "complete_outbox": 1
+      }
+    },
+    {
+      "case_id": "completion_rollback",
+      "facts": {
+        "mode": "rolled_back",
+        "original_held_lock": "safe"
+      },
+      "expected": {
+        "job_version": 0,
+        "attempt_version": 0,
+        "lock_version": 0,
+        "step_version": 0,
+        "watermark": 0,
+        "receipt_members": 0,
+        "receipt_budget": 0,
+        "business_rows": 0,
+        "trust_epoch": 0,
+        "attempts_started": 0,
+        "completion_record": 0,
+        "complete_outbox": 0
+      }
+    },
+    {
+      "case_id": "same_key_replay",
+      "facts": {
+        "mode": "saved_response",
+        "original_held_lock": "safe"
+      },
+      "expected": {
+        "job_version": 0,
+        "attempt_version": 0,
+        "lock_version": 0,
+        "step_version": 0,
+        "watermark": 0,
+        "receipt_members": 0,
+        "receipt_budget": 0,
+        "business_rows": 0,
+        "trust_epoch": 0,
+        "attempts_started": 0,
+        "completion_record": 0,
+        "complete_outbox": 0
+      }
+    }
+  ]
+}

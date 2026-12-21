@@ -1,0 +1,66 @@
+{
+  "classification": "m1_control_plane_order_ingestion_pre_implementation_red_mysql_8_4_isolated_container",
+  "container_run_args_redacted": [
+    "docker",
+    "run",
+    "-d",
+    "--rm",
+    "--name",
+    "m1-control-ingestion-red-20261216",
+    "-p",
+    "127.0.0.1:51087:3306",
+    "-e",
+    "MYSQL_ROOT_PASSWORD=<synthetic-redacted>",
+    "-e",
+    "MYSQL_DATABASE=synthetic_ingest",
+    "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902"
+  ],
+  "container_started_utc": "2026-12-16T05:25:36.993653+00:00",
+  "container_start_exit_code": 0,
+  "container_id": "ddfabf5fc9a9",
+  "container_port": 51087,
+  "image": "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+  "readiness": {
+    "ready": true,
+    "attempts": 7,
+    "seconds": 7.752
+  },
+  "command": [
+    "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/integration",
+    "-p",
+    "test_mysql_business_idempotency.py",
+    "-v"
+  ],
+  "started_utc": "2026-12-16T05:25:45.255679+00:00",
+  "finished_utc": "2026-12-16T05:25:45.361114+00:00",
+  "exit_code": 1,
+  "output_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-red-mysql-2026-12-16.txt",
+  "output_sha256": "f7125a4ce325cbd42d723f926c8db55695aa2681b7f232fcc6b6367a519bf367",
+  "env_keys": [
+    "SHADOW_MYSQL_TEST_HOST",
+    "SHADOW_MYSQL_TEST_PORT",
+    "SHADOW_MYSQL_TEST_USER",
+    "SHADOW_MYSQL_TEST_PASSWORD",
+    "SHADOW_MYSQL_TEST_DATABASE"
+  ],
+  "env_synthetic_credentials_only": true,
+  "inputs": {
+    "tests/integration/test_mysql_business_idempotency.py": "ffb525f7704ff2e0c099c794c970204774720c2b861919fc625b928f638c6b9a",
+    "docs/test-fixtures/controlled-browser-v1.json": "342e4e03d57b10636933420e910916604be603e0322929c21289d78497c61dcb",
+    "docs/adr/0050-m1-control-plane-order-ingestion-contract.md": "04247bc21d3682c0bed22f4903af67bcfa8ff63f0fa3512c35e19c171b48cce5",
+    "docs/adr/0051-m1-mysql-environment-and-dependency-decision.md": "b7aa616693483c55e6efc4ffa971331ad3d10f4f1d5b544795bab2db4ee24d5d",
+    "docs/test-plans/m1-control-plane-order-ingestion-v1.md": "d4159ed0f2376b7f8cdc28a9b4fca2ab1ea01cd9eeba9fe21c2090a3bcba25b7",
+    "pyproject.toml": "2b12de7f7c9784bec0368222e3124ba539f286a249d84470b7409d67d0dae49b",
+    "poetry.lock": "806e00e4da1805e0483e13ba4dd1d86dafb91ce41dcf6269bd5eee3bfe0a9979"
+  },
+  "control_package_absent": true,
+  "note": "target package shadow_rpa.control is absent; failures are explicit missing-module Red, driver and MySQL connectivity verified",
+  "container_stop_exit_code": 0,
+  "remaining_container_names": []
+}

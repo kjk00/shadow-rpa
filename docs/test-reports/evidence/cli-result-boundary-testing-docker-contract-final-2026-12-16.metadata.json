@@ -1,0 +1,30 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/spec",
+    "-p",
+    "test_docker_contract.py",
+    "-v"
+  ],
+  "started_utc": "2026-12-16T10:47:56.772014+00:00",
+  "finished_utc": "2026-12-16T10:47:59.074227+00:00",
+  "exit_code": 0,
+  "inputs_before": {
+    ".dockerignore": "478f7874d633bc1d990d17236b3c033140c956ae4b446ebfe989bf25a49696bc",
+    "tests/spec/test_docker_contract.py": "148e3b57477343be8a75b1cc84c466720137052e1abea6a67f34e68b0b240857",
+    "src/shadow_rpa/cli/main.py": "d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a",
+    "tests/unit/test_cli_result_boundary.py": "8855fe07186110139dfea9b1301e96f3da5b0c96aec3d0dade615ce1e0e72912"
+  },
+  "inputs_after": {
+    ".dockerignore": "478f7874d633bc1d990d17236b3c033140c956ae4b446ebfe989bf25a49696bc",
+    "tests/spec/test_docker_contract.py": "148e3b57477343be8a75b1cc84c466720137052e1abea6a67f34e68b0b240857",
+    "src/shadow_rpa/cli/main.py": "d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a",
+    "tests/unit/test_cli_result_boundary.py": "8855fe07186110139dfea9b1301e96f3da5b0c96aec3d0dade615ce1e0e72912"
+  },
+  "output_sha256": "e5b19096736ad14ef140ffe3b852e6b888b0afe7340088b72c00bedfb3191d23"
+}

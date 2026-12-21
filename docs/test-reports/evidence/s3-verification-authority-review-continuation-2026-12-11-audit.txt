@@ -1,0 +1,8 @@
+{
+  "cases": 86,
+  "assertions": 235,
+  "failures": 0,
+  "protected_files": 50,
+  "fixture_sha256": "a599736e62743c1acf483882bb6ead30e67fd51aff2f30f52e094d0aacf42c2f",
+  "scope": "independent synthetic registry/content/transaction projection audit"
+}

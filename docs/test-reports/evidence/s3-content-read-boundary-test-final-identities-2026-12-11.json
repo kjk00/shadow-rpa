@@ -1,0 +1,20 @@
+{
+  "classification": "independent_synthetic_test_result_identity_check",
+  "utc": "2026-12-11T09:55:09.171200+00:00",
+  "metadata_sha256": "843bfe318eaab90f6615a2a26031d4141411b942b94e53df83ec63cc29c24f1a",
+  "freeze_sha256": "21421e98dcd53a4282519afcdf6230d8990f25a4d8ac9d434b30ce5237899a92",
+  "frozen_input_count": 4,
+  "all_frozen_identities_match": true,
+  "run_input_count": 67,
+  "all_current_input_and_raw_hashes_match": true,
+  "target_tests": 8,
+  "synthetic_cases": 144,
+  "serial_orders": 22,
+  "full_spec_tests": 741,
+  "command_exit_codes": [
+    0,
+    0
+  ],
+  "business_TDD": false,
+  "production_acceptance": "planned/not_run"
+}

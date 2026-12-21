@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-12-11T09:16:26.365241+00:00",
+  "finished_utc": "2026-12-11T09:16:26.425615+00:00",
+  "command": [
+    "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "-B",
+    "docs/test-reports/evidence/s3-required-fields-content-review-probe-2026-12-11.py"
+  ],
+  "exit_code": 0,
+  "raw_path": "docs/test-reports/evidence/s3-required-fields-content-review-implementation-2026-12-11-probe.txt",
+  "raw_sha256": "1e5f36c8c1f7acc793359fc5879f7263d5e5017b745225a9c80c5d7c2f320172",
+  "inputs_before": {
+    "src/shadow_rpa/execution/required_fields.py": "1688e95139e44277fa7df0d7cef75b625ff819ae49a6c730eb4f833a8b935929",
+    "docs/adr/0034-required-fields-content-assessment.md": "fda168ced820b0ee519981d3a5f3100dd6b2bd2d7b3d9e4fc29de126f8c58d76",
+    "tests/unit/test_required_fields_content.py": "ac6093619a29f52a13cdcb66be0a0d0ad7a09bb04a11376373c03af299190fe6",
+    "docs/test-reports/evidence/s3-required-fields-content-review-probe-2026-12-11.py": "f20f60b277164b2437c80a257d000c893580243d0a16eba94297d4c67bd58431"
+  },
+  "inputs_after": {
+    "src/shadow_rpa/execution/required_fields.py": "1688e95139e44277fa7df0d7cef75b625ff819ae49a6c730eb4f833a8b935929",
+    "docs/adr/0034-required-fields-content-assessment.md": "fda168ced820b0ee519981d3a5f3100dd6b2bd2d7b3d9e4fc29de126f8c58d76",
+    "tests/unit/test_required_fields_content.py": "ac6093619a29f52a13cdcb66be0a0d0ad7a09bb04a11376373c03af299190fe6",
+    "docs/test-reports/evidence/s3-required-fields-content-review-probe-2026-12-11.py": "f20f60b277164b2437c80a257d000c893580243d0a16eba94297d4c67bd58431"
+  }
+}

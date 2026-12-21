@@ -1,0 +1,35 @@
+{
+  "scope": "Primary final integration checks; local static snapshot only",
+  "started_utc": "2026-12-08T11:18:52.586Z",
+  "ended_utc": "2026-12-08T11:18:54.073Z",
+  "results": [
+    {
+      "label": "full-spec",
+      "cmd": ".venv/bin/python -m unittest discover -s tests/spec",
+      "path": "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/docs/test-reports/evidence/s3-rejected-batch-stop-integration-20261208T111852586Z-full-spec.txt",
+      "exit_code": 0,
+      "session_id": null
+    },
+    {
+      "label": "m0",
+      "cmd": ".venv/bin/python tools/check_m0.py",
+      "path": "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/docs/test-reports/evidence/s3-rejected-batch-stop-integration-20261208T111852586Z-m0.txt",
+      "exit_code": 0,
+      "session_id": null
+    },
+    {
+      "label": "poetry-lock",
+      "cmd": "/Users/jj/.local/bin/poetry check --lock",
+      "path": "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/docs/test-reports/evidence/s3-rejected-batch-stop-integration-20261208T111852586Z-poetry-lock.txt",
+      "exit_code": 0,
+      "session_id": null
+    },
+    {
+      "label": "diff",
+      "cmd": "git diff --check",
+      "path": "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/docs/test-reports/evidence/s3-rejected-batch-stop-integration-20261208T111852586Z-diff.txt",
+      "exit_code": 0,
+      "session_id": null
+    }
+  ]
+}

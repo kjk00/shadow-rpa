@@ -1,0 +1,27 @@
+{
+  "historical_and_successor_cases": 121,
+  "submission_unknown_cases": 20,
+  "total_unique_cases": 141,
+  "historical_independent_assertions": 235,
+  "prior_successor_assertions": 118,
+  "unknown_recovery_case_comparisons": 20,
+  "final_audit_assertions": 56,
+  "combined_assertions": 409,
+  "failures": 0,
+  "outcomes": {
+    "indeterminate_no_action": 4,
+    "retry_original": 3,
+    "ordinary_denied": 3,
+    "saved_response": 1,
+    "identity_denied": 2,
+    "request_identity_conflict": 7
+  },
+  "input_hashes_match": true,
+  "scope": "finite synthetic specification audit; no runtime service, database, transport, or production acceptance",
+  "limits": [
+    "canonical raw/standard row shape and immutable encoding remain unresolved",
+    "no retry count or time budget is specified or inferred",
+    "authoritative uncommitted proof is modeled, not produced by a real store",
+    "42 acceptance traces and runtime contexts remain planned/not_run"
+  ]
+}

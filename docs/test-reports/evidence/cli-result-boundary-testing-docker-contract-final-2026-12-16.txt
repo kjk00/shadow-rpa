@@ -1,0 +1,17 @@
+test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges (test_docker_contract.DockerContract.test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges) ... ok
+test_compose_enforces_offline_readonly_nonroot_checks (test_docker_contract.DockerContract.test_compose_enforces_offline_readonly_nonroot_checks) ... ok
+test_compose_has_only_one_local_build (test_docker_contract.DockerContract.test_compose_has_only_one_local_build) ... ok
+test_copy_sources_are_explicit_allowlisted_and_root_owned (test_docker_contract.DockerContract.test_copy_sources_are_explicit_allowlisted_and_root_owned) ... ok
+test_default_command_is_exact_order_and_shell_fail_fast (test_docker_contract.DockerContract.test_default_command_is_exact_order_and_shell_fail_fast) ... ok
+test_ignore_admits_only_reviewed_evidence_files (test_docker_contract.DockerContract.test_ignore_admits_only_reviewed_evidence_files) ... ok
+test_ignore_admits_source_contracts_and_required_root_documents (test_docker_contract.DockerContract.test_ignore_admits_source_contracts_and_required_root_documents) ... ok
+test_ignore_default_denies_unknown_root_and_sensitive_paths (test_docker_contract.DockerContract.test_ignore_default_denies_unknown_root_and_sensitive_paths) ... ok
+test_ignore_excludes_nested_secret_files_caches_and_build_outputs (test_docker_contract.DockerContract.test_ignore_excludes_nested_secret_files_caches_and_build_outputs) ... ok
+test_project_dependencies_follow_existing_lock_check (test_docker_contract.DockerContract.test_project_dependencies_follow_existing_lock_check) ... ok
+test_python_base_and_poetry_bootstrap_are_version_pinned (test_docker_contract.DockerContract.test_python_base_and_poetry_bootstrap_are_version_pinned) ... ok
+test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot (test_docker_contract.DockerContract.test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.252s
+
+OK

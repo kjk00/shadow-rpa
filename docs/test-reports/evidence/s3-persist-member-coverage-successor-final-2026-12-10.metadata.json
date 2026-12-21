@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-12-10T05:09:06.291996+00:00",
+  "python": "3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]",
+  "checks": {
+    "spec_successor_final": {
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "Ran 700 tests in 1.277s",
+        "OK"
+      ]
+    },
+    "m0_successor_final": {
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "tools/check_m0.py"
+      ],
+      "exit_code": 0,
+      "summary": []
+    }
+  },
+  "finished_utc": "2026-12-10T05:09:07.859240+00:00"
+}

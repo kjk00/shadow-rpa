@@ -1,0 +1,61 @@
+{
+  "classification": "m1_cli_composition_isolated_e2e_green",
+  "started_utc": "2026-12-16T06:46:11.162517+00:00",
+  "finished_utc": "2026-12-16T06:46:45.695513+00:00",
+  "mysql_readiness_attempts": 8,
+  "exit_code": 0,
+  "green_iteration": "green4 after implementation review R-02/N-01 fix",
+  "output_path": "docs/test-reports/evidence/m1-cli-composition-e2e-green-2026-12-16.txt",
+  "output_sha256": "64d52fe5f77e0b3c2bbfd5121f13050717e5b9995f9d45b784604b4da92af078",
+  "result": {
+    "tests_run": 16,
+    "failures": 0,
+    "errors": 0
+  },
+  "runner": {
+    "script": "/tmp/m1-cli-e2e-build/run_e2e.sh",
+    "script_sha256": "94b69b45ed9ceb87ad9e8b04c01b85627653af657650ecbdccdd3a75422100bc",
+    "invocation": "/tmp/m1-cli-e2e-build/run_e2e.sh green4 /tmp/m1-cli-e2e-green-try4.txt",
+    "test_command": "python -m unittest discover -s tests/e2e -p 'test_headless_core_pipeline.py' -v"
+  },
+  "environment": {
+    "test_image": "m1-cli-e2e:local",
+    "test_image_id": "sha256:43ed130cf4567a546e4141e9fc69d8f27d42f79a8e78288caa61a824f403202d",
+    "recipe_sha256": "10e941ee137a5f5ffe6f32268244cbd787a30e4cff956a5bead9b49b5c5ec6ee",
+    "installed_versions": {
+      "playwright": "1.66.0",
+      "greenlet": "3.5.6",
+      "PyMySQL": "1.2.4",
+      "cryptography": "51.0.1",
+      "cffi": "2.1.1",
+      "pycparser": "3.12"
+    },
+    "mysql_image_digest": "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+    "mysql_network": "none",
+    "cli_network": "container:<mysql-container> (loopback only)",
+    "isolated_cli_args": [
+      "--read-only", "--user 10001:10001", "--cap-drop ALL",
+      "--security-opt no-new-privileges:true", "--security-opt seccomp=unconfined",
+      "--tmpfs /tmp", "--tmpfs /run", "--shm-size=512m", "-e HOME=/tmp",
+      "-e PYTHONPATH=/workspace/src"
+    ],
+    "read_only_mounts": [
+      "src:/workspace/src:ro",
+      "tests:/workspace/tests:ro",
+      "docs/test-fixtures:/workspace/docs/test-fixtures:ro"
+    ],
+    "credentials": "synthetic root password injected only into container environment; no production credential used",
+    "remaining_containers": []
+  },
+  "inputs": {
+    "tests/e2e/test_headless_core_pipeline.py": "bb2c364e2add6a95039aada184378882de0e27c6c2066753720c43bd679210fa",
+    "src/shadow_rpa/cli/main.py": "23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306",
+    "docs/adr/0052-m1-cli-composition-and-ingestion-entry-contract.md": "4b6c69c35abe98032acf8d2aceec420628862e0225fea3b53bfd344111d1dab4",
+    "docs/test-plans/m1-cli-composition-v1.md": "a298400f1dd2caaa29507fe76cefee9cfc758d401593b47bd62453e67a33cf9d",
+    "docs/test-fixtures/controlled-browser-v1.json": "342e4e03d57b10636933420e910916604be603e0322929c21289d78497c61dcb",
+    "docs/test-fixtures/controlled-browser-v2.json": "9ecf9994ef36cc0e8d31df785c357ff263d1ba5ec481b855f210521379ef6651",
+    "pyproject.toml": "2b12de7f7c9784bec0368222e3124ba539f286a249d84470b7409d67d0dae49b",
+    "poetry.lock": "806e00e4da1805e0483e13ba4dd1d86dafb91ce41dcf6269bd5eee3bfe0a9979"
+  },
+  "notes": "Green is scoped to the 16 isolated E2E behaviors E01-E16 in the temporary local image. The runner script was not added to the project; the image recipe hash and mounted read-only inputs are the durable evidence. This does not declare full M1, production acceptance, or browser environment Ready."
+}

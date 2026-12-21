@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-11T10:13:00.935857+00:00",
+  "classification": "independent_final_local_API_contract_ready_not_business_approval",
+  "supersedes": "s3-native-correspondence-review-ready-2026-12-11.json",
+  "adr_sha256": "64cba4dfff1c7b4f0295a93a0231db8d68f95dd43533539d81aa41ceaf583df5",
+  "plan_sha256": "7286aac3d2bf34f946940eed748ef76b22014f32b0252cd51fa69746fc527048",
+  "old_protected_inputs_unchanged": 93,
+  "target_module_absent": true,
+  "target_behavior_absent": true,
+  "payload_difference_code": "CONTENT_MISMATCH",
+  "oracle_expressible": true,
+  "scope": "given native snapshots only; no real storage/origin/trust proof",
+  "next_gate": "primary freeze, behavior oracle review, actual missing API Red, primary implementation authorization"
+}

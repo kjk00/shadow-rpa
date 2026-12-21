@@ -1,0 +1,461 @@
+test_all_budget_and_fixed_reference_arguments_required (test_persist_count_content.PersistCountContentTests.test_all_budget_and_fixed_reference_arguments_required) ... FAIL
+test_all_raw_integer_fields_bounded_before_relations (test_persist_count_content.PersistCountContentTests.test_all_raw_integer_fields_bounded_before_relations) ... FAIL
+test_all_source_metadata_payload_tail_and_occurrences_checked (test_persist_count_content.PersistCountContentTests.test_all_source_metadata_payload_tail_and_occurrences_checked) ... FAIL
+test_another_same_source_p_cannot_replace_fixed_p (test_persist_count_content.PersistCountContentTests.test_another_same_source_p_cannot_replace_fixed_p) ... FAIL
+test_api_frozen_redacted_result (test_persist_count_content.PersistCountContentTests.test_api_frozen_redacted_result) ... FAIL
+test_budget_strict_native_integers_first_phase (test_persist_count_content.PersistCountContentTests.test_budget_strict_native_integers_first_phase) ... FAIL
+test_coverage_precedes_fixed_p_and_source_binding (test_persist_count_content.PersistCountContentTests.test_coverage_precedes_fixed_p_and_source_binding) ... FAIL
+test_duplicate_receipt_and_output_ids_not_normalized (test_persist_count_content.PersistCountContentTests.test_duplicate_receipt_and_output_ids_not_normalized) ... FAIL
+test_each_receipt_bound_to_origin_registration_revision_epoch_step (test_persist_count_content.PersistCountContentTests.test_each_receipt_bound_to_origin_registration_revision_epoch_step) ... FAIL
+test_empty_object_and_identical_distinct_occurrences (test_persist_count_content.PersistCountContentTests.test_empty_object_and_identical_distinct_occurrences) ... FAIL
+test_empty_source_does_not_skip_bindings_or_original_output (test_persist_count_content.PersistCountContentTests.test_empty_source_does_not_skip_bindings_or_original_output) ... FAIL
+test_equal_count_wrong_members_duplicates_cross_receipt_overlap (test_persist_count_content.PersistCountContentTests.test_equal_count_wrong_members_duplicates_cross_receipt_overlap) ... FAIL
+test_exact_keys_reject_trust_labels_and_precomputed_decisions (test_persist_count_content.PersistCountContentTests.test_exact_keys_reject_trust_labels_and_precomputed_decisions) ... FAIL
+test_field_order_width_before_later_shapes_and_shape_before_later_width (test_persist_count_content.PersistCountContentTests.test_field_order_width_before_later_shapes_and_shape_before_later_width) ... FAIL
+test_fixed_reference_full_syntax_length_and_native_types (test_persist_count_content.PersistCountContentTests.test_fixed_reference_full_syntax_length_and_native_types) ... FAIL
+test_fixed_width_envelopes_precede_member_scan (test_persist_count_content.PersistCountContentTests.test_fixed_width_envelopes_precede_member_scan) ... FAIL
+test_hostile_keys_values_and_metaclasses_no_hooks (test_persist_count_content.PersistCountContentTests.test_hostile_keys_values_and_metaclasses_no_hooks) ... FAIL
+test_input_unchanged_and_post_call_mutation_cannot_change_result (test_persist_count_content.PersistCountContentTests.test_input_unchanged_and_post_call_mutation_cannot_change_result) ... FAIL
+test_maximum_length_fixed_source_and_persist_valid (test_persist_count_content.PersistCountContentTests.test_maximum_length_fixed_source_and_persist_valid) ... FAIL
+test_member_and_receipt_uuid_strings_are_native_complete (test_persist_count_content.PersistCountContentTests.test_member_and_receipt_uuid_strings_are_native_complete) ... FAIL
+test_member_budget_counts_persist_and_receipts_but_not_source (test_persist_count_content.PersistCountContentTests.test_member_budget_counts_persist_and_receipts_but_not_source) ... FAIL
+test_metadata_native_types_formats_and_subclasses (test_persist_count_content.PersistCountContentTests.test_metadata_native_types_formats_and_subclasses) ... FAIL
+test_missing_rows_and_self_reported_count_cannot_replace_values (test_persist_count_content.PersistCountContentTests.test_missing_rows_and_self_reported_count_cannot_replace_values) ... FAIL
+test_multiple_receipts_all_unchanged_and_reordering_valid (test_persist_count_content.PersistCountContentTests.test_multiple_receipts_all_unchanged_and_reordering_valid) ... FAIL
+test_non_native_adapters_generators_mappings_rejected (test_persist_count_content.PersistCountContentTests.test_non_native_adapters_generators_mappings_rejected) ... FAIL
+test_nonzero_without_receipts_is_not_zero (test_persist_count_content.PersistCountContentTests.test_nonzero_without_receipts_is_not_zero) ... FAIL
+test_original_output_step_ids_and_counts_never_rebuilt (test_persist_count_content.PersistCountContentTests.test_original_output_step_ids_and_counts_never_rebuilt) ... FAIL
+test_original_receipt_cardinality_and_decomposition (test_persist_count_content.PersistCountContentTests.test_original_receipt_cardinality_and_decomposition) ... FAIL
+test_payload_aliases_cycles_and_deep_iterative_scan (test_persist_count_content.PersistCountContentTests.test_payload_aliases_cycles_and_deep_iterative_scan) ... FAIL
+test_payload_node_text_depth_integer_exact_boundaries (test_persist_count_content.PersistCountContentTests.test_payload_node_text_depth_integer_exact_boundaries) ... FAIL
+test_persist_same_source_after_coverage (test_persist_count_content.PersistCountContentTests.test_persist_same_source_after_coverage) ... FAIL
+test_prescan_skips_missing_or_nonlist_members_until_metadata (test_persist_count_content.PersistCountContentTests.test_prescan_skips_missing_or_nonlist_members_until_metadata) ... FAIL
+test_raw_bit_budget_does_not_reject_derived_decomposition_sum (test_persist_count_content.PersistCountContentTests.test_raw_bit_budget_does_not_reject_derived_decomposition_sum) ... FAIL
+test_receipt_and_output_ids_1000_and_1001_limits (test_persist_count_content.PersistCountContentTests.test_receipt_and_output_ids_1000_and_1001_limits) ... FAIL
+test_row_budget_precedes_element_scan (test_persist_count_content.PersistCountContentTests.test_row_budget_precedes_element_scan) ... FAIL
+test_self_consistent_different_equal_count_source_members_reject (test_persist_count_content.PersistCountContentTests.test_self_consistent_different_equal_count_source_members_reject) ... FAIL
+test_source_errors_precede_count_adapter_and_member_errors (test_persist_count_content.PersistCountContentTests.test_source_errors_precede_count_adapter_and_member_errors) ... FAIL
+test_zero_source_with_other_budgets_zero_still_checks_revision_bits (test_persist_count_content.PersistCountContentTests.test_zero_source_with_other_budgets_zero_still_checks_revision_bits) ... FAIL
+
+======================================================================
+FAIL: test_all_budget_and_fixed_reference_arguments_required (test_persist_count_content.PersistCountContentTests.test_all_budget_and_fixed_reference_arguments_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 110, in test_all_budget_and_fixed_reference_arguments_required
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_all_raw_integer_fields_bounded_before_relations (test_persist_count_content.PersistCountContentTests.test_all_raw_integer_fields_bounded_before_relations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 201, in test_all_raw_integer_fields_bounded_before_relations
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_all_source_metadata_payload_tail_and_occurrences_checked (test_persist_count_content.PersistCountContentTests.test_all_source_metadata_payload_tail_and_occurrences_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 139, in test_all_source_metadata_payload_tail_and_occurrences_checked
+    m=self.api(); args=case(values=[{}, {'SYN-PRIVATE':object()}]); self.reject(m,args,'INVALID_NON_EMPTY_CONTENT')
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_another_same_source_p_cannot_replace_fixed_p (test_persist_count_content.PersistCountContentTests.test_another_same_source_p_cannot_replace_fixed_p)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 252, in test_another_same_source_p_cannot_replace_fixed_p
+    m=self.api(); args=case(); args[1]['step_id']=args[2][0]['step_id']=args[3]['step_id']='other'
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_api_frozen_redacted_result (test_persist_count_content.PersistCountContentTests.test_api_frozen_redacted_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 83, in test_api_frozen_redacted_result
+    m=self.api(); result=self.call(m,case()); self.decision(m,result,2)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_budget_strict_native_integers_first_phase (test_persist_count_content.PersistCountContentTests.test_budget_strict_native_integers_first_phase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 115, in test_budget_strict_native_integers_first_phase
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_coverage_precedes_fixed_p_and_source_binding (test_persist_count_content.PersistCountContentTests.test_coverage_precedes_fixed_p_and_source_binding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 265, in test_coverage_precedes_fixed_p_and_source_binding
+    m=self.api(); args=case(); args[2][0]['inserted_count']=0; args[1]['source_ref']='steps.other.rows'
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_duplicate_receipt_and_output_ids_not_normalized (test_persist_count_content.PersistCountContentTests.test_duplicate_receipt_and_output_ids_not_normalized)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 221, in test_duplicate_receipt_and_output_ids_not_normalized
+    m=self.api(); args=case(); args[2]=[receipt([M1]),receipt([M2])]
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_each_receipt_bound_to_origin_registration_revision_epoch_step (test_persist_count_content.PersistCountContentTests.test_each_receipt_bound_to_origin_registration_revision_epoch_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 225, in test_each_receipt_bound_to_origin_registration_revision_epoch_step
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_empty_object_and_identical_distinct_occurrences (test_persist_count_content.PersistCountContentTests.test_empty_object_and_identical_distinct_occurrences)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 87, in test_empty_object_and_identical_distinct_occurrences
+    m=self.api(); self.decision(m,self.call(m,case([M1])),1)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_empty_source_does_not_skip_bindings_or_original_output (test_persist_count_content.PersistCountContentTests.test_empty_source_does_not_skip_bindings_or_original_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 95, in test_empty_source_does_not_skip_bindings_or_original_output
+    m=self.api(); args=case([]); args[1]['source_ref']='steps.other.rows'
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_equal_count_wrong_members_duplicates_cross_receipt_overlap (test_persist_count_content.PersistCountContentTests.test_equal_count_wrong_members_duplicates_cross_receipt_overlap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 240, in test_equal_count_wrong_members_duplicates_cross_receipt_overlap
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_exact_keys_reject_trust_labels_and_precomputed_decisions (test_persist_count_content.PersistCountContentTests.test_exact_keys_reject_trust_labels_and_precomputed_decisions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 177, in test_exact_keys_reject_trust_labels_and_precomputed_decisions
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_field_order_width_before_later_shapes_and_shape_before_later_width (test_persist_count_content.PersistCountContentTests.test_field_order_width_before_later_shapes_and_shape_before_later_width)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 216, in test_field_order_width_before_later_shapes_and_shape_before_later_width
+    m=self.api(); args=case(); args[1]['registration_revision']=2**101; args[2][0]['receipt_id']=None
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_fixed_reference_full_syntax_length_and_native_types (test_persist_count_content.PersistCountContentTests.test_fixed_reference_full_syntax_length_and_native_types)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 121, in test_fixed_reference_full_syntax_length_and_native_types
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_fixed_width_envelopes_precede_member_scan (test_persist_count_content.PersistCountContentTests.test_fixed_width_envelopes_precede_member_scan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 161, in test_fixed_width_envelopes_precede_member_scan
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_hostile_keys_values_and_metaclasses_no_hooks (test_persist_count_content.PersistCountContentTests.test_hostile_keys_values_and_metaclasses_no_hooks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 277, in test_hostile_keys_values_and_metaclasses_no_hooks
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_input_unchanged_and_post_call_mutation_cannot_change_result (test_persist_count_content.PersistCountContentTests.test_input_unchanged_and_post_call_mutation_cannot_change_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 297, in test_input_unchanged_and_post_call_mutation_cannot_change_result
+    m=self.api(); args=case(values=[{'secret':'SYN-PRIVATE'},{}]); before=copy.deepcopy(args)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_maximum_length_fixed_source_and_persist_valid (test_persist_count_content.PersistCountContentTests.test_maximum_length_fixed_source_and_persist_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 129, in test_maximum_length_fixed_source_and_persist_valid
+    m=self.api(); args=case(); source='steps.'+'s'*128+'.rows'; step='p'*128
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_member_and_receipt_uuid_strings_are_native_complete (test_persist_count_content.PersistCountContentTests.test_member_and_receipt_uuid_strings_are_native_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 194, in test_member_and_receipt_uuid_strings_are_native_complete
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_member_budget_counts_persist_and_receipts_but_not_source (test_persist_count_content.PersistCountContentTests.test_member_budget_counts_persist_and_receipts_but_not_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 167, in test_member_budget_counts_persist_and_receipts_but_not_source
+    m=self.api(); self.decision(m,self.call(m,case(),member_budget=4),2)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_metadata_native_types_formats_and_subclasses (test_persist_count_content.PersistCountContentTests.test_metadata_native_types_formats_and_subclasses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 184, in test_metadata_native_types_formats_and_subclasses
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_missing_rows_and_self_reported_count_cannot_replace_values (test_persist_count_content.PersistCountContentTests.test_missing_rows_and_self_reported_count_cannot_replace_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 100, in test_missing_rows_and_self_reported_count_cannot_replace_values
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_multiple_receipts_all_unchanged_and_reordering_valid (test_persist_count_content.PersistCountContentTests.test_multiple_receipts_all_unchanged_and_reordering_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 105, in test_multiple_receipts_all_unchanged_and_reordering_valid
+    m=self.api(); args=case(); args[0]['member_ids'].reverse(); args[1]['member_ids'].reverse()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_non_native_adapters_generators_mappings_rejected (test_persist_count_content.PersistCountContentTests.test_non_native_adapters_generators_mappings_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 292, in test_non_native_adapters_generators_mappings_rejected
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_nonzero_without_receipts_is_not_zero (test_persist_count_content.PersistCountContentTests.test_nonzero_without_receipts_is_not_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 237, in test_nonzero_without_receipts_is_not_zero
+    m=self.api(); args=case(); args[2]=[]; args[3].update(receipt_ids=[],accepted_count=0)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_original_output_step_ids_and_counts_never_rebuilt (test_persist_count_content.PersistCountContentTests.test_original_output_step_ids_and_counts_never_rebuilt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 247, in test_original_output_step_ids_and_counts_never_rebuilt
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_original_receipt_cardinality_and_decomposition (test_persist_count_content.PersistCountContentTests.test_original_receipt_cardinality_and_decomposition)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 230, in test_original_receipt_cardinality_and_decomposition
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_payload_aliases_cycles_and_deep_iterative_scan (test_persist_count_content.PersistCountContentTests.test_payload_aliases_cycles_and_deep_iterative_scan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 153, in test_payload_aliases_cycles_and_deep_iterative_scan
+    m=self.api(); shared={'k':None}; args=case(values=[shared,shared])
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_payload_node_text_depth_integer_exact_boundaries (test_persist_count_content.PersistCountContentTests.test_payload_node_text_depth_integer_exact_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 147, in test_payload_node_text_depth_integer_exact_boundaries
+    m=self.api(); args=case([M1],[{'k':[None,3]}]) # root,key,list,null,int = 5
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_persist_same_source_after_coverage (test_persist_count_content.PersistCountContentTests.test_persist_same_source_after_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 256, in test_persist_same_source_after_coverage
+    m=self.api(); args=case(); args[1]['source_ref']='steps.other.rows'
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_prescan_skips_missing_or_nonlist_members_until_metadata (test_persist_count_content.PersistCountContentTests.test_prescan_skips_missing_or_nonlist_members_until_metadata)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 172, in test_prescan_skips_missing_or_nonlist_members_until_metadata
+    m=self.api(); args=case(); args[1]['member_ids']=None
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_raw_bit_budget_does_not_reject_derived_decomposition_sum (test_persist_count_content.PersistCountContentTests.test_raw_bit_budget_does_not_reject_derived_decomposition_sum)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 211, in test_raw_bit_budget_does_not_reject_derived_decomposition_sum
+    m=self.api(); args=case([M1]); args[2][0].update(inserted_count=1,updated_count=1,unchanged_count=1)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_receipt_and_output_ids_1000_and_1001_limits (test_persist_count_content.PersistCountContentTests.test_receipt_and_output_ids_1000_and_1001_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 270, in test_receipt_and_output_ids_1000_and_1001_limits
+    m=self.api(); members=[uid(100+i) for i in range(1000)]; args=case(members)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_row_budget_precedes_element_scan (test_persist_count_content.PersistCountContentTests.test_row_budget_precedes_element_scan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 143, in test_row_budget_precedes_element_scan
+    m=self.api(); args=case(); args[0]['rows'][1]=None
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_self_consistent_different_equal_count_source_members_reject (test_persist_count_content.PersistCountContentTests.test_self_consistent_different_equal_count_source_members_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 260, in test_self_consistent_different_equal_count_source_members_reject
+    m=self.api(); args=case(); args[1]['member_ids']=args[2][0]['member_ids']=[M1,M3]
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_source_errors_precede_count_adapter_and_member_errors (test_persist_count_content.PersistCountContentTests.test_source_errors_precede_count_adapter_and_member_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 134, in test_source_errors_precede_count_adapter_and_member_errors
+    m=self.api(); args=case(values=[{}, {'tail':object()}]); args[1:]=[None]*3
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+======================================================================
+FAIL: test_zero_source_with_other_budgets_zero_still_checks_revision_bits (test_persist_count_content.PersistCountContentTests.test_zero_source_with_other_budgets_zero_still_checks_revision_bits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 90, in test_zero_source_with_other_budgets_zero_still_checks_revision_bits
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_persist_count_content.py", line 60, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR33 persist_count content API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR33 persist_count content API
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.008s
+
+FAILED (failures=38)

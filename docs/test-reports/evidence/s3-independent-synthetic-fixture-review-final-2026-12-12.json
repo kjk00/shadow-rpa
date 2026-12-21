@@ -1,0 +1,39 @@
+{
+  "scope": "Independent final readback only; no preparation rerun",
+  "command": [
+    "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "-B",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-review-final-2026-12-12.py"
+  ],
+  "started_utc": "2026-12-12T10:50:51.180284+00:00",
+  "finished_utc": "2026-12-12T10:50:51.215844+00:00",
+  "exit_code": 0,
+  "preparation_metadata_sha256": "8370495ac7b618a173b9dd7709f52ca811d1255423aba08ac354c6676ba630c7",
+  "preparation_raw_sha256": "58ea6a70e9a24a94fcf57ddf2c40e0dcb9c4555814bdfb1b3cd262f609a44da5",
+  "spec_raw_sha256": "eb67e69fa788ecfb77d244174a320dc400e2fda25cc825e1e22396cdd727d355",
+  "primitive_checks": 18,
+  "ordered_visibility_events": 4,
+  "bundles": 2,
+  "cleanup": {
+    "state": "removed",
+    "registered_objects_remaining": 0,
+    "root_absent": true
+  },
+  "qualified_publication": false,
+  "runtime_present": false,
+  "control_present": false,
+  "reader_ready": false,
+  "protection_audits": [
+    {
+      "baseline": "s3-independent-synthetic-fixture-review-baseline-2026-12-12.json",
+      "count": 68,
+      "mismatches": []
+    },
+    {
+      "baseline": "s3-independent-synthetic-fixture-integration-baseline-2026-12-12.json",
+      "count": 114,
+      "mismatches": []
+    }
+  ],
+  "script_sha256": "eb7c2c9125f0abe57df137824febe9683ffaddf05d3b1154308cc5a389bf7eab"
+}

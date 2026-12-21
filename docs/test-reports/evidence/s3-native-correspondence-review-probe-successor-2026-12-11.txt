@@ -1,0 +1,25 @@
+PASS cross_row_aliases_equivalent {"error_code": null, "passed": true, "row_count": 3}
+PASS last_alias_signedzero_detected {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS last_alias_large_integer_exact {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS integer_exact_bit_boundary {"error_code": null, "passed": true, "row_count": 1}
+PASS integer_one_bit_over_original {"error_code": "ORIGINAL_CONTENT_INTEGER_BUDGET_EXCEEDED", "passed": false, "row_count": null}
+PASS integer_one_bit_over_adapted {"error_code": "ADAPTED_CONTENT_INTEGER_BUDGET_EXCEEDED", "passed": false, "row_count": null}
+PASS unicode_key_normalization {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS surrogate_key_exact {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS subnormal_sign {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS float_nextafter {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS nested_bool_int {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS nested_int_float {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS unknown_nested_key_retained {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS nested_dict_order {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS adapted_tail_error_beats_empty_member_difference {"error_code": "ADAPTED_INVALID_NON_EMPTY_CONTENT", "passed": false, "row_count": null}
+PASS original_payload_budget_beats_source_and_adapted_error {"error_code": "ORIGINAL_CONTENT_NODE_BUDGET_EXCEEDED", "passed": false, "row_count": null}
+PASS late_occurrence_difference_beats_first_payload {"error_code": "ROW_OCCURRENCE_SEQUENCE_MISMATCH", "passed": false, "row_count": null}
+PASS original_late_hostile_key {"error_code": "ORIGINAL_INVALID_NON_EMPTY_CONTENT", "passed": false, "row_count": null}
+PASS adapted_late_hostile_key {"error_code": "ADAPTED_INVALID_NON_EMPTY_CONTENT", "passed": false, "row_count": null}
+PASS depth_6000_exact {"error_code": null, "passed": true, "row_count": 1}
+PASS depth_6000_rejected_one_less {"error_code": "ORIGINAL_CONTENT_DEPTH_EXCEEDED", "passed": false, "row_count": null}
+PASS depth_6000_terminal_difference {"error_code": "CONTENT_MISMATCH", "passed": false, "row_count": null}
+PASS width_20000 {"error_code": null, "passed": true, "row_count": 1}
+PASS width_200000 {"error_code": null, "passed": true, "row_count": 1}
+SUMMARY {"hooks": 0, "public_api_checks": 24, "wide_local_peak_measurements": [{"current_bytes": 481, "peak_bytes": 2298, "width": 20000}, {"current_bytes": 394, "peak_bytes": 2211, "width": 200000}]}

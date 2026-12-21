@@ -1,0 +1,514 @@
+{
+  "utc": "2026-12-07T11:30:26.224Z",
+  "executable": "/opt/homebrew/Cellar/node/26.13.1_2/bin/node",
+  "node": "v26.13.1",
+  "v8": "14.6.202.34-node.40",
+  "fixture_sha256": "6e4b389514b0273df973fe03c41d3517d3a3b10a629f2928d46c48be2bf2d397",
+  "scope": "native RegExp with explicit typeof string gate; no JSON Schema engine",
+  "results": {
+    "old": {
+      "pattern": "^[1-9][0-9]*$",
+      "checked": 49,
+      "mismatches": [],
+      "rows": [
+        {
+          "case_id": "one",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "nine",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "ten",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "many",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "beyond_float",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "long_ascii",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "empty",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "zero",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "double_zero",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "leading_zero",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "positive_sign",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "negative",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "fraction",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "exponent",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "hex",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "letter",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "ascii_space_prefix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "ascii_space_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "space_middle",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "lf_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "lf_double",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "cr_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "crlf_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "lf_prefix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "tab_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "vertical_tab",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "form_feed",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "null_char",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "nel_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "nbsp_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "em_space",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "line_separator",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "paragraph_separator",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "ideographic_space",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "bom_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "arabic_digits",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "fullwidth_digits",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "unicode_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "zero_width",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "integer",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "zero_number",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "negative_number",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "float",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "true",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "false",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "null",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "array",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "string_array",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "object",
+          "expected_valid": false,
+          "actual_valid": false
+        }
+      ]
+    },
+    "current": {
+      "pattern": "^[1-9][0-9]*(?![\\s\\S])",
+      "checked": 49,
+      "mismatches": [],
+      "rows": [
+        {
+          "case_id": "one",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "nine",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "ten",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "many",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "beyond_float",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "long_ascii",
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "case_id": "empty",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "zero",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "double_zero",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "leading_zero",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "positive_sign",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "negative",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "fraction",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "exponent",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "hex",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "letter",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "ascii_space_prefix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "ascii_space_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "space_middle",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "lf_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "lf_double",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "cr_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "crlf_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "lf_prefix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "tab_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "vertical_tab",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "form_feed",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "null_char",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "nel_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "nbsp_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "em_space",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "line_separator",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "paragraph_separator",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "ideographic_space",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "bom_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "arabic_digits",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "fullwidth_digits",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "unicode_suffix",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "zero_width",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "integer",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "zero_number",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "negative_number",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "float",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "true",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "false",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "null",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "array",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "string_array",
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "case_id": "object",
+          "expected_valid": false,
+          "actual_valid": false
+        }
+      ]
+    }
+  }
+}

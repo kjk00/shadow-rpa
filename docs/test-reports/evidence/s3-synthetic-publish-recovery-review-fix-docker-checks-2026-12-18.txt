@@ -1,0 +1,234 @@
+UTC_START=2026-12-18T04:49:30.867321+00:00
+COMMAND=docker compose build --no-cache checks && docker compose run --rm checks
+ Container shadow-rpa-checks-run-828a90484239 Creating 
+ Container shadow-rpa-checks-run-828a90484239 Created 
+.........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 1097 tests in 1.734s
+
+OK
+............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 764 tests in 4.656s
+
+OK
+M0 checks: /workspace
+OK   markdown relative links checked (1966)
+OK   JSON parsed: docs/test-fixtures/s3-cancel-observation-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-receipt-persist-provenance-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-step-event-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-safety-incident-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-content-read-boundary-v1.json
+OK   JSON parsed: docs/test-fixtures/controlled-browser-v2.json
+OK   JSON parsed: docs/test-fixtures/s1-products-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-event-batch-contract-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-terminal-attempt-confirmation-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-verification-authority-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-step-batch-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-step-service-linkage-v1.json
+OK   JSON parsed: docs/test-fixtures/s1-order-boundaries-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-execution-evidence-v1.json
+OK   JSON parsed: docs/test-fixtures/controlled-browser-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-rejected-batch-stop-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-event-envelope-edge-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-attempt-receipt-budget-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-fencing-token-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-terminal-attempt-cleanup-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-event-sequence-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-persist-member-coverage-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-durable-rejection-handoff-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-attempt-event-matrix-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-successful-completion-evidence-v1.json
+OK   JSON parsed: docs/test-fixtures/s2-workflow-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-origin-context-grant-v1.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-red-unit-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v11-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-test-final-identities-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-docker-run-2026-12-17.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-mysql-env-probe-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-review-probes-01-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-review-final-spec-evidence-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-testing-green-spec-continuation02-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-review-contract-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-review-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-env-probe-2026-12-15-02.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-continuation-gate-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v15-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-test-ready-final-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-green-mysql-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-review-baseline-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-test-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-env-probe-2026-12-15-03.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v9-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v3-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-successful-completion-review-protected-baseline-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-final2-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m0-signoff-2026-12-15-results.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-binding-probe.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-red-final-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-test-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-review-model-preflight-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-review-final-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-implementation-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m0-final-testing-2026-12-14-initial-results.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-probe-successor-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v4-2026-12-15.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-testing-green-spec-02-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-local-synthetic-content-source-integration-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-protected-delta-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-final-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-content-context-green-initial.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-test-green-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-review-script-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v12-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-review-final-test-verification-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-preparation-freeze-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-ready-final-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v8-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-testing-red-01-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m1-mysql-env-probe-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-green-container-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-review-green-host-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-green-container-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-env-probe-2026-12-15.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-continuation-integration-final-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-test-initial-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-test-preflight-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-test-red-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-initial-m0-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v8-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-review-baseline-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-review-fix-red-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-final2-2026-12-10.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-integration-implementation-authorization-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v6-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-content-context-red.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-red-container-2026-12-15.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-baseline-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-green-host-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v9-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-review-continuation-guards-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-m20-restart-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m0-baseline-acceptance-results-final-01-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-review-probes-02-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-execution-authorization-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-integration-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v7-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-source-runtime-review-protected-inputs-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-review-probe-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-cancel-observation-corrected-red-2026-12-07-metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-test-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-review-inventory-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m0-technical-exit-review-independent-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-oracle-successor-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-red-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-inventory-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-test-initial-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-guard-original-proof-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-green2-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-red-2026-12-15.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m0-trace-migration-final-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-initial-spec-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-review-final-inventory-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-review-probe-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-test-final-spec-2-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v5-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-integration-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-r1-r5-red-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-source-runtime-integration-final-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-initial-target-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-review-fix-green-host-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-red-successor-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v14-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-test-continuation-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-integration-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-green-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-test-final-spec-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-review-fix-green-container-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-oracle-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-network-isolation-probe-2026-12-15.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-green-container-2026-12-15.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v15-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-red-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m0-baseline-acceptance-results-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-prepare-01-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v10-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-final-spec-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v6-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-red-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v4-2026-12-15.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-red-final-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-review-blueprint-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-test-red-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-successful-completion-review-execution-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-evidence-final-2026-12-10.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-review-continuation-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-final-successor-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m0-final-testing-2026-12-14-final-results.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-test-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-initial-unit-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-review-baseline-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-inventory-cardinality-followup-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-content-context-green.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m0-trace-migration-test-red-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-review-baseline-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-review-probes-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-green-host-2026-12-15.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-handoff-successor-protected-inputs-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-review-red-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-test-red-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-integration-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-test-red-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v14-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v7-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-direct-red-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-review-oracle-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-red-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-attempt-event-matrix-checks-2026-12-08.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-budget-successor-protected-inputs-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-baseline-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-spec-01-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-review-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-integration-guard-maintenance-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-test-green-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-red-subset-proof-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-inventory-maintenance-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-final-m0-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-freeze-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-m20-restart-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/m0-final-review-2026-12-14-initial-audit.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v12-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-review-final-identities-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-red-mysql-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-env-probe-2026-12-15-04.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-test-red-2026-12-10.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v10-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v5-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-test-green-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-inventory-successor-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-green-host-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v11-2026-12-18.json
+OK   JSON parsed: docs/contracts/workflow.schema.json
+OK   JSON parsed: docs/contracts/openapi.json
+OK   JSON parsed: docs/contracts/examples/collection.workflow.json
+OK   JSON parsed: src/shadow_rpa/workflow/workflow.schema.json
+OK   OpenAPI version is 3.1.0
+OK   OpenAPI $ref targets checked (197; external=1)
+OK   OpenAPI required Agent and artifact paths are present
+OK   workflow JSON Schema is a JSON object
+OK   workflow example basic boundaries passed
+OK   traceability rows checked (42)
+WARN 32 planned test paths are absent; expected before implementation
+SUMMARY ok=215 warnings=1 failures=0
+EXIT=0
+UTC_END=2026-12-18T04:49:39.348299+00:00

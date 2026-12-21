@@ -1,0 +1,11 @@
+test_capacity_measurement_lists_workload_and_reference_environment (test_proposed_operating_targets.ProposedOperatingTargetsTests.test_capacity_measurement_lists_workload_and_reference_environment) ... ok
+test_freeze_roles_evidence_and_recovery_definitions_are_explicit (test_proposed_operating_targets.ProposedOperatingTargetsTests.test_freeze_roles_evidence_and_recovery_definitions_are_explicit) ... ok
+test_latency_success_denominators_and_failure_categories_are_defined (test_proposed_operating_targets.ProposedOperatingTargetsTests.test_latency_success_denominators_and_failure_categories_are_defined) ... ok
+test_m2_measurement_baseline_is_separate_from_m4_production_freeze (test_proposed_operating_targets.ProposedOperatingTargetsTests.test_m2_measurement_baseline_is_separate_from_m4_production_freeze) ... ok
+test_soak_and_uat_are_candidate_windows_with_recorded_results_required (test_proposed_operating_targets.ProposedOperatingTargetsTests.test_soak_and_uat_are_candidate_windows_with_recorded_results_required) ... ok
+test_unfrozen_production_targets_and_candidate_windows_are_proposed (test_proposed_operating_targets.ProposedOperatingTargetsTests.test_unfrozen_production_targets_and_candidate_windows_are_proposed) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

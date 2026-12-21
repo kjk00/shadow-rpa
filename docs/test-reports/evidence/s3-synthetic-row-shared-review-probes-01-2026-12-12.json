@@ -1,0 +1,33 @@
+{
+  "scope": "Independent final-source risk probes; synthetic pure core only, no runtime/time acceptance",
+  "command": [
+    "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "-B",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-review-probes-2026-12-12.py"
+  ],
+  "started_utc": "2026-12-12T08:44:46.815680+00:00",
+  "finished_utc": "2026-12-12T08:44:46.890178+00:00",
+  "exit_code": 0,
+  "before": {
+    "src/shadow_rpa/execution/synthetic_row.py": "97796a14d6537b71d744b5a2cba226d3b239dd824e5a69ecc99eaaf815335d7a",
+    "tests/unit/test_synthetic_row_shared.py": "6ef274f0202734ee9fa0a57343a8f1ef5abe164992f3b18f9d188bf8553b3ebe",
+    "tests/unit/test_synthetic_row.py": "52dddc4cdb162f273f7279a4e940cc114461c04fa1ab863e78664f914c67e566",
+    "docs/adr/0041-shared-synthetic-row-core.md": "a3d483047568818ebfcd6b53c81be9689525fd73146ca26eb550ef09e28291d5",
+    "docs/test-plans/s3-synthetic-row-shared-v1.md": "61f2e92bcd8c3aa85b87947a9ffa514e0f62759cd6d87d3c474f43cd00d16716",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-review-probes-2026-12-12.py": "92f984d79489b2933f241f0bd0666874a58df53572d96cb9edb3552ee2a23943",
+    "pyproject.toml": "250972d6c392e45a62242447f73ec07604323dc2765a01178947700f4cf0fa28",
+    "poetry.lock": "de0b880f1c193cb21ae05b00a0a0819acefe5bdec5db30c618856074a4ec7bc5"
+  },
+  "after": {
+    "src/shadow_rpa/execution/synthetic_row.py": "97796a14d6537b71d744b5a2cba226d3b239dd824e5a69ecc99eaaf815335d7a",
+    "tests/unit/test_synthetic_row_shared.py": "6ef274f0202734ee9fa0a57343a8f1ef5abe164992f3b18f9d188bf8553b3ebe",
+    "tests/unit/test_synthetic_row.py": "52dddc4cdb162f273f7279a4e940cc114461c04fa1ab863e78664f914c67e566",
+    "docs/adr/0041-shared-synthetic-row-core.md": "a3d483047568818ebfcd6b53c81be9689525fd73146ca26eb550ef09e28291d5",
+    "docs/test-plans/s3-synthetic-row-shared-v1.md": "61f2e92bcd8c3aa85b87947a9ffa514e0f62759cd6d87d3c474f43cd00d16716",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-review-probes-2026-12-12.py": "92f984d79489b2933f241f0bd0666874a58df53572d96cb9edb3552ee2a23943",
+    "pyproject.toml": "250972d6c392e45a62242447f73ec07604323dc2765a01178947700f4cf0fa28",
+    "poetry.lock": "de0b880f1c193cb21ae05b00a0a0819acefe5bdec5db30c618856074a4ec7bc5"
+  },
+  "input_stable": true,
+  "raw_sha256": "2632065a9ebdb08dbd47285c8f44bcb53dced42e9fd96c95f23aa985a6e3ece0"
+}

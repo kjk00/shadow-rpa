@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-11T09:15:51.093937+00:00",
+  "classification": "independent_readonly_implementation_gate_recheck_not_implementation_authorization",
+  "red_metadata_sha256": "e222434f40a57cf19410445f6f44c6188fd0804b37791883c2ebd00e4c588b5e",
+  "checked_inputs": 59,
+  "all_frozen_inputs_equal": true,
+  "red_exit": 1,
+  "red_raw_sha256": "cd309ee37f330edcd484c0c2a54beba1d24c929d6cb40704f33dea02f0c6df16",
+  "explicit_missing_api_assertions": 37,
+  "target_module_absent": false,
+  "scope": "bounded given canonical UTC/Z business-field content only"
+}

@@ -1,0 +1,40 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "tools/check_m0.py"
+  ],
+  "started_utc": "2026-12-16T10:41:17.854952+00:00",
+  "finished_utc": "2026-12-16T10:41:18.167397+00:00",
+  "exit_code": 0,
+  "python": "3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]",
+  "inputs_before": {
+    "docs/adr/0053-cli-defensive-result-boundaries.md": "8ed378684cda14b45718e73ab1bcfa633937adba569ba94e1ddee9a3b2c58053",
+    "docs/test-plans/cli-result-boundary-v1.md": "0acecab45a144e8d493c7a519dbd6d52f963cef3731371255bace54201faf490",
+    "tests/unit/test_cli_result_boundary.py": "8855fe07186110139dfea9b1301e96f3da5b0c96aec3d0dade615ce1e0e72912",
+    "src/shadow_rpa/cli/main.py": "d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a",
+    "tests/unit/test_cli_contract.py": "c7b4a0db48da003b70fd56bf39f6253fea6193c02a929e44e8ae03a904b30e3e",
+    "tests/unit/test_cli_argument_stage_review_fix.py": "53b0f695299f2a7926aabf4366c48212d6cd6c20afca335807bdcba50d886073",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "aa7d4852eb7301fe563050b096d3d7a79cefb7d36e78678dd437e8af8ef97806",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "955087e561b961ffe9e8883ee74a1ee08bc9a85ccd39818797c43ead4925d5a2",
+    "tests/spec/test_rejected_batch_stop_spec.py": "82fbf186b91424f2e54b873f4c884e3bcb2de3286c005dd2dd81c47b11ffeb7f",
+    "tests/spec/test_safety_incident_spec.py": "d8304a5ae4db0f0384fd2b8014686062f2305a34a2d16b363926ee134ae9188a",
+    "tests/spec/test_step_service_linkage_spec.py": "56bf589eeab9a7b5bd9e8f8786565ecc6e1f699f6fb0ed4de54a6d80043069be",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "1af7619b6ab6ef9ae11999258257af15640785359dae1199e0da4a57a8957486"
+  },
+  "inputs_after": {
+    "docs/adr/0053-cli-defensive-result-boundaries.md": "8ed378684cda14b45718e73ab1bcfa633937adba569ba94e1ddee9a3b2c58053",
+    "docs/test-plans/cli-result-boundary-v1.md": "0acecab45a144e8d493c7a519dbd6d52f963cef3731371255bace54201faf490",
+    "tests/unit/test_cli_result_boundary.py": "8855fe07186110139dfea9b1301e96f3da5b0c96aec3d0dade615ce1e0e72912",
+    "src/shadow_rpa/cli/main.py": "d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a",
+    "tests/unit/test_cli_contract.py": "c7b4a0db48da003b70fd56bf39f6253fea6193c02a929e44e8ae03a904b30e3e",
+    "tests/unit/test_cli_argument_stage_review_fix.py": "53b0f695299f2a7926aabf4366c48212d6cd6c20afca335807bdcba50d886073",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "aa7d4852eb7301fe563050b096d3d7a79cefb7d36e78678dd437e8af8ef97806",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "955087e561b961ffe9e8883ee74a1ee08bc9a85ccd39818797c43ead4925d5a2",
+    "tests/spec/test_rejected_batch_stop_spec.py": "82fbf186b91424f2e54b873f4c884e3bcb2de3286c005dd2dd81c47b11ffeb7f",
+    "tests/spec/test_safety_incident_spec.py": "d8304a5ae4db0f0384fd2b8014686062f2305a34a2d16b363926ee134ae9188a",
+    "tests/spec/test_step_service_linkage_spec.py": "56bf589eeab9a7b5bd9e8f8786565ecc6e1f699f6fb0ed4de54a6d80043069be",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "1af7619b6ab6ef9ae11999258257af15640785359dae1199e0da4a57a8957486"
+  },
+  "output_sha256": "e5ede6e38d6aa9515d35f84a503daf6d41bebb8fb9a52e35a8c6513469c4f999"
+}

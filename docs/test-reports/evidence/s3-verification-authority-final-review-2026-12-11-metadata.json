@@ -1,0 +1,63 @@
+{
+  "classification": "independent_finite_static_spec_audit_not_runtime_acceptance",
+  "started_utc": "2026-12-11T04:21:59.231211+00:00",
+  "inputs_before": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "1fbd0a21f326c0503b5024ab8ea5d7adf2523035fa91b1da71201f127fcedcfc",
+    "docs/test-plans/s3-verification-authority-v1.md": "fed15fbfafa1d0655fa97bed27c19603229da8f1b78dfc643d3e1daa60920225",
+    "tests/spec/test_verification_authority_spec.py": "7d265dc8ac76f7e2ed3fc98d3ec23d1cfb49911276dc888ca786cd44c2021c30",
+    "tests/spec/test_verification_content_context_spec.py": "305c4a358f1db0eb5edb5b885343b4199430d6f8c2acbd856113fab0efb0211c",
+    "docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-audit.py": "a4d025b226b8bb91e304a09de0468fa2bbbe6b6d335610452b36cca39e37b801",
+    "docs/test-reports/evidence/s3-verification-authority-review-audit-2026-12-10.py": "7dce3d273395d98e0d9cab8d986c5e13918b225b74ac91f2cb6397887f0c866c",
+    "docs/test-reports/evidence/s3-verification-authority-review-continuation-2026-12-11-successor-audit.py": "d51ce5b2a81a1712415cab580852f9c73d32d2bcd12b84aaa8374f964cc3bc57",
+    "docs/test-reports/evidence/s3-verification-authority-review-protected-baseline-2026-12-10.json": "8f46fc4d4ecebc8ad4c620ab4f50d0040988db3dc94bf53e300220236ea1ca60"
+  },
+  "commands": [
+    {
+      "label": "audit",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-audit.py"
+      ],
+      "started_utc": "2026-12-11T04:21:59.234056+00:00",
+      "finished_utc": "2026-12-11T04:21:59.309248+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-audit.txt",
+      "output_sha256": "a1671762d6b6b1763f60c2305b89df691415d4e1197d4ecc04e67efb74bd9e34"
+    },
+    {
+      "label": "target",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-p",
+        "test_verification*spec.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-11T04:21:59.309321+00:00",
+      "finished_utc": "2026-12-11T04:21:59.367190+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-target.txt",
+      "output_sha256": "2e4a88cfa953fa8c0b462016012908e22d4243664e8fa7beb9bd33219cd2ec3e"
+    }
+  ],
+  "finished_utc": "2026-12-11T04:21:59.367259+00:00",
+  "inputs_after": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "1fbd0a21f326c0503b5024ab8ea5d7adf2523035fa91b1da71201f127fcedcfc",
+    "docs/test-plans/s3-verification-authority-v1.md": "fed15fbfafa1d0655fa97bed27c19603229da8f1b78dfc643d3e1daa60920225",
+    "tests/spec/test_verification_authority_spec.py": "7d265dc8ac76f7e2ed3fc98d3ec23d1cfb49911276dc888ca786cd44c2021c30",
+    "tests/spec/test_verification_content_context_spec.py": "305c4a358f1db0eb5edb5b885343b4199430d6f8c2acbd856113fab0efb0211c",
+    "docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-audit.py": "a4d025b226b8bb91e304a09de0468fa2bbbe6b6d335610452b36cca39e37b801",
+    "docs/test-reports/evidence/s3-verification-authority-review-audit-2026-12-10.py": "7dce3d273395d98e0d9cab8d986c5e13918b225b74ac91f2cb6397887f0c866c",
+    "docs/test-reports/evidence/s3-verification-authority-review-continuation-2026-12-11-successor-audit.py": "d51ce5b2a81a1712415cab580852f9c73d32d2bcd12b84aaa8374f964cc3bc57",
+    "docs/test-reports/evidence/s3-verification-authority-review-protected-baseline-2026-12-10.json": "8f46fc4d4ecebc8ad4c620ab4f50d0040988db3dc94bf53e300220236ea1ca60"
+  },
+  "inputs_unchanged": true
+}

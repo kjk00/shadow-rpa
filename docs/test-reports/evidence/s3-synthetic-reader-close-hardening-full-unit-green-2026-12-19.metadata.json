@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-19T05:10:19.606502+00:00",
+  "command": ".venv/bin/python -B -m unittest discover -s tests/unit",
+  "exit": 0,
+  "result": "1124 tests OK",
+  "kind": "green_full_unit",
+  "evidence_sha256": "e0a655296b7155b7ccec19ac6d902047a6d63f15689c92c80cb718ab231576c5",
+  "key_sha256": {
+    "docs/adr/0058-synthetic-reader-close-isolation.md": "182188df013be490ddb49d29d127c315181c7fe69de0a0be589ab6be6e90a581",
+    "docs/test-plans/s3-synthetic-reader-close-hardening-v1.md": "5eff9787e851571534616df6bca90c390a58de13ba6b5050089dbf8e8f11f3e1",
+    "docs/reviews/s3-synthetic-reader-close-hardening-ready-2026-12-19.md": "4a37f7e3014199dbbc624676e78d2e3a308a28d94a378d4529c826c97ff77c50",
+    "tests/unit/test_synthetic_source_reader_close_hardening.py": "59a5823673aa39647b5d61c207a34d55f0cbdd3ccfa696d631a4071129f060e8",
+    "src/shadow_rpa/execution/synthetic_source.py": "9c31ac24a589cc95fdb7ed1e1a5b70bcd4b8036562e25954e18fa860c8a493c5",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v18-2026-12-19.json": "95b9b35324c73e7eaeb693c273faa01e11063e1f7f974c90e73dc5141d6b65ca",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v18-2026-12-19.json": "453ab77e7abf353294688d13311835ede529716fb02f00b2616597df5b6b07bd"
+  },
+  "evidence": {
+    "path": "docs/test-reports/evidence/s3-synthetic-reader-close-hardening-full-unit-green-2026-12-19.txt",
+    "sha256": "e0a655296b7155b7ccec19ac6d902047a6d63f15689c92c80cb718ab231576c5"
+  }
+}

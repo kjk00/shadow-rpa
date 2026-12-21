@@ -1,0 +1,15 @@
+{
+  "classification": "postcheck_result_append_and_report_actor_wording_only",
+  "before": {
+    "docs/08-delivery-roadmap.md": "103495cb0df8e0eb5e189aad0fe166e32b0b2b14c0c27cd8cc3d23b3c9ee213a",
+    "docs/m0-review.md": "37d6fe93b13f1bf851d410e1c509268356027c6b3a72b57319c5c897dce06952",
+    "docs/test-reports/s3-synthetic-source-runtime-2026-12-12.md": "2b20c24110f32c08f132ff17d91b8df673cc43c7a55f7bd3e2a6ad411700551f"
+  },
+  "after": {
+    "docs/08-delivery-roadmap.md": "83bf82193b6e05b2e95705005c8a37aac4376e483798c33f53ce572be739a70a",
+    "docs/m0-review.md": "4a55b84778bd26b907cb801b56bcc0a936fa4bca41d912ed0e9b04de187621ef",
+    "docs/test-reports/s3-synthetic-source-runtime-2026-12-12.md": "b16148f78e87682b4d6f8c36049a7349f0d78a0a916375d267b09bf073006aec"
+  },
+  "diff_check_exit": 0,
+  "frozen_adr_plan_unchanged": true
+}

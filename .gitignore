@@ -227,6 +227,7 @@ __marimo__/
 /.aws/
 /.agents/
 /.codex/
+/.workbuddy-ai/
 
 # Secrets and local runtime state.
 .env

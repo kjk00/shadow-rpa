@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/docs/test-reports/evidence/s3-content-read-boundary-test-runner-2026-12-11.py", line 17, in <module>
+    assert freeze['classification']=='synthetic_contract_check_freeze_not_business_approval'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

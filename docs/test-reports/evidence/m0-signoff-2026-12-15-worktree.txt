@@ -1,0 +1,217 @@
+ M CONTRIBUTING.md
+ M README.md
+ M docs/00-project-charter.md
+ M docs/01-requirements.md
+ M docs/02-quality-attributes.md
+ M docs/03-architecture.md
+ M docs/04-domain-and-data.md
+ M docs/05-workflow-spec.md
+ M docs/06-security.md
+ M docs/07-test-and-acceptance.md
+ M docs/08-delivery-roadmap.md
+ M docs/09-operations.md
+ M docs/adr/0004-slice-readiness.md
+ M docs/contracts/agent-protocol.md
+ M docs/contracts/examples/collection.workflow.json
+ M docs/contracts/openapi.json
+ M docs/contracts/workflow.schema.json
+ M docs/m0-review.md
+ M docs/traceability.csv
+ M poetry.lock
+ M pyproject.toml
+ M tests/spec/test_m0_static_checks.py
+ M tests/spec/test_product_record_contract.py
+ M tests/spec/test_s1_readiness_spec.py
+ M tools/check_m0.py
+?? .dockerignore
+?? Dockerfile
+?? compose.yaml
+?? docs/adr/0007-local-workflow-validation.md
+?? docs/adr/0008-execution-state-transition-core.md
+?? docs/adr/0009-event-sequence-planning.md
+?? docs/adr/0010-execution-evidence-contract.md
+?? docs/adr/0011-step-event-projection.md
+?? docs/adr/0012-execution-lifecycle-decisions.md
+?? docs/adr/0013-docker-development-checks.md
+?? docs/adr/0014-step-batch-projection.md
+?? docs/adr/0015-event-batch-request-boundary.md
+?? docs/adr/0016-execution-event-wire-edge-contract.md
+?? docs/adr/0017-cancel-command-observation-contract.md
+?? docs/adr/0018-fencing-token-wire-format.md
+?? docs/adr/0019-attempt-event-and-retry-matrix.md
+?? docs/adr/0020-terminal-attempt-confirmation.md
+?? docs/adr/0021-safety-incident-admission-and-recovery.md
+?? docs/adr/0022-terminal-attempt-cleanup.md
+?? docs/adr/0023-step-service-state-linkage.md
+?? docs/adr/0024-rejected-batch-stop-and-recovery.md
+?? docs/adr/0025-durable-rejection-handoff.md
+?? docs/adr/0026-attempt-receipt-budget.md
+?? docs/adr/0027-receipt-persist-provenance.md
+?? docs/adr/0028-origin-context-grant.md
+?? docs/adr/0029-persist-member-coverage.md
+?? docs/adr/0030-successful-completion-evidence.md
+?? docs/adr/0031-verification-authority-and-witness-binding.md
+?? docs/adr/0032-non-empty-content-assessment.md
+?? docs/adr/0033-persist-count-content-assessment.md
+?? docs/adr/0034-required-fields-content-assessment.md
+?? docs/adr/0035-authoritative-content-read-boundary.md
+?? docs/adr/0036-native-content-correspondence.md
+?? docs/adr/0037-authoritative-manifest-publication-and-closure.md
+?? docs/adr/0038-local-synthetic-content-source.md
+?? docs/adr/0039-bounded-synthetic-row-decoding.md
+?? docs/adr/0040-synthetic-source-runtime-contract.md
+?? docs/adr/0041-shared-synthetic-row-core.md
+?? docs/adr/0042-independent-synthetic-fixture-publication.md
+?? docs/adr/0043-m0-baseline-acceptance-and-m1-entry.md
+?? docs/adr/0044-m0-trace-migration-and-technical-exit.md
+?? docs/project-status-and-estimates-2026-12-13.md
+?? docs/reviews/
+?? docs/test-fixtures/m0-traceability-pre-migration.csv
+?? docs/test-fixtures/s2-workflow-v1.json
+?? docs/test-fixtures/s3-attempt-event-matrix-v1.json
+?? docs/test-fixtures/s3-attempt-receipt-budget-v1.json
+?? docs/test-fixtures/s3-cancel-observation-v1.json
+?? docs/test-fixtures/s3-content-read-boundary-v1.json
+?? docs/test-fixtures/s3-durable-rejection-handoff-v1.json
+?? docs/test-fixtures/s3-event-batch-contract-v1.json
+?? docs/test-fixtures/s3-event-envelope-edge-v1.json
+?? docs/test-fixtures/s3-event-sequence-v1.json
+?? docs/test-fixtures/s3-execution-evidence-v1.json
+?? docs/test-fixtures/s3-fencing-token-v1.json
+?? docs/test-fixtures/s3-origin-context-grant-v1.json
+?? docs/test-fixtures/s3-persist-member-coverage-v1.json
+?? docs/test-fixtures/s3-receipt-persist-provenance-v1.json
+?? docs/test-fixtures/s3-rejected-batch-stop-v1.json
+?? docs/test-fixtures/s3-safety-incident-v1.json
+?? docs/test-fixtures/s3-step-batch-v1.json
+?? docs/test-fixtures/s3-step-event-v1.json
+?? docs/test-fixtures/s3-step-service-linkage-v1.json
+?? docs/test-fixtures/s3-successful-completion-evidence-v1.json
+?? docs/test-fixtures/s3-terminal-attempt-cleanup-v1.json
+?? docs/test-fixtures/s3-terminal-attempt-confirmation-v1.json
+?? docs/test-fixtures/s3-verification-authority-v1.json
+?? docs/test-plans/docker-checks-v1.md
+?? docs/test-plans/m0-baseline-acceptance-v1.md
+?? docs/test-plans/m0-json-scan-boundary-v1.md
+?? docs/test-plans/m0-trace-migration-v1.md
+?? docs/test-plans/m1-controlled-browser-boundary-v1.md
+?? docs/test-plans/s2-workflow-v1.md
+?? docs/test-plans/s3-attempt-event-matrix-v1.md
+?? docs/test-plans/s3-attempt-receipt-budget-v1.md
+?? docs/test-plans/s3-cancel-observation-v1.md
+?? docs/test-plans/s3-content-read-boundary-v1.md
+?? docs/test-plans/s3-durable-rejection-handoff-v1.md
+?? docs/test-plans/s3-event-batch-contract-v1.md
+?? docs/test-plans/s3-event-envelope-edge-v1.md
+?? docs/test-plans/s3-event-sequence-v1.md
+?? docs/test-plans/s3-execution-evidence-v1.md
+?? docs/test-plans/s3-fencing-token-v1.md
+?? docs/test-plans/s3-independent-synthetic-fixture-v1.md
+?? docs/test-plans/s3-local-synthetic-content-source-v1.md
+?? docs/test-plans/s3-native-correspondence-v1.md
+?? docs/test-plans/s3-non-empty-content-v1.md
+?? docs/test-plans/s3-origin-context-grant-v1.md
+?? docs/test-plans/s3-persist-count-content-v1.md
+?? docs/test-plans/s3-persist-member-coverage-v1.md
+?? docs/test-plans/s3-receipt-persist-provenance-v1.md
+?? docs/test-plans/s3-rejected-batch-stop-v1.md
+?? docs/test-plans/s3-required-fields-content-v1.md
+?? docs/test-plans/s3-safety-incident-v1.md
+?? docs/test-plans/s3-state-machine-v1.md
+?? docs/test-plans/s3-step-batch-v1.md
+?? docs/test-plans/s3-step-event-v1.md
+?? docs/test-plans/s3-step-service-linkage-v1.md
+?? docs/test-plans/s3-successful-completion-evidence-v1.md
+?? docs/test-plans/s3-synthetic-row-shared-v1.md
+?? docs/test-plans/s3-synthetic-row-v1.md
+?? docs/test-plans/s3-synthetic-source-runtime-v1.md
+?? docs/test-plans/s3-terminal-attempt-cleanup-v1.md
+?? docs/test-plans/s3-terminal-attempt-confirmation-v1.md
+?? docs/test-plans/s3-verification-authority-v1.md
+?? docs/test-reports/docker-checks-2026-12-04.md
+?? docs/test-reports/evidence/
+?? docs/test-reports/m0-baseline-acceptance-2026-12-13.md
+?? docs/test-reports/m0-final-verification-2026-12-14.md
+?? docs/test-reports/m0-json-scan-boundary-2026-12-05.md
+?? docs/test-reports/m0-technical-exit-2026-12-13.md
+?? docs/test-reports/m0-trace-migration-2026-12-13.md
+?? docs/test-reports/m1-browser-environment-readiness-2026-12-15.md
+?? docs/test-reports/s2-workflow-2026-12-03.md
+?? docs/test-reports/s3-attempt-event-matrix-2026-12-08.md
+?? docs/test-reports/s3-attempt-receipt-budget-2026-12-09.md
+?? docs/test-reports/s3-cancel-observation-2026-12-07.md
+?? docs/test-reports/s3-content-read-boundary-2026-12-11.md
+?? docs/test-reports/s3-durable-rejection-handoff-2026-12-09.md
+?? docs/test-reports/s3-event-batch-contract-2026-12-04.md
+?? docs/test-reports/s3-event-envelope-edge-2026-12-05.md
+?? docs/test-reports/s3-event-sequence-2026-12-04.md
+?? docs/test-reports/s3-execution-evidence-2026-12-04.md
+?? docs/test-reports/s3-fencing-token-2026-12-07.md
+?? docs/test-reports/s3-independent-synthetic-fixture-2026-12-12.md
+?? docs/test-reports/s3-local-synthetic-content-source-2026-12-12.md
+?? docs/test-reports/s3-native-correspondence-2026-12-11.md
+?? docs/test-reports/s3-non-empty-content-2026-12-11.md
+?? docs/test-reports/s3-origin-context-grant-2026-12-09.md
+?? docs/test-reports/s3-persist-count-content-2026-12-11.md
+?? docs/test-reports/s3-persist-member-coverage-2026-12-10.md
+?? docs/test-reports/s3-receipt-persist-provenance-2026-12-09.md
+?? docs/test-reports/s3-rejected-batch-stop-2026-12-08.md
+?? docs/test-reports/s3-required-fields-content-2026-12-11.md
+?? docs/test-reports/s3-safety-incident-2026-12-08.md
+?? docs/test-reports/s3-state-machine-2026-12-04.md
+?? docs/test-reports/s3-step-batch-2026-12-04.md
+?? docs/test-reports/s3-step-event-2026-12-04.md
+?? docs/test-reports/s3-step-service-linkage-2026-12-08.md
+?? docs/test-reports/s3-successful-completion-evidence-2026-12-10.md
+?? docs/test-reports/s3-synthetic-row-2026-12-12.md
+?? docs/test-reports/s3-synthetic-row-shared-2026-12-12.md
+?? docs/test-reports/s3-synthetic-row-shared-development-continuation-2026-12-12.md
+?? docs/test-reports/s3-synthetic-source-runtime-2026-12-12.md
+?? docs/test-reports/s3-terminal-attempt-cleanup-2026-12-08.md
+?? docs/test-reports/s3-terminal-attempt-confirmation-2026-12-08.md
+?? docs/test-reports/s3-verification-authority-2026-12-10.md
+?? docs/test-reports/s3-verification-authority-final-2026-12-11.md
+?? src/shadow_rpa/execution/
+?? src/shadow_rpa/workflow/
+?? tests/spec/test_attempt_event_matrix_spec.py
+?? tests/spec/test_attempt_receipt_budget_spec.py
+?? tests/spec/test_cancel_observation_contract.py
+?? tests/spec/test_content_read_boundary_spec.py
+?? tests/spec/test_docker_contract.py
+?? tests/spec/test_dsl_schema_ready.py
+?? tests/spec/test_durable_rejection_handoff_spec.py
+?? tests/spec/test_event_batch_contract.py
+?? tests/spec/test_event_sequence_spec.py
+?? tests/spec/test_execution_event_edge_contract.py
+?? tests/spec/test_execution_evidence_contract.py
+?? tests/spec/test_fencing_token_contract.py
+?? tests/spec/test_m0_json_scan_boundary.py
+?? tests/spec/test_m0_trace_migration.py
+?? tests/spec/test_origin_context_grant_spec.py
+?? tests/spec/test_proposed_operating_targets.py
+?? tests/spec/test_receipt_persist_provenance_spec.py
+?? tests/spec/test_rejected_batch_stop_spec.py
+?? tests/spec/test_safety_incident_spec.py
+?? tests/spec/test_state_spec_consistency.py
+?? tests/spec/test_step_batch_spec.py
+?? tests/spec/test_step_event_spec.py
+?? tests/spec/test_step_service_linkage_spec.py
+?? tests/spec/test_successful_completion_evidence_spec.py
+?? tests/spec/test_terminal_attempt_cleanup_spec.py
+?? tests/spec/test_terminal_attempt_confirmation_spec.py
+?? tests/spec/test_traceability_contract.py
+?? tests/spec/test_verification_authority_spec.py
+?? tests/spec/test_verification_content_context_spec.py
+?? tests/unit/test_dsl_validation_and_semantics.py
+?? tests/unit/test_event_sequence.py
+?? tests/unit/test_execution_state_machine.py
+?? tests/unit/test_native_correspondence.py
+?? tests/unit/test_non_empty_content.py
+?? tests/unit/test_persist_count_content.py
+?? tests/unit/test_persist_member_coverage.py
+?? tests/unit/test_required_fields_content.py
+?? tests/unit/test_step_batch_projection.py
+?? tests/unit/test_step_event_projection.py
+?? tests/unit/test_synthetic_row.py
+?? tests/unit/test_synthetic_row_shared.py
+?? tools/m0_trace_migration.py

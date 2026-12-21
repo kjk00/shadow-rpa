@@ -1,0 +1,12 @@
+======================================================================
+FAIL: test_business_wire_and_trace_inputs_stay_byte_identical (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_business_wire_and_trace_inputs_stay_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_safety_incident_spec.py", line 256, in test_business_wire_and_trace_inputs_stay_byte_identical
+    self.assertEqual(len(PROTECTED_INPUTS),20)
+AssertionError: 21 != 20
+
+----------------------------------------------------------------------
+Ran 741 tests in 1.815s
+
+FAILED (failures=1)

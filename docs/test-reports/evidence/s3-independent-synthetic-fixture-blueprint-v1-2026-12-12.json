@@ -1,0 +1,158 @@
+{
+  "blueprint_version": 1,
+  "scope": "preparatory_only",
+  "control_facts": "placeholders_only",
+  "bundles": [
+    {
+      "label": "nonzero",
+      "catalog_text": "{\"catalog_format\":\"shadow-rpa.synthetic-catalog\",\"catalog_format_version\":1,\"registration_id\":\"40000000-0000-4000-8000-000000000001\",\"package_id\":\"10000000-0000-4000-8000-000000000001\",\"package_revision\":1,\"manifest_id\":\"20000000-0000-4000-8000-000000000001\",\"manifest_revision\":\"30000000-0000-4000-8000-000000000001\",\"manifest_sha256\":\"601cd8a511b862e3c32072faa4ab18c7574d2428d8c712cff417c012fdf41af0\",\"format_version\":1,\"package_relative_path\":\"10000000-0000-4000-8000-000000000001/1\",\"output_binding\":{\"tenant_id\":\"fixture-tenant\",\"account_id\":\"fixture-account\",\"job_id\":\"80000000-0000-4000-8000-000000000001\",\"attempt_id\":\"90000000-0000-4000-8000-000000000001\",\"fencing_token\":\"7\",\"definition_id\":\"fixture-definition-v1\",\"producer_step_id\":\"collect_items\",\"producer_step_ordinal\":0,\"output_slot\":\"items-nonzero\",\"source_kind\":\"standard\",\"entity\":\"order\"},\"producer_record_id\":\"50000000-0000-4000-8000-000000000001\",\"publisher_id\":\"fixture-publisher\",\"publisher_version\":\"fixture-preparation-v1\",\"authorization_revision_at_publish\":\"publish-fixture-r1\"}\n",
+      "manifest_text": "{\"format\":\"shadow-rpa.synthetic-package\",\"format_version\":1,\"package_id\":\"10000000-0000-4000-8000-000000000001\",\"package_revision\":1,\"manifest_id\":\"20000000-0000-4000-8000-000000000001\",\"manifest_revision\":\"30000000-0000-4000-8000-000000000001\",\"output_binding\":{\"tenant_id\":\"fixture-tenant\",\"account_id\":\"fixture-account\",\"job_id\":\"80000000-0000-4000-8000-000000000001\",\"attempt_id\":\"90000000-0000-4000-8000-000000000001\",\"fencing_token\":\"7\",\"definition_id\":\"fixture-definition-v1\",\"producer_step_id\":\"collect_items\",\"producer_step_ordinal\":0,\"output_slot\":\"items-nonzero\",\"source_kind\":\"standard\",\"entity\":\"order\"},\"shards\":[{\"shard_id\":\"60000000-0000-4000-8000-000000000001\",\"ordinal\":0,\"path\":\"shards/60000000-0000-4000-8000-000000000001.jsonl\",\"sha256\":\"9eb10d603fb8b3cabad24a1acff0c38811df70fcd7a1f806cfea61c5643c5ab1\",\"occurrences\":[\"70000000-0000-4000-8000-000000000001\",\"70000000-0000-4000-8000-000000000002\"]},{\"shard_id\":\"60000000-0000-4000-8000-000000000002\",\"ordinal\":1,\"path\":\"shards/60000000-0000-4000-8000-000000000002.jsonl\",\"sha256\":\"362c934f419f54ae772a695aef15ba22d4cf09c7e783a8a87a8fcf69b5de3ab3\",\"occurrences\":[\"70000000-0000-4000-8000-000000000003\"]}]}\n",
+      "shards": [
+        {
+          "shard_id": "60000000-0000-4000-8000-000000000001",
+          "raw_text": "{\"occurrence_id\":\"70000000-0000-4000-8000-000000000001\",\"value\":{\"x\":[null,3],\"flag\":true,\"zero\":-0.0}}\n{\"occurrence_id\":\"70000000-0000-4000-8000-000000000002\",\"value\":{\"text\":\"A\\uD83D\\uDE00\",\"n\":-0,\"fraction\":1.5}}\n"
+        },
+        {
+          "shard_id": "60000000-0000-4000-8000-000000000002",
+          "raw_text": "{\"occurrence_id\":\"70000000-0000-4000-8000-000000000003\",\"value\":{\"x\":[null,3],\"flag\":true,\"zero\":-0.0}}\n"
+        }
+      ],
+      "expected": {
+        "package_entries": [
+          "manifest.json",
+          "shards"
+        ],
+        "shard_paths": [
+          "shards/60000000-0000-4000-8000-000000000001.jsonl",
+          "shards/60000000-0000-4000-8000-000000000002.jsonl"
+        ],
+        "occurrence_order": [
+          "70000000-0000-4000-8000-000000000001",
+          "70000000-0000-4000-8000-000000000002",
+          "70000000-0000-4000-8000-000000000003"
+        ],
+        "rows": [
+          {
+            "occurrence_id": "70000000-0000-4000-8000-000000000001",
+            "value": {
+              "x": [
+                null,
+                3
+              ],
+              "flag": true,
+              "zero": -0.0
+            }
+          },
+          {
+            "occurrence_id": "70000000-0000-4000-8000-000000000002",
+            "value": {
+              "text": "A\ud83d\ude00",
+              "n": 0,
+              "fraction": 1.5
+            }
+          },
+          {
+            "occurrence_id": "70000000-0000-4000-8000-000000000003",
+            "value": {
+              "x": [
+                null,
+                3
+              ],
+              "flag": true,
+              "zero": -0.0
+            }
+          }
+        ],
+        "expected_rows_python_literal": "[{'occurrence_id': '70000000-0000-4000-8000-000000000001', 'value': {'x': [None, 3], 'flag': True, 'zero': -0.0}}, {'occurrence_id': '70000000-0000-4000-8000-000000000002', 'value': {'text': 'A\ud83d\ude00', 'n': 0, 'fraction': 1.5}}, {'occurrence_id': '70000000-0000-4000-8000-000000000003', 'value': {'x': [None, 3], 'flag': True, 'zero': -0.0}}]",
+        "payload_totals": {
+          "nodes": 25,
+          "text_codepoints": 33,
+          "max_depth": 2,
+          "max_integer_bits": 2
+        },
+        "numeric_types": [
+          {
+            "path": "/0/value/x/1",
+            "type": "int"
+          },
+          {
+            "path": "/0/value/flag",
+            "type": "bool"
+          },
+          {
+            "path": "/0/value/zero",
+            "type": "float"
+          },
+          {
+            "path": "/1/value/n",
+            "type": "int"
+          },
+          {
+            "path": "/1/value/fraction",
+            "type": "float"
+          },
+          {
+            "path": "/2/value/x/1",
+            "type": "int"
+          },
+          {
+            "path": "/2/value/flag",
+            "type": "bool"
+          },
+          {
+            "path": "/2/value/zero",
+            "type": "float"
+          }
+        ],
+        "negative_zero_paths": [
+          "/0/value/zero",
+          "/2/value/zero"
+        ],
+        "file_bytes": {
+          "catalog.json": 1057,
+          "manifest.json": 1176,
+          "shards/60000000-0000-4000-8000-000000000001.jsonl": 216,
+          "shards/60000000-0000-4000-8000-000000000002.jsonl": 104
+        },
+        "sha256": {
+          "catalog.json": "e0aa95e72c585b8f0e2bbb6f70e18698ad1b5b5f1bddf9e36514bb60015c9ab9",
+          "manifest.json": "601cd8a511b862e3c32072faa4ab18c7574d2428d8c712cff417c012fdf41af0",
+          "shards/60000000-0000-4000-8000-000000000001.jsonl": "9eb10d603fb8b3cabad24a1acff0c38811df70fcd7a1f806cfea61c5643c5ab1",
+          "shards/60000000-0000-4000-8000-000000000002.jsonl": "362c934f419f54ae772a695aef15ba22d4cf09c7e783a8a87a8fcf69b5de3ab3"
+        }
+      }
+    },
+    {
+      "label": "zero",
+      "catalog_text": "{\"catalog_format\":\"shadow-rpa.synthetic-catalog\",\"catalog_format_version\":1,\"registration_id\":\"40000000-0000-4000-8000-000000000002\",\"package_id\":\"10000000-0000-4000-8000-000000000002\",\"package_revision\":1,\"manifest_id\":\"20000000-0000-4000-8000-000000000002\",\"manifest_revision\":\"30000000-0000-4000-8000-000000000002\",\"manifest_sha256\":\"4d05c4e28850fbd06bfe07006e1e3c0406dbbbfa9156947ef4cbfd3c616d9d24\",\"format_version\":1,\"package_relative_path\":\"10000000-0000-4000-8000-000000000002/1\",\"output_binding\":{\"tenant_id\":\"fixture-tenant\",\"account_id\":\"fixture-account\",\"job_id\":\"80000000-0000-4000-8000-000000000001\",\"attempt_id\":\"90000000-0000-4000-8000-000000000001\",\"fencing_token\":\"7\",\"definition_id\":\"fixture-definition-v1\",\"producer_step_id\":\"collect_items\",\"producer_step_ordinal\":0,\"output_slot\":\"items-zero\",\"source_kind\":\"standard\",\"entity\":\"order\"},\"producer_record_id\":\"50000000-0000-4000-8000-000000000002\",\"publisher_id\":\"fixture-publisher\",\"publisher_version\":\"fixture-preparation-v1\",\"authorization_revision_at_publish\":\"publish-fixture-r1\"}\n",
+      "manifest_text": "{\"format\":\"shadow-rpa.synthetic-package\",\"format_version\":1,\"package_id\":\"10000000-0000-4000-8000-000000000002\",\"package_revision\":1,\"manifest_id\":\"20000000-0000-4000-8000-000000000002\",\"manifest_revision\":\"30000000-0000-4000-8000-000000000002\",\"output_binding\":{\"tenant_id\":\"fixture-tenant\",\"account_id\":\"fixture-account\",\"job_id\":\"80000000-0000-4000-8000-000000000001\",\"attempt_id\":\"90000000-0000-4000-8000-000000000001\",\"fencing_token\":\"7\",\"definition_id\":\"fixture-definition-v1\",\"producer_step_id\":\"collect_items\",\"producer_step_ordinal\":0,\"output_slot\":\"items-zero\",\"source_kind\":\"standard\",\"entity\":\"order\"},\"shards\":[]}\n",
+      "shards": [],
+      "expected": {
+        "package_entries": [
+          "manifest.json",
+          "shards"
+        ],
+        "shard_paths": [],
+        "occurrence_order": [],
+        "rows": [],
+        "expected_rows_python_literal": "[]",
+        "payload_totals": {
+          "nodes": 0,
+          "text_codepoints": 0,
+          "max_depth": 0,
+          "max_integer_bits": 0
+        },
+        "numeric_types": [],
+        "negative_zero_paths": [],
+        "file_bytes": {
+          "catalog.json": 1054,
+          "manifest.json": 627
+        },
+        "sha256": {
+          "catalog.json": "e540e10ce0e0d1a8ea147a2b3d1c1c2ffaf517be6a6fd35da9e2c92695fcb482",
+          "manifest.json": "4d05c4e28850fbd06bfe07006e1e3c0406dbbbfa9156947ef4cbfd3c616d9d24"
+        }
+      }
+    }
+  ]
+}

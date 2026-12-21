@@ -1,0 +1,26 @@
+{
+  "classification": "static_case_inventory_assertion_maintenance_not_business_red",
+  "started_utc": "2026-12-11T03:54:27.964518+00:00",
+  "finished_utc": "2026-12-11T03:54:28.017327+00:00",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/spec",
+    "-p",
+    "test_verification_authority_spec.py",
+    "-v"
+  ],
+  "temporary_fixture_case_count": 19,
+  "test_expected_case_count": 15,
+  "exit_code": 1,
+  "output_path": "docs/test-reports/evidence/s3-verification-authority-unknown-inventory-maintenance-2026-12-11.txt",
+  "output_sha256": "3039666873a4f253034a124282048f9093f834e8381b5005793853b0385d6d40",
+  "temporary_input_sha256": {
+    "docs/test-fixtures/s3-verification-authority-v1.json": "b2ee9989b103017112ffbcbdd5422ffdc1938dcc17616420f13dc43d333bc67c",
+    "tests/spec/test_verification_authority_spec.py": "963345d731d54aaf4c48ba534702b3d9eec03677131679ffadae0deecadfead4"
+  }
+}

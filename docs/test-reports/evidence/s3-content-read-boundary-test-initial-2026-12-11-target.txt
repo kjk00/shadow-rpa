@@ -1,0 +1,13 @@
+test_content_pass_cannot_supply_source_or_read_evidence (test_content_read_boundary_spec.ContentReadBoundarySpecTests.test_content_pass_cannot_supply_source_or_read_evidence) ... ok
+test_contract_crosslinks_and_trace_remain_planned (test_content_read_boundary_spec.ContentReadBoundarySpecTests.test_contract_crosslinks_and_trace_remain_planned) ... ok
+test_exact_projection_preserves_type_order_and_signed_zero (test_content_read_boundary_spec.ContentReadBoundarySpecTests.test_exact_projection_preserves_type_order_and_signed_zero) ... ok
+test_expected_values_are_outside_model_input (test_content_read_boundary_spec.ContentReadBoundarySpecTests.test_expected_values_are_outside_model_input) ... ok
+test_fixture_scope_and_identity (test_content_read_boundary_spec.ContentReadBoundarySpecTests.test_fixture_scope_and_identity) ... ok
+test_independent_fact_matrix (test_content_read_boundary_spec.ContentReadBoundarySpecTests.test_independent_fact_matrix) ... ok
+test_no_input_mutation_and_no_durable_candidate (test_content_read_boundary_spec.ContentReadBoundarySpecTests.test_no_input_mutation_and_no_durable_candidate) ... ok
+test_revocation_binding_serial_orders (test_content_read_boundary_spec.ContentReadBoundarySpecTests.test_revocation_binding_serial_orders) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.434s
+
+OK

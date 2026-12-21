@@ -1,0 +1,284 @@
+{
+  "started_at_utc": "2026-12-14T03:07:55.551378+00:00",
+  "finished_at_utc": "2026-12-14T03:07:55.638851+00:00",
+  "scope": "Independent byte/hash/guard reconstruction audit only; no full test-suite rerun, business TDD, UAT, or milestone upgrade.",
+  "inputs_before": {
+    "docs/traceability.csv": "b249df0c1f527d7179f98f031bbe43dddeef6c8aa45996956596315402005629",
+    "docs/test-fixtures/m0-traceability-pre-migration.csv": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c",
+    "tools/m0_trace_migration.py": "033bbc9517a153e28360ccb646ba827d71b789818aa189918bd132701f9d87c1",
+    "tests/spec/test_m0_trace_migration.py": "7dcbdaf04808725786dcaa48933209378a7d89ebd8fc5e6eb19ed7d4c95f38cc",
+    "docs/adr/0043-m0-baseline-acceptance-and-m1-entry.md": "33cfedc621b301ad42e63965a195ef38aa9c7f805551f4924f95d196c397cfe0",
+    "docs/adr/0044-m0-trace-migration-and-technical-exit.md": "c71c6e195f47525ccd56fb1ce807f6db92185d9c7744bef49700dae2718dc5f8",
+    "tests/spec/test_s1_readiness_spec.py": "e1b109889f1775680f07a38780fe520707021ebf6704ff326813d1f795c6f14d",
+    "tests/spec/test_successful_completion_evidence_spec.py": "11eda7a0497425d61d9135b5952574089372de9399725775399e2d1c11c7c338",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "e56c7c20ec8949f527b32f4a894ba31e325ede840fb46dc7f6b17f0105288edf",
+    "tests/spec/test_rejected_batch_stop_spec.py": "8c435fc820385ef254651616a75716451b92a86e52012dd40518c2e5ffa2300a",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "4f35cb911cebb9e4913b990d2cc248b00fc80403152ec768b679eb3dd539f61d",
+    "tests/spec/test_content_read_boundary_spec.py": "3b8c8275b7eff8cd747fb0f71630d51d4cdfe032fee0e0df3924aa4f2cb2920f",
+    "tests/spec/test_execution_event_edge_contract.py": "f2790279f082c0ced7488fef98a3a9350cab315c6f8128b419f255ece9e252f0",
+    "tests/spec/test_event_sequence_spec.py": "9c1f0febaaa567d959274b32d6353eb610b934a968faf1755483c7066fd98110",
+    "tests/spec/test_verification_content_context_spec.py": "305c4a358f1db0eb5edb5b885343b4199430d6f8c2acbd856113fab0efb0211c",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "eaab81ed93be66e753365cd27e3794c7219900b5627f9d1355bdbabf54fb509c",
+    "tests/spec/test_verification_authority_spec.py": "69152f9a90452e72527ca2caa0061a1347dbbf774996d4d96d9cbd4cba4cb5a6",
+    "tests/spec/test_m0_json_scan_boundary.py": "35b2767a5c206bfe10e81e96841ff99feaea37c0394666c5bc785c7b605ee1cd",
+    "tests/spec/test_origin_context_grant_spec.py": "7ab83ab3ca6a93526c3e66a3dd3212e157e7533e2cd8368171ef7995b3e970a6",
+    "tests/spec/test_step_batch_spec.py": "e44337e764d05c200d1e3f34642f462c0ca2e3e152977804408fe4024eeba58d",
+    "tests/spec/test_product_record_contract.py": "072f03c6be40318ae02d3ff339ae1b92faa0c4ec99d9e57ea300bdc58b90c612",
+    "tests/spec/test_safety_incident_spec.py": "8a5573520c185e7c162544d19aafbf65f1a0c8b16236a98e64f64139557d82d6",
+    "tests/spec/test_dsl_schema_ready.py": "e6aba243ba5c37714f6055ec020bbcdf7f9db45427cdf89f6953123ea22c2f50",
+    "tests/spec/test_execution_evidence_contract.py": "970c1b74e20c3ffea996e262724079a1742fd400ccc429a1d9d9c611a1b50cb8",
+    "tests/spec/test_terminal_attempt_confirmation_spec.py": "7f5e6191f04b71cc11c8729f3113894a7638d348d764358dc03668516019712d",
+    "tests/spec/test_state_spec_consistency.py": "f1b3636a7fe305025f850ff795a8eba64282928e5122c6c3192613ccf123be7a",
+    "tests/spec/test_cancel_observation_contract.py": "b0fb90b7173f521c07aa5c0f4df70bee8eab761bd423f170e7f62ef996da6c31",
+    "tests/spec/test_attempt_event_matrix_spec.py": "bcf80945076721c362f59d12872a79e7360eafb00185e2b35d66198042e9420f",
+    "tests/spec/test_proposed_operating_targets.py": "a5fe64d02ddf36d3ecb21e2226cb0319420239a759c8d181e0809c7196f76cd2",
+    "tests/spec/test_traceability_contract.py": "653c14a4c9308f3703dc86ba284e96b2eee80c1d7617e3e611c22b2e674e8a73",
+    "tests/spec/test_docker_contract.py": "50c1b457f229380261a5e11db832ba69bf5fffc3b43785a4ff15c8cb134f0884",
+    "tests/spec/test_event_batch_contract.py": "3325439afbdbb0cfd999f6266223d013646b599b1c0c90bf1fc40a28843c7f66",
+    "tests/spec/test_m0_static_checks.py": "f4ca3a49b0e9d419745073addb9c0b6ad76583114848936ffc391c215081cea7",
+    "tests/spec/test_receipt_persist_provenance_spec.py": "1b7d7bc6e2bd5c6f48927eea1f7fbb1a3600efba66613f6a257e1641bf484b98",
+    "tests/spec/test_fencing_token_contract.py": "046e9b2f4efe2c8381537b283c8c4e520c39dee18ccf0ac454f4af7b36e8bcd7",
+    "tests/spec/test_step_event_spec.py": "0760f0f886321705503e2576f32d1301810bb9fef71df869bda13e1664c9ef0c",
+    "tests/spec/test_step_service_linkage_spec.py": "5074a83b533e1d703325b81f84bc572d0064e98419535f7286979f733a276eae"
+  },
+  "inputs_after": {
+    "docs/traceability.csv": "b249df0c1f527d7179f98f031bbe43dddeef6c8aa45996956596315402005629",
+    "docs/test-fixtures/m0-traceability-pre-migration.csv": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c",
+    "tools/m0_trace_migration.py": "033bbc9517a153e28360ccb646ba827d71b789818aa189918bd132701f9d87c1",
+    "tests/spec/test_m0_trace_migration.py": "7dcbdaf04808725786dcaa48933209378a7d89ebd8fc5e6eb19ed7d4c95f38cc",
+    "docs/adr/0043-m0-baseline-acceptance-and-m1-entry.md": "33cfedc621b301ad42e63965a195ef38aa9c7f805551f4924f95d196c397cfe0",
+    "docs/adr/0044-m0-trace-migration-and-technical-exit.md": "c71c6e195f47525ccd56fb1ce807f6db92185d9c7744bef49700dae2718dc5f8",
+    "tests/spec/test_s1_readiness_spec.py": "e1b109889f1775680f07a38780fe520707021ebf6704ff326813d1f795c6f14d",
+    "tests/spec/test_successful_completion_evidence_spec.py": "11eda7a0497425d61d9135b5952574089372de9399725775399e2d1c11c7c338",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "e56c7c20ec8949f527b32f4a894ba31e325ede840fb46dc7f6b17f0105288edf",
+    "tests/spec/test_rejected_batch_stop_spec.py": "8c435fc820385ef254651616a75716451b92a86e52012dd40518c2e5ffa2300a",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "4f35cb911cebb9e4913b990d2cc248b00fc80403152ec768b679eb3dd539f61d",
+    "tests/spec/test_content_read_boundary_spec.py": "3b8c8275b7eff8cd747fb0f71630d51d4cdfe032fee0e0df3924aa4f2cb2920f",
+    "tests/spec/test_execution_event_edge_contract.py": "f2790279f082c0ced7488fef98a3a9350cab315c6f8128b419f255ece9e252f0",
+    "tests/spec/test_event_sequence_spec.py": "9c1f0febaaa567d959274b32d6353eb610b934a968faf1755483c7066fd98110",
+    "tests/spec/test_verification_content_context_spec.py": "305c4a358f1db0eb5edb5b885343b4199430d6f8c2acbd856113fab0efb0211c",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "eaab81ed93be66e753365cd27e3794c7219900b5627f9d1355bdbabf54fb509c",
+    "tests/spec/test_verification_authority_spec.py": "69152f9a90452e72527ca2caa0061a1347dbbf774996d4d96d9cbd4cba4cb5a6",
+    "tests/spec/test_m0_json_scan_boundary.py": "35b2767a5c206bfe10e81e96841ff99feaea37c0394666c5bc785c7b605ee1cd",
+    "tests/spec/test_origin_context_grant_spec.py": "7ab83ab3ca6a93526c3e66a3dd3212e157e7533e2cd8368171ef7995b3e970a6",
+    "tests/spec/test_step_batch_spec.py": "e44337e764d05c200d1e3f34642f462c0ca2e3e152977804408fe4024eeba58d",
+    "tests/spec/test_product_record_contract.py": "072f03c6be40318ae02d3ff339ae1b92faa0c4ec99d9e57ea300bdc58b90c612",
+    "tests/spec/test_safety_incident_spec.py": "8a5573520c185e7c162544d19aafbf65f1a0c8b16236a98e64f64139557d82d6",
+    "tests/spec/test_dsl_schema_ready.py": "e6aba243ba5c37714f6055ec020bbcdf7f9db45427cdf89f6953123ea22c2f50",
+    "tests/spec/test_execution_evidence_contract.py": "970c1b74e20c3ffea996e262724079a1742fd400ccc429a1d9d9c611a1b50cb8",
+    "tests/spec/test_terminal_attempt_confirmation_spec.py": "7f5e6191f04b71cc11c8729f3113894a7638d348d764358dc03668516019712d",
+    "tests/spec/test_state_spec_consistency.py": "f1b3636a7fe305025f850ff795a8eba64282928e5122c6c3192613ccf123be7a",
+    "tests/spec/test_cancel_observation_contract.py": "b0fb90b7173f521c07aa5c0f4df70bee8eab761bd423f170e7f62ef996da6c31",
+    "tests/spec/test_attempt_event_matrix_spec.py": "bcf80945076721c362f59d12872a79e7360eafb00185e2b35d66198042e9420f",
+    "tests/spec/test_proposed_operating_targets.py": "a5fe64d02ddf36d3ecb21e2226cb0319420239a759c8d181e0809c7196f76cd2",
+    "tests/spec/test_traceability_contract.py": "653c14a4c9308f3703dc86ba284e96b2eee80c1d7617e3e611c22b2e674e8a73",
+    "tests/spec/test_docker_contract.py": "50c1b457f229380261a5e11db832ba69bf5fffc3b43785a4ff15c8cb134f0884",
+    "tests/spec/test_event_batch_contract.py": "3325439afbdbb0cfd999f6266223d013646b599b1c0c90bf1fc40a28843c7f66",
+    "tests/spec/test_m0_static_checks.py": "f4ca3a49b0e9d419745073addb9c0b6ad76583114848936ffc391c215081cea7",
+    "tests/spec/test_receipt_persist_provenance_spec.py": "1b7d7bc6e2bd5c6f48927eea1f7fbb1a3600efba66613f6a257e1641bf484b98",
+    "tests/spec/test_fencing_token_contract.py": "046e9b2f4efe2c8381537b283c8c4e520c39dee18ccf0ac454f4af7b36e8bcd7",
+    "tests/spec/test_step_event_spec.py": "0760f0f886321705503e2576f32d1301810bb9fef71df869bda13e1664c9ef0c",
+    "tests/spec/test_step_service_linkage_spec.py": "5074a83b533e1d703325b81f84bc572d0064e98419535f7286979f733a276eae"
+  },
+  "inputs_stable": true,
+  "trace": {
+    "current_sha256": "b249df0c1f527d7179f98f031bbe43dddeef6c8aa45996956596315402005629",
+    "baseline_sha256": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c",
+    "changed_cells": [
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "remaining_39_rows_identical": true,
+    "single_cell_mutations_rejected": 378
+  },
+  "manifests": {
+    "budget": {
+      "sha256": "17c7ccd3a2b38f44d6e5df74ad8542bd142c1e874ba86e59b03dc1026b9c120c",
+      "protected_inputs_verified": 56,
+      "source_files": 19,
+      "changed_protected_keys": [
+        "tests/spec/test_rejected_batch_stop_spec.py",
+        "tests/spec/test_durable_rejection_handoff_spec.py"
+      ],
+      "previous_manifest_verified": true
+    },
+    "handoff": {
+      "sha256": "26845f24c3b29e61a84eff289a91cb907522e99ad68e2d131761247788387fce",
+      "protected_inputs_verified": 42,
+      "source_files": 19,
+      "changed_protected_keys": [
+        "tests/spec/test_rejected_batch_stop_spec.py"
+      ],
+      "previous_manifest_verified": true
+    }
+  },
+  "manifest_record_discrepancies": [
+    {
+      "manifest": "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v3-2026-12-13.json",
+      "path": "tests/spec/test_durable_rejection_handoff_spec.py",
+      "recorded_after": "feea44c1f3a233f9a1d2d01265c9a9ec45c6c7dd823ea994c72b0536d05fc003",
+      "actual_and_protected": "e56c7c20ec8949f527b32f4a894ba31e325ede840fb46dc7f6b17f0105288edf"
+    }
+  ],
+  "historical_evidence": {
+    "docs/test-reports/evidence/m0-baseline-acceptance-results-final-01-2026-12-13.json": {
+      "sha256": "372f283a5da142ab898220f7111802463501038502b3e1d0c12fde84db0d1903",
+      "raw_digests_verified": 6,
+      "current_input_differences": []
+    },
+    "docs/test-reports/evidence/m0-trace-migration-final-2026-12-13.json": {
+      "sha256": "48dcf6ddb274b5915f038f5f43b63bf745030b70532eb0861c0862386b73e3ee",
+      "raw_digests_verified": 5,
+      "current_input_differences": [
+        "docs/adr/0043-m0-baseline-acceptance-and-m1-entry.md",
+        "docs/adr/0044-m0-trace-migration-and-technical-exit.md"
+      ]
+    },
+    "docs/test-reports/evidence/m0-technical-exit-review-independent-2026-12-13.json": {
+      "sha256": "18d93540ecddbca70a5a5c452042bcec0283b6a93bacc919634483775c7bdfe7",
+      "raw_digests_verified": 6,
+      "current_input_differences": [
+        "docs/test-reports/m0-technical-exit-2026-12-13.md"
+      ]
+    }
+  },
+  "guard_reverse_reconstruction": {
+    "tests/spec/test_attempt_event_matrix_spec.py": {
+      "restored": true,
+      "baseline_sha256": "02666c3f6c30d05d689bc0c9d83973440ea0fdba784a7744edfaf70ad5ced36d",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_attempt_receipt_budget_spec.py": {
+      "restored": true,
+      "baseline_sha256": "618c0dc62624fd53616583fffb2e38e391e56fd90f07194bee181e408326a678",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_cancel_observation_contract.py": {
+      "restored": true,
+      "baseline_sha256": "8a64aecbeb6b028a48e59b1744531d2f45f1acc219a498293b9b1dc37a475c3d",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_content_read_boundary_spec.py": {
+      "restored": true,
+      "baseline_sha256": "7e2519bedc649d9ee9cf5e103dca4168092bbaeed42e45703f3a6923ddbb87ab",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_durable_rejection_handoff_spec.py": {
+      "restored": true,
+      "baseline_sha256": "b62fab3b063bee756926566d37cc8f0e234d850980307b31724507ec206f1ea7",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_event_batch_contract.py": {
+      "restored": true,
+      "baseline_sha256": "d8fa89ecd6f285461f10531c48e41239190a62c5fd906cbed4aef63890d570ac",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_event_sequence_spec.py": {
+      "restored": true,
+      "baseline_sha256": "d307b52d32feaa749c3de7ec9523c659d455c430b67c61ad08ae8f99344320ef",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_execution_evidence_contract.py": {
+      "restored": true,
+      "baseline_sha256": "2eb2b380eaad832a14e7d1a6241121de22e5b4cad7d4559fd06f6b3cdd1a2b65",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_fencing_token_contract.py": {
+      "restored": true,
+      "baseline_sha256": "1bf3b164db050d04cc55a43df12dd0f9f5773e005e39dc8a1cce39795dbdb54b",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_m0_static_checks.py": {
+      "restored": true,
+      "baseline_sha256": "5882aee45cea01ae1d7f6168ac3259c4e7612b4f652cfa3daeb35cd796992303",
+      "trace_read_sites": 3
+    },
+    "tests/spec/test_origin_context_grant_spec.py": {
+      "restored": true,
+      "baseline_sha256": "c24f42827581b10fd3daa9f0e33254629775b5f0bd386e59d4bcb8314dbeeca9",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_product_record_contract.py": {
+      "restored": true,
+      "baseline_sha256": "79b6446476a1e3a979f153449e26c3da22b1eb14209dbb43d2a3f79e7d486d74",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_receipt_persist_provenance_spec.py": {
+      "restored": true,
+      "baseline_sha256": "4ee594d5fe92d8711ea816d5a36d302ea28f50614e02e91663bade6e11107a7a",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_rejected_batch_stop_spec.py": {
+      "restored": true,
+      "baseline_sha256": "a83e7be6ff742dad3cec32f980f48e43c4d04d086a8f973375ff3ff6a59e26b9",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_s1_readiness_spec.py": {
+      "restored": true,
+      "baseline_sha256": "cd3d2cafe163beec5e05a57009ba199cccdcc0c9b3377173b128beef3f21e399",
+      "trace_read_sites": 3
+    },
+    "tests/spec/test_safety_incident_spec.py": {
+      "restored": true,
+      "baseline_sha256": "e5f4f50cfdc97e40771e38eb7b818a00d421f9f2c5406b127997112acc111b71",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_step_batch_spec.py": {
+      "restored": true,
+      "baseline_sha256": "919cc69539c2ded6606d1a380b403ebb1313a320f8fd5d418c010a84c5c6f690",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_step_event_spec.py": {
+      "restored": true,
+      "baseline_sha256": "ee1887b6c836c3a16e46a30a3af4a090ca93bff33cb45dd8211a8ace8b6a2776",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_step_service_linkage_spec.py": {
+      "restored": true,
+      "baseline_sha256": "e304828455ec6fff2dc70ca402669213bbb748db021e0ea5a2f820c90232ea99",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_successful_completion_evidence_spec.py": {
+      "restored": true,
+      "baseline_sha256": "690eb176cb98389fc8e72f4ec4d94200d720b524396f909eadb3d51f1f130be6",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": {
+      "restored": true,
+      "baseline_sha256": "aa9c9e4bc0a2a3585c6d0ad9173a87c5b76da6c204fbd4f3798e7fb73123bd4e",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_terminal_attempt_confirmation_spec.py": {
+      "restored": true,
+      "baseline_sha256": "de165661d245010b35aac866897ea4441cd1ddf9855ce1bcbd9691d20aa81bad",
+      "trace_read_sites": 1
+    },
+    "tests/spec/test_verification_authority_spec.py": {
+      "restored": true,
+      "baseline_sha256": "7d265dc8ac76f7e2ed3fc98d3ec23d1cfb49911276dc888ca786cd44c2021c30",
+      "trace_read_sites": 1
+    }
+  }
+}

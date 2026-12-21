@@ -1,0 +1,23 @@
+{
+  "classification": "synthetic_model_review_probe_not_business_red",
+  "observations": [
+    {
+      "probe": "required_fields_wrong_entity",
+      "outcomes": [
+        "eligible",
+        "admitted",
+        "pass"
+      ],
+      "unexpectedly_all_eligible": true
+    },
+    {
+      "probe": "non_empty_wrong_fixed_source",
+      "outcomes": [
+        "eligible",
+        "admitted",
+        "pass"
+      ],
+      "unexpectedly_all_eligible": true
+    }
+  ]
+}

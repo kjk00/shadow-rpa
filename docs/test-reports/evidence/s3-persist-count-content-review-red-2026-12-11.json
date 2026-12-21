@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-11T05:01:05.426447+00:00",
+  "valid_missing_behavior_red": true,
+  "metadata_sha256": "93ce92d1c9e9a1434220529f6594c2c47c73f1f796910c33ed130f9a0d232572",
+  "checks": {
+    "raw_sha": true,
+    "exit1": true,
+    "38_failures": true,
+    "no_errors": true,
+    "missing_api_assertions": true,
+    "inputs_same": true,
+    "src_lists_same": true,
+    "module_absent_before": true,
+    "module_absent_now": true
+  }
+}

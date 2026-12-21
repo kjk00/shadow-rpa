@@ -1,0 +1,141 @@
+{
+  "classification": "synthetic_static_only",
+  "created_at_utc": "2026-12-10T05:13:02.017138+00:00",
+  "sha256": {
+    "docs/contracts/openapi.json": "1a8e0ae70183d4c75be7746965750407b660238ec30bc80c3913479287b05e6f",
+    "docs/contracts/workflow.schema.json": "917318a766e3a5865fcec7c92597cf202772cd4f58d022b0df338adba79009bb",
+    "src/shadow_rpa/workflow/workflow.schema.json": "917318a766e3a5865fcec7c92597cf202772cd4f58d022b0df338adba79009bb",
+    "docs/contracts/examples/collection.workflow.json": "3f09b1264f72e9113b31d1dd1ac8d50b01b3d5388662626f2dc4d5d8e9f412b6",
+    "docs/traceability.csv": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c",
+    "src/shadow_rpa/__init__.py": "39c4c3de235e8ea6bb10707c05142b7d49e0a6b560dbf60c21f421374bf22f4d",
+    "src/shadow_rpa/domain/__init__.py": "ed94f6feac2bd4672692ccc82966b6654cd3170ea7f0721bab4a8cf90eb63f3b",
+    "src/shadow_rpa/domain/common.py": "5254b2f4a5130a9b50e6473a21bb7e1013838e0f245065243b567aae159141de",
+    "src/shadow_rpa/domain/orders.py": "4e9d1e975256ea91b2fd666d59958dd94e5c66e1ef02ce1c7ae3aaf4b4260e13",
+    "src/shadow_rpa/domain/products.py": "6a33ee816439ac622d6887cfb5efd8be7882b38d3b76b31817a45fc6e0c998e3",
+    "src/shadow_rpa/execution/__init__.py": "27ed8f8d11d27f482746aa64ac632943e05b3e544d19edcea9bc337cb820dd11",
+    "src/shadow_rpa/execution/event_sequence.py": "581d5e1ca081c9c27d65602877193ee4004e35be54839d7cbf78d372ce0a4091",
+    "src/shadow_rpa/execution/state_machine.py": "6873fbeb7d1fe92ebf4a0b7915ad0aa50a9e13d8e980893ff672a8b0e40e7f18",
+    "src/shadow_rpa/execution/step_batch.py": "f945b69fe64e9b405cd6c9f9758363a87d1c0075610f4f489ee34c4a87a758a5",
+    "src/shadow_rpa/execution/step_event.py": "d1917374d7d2f86bc29f5bf10143b0478bafa8a1bc57fef729814796509271e1",
+    "src/shadow_rpa/workflow/__init__.py": "dd6cdc033c03ac3e253aaee594fa4f1a5eed3789c9b0e7f62c2fe50e99f67f45",
+    "src/shadow_rpa/workflow/validation.py": "8201519443b0aed0c69ee51812598fc76d89c08df6bf460b36f2e2dbd631551e",
+    "docs/adr/0011-step-event-projection.md": "972e0efb1af2368267f34aae6aa4e9eba2660bf5a4f46b4f112896caad35df63",
+    "docs/adr/0012-execution-lifecycle-decisions.md": "2a0b7855a9799a3786424b9d6c01de56bd6184d985641c0e0db977c6bd931c92",
+    "docs/adr/0014-step-batch-projection.md": "147db39aa81b178d5aee06f181aa36a01128d1d0eafebf24ced910f1b9bf7f7a",
+    "docs/adr/0019-attempt-event-and-retry-matrix.md": "014d3e32ae29d9ad19b975bb2e5c55d32f95436911358d46da94ea381bc94459",
+    "docs/adr/0020-terminal-attempt-confirmation.md": "8efa7a49d8ba224e8e5c5181a5b1cf78f07f6db7021a8d1b09085803d3a3697b",
+    "docs/adr/0021-safety-incident-admission-and-recovery.md": "b02652c46020b36362951e378e1750a1e861379d197c03cf58097f66b34b4974",
+    "docs/adr/0022-terminal-attempt-cleanup.md": "4b8438b18ed6abcd8b19463b930bd38877c4f5039d88dc7e00e134a19e58ccd8",
+    "docs/adr/0023-step-service-state-linkage.md": "60babbed4904c896546c92bba59a4411123e786546f41a6b0e8107f859a145ef",
+    "docs/adr/0024-rejected-batch-stop-and-recovery.md": "6bbc061dc5b57bf1e1fbf90aaa9164cdc72ff0504b67c2d0cd37163a0d5e793d",
+    "docs/test-fixtures/s3-rejected-batch-stop-v1.json": "3b172aaa351327506751b570da484c38c781c857048b630134816452e1089ee7",
+    "tests/spec/test_rejected_batch_stop_spec.py": "edb3b4a81fee5c87df57e9170a9a7fe588e9aa379840205d5233dbd3d5f89778",
+    "docs/test-plans/s3-rejected-batch-stop-v1.md": "98ab32e644c285abd8191354953bac3c00d7496a237933456d08726fbb8d0236",
+    "docs/test-reports/s3-rejected-batch-stop-2026-12-08.md": "097fe7e290c7eb175bcbb870e5fb69c3b17fa3c0c4e4b93e8786a548c0be25d7",
+    "docs/reviews/s3-rejected-batch-stop-2026-12-08.md": "5cc5cba0034a58492ba07819b8c2ac5ac80ac40f101022f8f929c02d7058d9c1",
+    "docs/test-reports/evidence/s3-rejected-batch-stop-integration-20261208T111852586Z-full-spec.txt": "c8e124dcc6ad8044ff6897c3f2ce7e102745315e398a8a645a481b6f8aea62fd",
+    "docs/test-reports/evidence/s3-rejected-batch-stop-integration-20261208T111852586Z-m0.txt": "811ddff8a77eb728f029ad16015e183b9536622085199dc599107526888af44f",
+    "docs/test-reports/evidence/s3-rejected-batch-stop-integration-20261208T111852586Z-metadata.txt": "dd7f33a60e7f5dfe34175e224edde12c3678d3ac131850b57036d47e7b332c22",
+    "docs/test-reports/evidence/s3-rejected-batch-stop-integration-20261208T111852586Z-diff.txt": "374a6eccbfffc7039fbeffaf145b981839c9e18a80953ab1f6398ea701d6c499",
+    "docs/test-reports/evidence/s3-rejected-batch-stop-integration-20261208T111852586Z-poetry-lock.txt": "a5db2df57034ad26e43b2e310c63b06306c3e683ef3ccd7b8937e346c69d0ae6",
+    "src/shadow_rpa/execution/persist_coverage.py": "51605bcf59e4cf96723f250217c237e875d4f29eebb3b5621e58af985cfba370",
+    "src/shadow_rpa/execution/non_empty.py": "0ec0fd9129012d040f164230def4d2930bc4c440aae6f6f10499cd5ef39bf04e",
+    "src/shadow_rpa/execution/persist_count.py": "1ccb924010934464839103a448e61a58e55812c429d017484fdd825f743a912e",
+    "src/shadow_rpa/execution/required_fields.py": "1688e95139e44277fa7df0d7cef75b625ff819ae49a6c730eb4f833a8b935929",
+    "src/shadow_rpa/execution/native_correspondence.py": "31e2d03ce12103b33e4792d116db7b1897eec74986a4e6147fd210050ef5e179",
+    "src/shadow_rpa/execution/synthetic_row.py": "97796a14d6537b71d744b5a2cba226d3b239dd824e5a69ecc99eaaf815335d7a"
+  },
+  "exact_src_files": [
+    "src/shadow_rpa/__init__.py",
+    "src/shadow_rpa/domain/__init__.py",
+    "src/shadow_rpa/domain/common.py",
+    "src/shadow_rpa/domain/orders.py",
+    "src/shadow_rpa/domain/products.py",
+    "src/shadow_rpa/execution/__init__.py",
+    "src/shadow_rpa/execution/event_sequence.py",
+    "src/shadow_rpa/execution/native_correspondence.py",
+    "src/shadow_rpa/execution/non_empty.py",
+    "src/shadow_rpa/execution/persist_count.py",
+    "src/shadow_rpa/execution/persist_coverage.py",
+    "src/shadow_rpa/execution/required_fields.py",
+    "src/shadow_rpa/execution/state_machine.py",
+    "src/shadow_rpa/execution/step_batch.py",
+    "src/shadow_rpa/execution/step_event.py",
+    "src/shadow_rpa/execution/synthetic_row.py",
+    "src/shadow_rpa/workflow/__init__.py",
+    "src/shadow_rpa/workflow/validation.py",
+    "src/shadow_rpa/workflow/workflow.schema.json"
+  ],
+  "supersedes_manifest": "docs/test-reports/evidence/s3-durable-rejection-handoff-test-protected-inputs-2026-12-09.json",
+  "supersedes_manifest_sha256": "aadf49f15a4f6c05792610a1b12a7c1ee4b0a1d01f8466ddf8ea440358880ff5",
+  "revision_reason": "ADR-0029 S3.12 authorized pure-module addition; historical baseline preserved.",
+  "inherited_created_at_utc": "2026-12-09T02:26:10.606170+00:00",
+  "inherited_source_manifest": "docs/test-reports/evidence/s3-rejected-batch-stop-integration-final-identities-2026-12-08.txt",
+  "inherited_source_manifest_sha256": "d5218ef0a99c6a1caaa898d77cf651627a4117ff8c0af3136892d5611a6347e8",
+  "s315_successor": {
+    "created_utc": "2026-12-11T04:43:12.735677+00:00",
+    "previous_manifest": "docs/test-reports/evidence/s3-persist-member-coverage-handoff-successor-protected-inputs-2026-12-10.json",
+    "previous_manifest_sha256": "0c532304d23b172a27cd8f966748b2e5af85424e64117de5a479b618392f7d06",
+    "reason": "ADR-0032 authorized pure module; exact inventories and their reviewed transitive guard digests only.",
+    "updated_guard_hashes": [
+      "tests/spec/test_rejected_batch_stop_spec.py"
+    ]
+  },
+  "s316_successor": {
+    "created_utc": "2026-12-11T06:02:51.167850+00:00",
+    "previous_manifest": "docs/test-reports/evidence/s3-non-empty-content-handoff-successor-protected-inputs-2026-12-11.json",
+    "previous_manifest_sha256": "82a00eba593d63d5f7d49d2c7db8d76d35324705a212f99fb196476e23a3b458",
+    "reason": "ADR-0033 authorized pure module; exact inventories and necessary transitive guard digests only.",
+    "updated_guard_hashes": [
+      "tests/spec/test_rejected_batch_stop_spec.py"
+    ]
+  },
+  "s317_successor": {
+    "created_utc": "2026-12-11T09:16:33.267546+00:00",
+    "previous_manifest": "docs/test-reports/evidence/s3-persist-count-content-handoff-successor-protected-inputs-2026-12-11.json",
+    "previous_manifest_sha256": "1c05f757e87a7d5948f6f703287c4576120677777b89c74aa7213e976d82d164",
+    "reason": "ADR-0034 authorized pure module; exact inventories and transitive guard digests only.",
+    "updated_guard_hashes": [
+      "tests/spec/test_rejected_batch_stop_spec.py"
+    ]
+  },
+  "s319_successor": {
+    "created_utc": "2026-12-11T10:25:50.924126+00:00",
+    "previous_manifest": "docs/test-reports/evidence/s3-required-fields-content-handoff-successor-protected-inputs-2026-12-11.json",
+    "previous_manifest_sha256": "0cd30a541319d85d7ad4f2b9ab1267c5e5a1f4b929c7246598be43f8e8b60158",
+    "reason": "ADR-0036 authorized single pure module; exact inventory addition and necessary transitive guard hashes only.",
+    "updated_guard_hashes": [
+      "tests/spec/test_rejected_batch_stop_spec.py"
+    ]
+  },
+  "s322_successor": {
+    "created_utc": "2026-12-12T06:12:12.722194+00:00",
+    "previous_manifest": "docs/test-reports/evidence/s3-native-correspondence-handoff-successor-protected-inputs-2026-12-11.json",
+    "previous_manifest_sha256": "10165d034f03e5fb847c3f747ac6092c0d1b6b8244c19359c6636012ff29aef0",
+    "reason": "ADR-0039 authorized single pure-module addition after verified missing-behavior Red; exact inventory addition and necessary transitive guard hashes only. Historical manifests preserved.",
+    "updated_guard_hashes": [
+      "tests/spec/test_rejected_batch_stop_spec.py"
+    ]
+  },
+  "s322_integer_refinement": {
+    "created_utc": "2026-12-12T06:25:22.962268+00:00",
+    "previous_manifest": "docs/test-reports/evidence/s3-synthetic-row-handoff-successor-protected-inputs-2026-12-12.json",
+    "previous_manifest_sha256": "a82f97f60890c80c5c965271d874a07b87d0ac84c586f9dc67b660d6150ade94",
+    "reason": "Authorized exact two-line integer digit-first accumulation to satisfy ADR-0039 temporary magnitude bound. First implementation and refinement Green/guard-failure evidence preserved.",
+    "updated_guard_hashes": [
+      "tests/spec/test_rejected_batch_stop_spec.py"
+    ]
+  },
+  "s324_successor": {
+    "created_utc": "2026-12-12T08:44:43.181841+00:00",
+    "previous_manifest": "docs/test-reports/evidence/s3-synthetic-row-handoff-successor-protected-inputs-v2-2026-12-12.json",
+    "previous_manifest_sha256": "8ac456edf8540feccd4288c8b04ab5d080c27ac58620601d0e01a7d384e581ad",
+    "reason": "ADR-0041 scoped shared core implemented after independently observed missing API Red. Exact source identity and necessary transitive guard identities only; historical manifests preserved.",
+    "modified_sha256_keys": [
+      "tests/spec/test_rejected_batch_stop_spec.py",
+      "src/shadow_rpa/execution/synthetic_row.py"
+    ],
+    "source_before": "bb53df3f13a8bb617b342378d5709ba035913100071e3cfa56ed9efdc96effbe",
+    "source_after": "97796a14d6537b71d744b5a2cba226d3b239dd824e5a69ecc99eaaf815335d7a"
+  }
+}

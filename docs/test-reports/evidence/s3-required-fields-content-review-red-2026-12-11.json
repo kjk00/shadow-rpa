@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-11T08:18:25.930118+00:00",
+  "valid_missing_behavior_red": true,
+  "metadata_sha256": "e222434f40a57cf19410445f6f44c6188fd0804b37791883c2ebd00e4c588b5e",
+  "raw_sha256": "cd309ee37f330edcd484c0c2a54beba1d24c929d6cb40704f33dea02f0c6df16",
+  "assertion_failures": 37,
+  "errors": 0,
+  "exit_code": 1,
+  "inputs_verified_now": 59,
+  "source_files_before_after_same": true,
+  "module_absent_before_and_now": true,
+  "all_missing_API_assertions": true,
+  "ready_identity_matches": true
+}

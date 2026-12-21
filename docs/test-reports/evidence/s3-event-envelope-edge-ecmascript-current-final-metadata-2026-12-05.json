@@ -1,0 +1,16 @@
+{
+  "command": [
+    "node",
+    "docs/test-reports/evidence/s3-event-envelope-edge-ecmascript-probe-2026-12-05.cjs"
+  ],
+  "started_utc": "2026-12-05T15:05:44.920401+00:00",
+  "finished_utc": "2026-12-05T15:05:45.133240+00:00",
+  "exit_code": 0,
+  "input_sha256": {
+    "docs/contracts/openapi.json": "1d89e0539f49d444cca19c645f0cced9c5ecf4699898675a591bd17607aed556",
+    "docs/test-fixtures/s3-event-envelope-edge-v1.json": "cd06637e3d015dc69d9964d874fdb53e31f67d824abdfb39dd2067628d242fba",
+    "docs/test-reports/evidence/s3-event-envelope-edge-ecmascript-probe-2026-12-05.cjs": "ef4edc53f5e97c41cacfe04e0c5cc815cd7ea18dbe4ab96f75a5ad1e16bb4345"
+  },
+  "output_file": "docs/test-reports/evidence/s3-event-envelope-edge-ecmascript-current-final-2026-12-05.txt",
+  "output_sha256": "b350d19392fabe7c28b53a2652bca486ad31888bdd31b5f9f8cae21180d6d62e"
+}

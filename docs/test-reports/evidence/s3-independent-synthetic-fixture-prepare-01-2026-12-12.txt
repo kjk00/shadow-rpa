@@ -1,0 +1,24 @@
+S3.25 PREPARATORY_ONLY runtime=false control=false qualified_publication=false
+packages private_modes_dirfd_regular_nlink1 PASS
+packages file_directory_symlink_rejection PASS
+packages fifo_nonblocking_postcheck PASS
+packages hardlink_nlink2_rejected PASS
+packages target_path_replacement_detected PASS
+packages scandir_two_item_user_consumption PASS
+packages file_noreplace_existing_preserved PASS
+packages directory_noreplace_empty_nonempty_preserved PASS
+packages probe_material_removed PASS
+catalog private_modes_dirfd_regular_nlink1 PASS
+catalog file_directory_symlink_rejection PASS
+catalog fifo_nonblocking_postcheck PASS
+catalog hardlink_nlink2_rejected PASS
+catalog target_path_replacement_detected PASS
+catalog scandir_two_item_user_consumption PASS
+catalog file_noreplace_existing_preserved PASS
+catalog directory_noreplace_empty_nonempty_preserved PASS
+catalog probe_material_removed PASS
+nonzero package_name_visible
+nonzero catalog_name_visible
+zero package_name_visible
+zero catalog_name_visible
+cleanup=removed input_stable=True exit=0

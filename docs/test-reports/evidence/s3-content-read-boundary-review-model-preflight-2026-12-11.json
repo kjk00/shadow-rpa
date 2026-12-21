@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-11T09:50:28.508827+00:00",
+  "classification": "pre_freeze_independent_static_code_read_no_model_execution",
+  "inputs_sha256": {
+    "docs/adr/0035-authoritative-content-read-boundary.md": "66d4f6e982a287e91b55625d6fb2a2d4510535d7fcbc9f74096ecf94b015913e",
+    "docs/test-plans/s3-content-read-boundary-v1.md": "b0e596051913ed13529a3483261edded38ade1aa67cbf24e803e64fc3bd0e4bd",
+    "docs/test-fixtures/s3-content-read-boundary-v1.json": "c8ec2250c0f7486caa4026e27abacf135839c6a87f7587b41199b2089d9b71c6",
+    "tests/spec/test_content_read_boundary_spec.py": "238f3b91690b8734c0dc8b546f924ea481ea7aafa098d153d41fc7e69ad753c4"
+  },
+  "blocking_relations": [
+    "Required source assertions derive from fixed D/lineage, not a root choosing its own requirement list.",
+    "Fixed source/producer/output/entity and immutable definition configuration must be crossbound.",
+    "Count persist Origin/registration/revision must match independently read source registration.",
+    "Recompute authority subject/implementation/exact check config must match separate registry."
+  ],
+  "oracle_clarifications": [
+    "wrong_manifest_slot source result",
+    "unknown_format read result",
+    "node_budget_exceeded read versus content result"
+  ],
+  "status": "testing role acknowledged and revising before first model execution; no business Red claimed"
+}

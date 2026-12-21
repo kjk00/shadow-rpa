@@ -1,0 +1,14 @@
+{
+  "classification": "independent_testing_contract_ready_not_business_approval",
+  "utc": "2026-12-11T07:56:57.200643+00:00",
+  "sha256": {
+    "docs/adr/0034-required-fields-content-assessment.md": "fda168ced820b0ee519981d3a5f3100dd6b2bd2d7b3d9e4fc29de126f8c58d76",
+    "docs/test-plans/s3-required-fields-content-v1.md": "5e134116fd26233847cb08be8ab7e531906375111880543eda4fc6ac2111f6e2"
+  },
+  "testing_ready": true,
+  "blockers": [],
+  "target_module_absent": true,
+  "behavior_test_absent": true,
+  "scope": "UTC/Z canonical adaptation only; unknown extras unavailable; full payload before policy and values; no service or production acceptance",
+  "oracle": "explicit ordered API, native types and budgets, entity/version, field presence/value, raw UTC time pairs; no normalization/ZoneInfo/nullable-extra or offset conversion claims"
+}

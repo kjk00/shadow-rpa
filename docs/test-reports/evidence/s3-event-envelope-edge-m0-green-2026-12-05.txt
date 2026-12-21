@@ -1,0 +1,36 @@
+M0 checks: /Users/jj/ai-project/lunwenxiugai/shadow-rpa
+OK   markdown relative links checked (326)
+OK   JSON parsed: docs/contracts/workflow.schema.json
+OK   JSON parsed: docs/contracts/openapi.json
+OK   JSON parsed: docs/contracts/examples/collection.workflow.json
+OK   JSON parsed: docs/test-fixtures/s1-order-boundaries-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-event-batch-contract-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-execution-evidence-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-event-sequence-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-step-batch-v1.json
+OK   JSON parsed: docs/test-fixtures/s2-workflow-v1.json
+OK   JSON parsed: docs/test-fixtures/controlled-browser-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-step-event-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-event-envelope-edge-v1.json
+OK   JSON parsed: docs/test-fixtures/s1-products-v1.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-target-green-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-final-spec-green-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-spec-green-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-continuation-red-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-preservation-mutation-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-bare-checker-probe-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-affected-final-green-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-ecmascript-green-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-m0-green-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-unit-green-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-lock-green-metadata-2026-12-05.json
+OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-diff-green-metadata-2026-12-05.json
+OK   JSON parsed: src/shadow_rpa/workflow/workflow.schema.json
+OK   OpenAPI version is 3.1.0
+OK   OpenAPI $ref targets checked (161; external=1)
+OK   OpenAPI required Agent and artifact paths are present
+OK   workflow JSON Schema is a JSON object
+OK   workflow example basic boundaries passed
+OK   traceability rows checked (42)
+WARN 39 planned test paths are absent; expected before implementation
+SUMMARY ok=33 warnings=1 failures=0

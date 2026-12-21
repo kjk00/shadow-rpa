@@ -1,0 +1,10 @@
+test_content_context_and_source_authorization_stay_orthogonal (test_verification_content_context_spec.VerificationContentContextSpecTests.test_content_context_and_source_authorization_stay_orthogonal) ... ok
+test_correct_context_and_explicit_nullable_policy_are_preserved (test_verification_content_context_spec.VerificationContentContextSpecTests.test_correct_context_and_explicit_nullable_policy_are_preserved) ... ok
+test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) ... ok
+test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) ... ok
+test_successor_inventory_keeps_prior_case_ids (test_verification_content_context_spec.VerificationContentContextSpecTests.test_successor_inventory_keeps_prior_case_ids) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK

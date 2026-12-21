@@ -1,0 +1,186 @@
+START 2026-12-04T07:18:31.469017+00:00
+COMMAND ['/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python', '-m', 'unittest', 'discover', '-s', 'tests/spec', '-p', 'test_docker_contract.py', '-v']
+FILES {'Dockerfile': 'MISSING', '.dockerignore': 'MISSING', 'compose.yaml': 'MISSING', 'docs/adr/0013-docker-development-checks.md': '37eae6d842df44883c097fa24639cad190fcf05e44540da0ee2b2d0a77e31652', 'docs/test-plans/docker-checks-v1.md': '83fac5f07cbb6f8984b25a6d86fa730de57e7c854293c02d6b425e48f5495a36', 'tests/spec/test_docker_contract.py': 'b4e7d5906609fa4dab31b447c90c72f67e5f97be61fb48163d629ff1d90431b0'}
+test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges (test_docker_contract.DockerContract.test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges) ... FAIL
+test_compose_enforces_offline_readonly_nonroot_checks (test_docker_contract.DockerContract.test_compose_enforces_offline_readonly_nonroot_checks) ... FAIL
+test_compose_has_only_one_local_build (test_docker_contract.DockerContract.test_compose_has_only_one_local_build) ... FAIL
+test_copy_sources_are_explicit_allowlisted_and_root_owned (test_docker_contract.DockerContract.test_copy_sources_are_explicit_allowlisted_and_root_owned) ... FAIL
+test_default_command_is_exact_order_and_shell_fail_fast (test_docker_contract.DockerContract.test_default_command_is_exact_order_and_shell_fail_fast) ... FAIL
+test_ignore_admits_only_seven_reviewed_evidence_logs (test_docker_contract.DockerContract.test_ignore_admits_only_seven_reviewed_evidence_logs) ... FAIL
+test_ignore_admits_source_contracts_and_required_root_documents (test_docker_contract.DockerContract.test_ignore_admits_source_contracts_and_required_root_documents) ... FAIL
+test_ignore_default_denies_unknown_root_and_sensitive_paths (test_docker_contract.DockerContract.test_ignore_default_denies_unknown_root_and_sensitive_paths) ... FAIL
+test_ignore_excludes_nested_secret_files_caches_and_build_outputs (test_docker_contract.DockerContract.test_ignore_excludes_nested_secret_files_caches_and_build_outputs) ... FAIL
+test_project_dependencies_follow_existing_lock_check (test_docker_contract.DockerContract.test_project_dependencies_follow_existing_lock_check) ... FAIL
+test_python_base_and_poetry_bootstrap_are_version_pinned (test_docker_contract.DockerContract.test_python_base_and_poetry_bootstrap_are_version_pinned) ... FAIL
+test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot (test_docker_contract.DockerContract.test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot) ... FAIL
+
+======================================================================
+FAIL: test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges (test_docker_contract.DockerContract.test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 113, in test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges
+    service = self.service()
+              ^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 64, in service
+    document = json.loads(self.text('compose.yaml'))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: compose.yaml
+
+======================================================================
+FAIL: test_compose_enforces_offline_readonly_nonroot_checks (test_docker_contract.DockerContract.test_compose_enforces_offline_readonly_nonroot_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 104, in test_compose_enforces_offline_readonly_nonroot_checks
+    service = self.service()
+              ^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 64, in service
+    document = json.loads(self.text('compose.yaml'))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: compose.yaml
+
+======================================================================
+FAIL: test_compose_has_only_one_local_build (test_docker_contract.DockerContract.test_compose_has_only_one_local_build)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 97, in test_compose_has_only_one_local_build
+    service = self.service()
+              ^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 64, in service
+    document = json.loads(self.text('compose.yaml'))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: compose.yaml
+
+======================================================================
+FAIL: test_copy_sources_are_explicit_allowlisted_and_root_owned (test_docker_contract.DockerContract.test_copy_sources_are_explicit_allowlisted_and_root_owned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 157, in test_copy_sources_are_explicit_allowlisted_and_root_owned
+    for kind, value in self.instructions():
+                       ^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 52, in instructions
+    logical = re.sub(r'\\\n[ \t]*', ' ', self.text('Dockerfile'))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: Dockerfile
+
+======================================================================
+FAIL: test_default_command_is_exact_order_and_shell_fail_fast (test_docker_contract.DockerContract.test_default_command_is_exact_order_and_shell_fail_fast)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 194, in test_default_command_is_exact_order_and_shell_fail_fast
+    commands = [v for k, v in self.instructions() if k == 'CMD']
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 52, in instructions
+    logical = re.sub(r'\\\n[ \t]*', ' ', self.text('Dockerfile'))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: Dockerfile
+
+======================================================================
+FAIL: test_ignore_admits_only_seven_reviewed_evidence_logs (test_docker_contract.DockerContract.test_ignore_admits_only_seven_reviewed_evidence_logs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 224, in test_ignore_admits_only_seven_reviewed_evidence_logs
+    self.rules()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 74, in rules
+    for line in self.text('.dockerignore').splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: .dockerignore
+
+======================================================================
+FAIL: test_ignore_admits_source_contracts_and_required_root_documents (test_docker_contract.DockerContract.test_ignore_admits_source_contracts_and_required_root_documents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 211, in test_ignore_admits_source_contracts_and_required_root_documents
+    self.rules()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 74, in rules
+    for line in self.text('.dockerignore').splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: .dockerignore
+
+======================================================================
+FAIL: test_ignore_default_denies_unknown_root_and_sensitive_paths (test_docker_contract.DockerContract.test_ignore_default_denies_unknown_root_and_sensitive_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 233, in test_ignore_default_denies_unknown_root_and_sensitive_paths
+    self.rules()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 74, in rules
+    for line in self.text('.dockerignore').splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: .dockerignore
+
+======================================================================
+FAIL: test_ignore_excludes_nested_secret_files_caches_and_build_outputs (test_docker_contract.DockerContract.test_ignore_excludes_nested_secret_files_caches_and_build_outputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 247, in test_ignore_excludes_nested_secret_files_caches_and_build_outputs
+    self.rules()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 74, in rules
+    for line in self.text('.dockerignore').splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: .dockerignore
+
+======================================================================
+FAIL: test_project_dependencies_follow_existing_lock_check (test_docker_contract.DockerContract.test_project_dependencies_follow_existing_lock_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 138, in test_project_dependencies_follow_existing_lock_check
+    instructions = self.instructions()
+                   ^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 52, in instructions
+    logical = re.sub(r'\\\n[ \t]*', ' ', self.text('Dockerfile'))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: Dockerfile
+
+======================================================================
+FAIL: test_python_base_and_poetry_bootstrap_are_version_pinned (test_docker_contract.DockerContract.test_python_base_and_poetry_bootstrap_are_version_pinned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 120, in test_python_base_and_poetry_bootstrap_are_version_pinned
+    instructions = self.instructions()
+                   ^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 52, in instructions
+    logical = re.sub(r'\\\n[ \t]*', ' ', self.text('Dockerfile'))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: Dockerfile
+
+======================================================================
+FAIL: test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot (test_docker_contract.DockerContract.test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 182, in test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot
+    instructions = self.instructions()
+                   ^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 52, in instructions
+    logical = re.sub(r'\\\n[ \t]*', ' ', self.text('Dockerfile'))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 48, in text
+    self.assertTrue(path.is_file(), f'ADR-0013 missing configuration: {name}')
+AssertionError: False is not true : ADR-0013 missing configuration: Dockerfile
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+FAILED (failures=12)
+EXIT 1
+END 2026-12-04T07:18:31.516627+00:00

@@ -1,0 +1,30 @@
+{
+  "classification": "m1_control_plane_order_ingestion_pre_implementation_red_host_unit",
+  "command": [
+    "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/unit",
+    "-p",
+    "test_order_ingestion_contract.py",
+    "-v"
+  ],
+  "started_utc": "2026-12-16T05:25:36.906054+00:00",
+  "finished_utc": "2026-12-16T05:25:36.977982+00:00",
+  "exit_code": 1,
+  "output_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-red-unit-2026-12-16.txt",
+  "output_sha256": "a908ca6b26a289b5f21d95e6fd9dd6d8598742369404e1309db67cb12cb26ea8",
+  "python": "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+  "note": "target package shadow_rpa.control is absent; failures are explicit missing-module Red",
+  "inputs": {
+    "tests/unit/test_order_ingestion_contract.py": "61e88b2d6f25ccc8e2447989973198bdebe766a27dba946e1dadd94b9fc4f1cb",
+    "docs/adr/0050-m1-control-plane-order-ingestion-contract.md": "04247bc21d3682c0bed22f4903af67bcfa8ff63f0fa3512c35e19c171b48cce5",
+    "docs/test-plans/m1-control-plane-order-ingestion-v1.md": "d4159ed0f2376b7f8cdc28a9b4fca2ab1ea01cd9eeba9fe21c2090a3bcba25b7",
+    "pyproject.toml": "2b12de7f7c9784bec0368222e3124ba539f286a249d84470b7409d67d0dae49b",
+    "poetry.lock": "806e00e4da1805e0483e13ba4dd1d86dafb91ce41dcf6269bd5eee3bfe0a9979"
+  },
+  "control_package_absent": true
+}

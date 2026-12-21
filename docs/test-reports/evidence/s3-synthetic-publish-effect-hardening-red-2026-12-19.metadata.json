@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-19T02:00:52.007843+00:00",
+  "command": ".venv/bin/python -B -m unittest discover -s tests/unit -p test_synthetic_source_publish_hardening.py -v",
+  "exit": 1,
+  "result": "14 tests, 20 failures, 0 errors",
+  "red_is_behavioral": true,
+  "note": "Unhardened source cb28c948: H01 static guard, H02 root path redirection, H03-H07 parent identity, H08 stage residue, H10-H13 failure window fail behaviorally; H09/H14 are regression guards passing pre-implementation.",
+  "sha256": {
+    "docs/adr/0056-synthetic-publish-effect-identity-hardening.md": "796fcf790c779b6bf7fe51271cafb846b10da4ee42a6af052f3f442a6f9ab882",
+    "docs/test-plans/s3-synthetic-publish-effect-hardening-v1.md": "f3ef33e20dee85cf93171a3d246716021e07613d8cd66cb92fad2079c2161dfb",
+    "docs/reviews/s3-synthetic-publish-effect-hardening-ready-2026-12-19.md": "b928d4e4cc42ca42f8584e00817eccf8eec72588a99d31d2b1e5bf848443b615",
+    "tests/unit/test_synthetic_source_publish_hardening.py": "3e20966881ce9c12965ccc2963f97c89d3b0c150694cbe1987f57428a7024ef1",
+    "src/shadow_rpa/execution/synthetic_source.py": "cb28c9484cbf9769f5e0150e04c2449ce5039742f8d5fac0e543b484a886ac68",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-synthetic-publish-effect-hardening-red-2026-12-19.txt": "6a641e9ab9c80f9f7242c05478f6fd13142bc2894f5023edd7546b4f4f11f81b"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "command": [
+    "docker",
+    "compose",
+    "run",
+    "--rm",
+    "checks"
+  ],
+  "started_utc": "2026-12-17T04:28:01.959543+00:00",
+  "finished_utc": "2026-12-17T04:28:10.757787+00:00",
+  "exit_code": 0,
+  "image_id": "sha256:64e17ba1cd8af96a28e74c6e2ae4ef662a6405672b907826649b02a8c7ffebd5",
+  "inputs_before": {
+    "src/shadow_rpa/cli/main.py": "d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a",
+    "tests/unit/test_cli_result_boundary.py": "8855fe07186110139dfea9b1301e96f3da5b0c96aec3d0dade615ce1e0e72912",
+    "docs/adr/0053-cli-defensive-result-boundaries.md": "8ed378684cda14b45718e73ab1bcfa633937adba569ba94e1ddee9a3b2c58053",
+    "docs/test-plans/cli-result-boundary-v1.md": "0acecab45a144e8d493c7a519dbd6d52f963cef3731371255bace54201faf490",
+    ".dockerignore": "478f7874d633bc1d990d17236b3c033140c956ae4b446ebfe989bf25a49696bc",
+    "tests/spec/test_docker_contract.py": "148e3b57477343be8a75b1cc84c466720137052e1abea6a67f34e68b0b240857",
+    "Dockerfile": "08ab2d15dcba4d1b517bc5e27d8626f195675ac275af6cf454df9a379c4b755a",
+    "compose.yaml": "3860b54450eb1941e6a1040c14394c77dd42beff826c1489a625ef9629d7d782",
+    "poetry.lock": "806e00e4da1805e0483e13ba4dd1d86dafb91ce41dcf6269bd5eee3bfe0a9979",
+    "pyproject.toml": "2b12de7f7c9784bec0368222e3124ba539f286a249d84470b7409d67d0dae49b"
+  },
+  "inputs_after": {
+    "src/shadow_rpa/cli/main.py": "d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a",
+    "tests/unit/test_cli_result_boundary.py": "8855fe07186110139dfea9b1301e96f3da5b0c96aec3d0dade615ce1e0e72912",
+    "docs/adr/0053-cli-defensive-result-boundaries.md": "8ed378684cda14b45718e73ab1bcfa633937adba569ba94e1ddee9a3b2c58053",
+    "docs/test-plans/cli-result-boundary-v1.md": "0acecab45a144e8d493c7a519dbd6d52f963cef3731371255bace54201faf490",
+    ".dockerignore": "478f7874d633bc1d990d17236b3c033140c956ae4b446ebfe989bf25a49696bc",
+    "tests/spec/test_docker_contract.py": "148e3b57477343be8a75b1cc84c466720137052e1abea6a67f34e68b0b240857",
+    "Dockerfile": "08ab2d15dcba4d1b517bc5e27d8626f195675ac275af6cf454df9a379c4b755a",
+    "compose.yaml": "3860b54450eb1941e6a1040c14394c77dd42beff826c1489a625ef9629d7d782",
+    "poetry.lock": "806e00e4da1805e0483e13ba4dd1d86dafb91ce41dcf6269bd5eee3bfe0a9979",
+    "pyproject.toml": "2b12de7f7c9784bec0368222e3124ba539f286a249d84470b7409d67d0dae49b"
+  },
+  "output_sha256": "cb02bd975c605f0bafaf001f394301cad59fbe7670b9b4a1057023fefb5dedda",
+  "scope": "Docker checks only; no real browser/MySQL E2E rerun"
+}

@@ -1,0 +1,12 @@
+{
+  "classification": "independent_finite_synthetic_model_review_not_runtime_validation",
+  "started_utc": "2026-12-11T09:54:07.866112+00:00",
+  "finished_utc": "2026-12-11T09:54:07.932495+00:00",
+  "checks": 58,
+  "failures": 0,
+  "inputs_sha256": {
+    "docs/adr/0035-authoritative-content-read-boundary.md": "66d4f6e982a287e91b55625d6fb2a2d4510535d7fcbc9f74096ecf94b015913e",
+    "docs/test-fixtures/s3-content-read-boundary-v1.json": "fe741b3789b1e50a87714c68766bb6367058fe51467ef2fb7895392dd5db9087",
+    "tests/spec/test_content_read_boundary_spec.py": "7e2519bedc649d9ee9cf5e103dca4168092bbaeed42e45703f3a6923ddbb87ab"
+  }
+}

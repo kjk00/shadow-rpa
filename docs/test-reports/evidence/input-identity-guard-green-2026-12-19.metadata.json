@@ -1,0 +1,79 @@
+{
+  "node": "ADR-0059 input identity three-way guard",
+  "kind": "green_gates_summary",
+  "implementation": "tools/input_identity_guard.py",
+  "implementation_sha256": "b4b34c520e6a5da9a6415bab7c64cc7811c8b72dae7ca7d492ea1f461467e85b",
+  "test_file": "tests/spec/test_input_identity_guard_spec.py",
+  "test_file_sha256": "dca531f76398a37c790308cf62eef25fc979eb785e08c76f9a22ab9918c6e7e5",
+  "gates": {
+    "target": {
+      "command": ".venv/bin/python -B -m unittest tests.spec.test_input_identity_guard_spec -v",
+      "tests_run": 10,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "raw": "docs/test-reports/evidence/input-identity-guard-green-target-2026-12-19.txt",
+      "raw_sha256": "3ea9960691ad42bb7d19b05ba344e1add18c1bf3adf2c805e4f85bf7148eba00"
+    },
+    "full_spec": {
+      "command": ".venv/bin/python -B -m unittest discover -s tests/spec",
+      "tests_run": 774,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "raw": "docs/test-reports/evidence/input-identity-guard-green-full-spec-2026-12-19.txt",
+      "raw_sha256": "cf6c6ae25fd9377eaf6fa3898cad6932b8f2238d34c2be04040fa81ab065c46a",
+      "note": "Re-run at 2026-12-19T11:09:59Z after fixing a broken relative link in the implementation report and implementation review report; result unchanged 774/774 OK."
+    },
+    "full_unit": {
+      "command": ".venv/bin/python -B -m unittest discover -s tests/unit",
+      "tests_run": 1124,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0,
+      "raw": "docs/test-reports/evidence/input-identity-guard-green-full-unit-2026-12-19.txt",
+      "raw_sha256": "1880158b2d4ea0a4ba6b2f281d81a0ca43930532df9a470b7f716f9ceae286c4"
+    },
+    "m0": {
+      "command": ".venv/bin/python -B tools/check_m0.py",
+      "summary": "ok=424 warnings=1 failures=0",
+      "exit_code": 0,
+      "note": "ok is a point-in-time snapshot tied to the number of .json files in the worktree; not a fixed target. Re-run at 2026-12-19T11:09:59Z after fixing a broken relative link; ok drifted 422->424 as evidence .json files were added, failures remained 0.",
+      "raw": "docs/test-reports/evidence/input-identity-guard-green-m0-2026-12-19.txt",
+      "raw_sha256": "20f0405b9602fcc7517fbabe78b7776b8dc573721526599e8d64ca06bb1d2024"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "raw": "docs/test-reports/evidence/input-identity-guard-green-diff-2026-12-19.txt",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docker": {
+      "command": "docker compose build --no-cache checks && docker compose run --rm checks",
+      "unit": 1124,
+      "spec": 774,
+      "m0": "ok=221 warnings=1 failures=0",
+      "exit_code": 0,
+      "image_full_id": "sha256:3d7397b9eb4082ede2ec791e693e51f6d94ea1c02f52f5f2c078ccd53ac5fff3",
+      "image_created_at": "2026-12-19T11:05:46.545157178Z",
+      "note": "!tools/ and !tests/ admit the new guard and spec test; container spec count 774 includes the 10 new tests. Container M0 221 vs host 422 difference is the .dockerignore evidence JSON allow-list, not source/test drift.",
+      "metadata": "docs/test-reports/evidence/input-identity-guard-docker-2026-12-19.metadata.json",
+      "raw": "docs/test-reports/evidence/input-identity-guard-docker-2026-12-19.txt"
+    }
+  },
+  "red": {
+    "metadata": "docs/test-reports/evidence/input-identity-guard-red-2026-12-19.metadata.json",
+    "tests_run": 10,
+    "failures": 6,
+    "errors": 0,
+    "behavioral": true
+  },
+  "protected_manifest": {
+    "budget_v18_sha256": "95b9b35324c73e7eaeb693c273faa01e11063e1f7f974c90e73dc5141d6b65ca",
+    "handoff_v18_sha256": "453ab77e7abf353294688d13311835ede529716fb02f00b2616597df5b6b07bd",
+    "entries": "budget 70 / handoff 57",
+    "successor_required": false,
+    "reason": "No v18-tracked input identity changed; new guard under tools/ and new spec test are not tracked entries; v18 manifests remain original bytes."
+  },
+  "boundary": "Pure engineering guard; no product source, runner, frozen evidence, protected manifest, business AC/trace changed; 3 passed + 39 planned/not_run unchanged; no commit/publish/.legacy."
+}

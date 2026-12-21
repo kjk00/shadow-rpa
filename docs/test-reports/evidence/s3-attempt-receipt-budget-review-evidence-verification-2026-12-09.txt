@@ -1,0 +1,66 @@
+{
+  "classification": "independent_static_evidence_identity_verification",
+  "runs": [
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-01-20261209T050149074956Z.metadata.json",
+      "exit_code": 1,
+      "output_sha256": "5df01d03a56920f5b545b19148bdf937039b7c78961eea4ae86792a95206811d",
+      "input_count": 73
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-full-spec-02-final-20261209T050304574714Z.metadata.json",
+      "exit_code": 0,
+      "output_sha256": "00eabb0392fa783de0f9c4c103f4649ba6df8e65697c9153c785dd9a38cadeeb",
+      "input_count": 73
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-01-20261209T050114827447Z.metadata.json",
+      "exit_code": 0,
+      "output_sha256": "5565e8d637f712e3a5332c687d3ffe941ba2d6f86ce5e248051512d4cf8f9e23",
+      "input_count": 73
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-02-final-20261209T050417856083Z.metadata.json",
+      "exit_code": 0,
+      "output_sha256": "0e24cf012ff11b164a63cf1c629287294881fab4f216f1ae341f6baae6e2445d",
+      "input_count": 73
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-audit01-metadata.txt",
+      "exit_code": 0,
+      "output_sha256": "245353747cce2c45995050c3feeb9e361ae607f8846adee5e04eb4ec2ddfebc3",
+      "input_count": 3
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-audit02-metadata.txt",
+      "exit_code": 0,
+      "output_sha256": "5658c98782ebbdcb6d12283f89a0e193a12d0f73f359a0aa17a92e9319b0a9af",
+      "input_count": 56
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-audit03-metadata.txt",
+      "exit_code": 0,
+      "output_sha256": "6098363daffc0d03bff467bf1ee55d0d4566033f9b390fdd92361c3c3c89e69a",
+      "input_count": 56
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-target01-metadata.txt",
+      "exit_code": 0,
+      "output_sha256": "fa86d8edec508bc5510c3fcd7adc0030c69db627e485bed3c50091e4a347f075",
+      "input_count": 56
+    },
+    {
+      "metadata": "docs/test-reports/evidence/s3-attempt-receipt-budget-review-target02-metadata.txt",
+      "exit_code": 0,
+      "output_sha256": "5b0f7e272734a9b8fc8dc33402e404ca1c16a8a870f86099b6d3995eedfcb358",
+      "input_count": 56
+    }
+  ],
+  "final_review_core_matches_current": true,
+  "final_core": {
+    "docs/adr/0026-attempt-receipt-budget.md": "d6903eda4eddafb07b82c4d7a9ff57eb6d8316fb97ddcc42da72a1504bd79f42",
+    "docs/test-fixtures/s3-attempt-receipt-budget-v1.json": "6e1390df403b902db1ecc1d28d7a0d49774d65b29b3ffab01121a96d897acb1c",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "0277e629240f43bc16dc37fd15aa50e7896fc969e938e0f7976a7928e732a0aa",
+    "docs/test-plans/s3-attempt-receipt-budget-v1.md": "61edecd3c58074005e6e57f8b3c2c3515dfe9182896678864b5fef116c50792e"
+  }
+}

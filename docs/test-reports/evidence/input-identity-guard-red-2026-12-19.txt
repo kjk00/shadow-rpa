@@ -1,0 +1,90 @@
+UTC_START: 2026-12-19T11:03:32Z
+COMMAND: .venv/bin/python -B -m unittest tests.spec.test_input_identity_guard_spec -v
+BASELINE_IMPL: docs/test-reports/evidence/input-identity-guard-red-baseline-2026-12-19.py
+BASELINE_IMPL_SHA256: 6124da3c4526877d9f51e4bf1fc34b9ced959193c064e8aaafec74df08c6a5e2
+TEST_FILE_SHA256: dca531f76398a37c790308cf62eef25fc979eb785e08c76f9a22ab9918c6e7e5
+----- RAW OUTPUT BELOW -----
+test_c00_signature_and_return_keys (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_c00_signature_and_return_keys) ... ok
+test_g01_three_way_equal (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g01_three_way_equal) ... ok
+test_g02_baseline_drift_n1_core (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g02_baseline_drift_n1_core) ... FAIL
+test_g03_window_drift (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g03_window_drift) ... FAIL
+test_g04_missing_in_before (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g04_missing_in_before) ... FAIL
+test_g05_extra_in_before (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g05_extra_in_before) ... FAIL
+test_g06_after_only_missing (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g06_after_only_missing) ... FAIL
+test_g07_compound_with_mutual_exclusion (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g07_compound_with_mutual_exclusion) ... FAIL
+test_g08_pure_function_does_not_mutate_inputs (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g08_pure_function_does_not_mutate_inputs) ... ok
+test_g09_empty_and_idempotent (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g09_empty_and_idempotent) ... ok
+
+======================================================================
+FAIL: test_g02_baseline_drift_n1_core (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g02_baseline_drift_n1_core)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_input_identity_guard_spec.py", line 64, in test_g02_baseline_drift_n1_core
+    self.assertIs(result["stable"], False)
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_g03_window_drift (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g03_window_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_input_identity_guard_spec.py", line 77, in test_g03_window_drift
+    self.assertEqual(result["window_drift"], ["b"])
+AssertionError: Lists differ: [] != ['b']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'b'
+
+- []
++ ['b']
+
+======================================================================
+FAIL: test_g04_missing_in_before (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g04_missing_in_before)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_input_identity_guard_spec.py", line 84, in test_g04_missing_in_before
+    self.assertIs(result["stable"], False)
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_g05_extra_in_before (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g05_extra_in_before)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_input_identity_guard_spec.py", line 94, in test_g05_extra_in_before
+    self.assertIs(result["stable"], False)
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_g06_after_only_missing (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g06_after_only_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_input_identity_guard_spec.py", line 103, in test_g06_after_only_missing
+    self.assertEqual(result["missing_in_after"], ["b"])
+AssertionError: Lists differ: [] != ['b']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'b'
+
+- []
++ ['b']
+
+======================================================================
+FAIL: test_g07_compound_with_mutual_exclusion (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g07_compound_with_mutual_exclusion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_input_identity_guard_spec.py", line 116, in test_g07_compound_with_mutual_exclusion
+    self.assertEqual(result["baseline_drift"], ["a"])
+AssertionError: Lists differ: [] != ['a']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'a'
+
+- []
++ ['a']
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+FAILED (failures=6)

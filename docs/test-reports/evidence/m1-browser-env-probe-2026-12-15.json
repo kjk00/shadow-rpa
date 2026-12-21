@@ -1,0 +1,175 @@
+{
+  "python_venv": {
+    "path": ".venv/bin/python",
+    "exists": true,
+    "version": "3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]",
+    "executable": "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "platform": "macOS-15.7.7-arm64-arm-64bit",
+    "machine": "arm64",
+    "node": "xjzdeMacBook-Air.local"
+  },
+  "poetry": {
+    "path": "/Users/jj/.local/bin/poetry",
+    "on_path": false,
+    "version": {
+      "command": "/Users/jj/.local/bin/poetry --version",
+      "started_at_utc": "2026-12-15T02:57:29.898860+00:00",
+      "finished_at_utc": "2026-12-15T02:57:30.411834+00:00",
+      "exit_code": 0,
+      "runner_error": null,
+      "output": "Poetry (version 2.5.1)",
+      "output_sha256": "6053e60da2870e4e6ec4cd2f7bbadb88613963a45c22e31f7b7eb1ba30e8a969"
+    },
+    "lock_check": {
+      "command": "/Users/jj/.local/bin/poetry check --lock",
+      "started_at_utc": "2026-12-15T02:57:30.411921+00:00",
+      "finished_at_utc": "2026-12-15T02:57:30.923801+00:00",
+      "exit_code": 0,
+      "runner_error": null,
+      "output": "All set!",
+      "output_sha256": "a2428ed4ae02d9dbfff2895449321f5a297182c3fd189cddfe630c6e0fa76747"
+    }
+  },
+  "dependency_inputs": {
+    "pyproject_sha256": "250972d6c392e45a62242447f73ec07604323dc2765a01178947700f4cf0fa28",
+    "poetry_lock_sha256": "de0b880f1c193cb21ae05b00a0a0819acefe5bdec5db30c618856074a4ec7bc5",
+    "pyproject_dependencies": "jsonschema (==4.26.0), referencing (==0.37.0)",
+    "playwright_declared": false
+  },
+  "playwright_python_package": {
+    "status": "blocked",
+    "module_path": null,
+    "detail": "not installed in project .venv"
+  },
+  "browser_cache": {
+    "cache_dir_exists": true,
+    "revisions_present": [
+      "chromium-1255",
+      "chromium_headless_shell-1255"
+    ],
+    "origin_note": "cache link points to another local project environment, not this repository's .venv or dependency lock"
+  },
+  "version_chromium-1255": {
+    "command": "/Users/jj/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing --version",
+    "started_at_utc": "2026-12-15T02:57:30.929028+00:00",
+    "finished_at_utc": "2026-12-15T02:57:30.992749+00:00",
+    "exit_code": 0,
+    "runner_error": null,
+    "output": "Google Chrome for Testing 159.0.8154.6",
+    "output_sha256": "fa2bfcc28f029cd9ba0b4db4f08a3dd4e13ab7ff9d6ba293af707a3885477b57"
+  },
+  "version_chromium_headless_shell-1255": {
+    "command": "/Users/jj/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --version",
+    "started_at_utc": "2026-12-15T02:57:30.993203+00:00",
+    "finished_at_utc": "2026-12-15T02:57:31.019078+00:00",
+    "exit_code": 0,
+    "runner_error": null,
+    "output": "Google Chrome for Testing 159.0.8154.6",
+    "output_sha256": "c4d1879ea37c1ca015889a33a8eed6d48294a2bcd3d568cf79e5b4992bc9328f"
+  },
+  "system_chrome_version": {
+    "command": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome --version",
+    "started_at_utc": "2026-12-15T02:57:31.019371+00:00",
+    "finished_at_utc": "2026-12-15T02:57:31.081158+00:00",
+    "exit_code": 0,
+    "runner_error": null,
+    "output": "Google Chrome 159.0.8154.59",
+    "output_sha256": "65d96c7fa99ae97ddea4828dd88f3c1b648137637fdc4e4c6620659d01c8a7e8"
+  },
+  "loopback_ipv4": {
+    "host": "127.0.0.1",
+    "status": "passed",
+    "steps": [
+      {
+        "step": "bind",
+        "ok": true,
+        "address": "127.0.0.1:49616"
+      },
+      {
+        "step": "http_get_loopback",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "step": "listener_closed",
+        "ok": true
+      }
+    ],
+    "port": 49616
+  },
+  "loopback_ipv6": {
+    "host": "::1",
+    "status": "passed",
+    "steps": [
+      {
+        "step": "bind",
+        "ok": true,
+        "address": "::1:49619"
+      },
+      {
+        "step": "http_get_loopback",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "step": "listener_closed",
+        "ok": true
+      }
+    ],
+    "port": 49619
+  },
+  "cached_chromium_ipv4_smoke": {
+    "binary": "/Users/jj/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "qualification": "non_qualifying_local_observation_not_project_dependency",
+    "status": "failed",
+    "launch_navigation": {
+      "command": "/Users/jj/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --headless --disable-gpu --no-first-run --no-default-browser-check --disable-background-networking --disable-component-update --disable-sync --metrics-recording-only --user-data-dir=/var/folders/fm/gl__g7m93x903dgzybq56x5w0000gn/T/shadow-rpa-m1-probe-yw_q411a --dump-dom http://127.0.0.1:49623/",
+      "started_at_utc": "2026-12-15T02:57:31.206652+00:00",
+      "finished_at_utc": "2026-12-15T02:57:31.795468+00:00",
+      "exit_code": -5,
+      "runner_error": null,
+      "output_sha256": "9983742148e353b77c0049cb9d535af23ad24b771e9f44abb89643c0b9e11bba",
+      "marker_present": false,
+      "output_excerpt": "sandbox initialization failed: Operation not permitted\n[1215/105731.708448:ERROR:content/browser/gpu/gpu_process_host.cc:1034] GPU process exited unexpectedly: exit_code=5\n[1215/105731.708488:WARNING:content/browser/gpu/gpu_process_host.cc:1493] The GPU process has crashed 1 time(s)\nsandbox initialization failed: Operation not permitted\n[1215/105731.752721:ERROR:content/browser/gpu/gpu_process_host.cc:1034] GPU process exited unexpectedly: exit_code=5\n[1215/105731.752738:WARNING:content/browser/"
+    },
+    "temp_profile_removed": true
+  },
+  "cached_chromium_ipv6_smoke": {
+    "binary": "/Users/jj/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "qualification": "non_qualifying_local_observation_not_project_dependency",
+    "status": "failed",
+    "launch_navigation": {
+      "command": "/Users/jj/Library/Caches/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-mac-arm64/chrome-headless-shell --headless --disable-gpu --no-first-run --no-default-browser-check --disable-background-networking --disable-component-update --disable-sync --metrics-recording-only --user-data-dir=/var/folders/fm/gl__g7m93x903dgzybq56x5w0000gn/T/shadow-rpa-m1-probe-3vhyaeh5 --dump-dom http://[::1]:49624/",
+      "started_at_utc": "2026-12-15T02:57:31.826554+00:00",
+      "finished_at_utc": "2026-12-15T02:57:32.030229+00:00",
+      "exit_code": -5,
+      "runner_error": null,
+      "output_sha256": "fa6c7bf529c6ed82c2e84e013dac8dbc8d88e1a28c489e3e7f1bbd20d051e187",
+      "marker_present": false,
+      "output_excerpt": "sandbox initialization failed: Operation not permitted\n[1215/105731.982862:ERROR:content/browser/gpu/gpu_process_host.cc:1034] GPU process exited unexpectedly: exit_code=5\n[1215/105731.982877:WARNING:content/browser/gpu/gpu_process_host.cc:1493] The GPU process has crashed 1 time(s)\nsandbox initialization failed: Operation not permitted\n[1215/105732.006622:ERROR:content/browser/gpu/gpu_process_host.cc:1034] GPU process exited unexpectedly: exit_code=5\n[1215/105732.006651:WARNING:content/browser/"
+    },
+    "temp_profile_removed": true
+  },
+  "network_isolation": {
+    "status": "not_run",
+    "dns_pre_connect_rejection": "not_run: no project-bound Playwright context or selected isolation mechanism",
+    "service_worker_websocket_background_channels": "not_run: no project-bound browser context/routing to observe",
+    "reason": "project .venv lacks the playwright package; running the shared-cache binary cannot prove Playwright routing or channel isolation"
+  },
+  "implementation_contract": {
+    "status": "blocked",
+    "detail": "no M1 browser-boundary implementation ADR freezing exact API signatures, error codes, budgets and time seams exists yet"
+  },
+  "ready_conclusion": {
+    "ready": false,
+    "blocking_items": [
+      "playwright python package absent from project .venv and not declared in pyproject/poetry.lock",
+      "no project-qualified Chromium revision/source binding",
+      "DNS/connection pre-rejection and service worker/WebSocket/background channel isolation unverified",
+      "M1 browser-boundary implementation ADR with exact API/error/budget/time contract not frozen"
+    ]
+  },
+  "scope_note": "This probe records environment facts only. Cached Chromium observations are non-qualifying local primitives; they are not Playwright/Chromium Ready evidence, not business Red/Green, and not a business approval.",
+  "started_at_utc": "2026-12-15T02:57:29.871936+00:00",
+  "finished_at_utc": "2026-12-15T02:57:32.090560+00:00"
+}

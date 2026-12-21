@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-11T09:17:54.954058+00:00",
+  "classification": "independent_inventory_audit_not_business_behavior",
+  "exact_changed_guards": [
+    "tests/spec/test_safety_incident_spec.py",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py",
+    "tests/spec/test_step_service_linkage_spec.py",
+    "tests/spec/test_rejected_batch_stop_spec.py",
+    "tests/spec/test_durable_rejection_handoff_spec.py",
+    "tests/spec/test_attempt_receipt_budget_spec.py"
+  ],
+  "all_old_source_unchanged": true,
+  "trace_unchanged": true,
+  "confirmation_guard_unchanged": true,
+  "old_manifests_unchanged": true,
+  "only_added_source": "src/shadow_rpa/execution/required_fields.py",
+  "module_sha256": "1688e95139e44277fa7df0d7cef75b625ff819ae49a6c730eb4f833a8b935929",
+  "noncache_source_files": 17,
+  "frozen_red_inputs": 59,
+  "frozen_behavior_test_unchanged": true
+}

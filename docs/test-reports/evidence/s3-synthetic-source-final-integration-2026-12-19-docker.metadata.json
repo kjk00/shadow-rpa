@@ -1,0 +1,105 @@
+{
+  "started_utc": "2026-12-19T06:02:50.237849Z",
+  "finished_utc": "2026-12-19T06:04:17.122957Z",
+  "kind": "final_integration_docker_checks",
+  "node": "S3.25 后继 synthetic source 全链最终整合复核",
+  "command": "docker compose build --no-cache checks && docker compose run --rm checks",
+  "steps": [
+    {
+      "command": [
+        "docker",
+        "compose",
+        "build",
+        "--no-cache",
+        "checks"
+      ],
+      "started_utc": "2026-12-19T06:02:50.237849Z",
+      "finished_utc": "2026-12-19T06:04:08.469134Z",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "checks"
+      ],
+      "started_utc": "2026-12-19T06:04:08.470928Z",
+      "finished_utc": "2026-12-19T06:04:17.122957Z",
+      "exit_code": 0
+    }
+  ],
+  "exit_code": 0,
+  "image": {
+    "repository": "shadow-rpa-checks:latest",
+    "id": "sha256:213d3",
+    "full_id": "sha256:213d35d6a5e09d004716fe3f78560d30283bfa3827e4732cb14face23a78810f",
+    "created_at": "2026-12-19T06:04:07.351191675Z"
+  },
+  "evidence": {
+    "path": "docs/test-reports/evidence/s3-synthetic-source-final-integration-2026-12-19-docker.txt",
+    "sha256": "16a577e38710342de7e1e62efb88259dc141222fe5eb33c1a876036adff4d119"
+  },
+  "before": {
+    "src/shadow_rpa/execution/synthetic_source.py": "9c31ac24a589cc95fdb7ed1e1a5b70bcd4b8036562e25954e18fa860c8a493c5",
+    "tests/unit/test_synthetic_source_reader.py": "d52402756c49b2cd51dd388511ca7fbd265314b5809bc9c0a65a5201e9a4204c",
+    "tests/unit/test_synthetic_source_publish.py": "5636bd43548e04a599167ab6c4cddc79e5abda7a0829d99d81eddc3e66fc3592",
+    "tests/unit/test_synthetic_source_publish_hardening.py": "94856f748b2ef12f03ff3295ea5e3539ec13bc0528c1c74f50bd1952693573d6",
+    "tests/unit/test_synthetic_source_observation_hardening.py": "99d1d684c13a00e32c01b60d6f003db2b847057be25d89fb93108dd52067c8b9",
+    "tests/unit/test_synthetic_source_reader_close_hardening.py": "59a5823673aa39647b5d61c207a34d55f0cbdd3ccfa696d631a4071129f060e8",
+    "tests/spec/test_rejected_batch_stop_spec.py": "8337e41ed59d6dc601317952b81bf5f43b74def4f9b6226a9566f41ef8f54570",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "ace0bdab6f2d3b7d2658ef23e892266f8b4aebc0c7886bd80b2d3d9d438fb30a",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "7ce7abdbed762fcbc2029aabba734ec8dd45819b25eff61e6231c9bd4661f195",
+    "tests/spec/test_safety_incident_spec.py": "b46afdb8c38e06794c78fe299c5cd49216f564d38192815be31bc7219098ed8c",
+    "tests/spec/test_step_service_linkage_spec.py": "79a821ecced8c4b632a81ba85f83bcf7c278ce756dacd677ff2c88421e327052",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "1c81154db3ba5a858f9297c85a69e18a979b2851175d3653aeb5a3bf724d5ef6",
+    "docs/adr/0054-synthetic-reader-minimal-slice.md": "5176d670f0446368ddf73ecad8c1e618215bb11f64c5926e817232a009cbe416",
+    "docs/adr/0055-synthetic-publish-recovery-minimal-slice.md": "4ea44966eda9093d84732317ce6b138368a7bbd802f4a59f746524540a2eca74",
+    "docs/adr/0056-synthetic-publish-effect-identity-hardening.md": "48f38252b7b9f3622cbd00523ae06c9e7e80f6484775bd782be2e7a68da77e50",
+    "docs/adr/0057-synthetic-runtime-observation-hardening.md": "7ebc827ee2d95b888723455e20db88b1c986b3fabaf06ad8eb54537d4d8bb68c",
+    "docs/adr/0058-synthetic-reader-close-isolation.md": "ee489c1b4708fb95398d3791d954276d28ac577b1fe25661909a9e2d77068310",
+    "docs/test-plans/s3-synthetic-reader-minimal-v1.md": "f3a9661571fefbafe1e32a7e42f3e9e85ca4710d9929a5a9b904fafa005eefa0",
+    "docs/test-plans/s3-synthetic-publish-recovery-v1.md": "63da419e7b879f516392698f2fb277ba364a0478c7678758dac6ffaa29012926",
+    "docs/test-plans/s3-synthetic-publish-effect-hardening-v1.md": "7955d9273e6d568b683e4143f2fe210360984857edfb15e9651aeecd46ff730a",
+    "docs/test-plans/s3-synthetic-runtime-observation-hardening-v1.md": "5dce189d5ccc65baaeeef6335479fba4ce058194304c881ff95838fac766e8b4",
+    "docs/test-plans/s3-synthetic-reader-close-hardening-v1.md": "e28538bed3023df6d82a3202ad63e6e1ddb47af9357c42f630fca16c20c46d34",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v18-2026-12-19.json": "95b9b35324c73e7eaeb693c273faa01e11063e1f7f974c90e73dc5141d6b65ca",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v18-2026-12-19.json": "453ab77e7abf353294688d13311835ede529716fb02f00b2616597df5b6b07bd",
+    ".dockerignore": "18b97af4f84fb67d4e2338fe252a844ddada6f884f5ec05f80c02a609ee12dca",
+    "tests/spec/test_docker_contract.py": "18bb6f5bf214c32cc5ed2fb16feb7d8dc92777657acfb7696e3885c6f1414456"
+  },
+  "after": {
+    "src/shadow_rpa/execution/synthetic_source.py": "9c31ac24a589cc95fdb7ed1e1a5b70bcd4b8036562e25954e18fa860c8a493c5",
+    "tests/unit/test_synthetic_source_reader.py": "d52402756c49b2cd51dd388511ca7fbd265314b5809bc9c0a65a5201e9a4204c",
+    "tests/unit/test_synthetic_source_publish.py": "5636bd43548e04a599167ab6c4cddc79e5abda7a0829d99d81eddc3e66fc3592",
+    "tests/unit/test_synthetic_source_publish_hardening.py": "94856f748b2ef12f03ff3295ea5e3539ec13bc0528c1c74f50bd1952693573d6",
+    "tests/unit/test_synthetic_source_observation_hardening.py": "99d1d684c13a00e32c01b60d6f003db2b847057be25d89fb93108dd52067c8b9",
+    "tests/unit/test_synthetic_source_reader_close_hardening.py": "59a5823673aa39647b5d61c207a34d55f0cbdd3ccfa696d631a4071129f060e8",
+    "tests/spec/test_rejected_batch_stop_spec.py": "8337e41ed59d6dc601317952b81bf5f43b74def4f9b6226a9566f41ef8f54570",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "ace0bdab6f2d3b7d2658ef23e892266f8b4aebc0c7886bd80b2d3d9d438fb30a",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "7ce7abdbed762fcbc2029aabba734ec8dd45819b25eff61e6231c9bd4661f195",
+    "tests/spec/test_safety_incident_spec.py": "b46afdb8c38e06794c78fe299c5cd49216f564d38192815be31bc7219098ed8c",
+    "tests/spec/test_step_service_linkage_spec.py": "79a821ecced8c4b632a81ba85f83bcf7c278ce756dacd677ff2c88421e327052",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "1c81154db3ba5a858f9297c85a69e18a979b2851175d3653aeb5a3bf724d5ef6",
+    "docs/adr/0054-synthetic-reader-minimal-slice.md": "5176d670f0446368ddf73ecad8c1e618215bb11f64c5926e817232a009cbe416",
+    "docs/adr/0055-synthetic-publish-recovery-minimal-slice.md": "4ea44966eda9093d84732317ce6b138368a7bbd802f4a59f746524540a2eca74",
+    "docs/adr/0056-synthetic-publish-effect-identity-hardening.md": "48f38252b7b9f3622cbd00523ae06c9e7e80f6484775bd782be2e7a68da77e50",
+    "docs/adr/0057-synthetic-runtime-observation-hardening.md": "7ebc827ee2d95b888723455e20db88b1c986b3fabaf06ad8eb54537d4d8bb68c",
+    "docs/adr/0058-synthetic-reader-close-isolation.md": "ee489c1b4708fb95398d3791d954276d28ac577b1fe25661909a9e2d77068310",
+    "docs/test-plans/s3-synthetic-reader-minimal-v1.md": "f3a9661571fefbafe1e32a7e42f3e9e85ca4710d9929a5a9b904fafa005eefa0",
+    "docs/test-plans/s3-synthetic-publish-recovery-v1.md": "63da419e7b879f516392698f2fb277ba364a0478c7678758dac6ffaa29012926",
+    "docs/test-plans/s3-synthetic-publish-effect-hardening-v1.md": "7955d9273e6d568b683e4143f2fe210360984857edfb15e9651aeecd46ff730a",
+    "docs/test-plans/s3-synthetic-runtime-observation-hardening-v1.md": "5dce189d5ccc65baaeeef6335479fba4ce058194304c881ff95838fac766e8b4",
+    "docs/test-plans/s3-synthetic-reader-close-hardening-v1.md": "e28538bed3023df6d82a3202ad63e6e1ddb47af9357c42f630fca16c20c46d34",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v18-2026-12-19.json": "95b9b35324c73e7eaeb693c273faa01e11063e1f7f974c90e73dc5141d6b65ca",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v18-2026-12-19.json": "453ab77e7abf353294688d13311835ede529716fb02f00b2616597df5b6b07bd",
+    ".dockerignore": "18b97af4f84fb67d4e2338fe252a844ddada6f884f5ec05f80c02a609ee12dca",
+    "tests/spec/test_docker_contract.py": "18bb6f5bf214c32cc5ed2fb16feb7d8dc92777657acfb7696e3885c6f1414456"
+  },
+  "input_stable": true,
+  "boundary": "局部技术 Green 不代表业务批准；完整 42 条 AC/trace 仍为 3 项 M0 passed + 39 项业务 planned/not_run；真实平台来源/事务、商家 UAT 与生产验收不变。",
+  "note": "Image rebuilt with --no-cache; container ran unit/spec/M0 with v18 manifests in context."
+}

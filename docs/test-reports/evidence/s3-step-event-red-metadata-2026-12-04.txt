@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/Users/jj/.local/bin/poetry",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/unit",
+    "-p",
+    "test_step_event_projection.py",
+    "-v"
+  ],
+  "started_utc": "2026-12-04T04:14:44.729467+00:00",
+  "ended_utc": "2026-12-04T04:14:45.249775+00:00",
+  "returncode": 1,
+  "module_present": false,
+  "sha256": {
+    "docs/test-fixtures/s3-step-event-v1.json": "f7aa4e02a74dec50edd7036f55f3683fd5f8b058420210d7e0ce9d303ef197e9",
+    "docs/test-plans/s3-step-event-v1.md": "efbe1bcf0333d4b60408260dbab30db88fd03dfba42cf28342d9a69cd53de511",
+    "tests/unit/test_step_event_projection.py": "0c035a3a5c84a5fa10b2f6395ad2fc2a872b0d9f3d9fc8a1d64302749032bfda",
+    "tests/spec/test_step_event_spec.py": "ee1887b6c836c3a16e46a30a3af4a090ca93bff33cb45dd8211a8ace8b6a2776",
+    "src/shadow_rpa/execution/__init__.py": "4896a0a4465f86686ef98a9bcc8b49629658f8e6787cf713462cbb0ef075b25e",
+    "src/shadow_rpa/execution/state_machine.py": "6873fbeb7d1fe92ebf4a0b7915ad0aa50a9e13d8e980893ff672a8b0e40e7f18",
+    "src/shadow_rpa/execution/event_sequence.py": "581d5e1ca081c9c27d65602877193ee4004e35be54839d7cbf78d372ce0a4091",
+    "docs/test-reports/evidence/s3-step-event-red-2026-12-04.txt": "dff475e80308f10b0bb979e816f49e337950a07cf87aa30fffda92526a16c4d9"
+  }
+}

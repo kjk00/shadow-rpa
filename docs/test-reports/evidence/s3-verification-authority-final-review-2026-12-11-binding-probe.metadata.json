@@ -1,0 +1,28 @@
+{
+  "classification": "synthetic_model_review_probe_not_business_tdd",
+  "started_utc": "2026-12-11T04:13:57.644246+00:00",
+  "inputs_before": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "29b02c1ffe42e576abcad262fbe295db8329123d8acef07135b5285f96124f20",
+    "docs/test-plans/s3-verification-authority-v1.md": "7688b62d1d523d12bfda249740fc2781f46765493fbdc9c485e3c73815c8b771",
+    "tests/spec/test_verification_authority_spec.py": "dbd33204944ff28890bdf724a609807bf2362260d4f8957172ff3fa282e5966c",
+    "docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-binding-probe.py": "454eda413bda2632b2259899e4d9463144b13a1f587852cb7db487df73672144"
+  },
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-binding-probe.py"
+  ],
+  "exit_code": 1,
+  "output_path": "docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-binding-probe.txt",
+  "output_sha256": "2a34651e913e71e3a165432058a512404dab18104a9f587261d4191f63bf34bc",
+  "finished_utc": "2026-12-11T04:13:57.700211+00:00",
+  "inputs_after": {
+    "docs/adr/0031-verification-authority-and-witness-binding.md": "a8ba453ee0f8fe090396563515dc86274c044faec4e049a15f64b0166e3fe77f",
+    "docs/test-fixtures/s3-verification-authority-v1.json": "29b02c1ffe42e576abcad262fbe295db8329123d8acef07135b5285f96124f20",
+    "docs/test-plans/s3-verification-authority-v1.md": "7688b62d1d523d12bfda249740fc2781f46765493fbdc9c485e3c73815c8b771",
+    "tests/spec/test_verification_authority_spec.py": "dbd33204944ff28890bdf724a609807bf2362260d4f8957172ff3fa282e5966c",
+    "docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-binding-probe.py": "454eda413bda2632b2259899e4d9463144b13a1f587852cb7db487df73672144"
+  },
+  "inputs_unchanged": true
+}

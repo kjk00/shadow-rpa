@@ -1,0 +1,165 @@
+test_correct_context_and_explicit_nullable_policy_are_preserved (test_verification_content_context_spec.VerificationContentContextSpecTests.test_correct_context_and_explicit_nullable_policy_are_preserved) ... ok
+test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) ... 
+  test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_wrong_rows] ... FAIL
+  test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_wrong_empty_rows] ... FAIL
+  test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_empty_rows] ... FAIL
+  test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_empty_empty_rows] ... FAIL
+  test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_none_rows] ... FAIL
+  test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_none_empty_rows] ... FAIL
+  test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_missing_rows] ... FAIL
+  test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_missing_empty_rows] ... FAIL
+test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) ... 
+  test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) [content_context_non_empty_wrong_verify_source] ... FAIL
+  test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) [content_context_non_empty_empty_verify_source] ... FAIL
+  test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) [content_context_required_fields_wrong_verify_source] ... FAIL
+  test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) [content_context_required_fields_empty_verify_source] ... FAIL
+  test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) [content_context_count_both_wrong_source] ... FAIL
+test_successor_inventory_keeps_prior_case_ids (test_verification_content_context_spec.VerificationContentContextSpecTests.test_successor_inventory_keeps_prior_case_ids) ... ok
+
+======================================================================
+FAIL: test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_wrong_rows]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'policy_unavailable'
+- pass
++ policy_unavailable
+
+
+======================================================================
+FAIL: test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_wrong_empty_rows]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'policy_unavailable'
+- pass
++ policy_unavailable
+
+
+======================================================================
+FAIL: test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_empty_rows]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'policy_unavailable'
+- pass
++ policy_unavailable
+
+
+======================================================================
+FAIL: test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_empty_empty_rows]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'policy_unavailable'
+- pass
++ policy_unavailable
+
+
+======================================================================
+FAIL: test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_none_rows]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'policy_unavailable'
+- pass
++ policy_unavailable
+
+
+======================================================================
+FAIL: test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_none_empty_rows]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'policy_unavailable'
+- pass
++ policy_unavailable
+
+
+======================================================================
+FAIL: test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_missing_rows]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'policy_unavailable'
+- pass
++ policy_unavailable
+
+
+======================================================================
+FAIL: test_entity_policy_must_match_even_for_empty_rows (test_verification_content_context_spec.VerificationContentContextSpecTests.test_entity_policy_must_match_even_for_empty_rows) [content_context_policy_entity_missing_empty_rows]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'policy_unavailable'
+- pass
++ policy_unavailable
+
+
+======================================================================
+FAIL: test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) [content_context_non_empty_wrong_verify_source]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'fail'
+- pass
++ fail
+
+
+======================================================================
+FAIL: test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) [content_context_non_empty_empty_verify_source]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'fail'
+- pass
++ fail
+
+
+======================================================================
+FAIL: test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) [content_context_required_fields_wrong_verify_source]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'fail'
+- pass
++ fail
+
+
+======================================================================
+FAIL: test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) [content_context_required_fields_empty_verify_source]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'fail'
+- pass
++ fail
+
+
+======================================================================
+FAIL: test_fixed_verify_and_persist_source_match_admitted_read_slot (test_verification_content_context_spec.VerificationContentContextSpecTests.test_fixed_verify_and_persist_source_match_admitted_read_slot) [content_context_count_both_wrong_source]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_verification_content_context_spec.py", line 34, in assert_cases
+    self.assertEqual(MODEL.content_outcome(snapshot), case['expected'][2])
+AssertionError: 'pass' != 'fail'
+- pass
++ fail
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+FAILED (failures=13)

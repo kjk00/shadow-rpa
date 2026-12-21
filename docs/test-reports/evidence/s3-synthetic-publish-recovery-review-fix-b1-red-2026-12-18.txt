@@ -1,0 +1,33 @@
+UTC_START=2026-12-18T04:41:52.467780+00:00
+COMMAND=PYTHONPATH=/tmp/shadow-rpa-publish-b1-prefix-src .venv/bin/python -B -m unittest tests.unit.test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p02_bundle_exact_types_and_no_unknown_hooks -v
+test_p02_bundle_exact_types_and_no_unknown_hooks (tests.unit.test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p02_bundle_exact_types_and_no_unknown_hooks) ... 
+  test_p02_bundle_exact_types_and_no_unknown_hooks (tests.unit.test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p02_bundle_exact_types_and_no_unknown_hooks) (label='str_subclass_only_key') ... FAIL
+
+======================================================================
+FAIL: test_p02_bundle_exact_types_and_no_unknown_hooks (tests.unit.test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p02_bundle_exact_types_and_no_unknown_hooks) (label='str_subclass_only_key')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 312, in test_p02_bundle_exact_types_and_no_unknown_hooks
+    self._publish(context, bundle, state="rejected", passed=False,
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 230, in _publish
+    decision = context["runtime"].publish(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/shadow-rpa-publish-b1-prefix-src/shadow_rpa/execution/synthetic_source.py", line 1051, in publish
+    return self._publish(subject_id, output_handle, bundle)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/shadow-rpa-publish-b1-prefix-src/shadow_rpa/execution/synthetic_source.py", line 1381, in _publish
+    identity = self._bundle_identity(bundle)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/shadow-rpa-publish-b1-prefix-src/shadow_rpa/execution/synthetic_source.py", line 1071, in _bundle_identity
+    if frozenset(bundle) != frozenset(
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 171, in __eq__
+    raise AssertionError("str subclass key __eq__ hook triggered")
+AssertionError: str subclass key __eq__ hook triggered
+
+----------------------------------------------------------------------
+Ran 1 test in 0.023s
+
+FAILED (failures=1)
+EXIT=1
+UTC_END=2026-12-18T04:41:52.607482+00:00

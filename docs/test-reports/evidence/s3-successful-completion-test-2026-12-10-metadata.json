@@ -1,0 +1,50 @@
+{
+  "classification": "static_specification_not_business_red_green",
+  "started_utc": "2026-12-10T08:52:23.829983+00:00",
+  "inputs": {
+    "docs/adr/0030-successful-completion-evidence.md": "a6fcc16b5eb7aaafce903897587f668bcddaf2753623b894919164dc442fb989",
+    "docs/test-plans/s3-successful-completion-evidence-v1.md": "487fedeaf0094f769bbe27ec1bb40dab2cff9f7df9efedb736fc2fd6a7b9db23",
+    "docs/test-fixtures/s3-successful-completion-evidence-v1.json": "ee768005db29073e7579984156ae1b3efed9ebf079353c5b9f01e594802c7104",
+    "tests/spec/test_successful_completion_evidence_spec.py": "690eb176cb98389fc8e72f4ec4d94200d720b524396f909eadb3d51f1f130be6"
+  },
+  "commands": [
+    {
+      "label": "target",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-p",
+        "test_successful_completion_evidence_spec.py",
+        "-v"
+      ],
+      "started_utc": "2026-12-10T08:52:23.831390+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-successful-completion-test-2026-12-10-target.txt",
+      "output_sha256": "d9cd71825fffbc10f1b61e4472dca5d60798ed7697aa43d6bc6ead2f1468b520"
+    },
+    {
+      "label": "full-spec",
+      "command": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-q"
+      ],
+      "started_utc": "2026-12-10T08:52:23.878899+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/s3-successful-completion-test-2026-12-10-full-spec.txt",
+      "output_sha256": "9c613f090c359c63cbc43bb192bc7963f52550aff097c6a3e3094f9c52956a90"
+    }
+  ],
+  "finished_utc": "2026-12-10T08:52:25.367574+00:00",
+  "inputs_unchanged": true
+}

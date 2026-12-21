@@ -1,0 +1,8 @@
+case=authorized_current_contract; expected_pass=True; actual_pass=True
+case=old_pattern_rejected; expected_pass=False; actual_pass=False
+case=arbitrary_pattern_rejected; expected_pass=False; actual_pass=False
+case=date_time_drift_rejected; expected_pass=False; actual_pass=False
+case=event_non_pattern_drift_rejected; expected_pass=False; actual_pass=False
+case=step_id_other_property_drift_rejected; expected_pass=False; actual_pass=False
+case=response_drift_rejected; expected_pass=False; actual_pass=False
+SUMMARY checks=7; rejected_mutations=6; discrepancies=0; original_unchanged=True

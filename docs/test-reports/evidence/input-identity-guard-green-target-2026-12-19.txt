@@ -1,0 +1,15 @@
+test_c00_signature_and_return_keys (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_c00_signature_and_return_keys) ... ok
+test_g01_three_way_equal (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g01_three_way_equal) ... ok
+test_g02_baseline_drift_n1_core (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g02_baseline_drift_n1_core) ... ok
+test_g03_window_drift (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g03_window_drift) ... ok
+test_g04_missing_in_before (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g04_missing_in_before) ... ok
+test_g05_extra_in_before (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g05_extra_in_before) ... ok
+test_g06_after_only_missing (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g06_after_only_missing) ... ok
+test_g07_compound_with_mutual_exclusion (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g07_compound_with_mutual_exclusion) ... ok
+test_g08_pure_function_does_not_mutate_inputs (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g08_pure_function_does_not_mutate_inputs) ... ok
+test_g09_empty_and_idempotent (tests.spec.test_input_identity_guard_spec.InputIdentityGuardSpec.test_g09_empty_and_idempotent) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK

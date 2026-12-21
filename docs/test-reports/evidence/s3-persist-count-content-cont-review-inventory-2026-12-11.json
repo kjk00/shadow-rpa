@@ -1,0 +1,102 @@
+{
+  "utc_start": "2026-12-11T06:13:01.278186+00:00",
+  "utc_end": "2026-12-11T06:13:01.300735+00:00",
+  "outcome": "pass",
+  "baseline_sha256": "b4ce7b8398bba5269f6360d3451121e9844ffac923b3ee4424c75202db82cfee",
+  "runner_sha256": "4dec5ed95443895223123b7551b428a403a4cbea6cacb7a9a7e6ec06cba52cb9",
+  "module_sha256": "1ccb924010934464839103a448e61a58e55812c429d017484fdd825f743a912e",
+  "changed_guards": {
+    "tests/spec/test_safety_incident_spec.py": {
+      "kind": "new module hash; explicit count if present; assignment whitespace only",
+      "baseline_sha256": "eb63bfdec3410fed2a20d28fe74a4932ad8cd731c4d785c304feab1530028a61",
+      "current_sha256": "2ae4145b6f266afd3abc70cf0f12e6099945d56933dcb5aae5db15940b7e8fbb"
+    },
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": {
+      "kind": "new module hash; explicit count if present; assignment whitespace only",
+      "baseline_sha256": "6c8439e8366cac595fc39ebde74131b341aea4e24a8c0ba0d3e1fcf837da273a",
+      "current_sha256": "ccb20e77d5daaddbd70fbd5fc128ce1272462fb0a64768afeae3f17361dec82c"
+    },
+    "tests/spec/test_step_service_linkage_spec.py": {
+      "kind": "new module hash; explicit count if present; assignment whitespace only",
+      "baseline_sha256": "ae22a0a27f8627d98fcf4d5da360e19a13875697979103fdcac7c3f6a4bdb184",
+      "current_sha256": "73f1d1c18d76a1dbdf2c7bd6518ed14695ca7dedc0d4047b82e538db775ddea7"
+    },
+    "tests/spec/test_rejected_batch_stop_spec.py": {
+      "kind": "new module hash; explicit count if present; assignment whitespace only",
+      "baseline_sha256": "c179c1d86cadb4baff65cd945fef85ef32553f30bb48e5c9c6c67bfc80dcdcb3",
+      "current_sha256": "d3b4951386155ea2739940486c752b1a59a91939a0210af1bed33bac646046d0"
+    },
+    "tests/spec/test_durable_rejection_handoff_spec.py": {
+      "kind": "successor path only; explicit count if present",
+      "baseline_sha256": "31a59be828d6b9848d7d08ff31b5ac1bd8f64d771431b31e0dc037c73f8aa7e6",
+      "current_sha256": "397827e3a7daae9a56a61bb78c9e925cdfe9bdce9e946abe2efa68d70152d56e"
+    },
+    "tests/spec/test_attempt_receipt_budget_spec.py": {
+      "kind": "successor path only; explicit count if present",
+      "baseline_sha256": "dbd940e2692715c44b458181b6c22c2b6620f718495164a4c763c100fc0ff31b",
+      "current_sha256": "82fc2c6695d5a2d1552362409f0fcc0802f3bddaec080c26e97c0e5ede0f39e3"
+    }
+  },
+  "unchanged_baseline_paths": [
+    "tests/spec/test_terminal_attempt_confirmation_spec.py",
+    "docs/test-reports/evidence/s3-non-empty-content-handoff-successor-protected-inputs-2026-12-11.json",
+    "docs/test-reports/evidence/s3-non-empty-content-budget-successor-protected-inputs-2026-12-11.json",
+    "docs/traceability.csv",
+    "src/shadow_rpa/__init__.py",
+    "src/shadow_rpa/domain/__init__.py",
+    "src/shadow_rpa/domain/common.py",
+    "src/shadow_rpa/domain/orders.py",
+    "src/shadow_rpa/domain/products.py",
+    "src/shadow_rpa/execution/__init__.py",
+    "src/shadow_rpa/execution/event_sequence.py",
+    "src/shadow_rpa/execution/non_empty.py",
+    "src/shadow_rpa/execution/persist_coverage.py",
+    "src/shadow_rpa/execution/state_machine.py",
+    "src/shadow_rpa/execution/step_batch.py",
+    "src/shadow_rpa/execution/step_event.py",
+    "src/shadow_rpa/workflow/__init__.py",
+    "src/shadow_rpa/workflow/validation.py",
+    "src/shadow_rpa/workflow/workflow.schema.json"
+  ],
+  "new_manifests": {
+    "docs/test-reports/evidence/s3-persist-count-content-handoff-successor-protected-inputs-2026-12-11.json": {
+      "previous_sha256": "82a00eba593d63d5f7d49d2c7db8d76d35324705a212f99fb196476e23a3b458",
+      "current_sha256": "1c05f757e87a7d5948f6f703287c4576120677777b89c74aa7213e976d82d164",
+      "added_protection": "src/shadow_rpa/execution/persist_count.py",
+      "updated_hashes": [
+        "tests/spec/test_rejected_batch_stop_spec.py"
+      ],
+      "protected_files_verified": 39
+    },
+    "docs/test-reports/evidence/s3-persist-count-content-budget-successor-protected-inputs-2026-12-11.json": {
+      "previous_sha256": "824669e965a55247285661613cf4c2149b776c1eba2aebe5eb5fc766e2d23e03",
+      "current_sha256": "8aed69c81daeb5f7a29e22952cbffe0c7f700347476faf8c3a662e263bef3102",
+      "added_protection": "src/shadow_rpa/execution/persist_count.py",
+      "updated_hashes": [
+        "tests/spec/test_durable_rejection_handoff_spec.py",
+        "tests/spec/test_rejected_batch_stop_spec.py"
+      ],
+      "protected_files_verified": 53
+    }
+  },
+  "exact_src_files": [
+    "src/shadow_rpa/__init__.py",
+    "src/shadow_rpa/domain/__init__.py",
+    "src/shadow_rpa/domain/common.py",
+    "src/shadow_rpa/domain/orders.py",
+    "src/shadow_rpa/domain/products.py",
+    "src/shadow_rpa/execution/__init__.py",
+    "src/shadow_rpa/execution/event_sequence.py",
+    "src/shadow_rpa/execution/non_empty.py",
+    "src/shadow_rpa/execution/persist_count.py",
+    "src/shadow_rpa/execution/persist_coverage.py",
+    "src/shadow_rpa/execution/state_machine.py",
+    "src/shadow_rpa/execution/step_batch.py",
+    "src/shadow_rpa/execution/step_event.py",
+    "src/shadow_rpa/workflow/__init__.py",
+    "src/shadow_rpa/workflow/validation.py",
+    "src/shadow_rpa/workflow/workflow.schema.json"
+  ],
+  "original_six_inventory_failures_preserved": true,
+  "preparation_failure_note": "Parent reports partial first maintenance run from missing handoff count assumption; corrected final state independently byte-verified here, not business Red. This audit first rejected the single assignment-space deletion; rerun permits exactly that nonsemantic difference."
+}

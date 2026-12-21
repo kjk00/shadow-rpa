@@ -1,0 +1,8 @@
+{
+  "cases": 109,
+  "assertions": 241,
+  "failures": 0,
+  "fixture_sha256": "ee768005db29073e7579984156ae1b3efed9ebf079353c5b9f01e594802c7104",
+  "protected_files": 49,
+  "scope": "synthetic specification audit only"
+}

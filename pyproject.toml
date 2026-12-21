@@ -3,10 +3,23 @@ name = "shadow-rpa"
 version = "0.1.0"
 description = "Specification-driven enterprise ecommerce automation platform"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["jsonschema (==4.26.0)", "referencing (==0.37.0)"]
 
 [tool.poetry]
 packages = [{ include = "shadow_rpa", from = "src" }]
+
+[tool.poetry.group.agent]
+optional = true
+
+[tool.poetry.group.agent.dependencies]
+playwright = "1.66.0"
+
+[tool.poetry.group.control]
+optional = true
+
+[tool.poetry.group.control.dependencies]
+pymysql = "1.2.4"
+cryptography = "51.0.1"
 
 [build-system]
 requires = ["poetry-core==2.5.0"]

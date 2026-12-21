@@ -1,0 +1,76 @@
+======================================================================
+FAIL: test_protected_input_hashes_and_exact_src_set (test_attempt_receipt_budget_spec.AttemptReceiptBudgetSpecTests.test_protected_input_hashes_and_exact_src_set)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_attempt_receipt_budget_spec.py", line 240, in test_protected_input_hashes_and_exact_src_set
+    self.assertEqual(src,m['exact_src_files'])
+AssertionError: Lists differ: ['src[278 chars]ion/native_correspondence.py', 'src/shadow_rpa[417 chars]son'] != ['src[278 chars]ion/non_empty.py', 'src/shadow_rpa/execution/p[364 chars]son']
+
+First differing element 7:
+'src/shadow_rpa/execution/native_correspondence.py'
+'src/shadow_rpa/execution/non_empty.py'
+
+First list contains 1 additional elements.
+First extra element 17:
+'src/shadow_rpa/workflow/workflow.schema.json'
+
+Diff is 805 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_protected_inputs_and_exact_source_set_unchanged (test_durable_rejection_handoff_spec.DurableRejectionHandoffSpecTests.test_protected_inputs_and_exact_source_set_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_durable_rejection_handoff_spec.py", line 235, in test_protected_inputs_and_exact_source_set_unchanged
+    self.assertEqual(sorted(str(p.relative_to(ROOT)) for p in (ROOT/'src').rglob('*') if p.is_file() and '__pycache__' not in p.parts),m['exact_src_files'])
+AssertionError: Lists differ: ['src[278 chars]ion/native_correspondence.py', 'src/shadow_rpa[417 chars]son'] != ['src[278 chars]ion/non_empty.py', 'src/shadow_rpa/execution/p[364 chars]son']
+
+First differing element 7:
+'src/shadow_rpa/execution/native_correspondence.py'
+'src/shadow_rpa/execution/non_empty.py'
+
+First list contains 1 additional elements.
+First extra element 17:
+'src/shadow_rpa/workflow/workflow.schema.json'
+
+Diff is 805 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_ADR_crosslinks_protected_inputs_and_implementation_gates (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_ADR_crosslinks_protected_inputs_and_implementation_gates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_rejected_batch_stop_spec.py", line 305, in test_ADR_crosslinks_protected_inputs_and_implementation_gates
+    self.assertEqual(paths,{p for p in PROTECTED_INPUTS if p.startswith('src/')})
+AssertionError: Items in the first set but not the second:
+'src/shadow_rpa/execution/native_correspondence.py'
+
+======================================================================
+FAIL: test_business_wire_and_trace_inputs_stay_byte_identical (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_business_wire_and_trace_inputs_stay_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_safety_incident_spec.py", line 259, in test_business_wire_and_trace_inputs_stay_byte_identical
+    self.assertEqual({str(p.relative_to(ROOT)) for p in (ROOT/'src').rglob('*.py')},
+AssertionError: Items in the first set but not the second:
+'src/shadow_rpa/execution/native_correspondence.py'
+
+======================================================================
+FAIL: test_new_adr_crosslinks_and_immutable_business_contract_inputs (test_step_service_linkage_spec.StepServiceLinkageSpecTests.test_new_adr_crosslinks_and_immutable_business_contract_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_step_service_linkage_spec.py", line 242, in test_new_adr_crosslinks_and_immutable_business_contract_inputs
+    self.assertEqual({str(p.relative_to(ROOT)) for p in (ROOT/'src').rglob('*.py')},{p for p in PROTECTED_INPUTS if p.startswith('src/') and p.endswith('.py')})
+AssertionError: Items in the first set but not the second:
+'src/shadow_rpa/execution/native_correspondence.py'
+
+======================================================================
+FAIL: test_business_wire_example_trace_and_historical_adr_bytes_unchanged (test_terminal_attempt_cleanup_spec.TerminalAttemptCleanupSpecTests.test_business_wire_example_trace_and_historical_adr_bytes_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_terminal_attempt_cleanup_spec.py", line 212, in test_business_wire_example_trace_and_historical_adr_bytes_unchanged
+    self.assertEqual({str(p.relative_to(ROOT)) for p in (ROOT/'src').rglob('*.py')},{p for p in PROTECTED_INPUTS if p.startswith('src/') and p.endswith('.py')})
+AssertionError: Items in the first set but not the second:
+'src/shadow_rpa/execution/native_correspondence.py'
+
+----------------------------------------------------------------------
+Ran 741 tests in 1.909s
+
+FAILED (failures=6)

@@ -1,0 +1,695 @@
+{
+  "fixture_id": "s3-event-sequence-v1",
+  "classification": "synthetic_only",
+  "requirement_id": "REQ-EXEC-001",
+  "acceptance_id": "AC-EXEC-001-01",
+  "test_id": "T-EXEC-001-01",
+  "scope": "S3.2 pure event summary comparison; no digest generation, HTTP, persistence, runtime authorization or state transitions",
+  "summary_keys": [
+    "event_id",
+    "sequence",
+    "payload_sha256"
+  ],
+  "batch_bounds": {
+    "minimum": 1,
+    "maximum": 100
+  },
+  "error_priority": [
+    "INVALID_EVENT_HISTORY",
+    "INVALID_EVENT_BATCH",
+    "IDEMPOTENCY_CONFLICT",
+    "EVENT_SEQUENCE_GAP"
+  ],
+  "catalog": {
+    "a1": {
+      "event_id": "00000000-0000-0000-0000-000000000001",
+      "sequence": 1,
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "b2": {
+      "event_id": "00000000-0000-0000-0000-000000000002",
+      "sequence": 2,
+      "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "c3": {
+      "event_id": "00000000-0000-0000-0000-000000000003",
+      "sequence": 3,
+      "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "d4": {
+      "event_id": "00000000-0000-0000-0000-000000000004",
+      "sequence": 4,
+      "payload_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "e5": {
+      "event_id": "00000000-0000-0000-0000-000000000005",
+      "sequence": 5,
+      "payload_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "f6": {
+      "event_id": "00000000-0000-0000-0000-000000000006",
+      "sequence": 6,
+      "payload_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "g7": {
+      "event_id": "00000000-0000-0000-0000-000000000007",
+      "sequence": 7,
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "a1_changed": {
+      "event_id": "00000000-0000-0000-0000-000000000001",
+      "sequence": 1,
+      "payload_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "x1": {
+      "event_id": "00000000-0000-0000-0000-000000000009",
+      "sequence": 1,
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "a2": {
+      "event_id": "00000000-0000-0000-0000-000000000001",
+      "sequence": 2,
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "x3": {
+      "event_id": "00000000-0000-0000-0000-000000000009",
+      "sequence": 3,
+      "payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "b2_same_digest": {
+      "event_id": "00000000-0000-0000-0000-000000000002",
+      "sequence": 2,
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "nil1": {
+      "event_id": "00000000-0000-0000-0000-000000000000",
+      "sequence": 1,
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "max1": {
+      "event_id": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+      "sequence": 1,
+      "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "first_event",
+      "confirmed": [],
+      "incoming": [
+        "a1"
+      ],
+      "expected": {
+        "accepted": true,
+        "last": 1,
+        "ack_refs": [
+          "a1"
+        ],
+        "new_refs": [
+          "a1"
+        ],
+        "error": null
+      }
+    },
+    {
+      "case_id": "fresh_three",
+      "confirmed": [],
+      "incoming": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "expected": {
+        "accepted": true,
+        "last": 3,
+        "ack_refs": [
+          "a1",
+          "b2",
+          "c3"
+        ],
+        "new_refs": [
+          "a1",
+          "b2",
+          "c3"
+        ],
+        "error": null
+      }
+    },
+    {
+      "case_id": "new_suffix",
+      "confirmed": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "incoming": [
+        "d4",
+        "e5"
+      ],
+      "expected": {
+        "accepted": true,
+        "last": 5,
+        "ack_refs": [
+          "d4",
+          "e5"
+        ],
+        "new_refs": [
+          "d4",
+          "e5"
+        ],
+        "error": null
+      }
+    },
+    {
+      "case_id": "replay_prefix_then_new",
+      "confirmed": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "incoming": [
+        "b2",
+        "c3",
+        "d4",
+        "e5"
+      ],
+      "expected": {
+        "accepted": true,
+        "last": 5,
+        "ack_refs": [
+          "b2",
+          "c3",
+          "d4",
+          "e5"
+        ],
+        "new_refs": [
+          "d4",
+          "e5"
+        ],
+        "error": null
+      }
+    },
+    {
+      "case_id": "full_replay",
+      "confirmed": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "incoming": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "expected": {
+        "accepted": true,
+        "last": 3,
+        "ack_refs": [
+          "a1",
+          "b2",
+          "c3"
+        ],
+        "new_refs": [],
+        "error": null
+      }
+    },
+    {
+      "case_id": "middle_subrange_keeps_watermark",
+      "confirmed": [
+        "a1",
+        "b2",
+        "c3",
+        "d4",
+        "e5"
+      ],
+      "incoming": [
+        "b2",
+        "c3"
+      ],
+      "expected": {
+        "accepted": true,
+        "last": 5,
+        "ack_refs": [
+          "b2",
+          "c3"
+        ],
+        "new_refs": [],
+        "error": null
+      }
+    },
+    {
+      "case_id": "last_event_replay",
+      "confirmed": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "incoming": [
+        "c3"
+      ],
+      "expected": {
+        "accepted": true,
+        "last": 3,
+        "ack_refs": [
+          "c3"
+        ],
+        "new_refs": [],
+        "error": null
+      }
+    },
+    {
+      "case_id": "equal_digest_distinct_ids",
+      "confirmed": [],
+      "incoming": [
+        "a1",
+        "b2_same_digest"
+      ],
+      "expected": {
+        "accepted": true,
+        "last": 2,
+        "ack_refs": [
+          "a1",
+          "b2_same_digest"
+        ],
+        "new_refs": [
+          "a1",
+          "b2_same_digest"
+        ],
+        "error": null
+      }
+    },
+    {
+      "case_id": "nil_uuid_is_canonical",
+      "confirmed": [],
+      "incoming": [
+        "nil1"
+      ],
+      "expected": {
+        "accepted": true,
+        "last": 1,
+        "ack_refs": [
+          "nil1"
+        ],
+        "new_refs": [
+          "nil1"
+        ],
+        "error": null
+      }
+    },
+    {
+      "case_id": "max_uuid_without_version_restriction",
+      "confirmed": [],
+      "incoming": [
+        "max1"
+      ],
+      "expected": {
+        "accepted": true,
+        "last": 1,
+        "ack_refs": [
+          "max1"
+        ],
+        "new_refs": [
+          "max1"
+        ],
+        "error": null
+      }
+    },
+    {
+      "case_id": "replay_digest_changed",
+      "confirmed": [
+        "a1"
+      ],
+      "incoming": [
+        "a1_changed"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 1,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "case_id": "replay_id_changed",
+      "confirmed": [
+        "a1"
+      ],
+      "incoming": [
+        "x1"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 1,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "case_id": "historical_id_reused_at_new_sequence",
+      "confirmed": [
+        "a1"
+      ],
+      "incoming": [
+        "a2"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 1,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "case_id": "new_id_at_old_sequence",
+      "confirmed": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "incoming": [
+        "x3"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 3,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "case_id": "same_triple_twice",
+      "confirmed": [],
+      "incoming": [
+        "a1",
+        "a1"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 0,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "case_id": "batch_id_reused",
+      "confirmed": [],
+      "incoming": [
+        "a1",
+        "a2"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 0,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "case_id": "batch_sequence_reused",
+      "confirmed": [],
+      "incoming": [
+        "a1",
+        "x1"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 0,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "case_id": "empty_incoming",
+      "confirmed": [
+        "a1"
+      ],
+      "incoming": [],
+      "expected": {
+        "accepted": false,
+        "last": 1,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "INVALID_EVENT_BATCH"
+      }
+    },
+    {
+      "case_id": "empty_history_start_gap",
+      "confirmed": [],
+      "incoming": [
+        "b2"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 0,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "EVENT_SEQUENCE_GAP"
+      }
+    },
+    {
+      "case_id": "after_history_start_gap",
+      "confirmed": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "incoming": [
+        "e5"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 3,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "EVENT_SEQUENCE_GAP"
+      }
+    },
+    {
+      "case_id": "gap_inside_new_suffix",
+      "confirmed": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "incoming": [
+        "d4",
+        "f6"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 3,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "EVENT_SEQUENCE_GAP"
+      }
+    },
+    {
+      "case_id": "descending_without_identity_conflict",
+      "confirmed": [],
+      "incoming": [
+        "b2",
+        "a1"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 0,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "EVENT_SEQUENCE_GAP"
+      }
+    },
+    {
+      "case_id": "late_gap_is_atomic",
+      "confirmed": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "incoming": [
+        "d4",
+        "e5",
+        "g7"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 3,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "EVENT_SEQUENCE_GAP"
+      }
+    },
+    {
+      "case_id": "late_conflict_is_atomic",
+      "confirmed": [
+        "a1",
+        "b2",
+        "c3"
+      ],
+      "incoming": [
+        "d4",
+        "e5",
+        "a1_changed"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 3,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "case_id": "conflict_has_priority_over_earlier_gap",
+      "confirmed": [
+        "a1"
+      ],
+      "incoming": [
+        "c3",
+        "a2"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 1,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "IDEMPOTENCY_CONFLICT"
+      }
+    },
+    {
+      "case_id": "malformed_batch_has_priority_over_conflict",
+      "confirmed": [
+        "a1"
+      ],
+      "incoming": [
+        "a1_changed",
+        "b2"
+      ],
+      "edits": [
+        {
+          "scope": "incoming",
+          "index": 1,
+          "delete": "payload_sha256"
+        }
+      ],
+      "expected": {
+        "accepted": false,
+        "last": 1,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "INVALID_EVENT_BATCH"
+      }
+    },
+    {
+      "case_id": "history_gap",
+      "confirmed": [
+        "a1",
+        "c3"
+      ],
+      "incoming": [
+        "d4"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": null,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "INVALID_EVENT_HISTORY"
+      }
+    },
+    {
+      "case_id": "history_starts_after_one",
+      "confirmed": [
+        "b2"
+      ],
+      "incoming": [
+        "c3"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": null,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "INVALID_EVENT_HISTORY"
+      }
+    },
+    {
+      "case_id": "history_descending",
+      "confirmed": [
+        "b2",
+        "a1"
+      ],
+      "incoming": [
+        "c3"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": null,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "INVALID_EVENT_HISTORY"
+      }
+    },
+    {
+      "case_id": "history_duplicate_identity",
+      "confirmed": [
+        "a1",
+        "a2"
+      ],
+      "incoming": [
+        "c3"
+      ],
+      "expected": {
+        "accepted": false,
+        "last": null,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "INVALID_EVENT_HISTORY"
+      }
+    },
+    {
+      "case_id": "history_error_precedes_batch_error",
+      "confirmed": [
+        "a1",
+        "c3"
+      ],
+      "incoming": [],
+      "expected": {
+        "accepted": false,
+        "last": null,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "INVALID_EVENT_HISTORY"
+      }
+    },
+    {
+      "case_id": "malformed_history",
+      "confirmed": [
+        "a1"
+      ],
+      "incoming": [
+        "b2"
+      ],
+      "edits": [
+        {
+          "scope": "confirmed",
+          "index": 0,
+          "delete": "payload_sha256"
+        }
+      ],
+      "expected": {
+        "accepted": false,
+        "last": null,
+        "ack_refs": [],
+        "new_refs": [],
+        "error": "INVALID_EVENT_HISTORY"
+      }
+    }
+  ]
+}

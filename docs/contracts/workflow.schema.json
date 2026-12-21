@@ -35,7 +35,7 @@
     },
     "platform": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+      "pattern": "^[a-z][a-z0-9-]{0,62}(?![\\s\\S])"
     },
     "adapter": {
       "type": "object",
@@ -47,11 +47,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          "pattern": "^[a-z][a-z0-9-]{0,62}(?![\\s\\S])"
         },
         "version": {
           "type": "string",
-          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?![\\s\\S])"
         }
       }
     },
@@ -70,7 +70,7 @@
         "properties": {
           "name": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_]{0,63}(?![\\s\\S])"
           },
           "type": {
             "enum": [
@@ -145,7 +145,7 @@
             "properties": {
               "step_id": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "type": {
                 "const": "navigate"
@@ -169,14 +169,14 @@
                 "properties": {
                   "target_ref": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?(?![\\s\\S])"
                   },
                   "params": {
                     "type": "object",
                     "maxProperties": 32,
                     "propertyNames": {
                       "type": "string",
-                      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+                      "pattern": "^[a-z][a-z0-9_]{0,63}(?![\\s\\S])"
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -187,7 +187,7 @@
                       "properties": {
                         "ref": {
                           "type": "string",
-                          "pattern": "^inputs\\.[a-z][a-z0-9_]{0,63}$"
+                          "pattern": "^inputs\\.[a-z][a-z0-9_]{0,63}(?![\\s\\S])"
                         }
                       }
                     }
@@ -208,7 +208,7 @@
             "properties": {
               "step_id": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "type": {
                 "const": "wait"
@@ -231,7 +231,7 @@
                 "properties": {
                   "condition_ref": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?(?![\\s\\S])"
                   }
                 }
               }
@@ -249,7 +249,7 @@
             "properties": {
               "step_id": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "type": {
                 "const": "extract"
@@ -273,7 +273,7 @@
                 "properties": {
                   "collection_ref": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?(?![\\s\\S])"
                   },
                   "max_records": {
                     "type": "integer",
@@ -296,7 +296,7 @@
             "properties": {
               "step_id": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "type": {
                 "const": "paginate"
@@ -322,11 +322,11 @@
                 "properties": {
                   "collection_ref": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?(?![\\s\\S])"
                   },
                   "pagination_ref": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?(?![\\s\\S])"
                   },
                   "max_pages": {
                     "type": "integer",
@@ -354,7 +354,7 @@
             "properties": {
               "step_id": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "type": {
                 "const": "normalize"
@@ -385,13 +385,13 @@
                     "properties": {
                       "ref": {
                         "type": "string",
-                        "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows$"
+                        "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows(?![\\s\\S])"
                       }
                     }
                   },
                   "profile_ref": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?(?![\\s\\S])"
                   }
                 }
               }
@@ -409,7 +409,7 @@
             "properties": {
               "step_id": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "type": {
                 "const": "persist"
@@ -440,7 +440,7 @@
                     "properties": {
                       "ref": {
                         "type": "string",
-                        "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows$"
+                        "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows(?![\\s\\S])"
                       }
                     }
                   },
@@ -466,7 +466,7 @@
             "properties": {
               "step_id": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "type": {
                 "const": "wait_for_human"
@@ -503,7 +503,7 @@
                   },
                   "success_probe_ref": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?$"
+                    "pattern": "^[a-z][a-z0-9-]{0,62}(\\.[a-z][a-z0-9_-]{0,62})?(?![\\s\\S])"
                   }
                 }
               }
@@ -521,7 +521,7 @@
             "properties": {
               "step_id": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "type": {
                 "const": "verify"
@@ -557,7 +557,7 @@
                         "properties": {
                           "ref": {
                             "type": "string",
-                            "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows$"
+                            "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows(?![\\s\\S])"
                           }
                         }
                       }
@@ -584,7 +584,7 @@
                         "properties": {
                           "ref": {
                             "type": "string",
-                            "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows$"
+                            "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows(?![\\s\\S])"
                           }
                         }
                       },
@@ -595,7 +595,7 @@
                         "uniqueItems": true,
                         "items": {
                           "type": "string",
-                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}(?![\\s\\S])"
                         }
                       }
                     }
@@ -605,7 +605,8 @@
                     "additionalProperties": false,
                     "required": [
                       "check",
-                      "source"
+                      "source",
+                      "persisted"
                     ],
                     "properties": {
                       "check": {
@@ -620,7 +621,20 @@
                         "properties": {
                           "ref": {
                             "type": "string",
-                            "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.accepted_count$"
+                            "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.rows(?![\\s\\S])"
+                          }
+                        }
+                      },
+                      "persisted": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "ref"
+                        ],
+                        "properties": {
+                          "ref": {
+                            "type": "string",
+                            "pattern": "^steps\\.[a-z][a-z0-9_-]{0,63}\\.accepted_count(?![\\s\\S])"
                           }
                         }
                       }

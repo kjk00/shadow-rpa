@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -18,6 +19,7 @@ TRACEABILITY = DOCS / "traceability.csv"
 STATUSES = {"planned", "implemented", "passed", "failed", "blocked"}
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$", re.I)
 LINK_RE = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)")
+EXCLUDED_SCAN_DIRS = {".git", ".legacy", ".venv"}
 
 
 class Report:
@@ -40,9 +42,13 @@ class Report:
 
 
 def files_with_suffix(suffix: str):
-    for path in ROOT.rglob(f"*{suffix}"):
-        if path.is_file() and ".git" not in path.parts and ".legacy" not in path.parts:
-            yield path
+    for current_dir, dirs, filenames in os.walk(ROOT, topdown=True):
+        dirs[:] = [name for name in dirs if name not in EXCLUDED_SCAN_DIRS]
+        for filename in filenames:
+            if filename.endswith(suffix):
+                path = Path(current_dir) / filename
+                if path.is_file():
+                    yield path
 
 
 def check_links(report: Report) -> None:

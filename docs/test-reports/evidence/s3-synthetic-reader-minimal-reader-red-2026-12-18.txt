@@ -1,0 +1,428 @@
+test_catalog_duplicate_key_is_package_invalid (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_catalog_duplicate_key_is_package_invalid) ... ERROR
+test_catalog_replaced_after_initial_read_is_snapshot_changed (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_catalog_replaced_after_initial_read_is_snapshot_changed) ... ERROR
+test_exact_io_budget_succeeds_and_one_byte_less_fails (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_exact_io_budget_succeeds_and_one_byte_less_fails) ... ERROR
+test_exact_shared_payload_budgets_succeed_and_one_less_fails (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_exact_shared_payload_budgets_succeed_and_one_less_fails) ... ERROR
+test_extra_package_entry_is_package_invalid (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_extra_package_entry_is_package_invalid) ... ERROR
+test_fifo_catalog_after_valid_fixture_is_snapshot_changed (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_fifo_catalog_after_valid_fixture_is_snapshot_changed) ... ERROR
+test_huge_integer_lexeme_is_package_invalid_without_int_conversion (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_huge_integer_lexeme_is_package_invalid_without_int_conversion) ... ERROR
+test_initial_trust_false_is_trust_unavailable (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_initial_trust_false_is_trust_unavailable) ... ERROR
+test_manifest_hash_mismatch_is_package_invalid (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_manifest_hash_mismatch_is_package_invalid) ... ERROR
+test_manual_clock_advance_at_barrier_exceeds_deadline (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_manual_clock_advance_at_barrier_exceeds_deadline) ... ERROR
+test_missing_shards_directory_is_not_true_zero (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_missing_shards_directory_is_not_true_zero) ... ERROR
+test_nonzero_rows_are_exact_and_copy_is_independent (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_nonzero_rows_are_exact_and_copy_is_independent) ... ERROR
+test_occurrence_mismatch_is_package_invalid (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_occurrence_mismatch_is_package_invalid) ... ERROR
+test_overlapping_read_is_rejected_without_new_budget (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_overlapping_read_is_rejected_without_new_budget) ... ERROR
+test_public_row_api_and_private_core_reuse_are_unchanged (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_public_row_api_and_private_core_reuse_are_unchanged) ... FAIL
+test_publish_and_recover_remain_disabled (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_publish_and_recover_remain_disabled) ... ERROR
+test_reader_without_read_scope_is_source_unavailable (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_reader_without_read_scope_is_source_unavailable) ... ERROR
+test_shard_hash_mismatch_is_package_invalid (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_shard_hash_mismatch_is_package_invalid) ... ERROR
+test_symlinked_catalog_path_is_source_unavailable_without_content_read (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_symlinked_catalog_path_is_source_unavailable_without_content_read) ... ERROR
+test_trace_is_sanitized_independent_and_has_required_fields (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_trace_is_sanitized_independent_and_has_required_fields) ... ERROR
+test_trust_revoked_at_final_gate_is_snapshot_changed (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_trust_revoked_at_final_gate_is_snapshot_changed) ... ERROR
+test_unknown_subject_or_output_is_source_unavailable (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_unknown_subject_or_output_is_source_unavailable) ... ERROR
+test_unsupported_version_after_valid_schema_is_format_unsupported (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_unsupported_version_after_valid_schema_is_format_unsupported) ... ERROR
+test_zero_bundle_is_a_real_empty_result (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_zero_bundle_is_a_real_empty_result) ... ERROR
+
+======================================================================
+ERROR: test_catalog_duplicate_key_is_package_invalid (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_catalog_duplicate_key_is_package_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 339, in test_catalog_duplicate_key_is_package_invalid
+    context = self._context(publish_kwargs={"catalog_text": bad})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_catalog_replaced_after_initial_read_is_snapshot_changed (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_catalog_replaced_after_initial_read_is_snapshot_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 474, in test_catalog_replaced_after_initial_read_is_snapshot_changed
+    context = self._context()
+              ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_exact_io_budget_succeeds_and_one_byte_less_fails (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_exact_io_budget_succeeds_and_one_byte_less_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 398, in test_exact_io_budget_succeeds_and_one_byte_less_fails
+    context = self._context(policy=policy)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_exact_shared_payload_budgets_succeed_and_one_less_fails (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_exact_shared_payload_budgets_succeed_and_one_less_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 410, in test_exact_shared_payload_budgets_succeed_and_one_less_fails
+    context = self._context(policy=policy)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_extra_package_entry_is_package_invalid (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_extra_package_entry_is_package_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 367, in test_extra_package_entry_is_package_invalid
+    context = self._context(publish_kwargs={"extra_package_file": True})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_fifo_catalog_after_valid_fixture_is_snapshot_changed (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_fifo_catalog_after_valid_fixture_is_snapshot_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 328, in test_fifo_catalog_after_valid_fixture_is_snapshot_changed
+    context = self._context()
+              ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_huge_integer_lexeme_is_package_invalid_without_int_conversion (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_huge_integer_lexeme_is_package_invalid_without_int_conversion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 352, in test_huge_integer_lexeme_is_package_invalid_without_int_conversion
+    context = self._context(publish_kwargs={"catalog_text": bad})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_initial_trust_false_is_trust_unavailable (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_initial_trust_false_is_trust_unavailable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 314, in test_initial_trust_false_is_trust_unavailable
+    context = self._context(trust_overrides={"publisher_trusted": False})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_manifest_hash_mismatch_is_package_invalid (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_manifest_hash_mismatch_is_package_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 356, in test_manifest_hash_mismatch_is_package_invalid
+    context = self._context()
+              ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_manual_clock_advance_at_barrier_exceeds_deadline (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_manual_clock_advance_at_barrier_exceeds_deadline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 424, in test_manual_clock_advance_at_barrier_exceeds_deadline
+    context = self._context(clock=clock, probe=probe, policy=policy)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_missing_shards_directory_is_not_true_zero (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_missing_shards_directory_is_not_true_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 371, in test_missing_shards_directory_is_not_true_zero
+    context = self._context(label="zero", publish_kwargs={"omit_shards_dir": True})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_nonzero_rows_are_exact_and_copy_is_independent (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_nonzero_rows_are_exact_and_copy_is_independent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 275, in test_nonzero_rows_are_exact_and_copy_is_independent
+    context = self._context()
+              ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_occurrence_mismatch_is_package_invalid (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_occurrence_mismatch_is_package_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 387, in test_occurrence_mismatch_is_package_invalid
+    context = self._context(publish_kwargs={"shard_texts": bad})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_overlapping_read_is_rejected_without_new_budget (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_overlapping_read_is_rejected_without_new_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 440, in test_overlapping_read_is_rejected_without_new_budget
+    context = self._context(probe=probe)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_publish_and_recover_remain_disabled (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_publish_and_recover_remain_disabled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 485, in test_publish_and_recover_remain_disabled
+    context = self._context()
+              ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_reader_without_read_scope_is_source_unavailable (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_reader_without_read_scope_is_source_unavailable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 310, in test_reader_without_read_scope_is_source_unavailable
+    context = self._context(reader_handles=())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_shard_hash_mismatch_is_package_invalid (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_shard_hash_mismatch_is_package_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 378, in test_shard_hash_mismatch_is_package_invalid
+    context = self._context(publish_kwargs={"shard_texts": bad})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_symlinked_catalog_path_is_source_unavailable_without_content_read (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_symlinked_catalog_path_is_source_unavailable_without_content_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 319, in test_symlinked_catalog_path_is_source_unavailable_without_content_read
+    context = self._context()
+              ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_trace_is_sanitized_independent_and_has_required_fields (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_trace_is_sanitized_independent_and_has_required_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 284, in test_trace_is_sanitized_independent_and_has_required_fields
+    context = self._context(probe=probe)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_trust_revoked_at_final_gate_is_snapshot_changed (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_trust_revoked_at_final_gate_is_snapshot_changed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 456, in test_trust_revoked_at_final_gate_is_snapshot_changed
+    context = self._context(probe=probe)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_unknown_subject_or_output_is_source_unavailable (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_unknown_subject_or_output_is_source_unavailable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 301, in test_unknown_subject_or_output_is_source_unavailable
+    context = self._context()
+              ^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_unsupported_version_after_valid_schema_is_format_unsupported (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_unsupported_version_after_valid_schema_is_format_unsupported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 345, in test_unsupported_version_after_valid_schema_is_format_unsupported
+    context = self._context(publish_kwargs={"catalog_text": bad})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+ERROR: test_zero_bundle_is_a_real_empty_result (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_zero_bundle_is_a_real_empty_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 279, in test_zero_bundle_is_a_real_empty_result
+    context = self._context(label="zero")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 231, in _context
+    control = control or _control(
+                         ^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 117, in _control
+    return module.SyntheticControlFixture(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/src/shadow_rpa/execution/synthetic_source.py", line 321, in __init__
+    raise ValueError(_INVALID_CONTROL)
+ValueError: INVALID_SYNTHETIC_CONTROL_INPUT
+
+======================================================================
+FAIL: test_public_row_api_and_private_core_reuse_are_unchanged (tests.unit.test_synthetic_source_reader.SyntheticSourceReaderTests.test_public_row_api_and_private_core_reuse_are_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_reader.py", line 513, in test_public_row_api_and_private_core_reuse_are_unchanged
+    self.assertIn("_decode_synthetic_row_shared", imported)
+AssertionError: '_decode_synthetic_row_shared' not found in set()
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.038s
+
+FAILED (failures=1, errors=23)

@@ -1,0 +1,12 @@
+{
+  "docs/adr/0010-execution-evidence-contract.md": "d2a361a37d62d6b3a07298869ed8e6d99273022d73c22af6273d3ce957b62735",
+  "docs/adr/0015-event-batch-request-boundary.md": "fdc6d389ca9ccc8d2ff419c13da49ce19191473afb05eecfeb4538ca44a19bee",
+  "docs/test-fixtures/s3-execution-evidence-v1.json": "298dd2de0f38b6d0d71d28a6f83c0f578e38744b4c417d60ac25c2f1b90ad455",
+  "docs/test-fixtures/s3-event-batch-contract-v1.json": "733fe42e8f33ea81dde0f35ba965701126e20d1f491544a33c7631147c446134",
+  "tests/spec/test_execution_evidence_contract.py": "2eb2b380eaad832a14e7d1a6241121de22e5b4cad7d4559fd06f6b3cdd1a2b65",
+  "tests/spec/test_event_batch_contract.py": "5bb3cbb9db1d4bb3d8187c46e22a5c6ee45bb751b7fd28b22fb534d3746b9fd1",
+  "docs/traceability.csv": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c",
+  "docs/test-plans/s3-event-envelope-edge-v1.md": "72a0526d61c3b4a471c0f92246b2a5802182dd11769baf194f609a9dd5c91623",
+  "docs/test-fixtures/s3-event-envelope-edge-v1.json": "cd06637e3d015dc69d9964d874fdb53e31f67d824abdfb39dd2067628d242fba",
+  "tests/spec/test_execution_event_edge_contract.py": "f2790279f082c0ced7488fef98a3a9350cab315c6f8128b419f255ece9e252f0"
+}

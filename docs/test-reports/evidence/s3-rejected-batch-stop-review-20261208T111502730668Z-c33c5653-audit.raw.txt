@@ -1,0 +1,126 @@
+{"case": "known_failed_prefix", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "known_active_cancelled_prefix", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "waiting_failed_keeps_public_source", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "waiting_active_cancelled_keeps_source", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "cancel_command_still_first_stop_write", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "cancel_waiting_source_still_first_stop_write", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "started_in_rolled_back_prefix_has_independent_execution_binding", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "scratch_resumed_failed_does_not_rewrite_authoritative_wait", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "lease_expired_between_T1_and_T2", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "incident_won_T2_same_old_binding_preserved", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "incident_won_T2_same_old_binding_existing_stop", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "T2_quarantine_without_verified_existing_incident_is_inconsistent", "classification": "verified_T1", "disposition": "reconciliation_required"}
+{"case": "new_risk_after_T2_existing_incident_has_priority", "classification": "verified_T1", "disposition": "independent_risk_handoff"}
+{"case": "T1_structure_malformed_suffix", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_structure_over_100", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_structure_mixed_attempt_event", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_structure_not_step_only", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_admission_expired_lease", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_admission_not_held", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_admission_wrong_fencing", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_admission_quarantined", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_admission_closed", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_admission_sealed", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_admission_source_pair_mismatch", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_admission_not_started", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_ledger_id_conflict", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_ledger_sequence_conflict", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_ledger_gap", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_ledger_duplicate_id", "classification": "invalid_request", "disposition": "reject"}
+{"case": "T1_ledger_reordered", "classification": "invalid_request", "disposition": "reject"}
+{"case": "prefix_first_item_invalid", "classification": "invalid_request", "disposition": "reject"}
+{"case": "prefix_pending_cleanup_only", "classification": "invalid_request", "disposition": "reject"}
+{"case": "prefix_stop_after_first_invalid", "classification": "invalid_request", "disposition": "reject"}
+{"case": "prefix_no_stop_prefix", "classification": "invalid_request", "disposition": "reject"}
+{"case": "prefix_no_semantic_rejection", "classification": "invalid_request", "disposition": "reject"}
+{"case": "rolled_back_start_is_not_durable_start_evidence", "classification": "invalid_request", "disposition": "reject"}
+{"case": "no_candidate_same_key_cache_only", "classification": "invalid_request", "disposition": "reject"}
+{"case": "no_candidate_different_body_cache_only", "classification": "invalid_request", "disposition": "reject"}
+{"case": "independent_stop_key_conflict_without_T1_context_does_not_create_candidate", "classification": "invalid_request", "disposition": "reject"}
+{"case": "credential_revoked", "classification": "verified_T1", "disposition": "reject"}
+{"case": "credential_expired", "classification": "verified_T1", "disposition": "reject"}
+{"case": "credential_user_token", "classification": "verified_T1", "disposition": "reject"}
+{"case": "credential_wrong_agent_purpose", "classification": "verified_T1", "disposition": "reject"}
+{"case": "binding_wrong_tenant", "classification": "verified_T1", "disposition": "reject"}
+{"case": "binding_wrong_account", "classification": "verified_T1", "disposition": "reject"}
+{"case": "binding_wrong_job", "classification": "verified_T1", "disposition": "reject"}
+{"case": "binding_wrong_attempt", "classification": "verified_T1", "disposition": "reject"}
+{"case": "binding_wrong_agent", "classification": "verified_T1", "disposition": "reject"}
+{"case": "binding_wrong_historical_token", "classification": "verified_T1", "disposition": "reject"}
+{"case": "binding_missing_chain", "classification": "verified_T1", "disposition": "reject"}
+{"case": "rotated_valid_original_subject", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "revoked_before_existing_receipt_replay", "classification": "verified_T1", "disposition": "reject"}
+{"case": "revoked_before_query", "classification": "readonly", "disposition": "reject"}
+{"case": "evidence_raw_boolean", "classification": "invalid_request", "disposition": "reject"}
+{"case": "evidence_retryable_label", "classification": "invalid_request", "disposition": "reject"}
+{"case": "evidence_client_time", "classification": "invalid_request", "disposition": "reject"}
+{"case": "evidence_wrong_result_binding", "classification": "invalid_request", "disposition": "reject"}
+{"case": "evidence_unbounded_unparseable", "classification": "invalid_request", "disposition": "reject"}
+{"case": "evidence_unverified_source", "classification": "invalid_request", "disposition": "reject"}
+{"case": "evidence_missing_evidence", "classification": "invalid_request", "disposition": "reject"}
+{"case": "risk_verified_unknown", "classification": "verified_T1", "disposition": "independent_risk_handoff"}
+{"case": "risk_verified_contradiction", "classification": "verified_T1", "disposition": "independent_risk_handoff"}
+{"case": "risk_verified_new_risk", "classification": "verified_T1", "disposition": "independent_risk_handoff"}
+{"case": "verified_risk_even_T1_structure_rejected", "classification": "invalid_request", "disposition": "independent_risk_handoff"}
+{"case": "unverified_risk_does_not_fake_incident", "classification": "invalid_request", "disposition": "reject"}
+{"case": "existing_stop_same_generation_no_attempt_increment", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "closed_original_failed", "classification": "verified_T1", "disposition": "already_closed"}
+{"case": "closed_original_uncertain", "classification": "verified_T1", "disposition": "already_closed"}
+{"case": "closed_original_succeeded_reveals_same_result_contradiction", "classification": "verified_T1", "disposition": "independent_risk_handoff"}
+{"case": "closed_original_cancelled", "classification": "verified_T1", "disposition": "already_closed"}
+{"case": "closed_original_new_holder_untouched", "classification": "verified_T1", "disposition": "already_closed"}
+{"case": "closed_original_other_job_holder_untouched", "classification": "verified_T1", "disposition": "already_closed"}
+{"case": "active_original_inconsistent_holder_new_running", "classification": "verified_T1", "disposition": "reconciliation_required"}
+{"case": "active_original_inconsistent_holder_other_job_leased", "classification": "verified_T1", "disposition": "reconciliation_required"}
+{"case": "active_original_inconsistent_holder_none", "classification": "verified_T1", "disposition": "reconciliation_required"}
+{"case": "active_original_token_inconsistent", "classification": "verified_T1", "disposition": "reconciliation_required"}
+{"case": "active_original_job_inconsistent", "classification": "verified_T1", "disposition": "reconciliation_required"}
+{"case": "leased_original_not_the_eligible_active_result", "classification": "verified_T1", "disposition": "reconciliation_required"}
+{"case": "same_fact_same_key", "classification": "verified_T1", "disposition": "read_existing"}
+{"case": "same_fact_new_key", "classification": "verified_T1", "disposition": "read_existing"}
+{"case": "same_fact_new_qualified_original_request_adds_association", "classification": "verified_T1", "disposition": "read_existing"}
+{"case": "new_fact_existing_stop_new_receipt_only", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "same_fact_terminal_tombstone_no_reisolation", "classification": "verified_T1", "disposition": "read_existing"}
+{"case": "already_closed_receipt_replays_its_original_snapshot", "classification": "verified_T1", "disposition": "read_existing"}
+{"case": "independent_stop_key_conflict_new_fact_preserves_old_stop_response", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "independent_stop_key_conflict_same_fact_preserves_old_stop_response", "classification": "verified_T1", "disposition": "read_existing"}
+{"case": "T1_qualified_then_original_cache_wins_race", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "T1_qualified_then_different_digest_cache_wins_race", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "T1_qualified_then_different_digest_association_exists", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "cache_written_from_saved_snapshot", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "cache_reconstructed_from_saved_snapshot", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "T2_state_does_not_replace_original_refusal", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "stop_transaction_database_unavailable", "classification": "verified_T1", "disposition": "commit_failed"}
+{"case": "stop_transaction_rollback", "classification": "verified_T1", "disposition": "commit_failed"}
+{"case": "stop_transaction_crash_before_commit", "classification": "verified_T1", "disposition": "commit_failed"}
+{"case": "stop_transaction_outcome_unknown", "classification": "verified_T1", "disposition": "commit_unknown"}
+{"case": "response_lost_after_stop_commit_before_cache", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "crash_after_stop_commit_before_cache", "classification": "verified_T1", "disposition": "stop_recorded"}
+{"case": "same_fact_recovery_after_response_lost", "classification": "verified_T1", "disposition": "read_existing"}
+{"case": "query_committed", "classification": "readonly", "disposition": "query"}
+{"case": "query_not_found", "classification": "readonly", "disposition": "query"}
+{"case": "query_in_progress", "classification": "readonly", "disposition": "query"}
+{"case": "query_unavailable", "classification": "readonly", "disposition": "query"}
+{"case": "query_cache_is_a_distinct_fact", "classification": "readonly", "disposition": "query"}
+{"case": "query_conflicting_original_key_still_reads_own_receipt_snapshot", "classification": "readonly", "disposition": "query"}
+{
+  "summary": {
+    "verified_T1": 63,
+    "disposition_stop_recorded": 23,
+    "assertions": 2694,
+    "disposition_reconciliation_required": 7,
+    "disposition_independent_risk_handoff": 6,
+    "invalid_request": 35,
+    "disposition_reject": 47,
+    "readonly": 7,
+    "disposition_already_closed": 5,
+    "disposition_read_existing": 7,
+    "disposition_commit_failed": 3,
+    "disposition_commit_unknown": 1,
+    "disposition_query": 6
+  },
+  "fixed_vectors": 105,
+  "context_only": 24,
+  "complete_traces": 42,
+  "failures": []
+}

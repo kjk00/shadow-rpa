@@ -1,0 +1,520 @@
+UTC_START=2026-12-18T04:10:27.067395+00:00
+COMMAND=.venv/bin/python -B -m unittest discover -s tests/unit -p test_synthetic_source_publish.py -v
+test_p01_public_api_decision_and_overlap_surface (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p01_public_api_decision_and_overlap_surface) ... FAIL
+test_p02_bundle_exact_types_and_no_unknown_hooks (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p02_bundle_exact_types_and_no_unknown_hooks) ... ok
+test_p03_publisher_identity_scope_and_gate_precedence (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p03_publisher_identity_scope_and_gate_precedence) ... FAIL
+test_p04_initial_trust_gate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p04_initial_trust_gate) ... 
+  test_p04_initial_trust_gate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p04_initial_trust_gate) (field='publisher_trusted') ... FAIL
+  test_p04_initial_trust_gate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p04_initial_trust_gate) (field='catalog_trusted') ... FAIL
+  test_p04_initial_trust_gate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p04_initial_trust_gate) (field='format_trusted') ... FAIL
+test_p05_schema_format_and_binding_errors (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p05_schema_format_and_binding_errors) ... FAIL
+test_p06_shared_row_ledger_cumulative_budget (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p06_shared_row_ledger_cumulative_budget) ... FAIL
+test_p07_deadline_and_byte_budgets_are_separate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p07_deadline_and_byte_budgets_are_separate) ... FAIL
+test_p08_permissions_and_readback_without_effect (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p08_permissions_and_readback_without_effect) ... FAIL
+test_p09_two_effect_points_and_gate_trace_order (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p09_two_effect_points_and_gate_trace_order) ... FAIL
+test_p10_no_replace_capability_failure_is_disabled (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p10_no_replace_capability_failure_is_disabled) ... ok
+test_p11_same_fact_reuses_original_registration (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p11_same_fact_reuses_original_registration) ... FAIL
+test_p12_different_fact_conflicts_without_overwrite (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p12_different_fact_conflicts_without_overwrite) ... FAIL
+test_p13_orphan_cannot_be_patched (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p13_orphan_cannot_be_patched) ... FAIL
+test_p14_single_original_ledger_per_output (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p14_single_original_ledger_per_output) ... FAIL
+test_p15_completed_replay_uses_remaining_ledger_budget (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p15_completed_replay_uses_remaining_ledger_budget) ... FAIL
+test_p16_other_output_has_independent_ledger (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p16_other_output_has_independent_ledger) ... FAIL
+test_p17_close_destroys_ledger_availability (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p17_close_destroys_ledger_availability) ... FAIL
+test_p18_no_ledger_recover_is_unknown_with_zero_lookup (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p18_no_ledger_recover_is_unknown_with_zero_lookup) ... ok
+test_p19_recover_requires_current_publish_qualification (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p19_recover_requires_current_publish_qualification) ... FAIL
+test_p20_recover_attempts_and_cumulative_limit (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p20_recover_attempts_and_cumulative_limit) ... FAIL
+test_p21_recover_uses_original_publish_t0 (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p21_recover_uses_original_publish_t0) ... FAIL
+test_p22_committed_same_recover (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p22_committed_same_recover) ... FAIL
+test_p23_recover_committed_conflict (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p23_recover_committed_conflict) ... FAIL
+test_p24_not_committed_only_with_full_negative_proof (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p24_not_committed_only_with_full_negative_proof) ... FAIL
+test_p25_effects_after_failure_are_unknown (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p25_effects_after_failure_are_unknown) ... FAIL
+test_p26_lost_response_is_unknown (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p26_lost_response_is_unknown) ... FAIL
+test_p27_retry_flag_requires_current_gate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p27_retry_flag_requires_current_gate) ... FAIL
+test_p28_publish_recover_overlap_and_trace_redaction (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p28_publish_recover_overlap_and_trace_redaction) ... FAIL
+
+======================================================================
+FAIL: test_p01_public_api_decision_and_overlap_surface (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p01_public_api_decision_and_overlap_surface)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 268, in test_p01_public_api_decision_and_overlap_surface
+    decision = self._publish(context)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p03_publisher_identity_scope_and_gate_precedence (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p03_publisher_identity_scope_and_gate_precedence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 303, in test_p03_publisher_identity_scope_and_gate_precedence
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p04_initial_trust_gate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p04_initial_trust_gate) (field='publisher_trusted')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 310, in test_p04_initial_trust_gate
+    self._publish(context, state="rejected", passed=False, code=TRUST)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_TRUST_UNAVAILABLE', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_TRUST_UNAVAILABLE'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                 ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_TRUST_UNAVAILABLE', False)
+?                                +++ ^
+
+
+======================================================================
+FAIL: test_p04_initial_trust_gate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p04_initial_trust_gate) (field='catalog_trusted')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 310, in test_p04_initial_trust_gate
+    self._publish(context, state="rejected", passed=False, code=TRUST)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_TRUST_UNAVAILABLE', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_TRUST_UNAVAILABLE'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                 ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_TRUST_UNAVAILABLE', False)
+?                                +++ ^
+
+
+======================================================================
+FAIL: test_p04_initial_trust_gate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p04_initial_trust_gate) (field='format_trusted')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 310, in test_p04_initial_trust_gate
+    self._publish(context, state="rejected", passed=False, code=TRUST)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_TRUST_UNAVAILABLE', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_TRUST_UNAVAILABLE'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                 ^^^^^
+
++ ('rejected', False, 'SYNTHETIC_TRUST_UNAVAILABLE', False)
+?                                +++ ^
+
+
+======================================================================
+FAIL: test_p05_schema_format_and_binding_errors (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p05_schema_format_and_binding_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 315, in test_p05_schema_format_and_binding_errors
+    self._publish(context,
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_FORMAT_UNSUPPORTED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_FORMAT_UNSUPPORTED'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                ^ - ^^   ^^^^^^^^
+
++ ('rejected', False, 'SYNTHETIC_FORMAT_UNSUPPORTED', False)
+?                                ^  ^^^   ^^^^^^^ +
+
+
+======================================================================
+FAIL: test_p06_shared_row_ledger_cumulative_budget (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p06_shared_row_ledger_cumulative_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 328, in test_p06_shared_row_ledger_cumulative_budget
+    self._publish(context, state="rejected", passed=False, code=BUDGET)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('rejected', False, 'SYNTHETIC_BUDGET_EXCEEDED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_BUDGET_EXCEEDED'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                ^^ ^  -----------
+
++ ('rejected', False, 'SYNTHETIC_BUDGET_EXCEEDED', False)
+?                                ^ ^^^^^^^   +++
+
+
+======================================================================
+FAIL: test_p07_deadline_and_byte_budgets_are_separate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p07_deadline_and_byte_budgets_are_separate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 342, in test_p07_deadline_and_byte_budgets_are_separate
+    context = self._context(policy=dict(POLICY, max_read_ms=0))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 211, in _context
+    self.assertTrue(decision.passed, decision.error_code)
+AssertionError: False is not true : SYNTHETIC_BUDGET_EXCEEDED
+
+======================================================================
+FAIL: test_p08_permissions_and_readback_without_effect (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p08_permissions_and_readback_without_effect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 356, in test_p08_permissions_and_readback_without_effect
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p09_two_effect_points_and_gate_trace_order (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p09_two_effect_points_and_gate_trace_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 367, in test_p09_two_effect_points_and_gate_trace_order
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p11_same_fact_reuses_original_registration (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p11_same_fact_reuses_original_registration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 387, in test_p11_same_fact_reuses_original_registration
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p12_different_fact_conflicts_without_overwrite (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p12_different_fact_conflicts_without_overwrite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 396, in test_p12_different_fact_conflicts_without_overwrite
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p13_orphan_cannot_be_patched (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p13_orphan_cannot_be_patched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 418, in test_p13_orphan_cannot_be_patched
+    self.assertIn(decision.state, ("unknown", "conflict"))
+AssertionError: 'rejected' not found in ('unknown', 'conflict')
+
+======================================================================
+FAIL: test_p14_single_original_ledger_per_output (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p14_single_original_ledger_per_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 424, in test_p14_single_original_ledger_per_output
+    self._publish(context, state="unknown", passed=False, code=UNAVAILABLE)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+
+First differing element 0:
+'rejected'
+'unknown'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^^
+
++ ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^
+
+
+======================================================================
+FAIL: test_p15_completed_replay_uses_remaining_ledger_budget (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p15_completed_replay_uses_remaining_ledger_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 429, in test_p15_completed_replay_uses_remaining_ledger_budget
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p16_other_output_has_independent_ledger (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p16_other_output_has_independent_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 435, in test_p16_other_output_has_independent_ledger
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p17_close_destroys_ledger_availability (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p17_close_destroys_ledger_availability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 444, in test_p17_close_destroys_ledger_availability
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p19_recover_requires_current_publish_qualification (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p19_recover_requires_current_publish_qualification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 457, in test_p19_recover_requires_current_publish_qualification
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p20_recover_attempts_and_cumulative_limit (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p20_recover_attempts_and_cumulative_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 468, in test_p20_recover_attempts_and_cumulative_limit
+    self._recover(context, state="unknown", passed=False, code=BUDGET)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 236, in _recover
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('unknown', False, 'SYNTHETIC_BUDGET_EXCEEDED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_BUDGET_EXCEEDED'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                               ^^ ^  -----------
+
++ ('unknown', False, 'SYNTHETIC_BUDGET_EXCEEDED', False)
+?                               ^ ^^^^^^^   +++
+
+
+======================================================================
+FAIL: test_p21_recover_uses_original_publish_t0 (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p21_recover_uses_original_publish_t0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 474, in test_p21_recover_uses_original_publish_t0
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p22_committed_same_recover (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p22_committed_same_recover)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 480, in test_p22_committed_same_recover
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p23_recover_committed_conflict (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p23_recover_committed_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 488, in test_p23_recover_committed_conflict
+    self._publish(context)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('published', True, None, False)
+
+First differing element 0:
+'rejected'
+'published'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
++ ('published', True, None, False)
+
+======================================================================
+FAIL: test_p24_not_committed_only_with_full_negative_proof (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p24_not_committed_only_with_full_negative_proof)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 499, in test_p24_not_committed_only_with_full_negative_proof
+    self._recover(context, state="not_committed", passed=False,
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 236, in _recover
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+
+First differing element 0:
+'unknown'
+'not_committed'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ---  ^^                                          ^^^^
+
++ ('not_committed', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', True)
+?     ^^^^^^^^^^^                                          ^^^
+
+
+======================================================================
+FAIL: test_p25_effects_after_failure_are_unknown (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p25_effects_after_failure_are_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 505, in test_p25_effects_after_failure_are_unknown
+    self._publish(context, state="unknown", passed=False, code=UNAVAILABLE)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+
+First differing element 0:
+'rejected'
+'unknown'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^^
+
++ ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^
+
+
+======================================================================
+FAIL: test_p26_lost_response_is_unknown (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p26_lost_response_is_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 511, in test_p26_lost_response_is_unknown
+    self._publish(context, state="unknown", passed=False, code=UNAVAILABLE)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 225, in _publish
+    self.assertEqual(
+AssertionError: Tuples differ: ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+
+First differing element 0:
+'rejected'
+'unknown'
+
+- ('rejected', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^^
+
++ ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?   ^^^^^^^
+
+
+======================================================================
+FAIL: test_p27_retry_flag_requires_current_gate (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p27_retry_flag_requires_current_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 524, in test_p27_retry_flag_requires_current_gate
+    self._recover(context, state="unknown", passed=False, code=SNAPSHOT,
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 236, in _recover
+    self.assertEqual(
+AssertionError: Tuples differ: ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False) != ('unknown', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+
+First differing element 2:
+'SYNTHETIC_SOURCE_UNAVAILABLE'
+'SYNTHETIC_SNAPSHOT_CHANGED'
+
+- ('unknown', False, 'SYNTHETIC_SOURCE_UNAVAILABLE', False)
+?                                -------  ^ ^^^^^
+
++ ('unknown', False, 'SYNTHETIC_SNAPSHOT_CHANGED', False)
+?                                  ^^^^^^^^ ^^ +
+
+
+======================================================================
+FAIL: test_p28_publish_recover_overlap_and_trace_redaction (test_synthetic_source_publish.SyntheticPublishRecoveryTests.test_p28_publish_recover_overlap_and_trace_redaction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_publish.py", line 540, in test_p28_publish_recover_overlap_and_trace_redaction
+    self.assertTrue(context["probe"].wait_until_barrier(
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 28 tests in 5.083s
+
+FAILED (failures=27)
+EXIT=1
+UTC_END=2026-12-18T04:10:32.334824+00:00

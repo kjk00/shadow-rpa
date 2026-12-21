@@ -1,0 +1,12 @@
+/tmp/s3-synthetic-row-review-2026-12-12.py:33: SyntaxWarning: invalid escape sequence '\u'
+  check(b'{"x":"\ud800\u0061"}', {'x':'\ud800a'})
+/tmp/s3-synthetic-row-review-2026-12-12.py:34: SyntaxWarning: invalid escape sequence '\u'
+  check(b'{"x":"\ud800\udc00"}', {'x':'\U00010000'}, max_text_codepoints=2)
+/tmp/s3-synthetic-row-review-2026-12-12.py:35: SyntaxWarning: invalid escape sequence '\u'
+  check(b'{"x":"\ud800\udc00"}', code=T, max_text_codepoints=1)
+/tmp/s3-synthetic-row-review-2026-12-12.py:36: SyntaxWarning: invalid escape sequence '\u'
+  check(b'{"x":"\ud800\uZZZZ"}', code=T, max_text_codepoints=1)
+/tmp/s3-synthetic-row-review-2026-12-12.py:37: SyntaxWarning: invalid escape sequence '\u'
+  check(b'{"x":"\ud800\uZZZZ"}', code=F, max_text_codepoints=2)
+independent_risk_checks 42
+source_sha256 bb53df3f13a8bb617b342378d5709ba035913100071e3cfa56ed9efdc96effbe

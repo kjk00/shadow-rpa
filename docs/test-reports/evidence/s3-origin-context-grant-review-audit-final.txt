@@ -1,0 +1,26 @@
+S3.11 independent review audit evidence
+command: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B docs/test-reports/evidence/s3-origin-context-grant-review-audit.py
+utc_start: 2026-12-09T13:10:22.322419Z
+utc_end: 2026-12-09T13:10:22.425330Z
+exit_code: 0
+result: cases=76; assertions=270; failures=0
+fixture_input_trust_histories: 2
+fixture_group_revoke_histories: 2
+group_transitions: 3
+extra_review_grant_histories: 2
+protected_files: 49
+source_files: 13
+classification: M0 synthetic static invariants only
+checks: registration/member provenance; registration reuse/conflict; grant issue and saved-key precedence; non-bearer context lookup; submit gates and alias behavior; close/revoke/repeat-revoke; input-trust and group-revocation schedules; atomic commit/rollback/unknown; trace planned/not_run; protected-input hashes and exact source set
+input_sha256:
+{
+  "docs/adr/0028-origin-context-grant.md": "534214719b852a54db9367d196994b115178fbf306c338d36a2e306a682a7606",
+  "docs/test-fixtures/s3-origin-context-grant-v1.json": "17a2318c71acb5ae38c8c2897f27f2b2a3ec6e32bd27cf79e865e22e0e3b4eb1",
+  "docs/test-plans/s3-origin-context-grant-v1.md": "34162421f28cb97c5e913c5dd8b0658f297a205ca7a5c78cd41a4952ba828fe4",
+  "tests/spec/test_origin_context_grant_spec.py": "c24f42827581b10fd3daa9f0e33254629775b5f0bd386e59d4bcb8314dbeeca9"
+}
+RAW STDOUT
+{"cases": 76, "assertions": 270, "failures": 0, "fixture_input_trust_histories": 2, "fixture_group_revoke_histories": 2, "group_transitions": 3, "extra_review_grant_histories": 2, "protected_files": 49, "source_files": 13, "classification": "M0 synthetic static invariants only"}
+
+RAW STDERR
+

@@ -1,0 +1,62 @@
+START 2026-12-04T07:21:41.259229+00:00
+COMMAND ['/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python', '-m', 'unittest', 'discover', '-s', 'tests/spec', '-p', 'test_docker_contract.py', '-v']
+FILES {'Dockerfile': '08ab2d15dcba4d1b517bc5e27d8626f195675ac275af6cf454df9a379c4b755a', '.dockerignore': '234fc8c61a899ab3dba6555c78c2cc24624e3c37f143e22381ce609838648412', 'compose.yaml': '3860b54450eb1941e6a1040c14394c77dd42beff826c1489a625ef9629d7d782', 'docs/adr/0013-docker-development-checks.md': '37eae6d842df44883c097fa24639cad190fcf05e44540da0ee2b2d0a77e31652', 'docs/test-plans/docker-checks-v1.md': '19c2b35e5987527c9ac3d9e403ffe4e5559780d94546ba21670872d695b6996f', 'tests/spec/test_docker_contract.py': 'a768f87745d30733006f832ed9b4b3de9030273fc5bb96231777e219eb13c8b2'}
+test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges (test_docker_contract.DockerContract.test_compose_disallows_hosts_mounts_secrets_ports_or_extra_privileges) ... ok
+test_compose_enforces_offline_readonly_nonroot_checks (test_docker_contract.DockerContract.test_compose_enforces_offline_readonly_nonroot_checks) ... ok
+test_compose_has_only_one_local_build (test_docker_contract.DockerContract.test_compose_has_only_one_local_build) ... ok
+test_copy_sources_are_explicit_allowlisted_and_root_owned (test_docker_contract.DockerContract.test_copy_sources_are_explicit_allowlisted_and_root_owned) ... ok
+test_default_command_is_exact_order_and_shell_fail_fast (test_docker_contract.DockerContract.test_default_command_is_exact_order_and_shell_fail_fast) ... ok
+test_ignore_admits_only_seven_reviewed_evidence_logs (test_docker_contract.DockerContract.test_ignore_admits_only_seven_reviewed_evidence_logs) ... FAIL
+test_ignore_admits_source_contracts_and_required_root_documents (test_docker_contract.DockerContract.test_ignore_admits_source_contracts_and_required_root_documents) ... FAIL
+test_ignore_default_denies_unknown_root_and_sensitive_paths (test_docker_contract.DockerContract.test_ignore_default_denies_unknown_root_and_sensitive_paths) ... FAIL
+test_ignore_excludes_nested_secret_files_caches_and_build_outputs (test_docker_contract.DockerContract.test_ignore_excludes_nested_secret_files_caches_and_build_outputs) ... FAIL
+test_project_dependencies_follow_existing_lock_check (test_docker_contract.DockerContract.test_project_dependencies_follow_existing_lock_check) ... ok
+test_python_base_and_poetry_bootstrap_are_version_pinned (test_docker_contract.DockerContract.test_python_base_and_poetry_bootstrap_are_version_pinned) ... ok
+test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot (test_docker_contract.DockerContract.test_venv_is_outside_scanned_worktree_and_final_user_is_nonroot) ... ok
+
+======================================================================
+FAIL: test_ignore_admits_only_seven_reviewed_evidence_logs (test_docker_contract.DockerContract.test_ignore_admits_only_seven_reviewed_evidence_logs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 224, in test_ignore_admits_only_seven_reviewed_evidence_logs
+    self.rules()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 80, in rules
+    self.assertNotRegex(pattern, r'[\[\]\\]', 'unsupported ignore syntax')
+AssertionError: Regex matched: '[' matches '[\\[\\]\\\\]' in '**/*.py[cod]' : unsupported ignore syntax
+
+======================================================================
+FAIL: test_ignore_admits_source_contracts_and_required_root_documents (test_docker_contract.DockerContract.test_ignore_admits_source_contracts_and_required_root_documents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 211, in test_ignore_admits_source_contracts_and_required_root_documents
+    self.rules()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 80, in rules
+    self.assertNotRegex(pattern, r'[\[\]\\]', 'unsupported ignore syntax')
+AssertionError: Regex matched: '[' matches '[\\[\\]\\\\]' in '**/*.py[cod]' : unsupported ignore syntax
+
+======================================================================
+FAIL: test_ignore_default_denies_unknown_root_and_sensitive_paths (test_docker_contract.DockerContract.test_ignore_default_denies_unknown_root_and_sensitive_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 233, in test_ignore_default_denies_unknown_root_and_sensitive_paths
+    self.rules()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 80, in rules
+    self.assertNotRegex(pattern, r'[\[\]\\]', 'unsupported ignore syntax')
+AssertionError: Regex matched: '[' matches '[\\[\\]\\\\]' in '**/*.py[cod]' : unsupported ignore syntax
+
+======================================================================
+FAIL: test_ignore_excludes_nested_secret_files_caches_and_build_outputs (test_docker_contract.DockerContract.test_ignore_excludes_nested_secret_files_caches_and_build_outputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 250, in test_ignore_excludes_nested_secret_files_caches_and_build_outputs
+    self.rules()
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_docker_contract.py", line 80, in rules
+    self.assertNotRegex(pattern, r'[\[\]\\]', 'unsupported ignore syntax')
+AssertionError: Regex matched: '[' matches '[\\[\\]\\\\]' in '**/*.py[cod]' : unsupported ignore syntax
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+
+FAILED (failures=4)
+EXIT 1
+END 2026-12-04T07:21:41.301059+00:00

@@ -1,0 +1,4571 @@
+{
+  "classification": "synthetic_static_only",
+  "requirement_chain": [
+    "REQ-DATA-002",
+    "AC-DATA-002-01",
+    "T-DATA-002-01"
+  ],
+  "base": {
+    "request": {
+      "tenant": "t1",
+      "account": "ac1",
+      "job": "j1",
+      "attempt": "a1",
+      "fencing": "7",
+      "definition": "d1",
+      "adapter": "adapter@1",
+      "slot": "n.rows",
+      "input_revision": 1,
+      "principal": "control-verifier",
+      "authority": "recompute1",
+      "authority_revision": 1,
+      "implementation": "impl@1",
+      "check": "non_empty",
+      "platform": "demo",
+      "source_kind": "standard",
+      "entity": "product",
+      "config_policy": "cfg@1",
+      "operation": "prepare"
+    },
+    "authorities": {
+      "recompute1": {
+        "principal": "control-verifier",
+        "revision": 1,
+        "write_state": "enabled",
+        "tenant": "t1",
+        "definition": "d1",
+        "adapter": "adapter@1",
+        "checks": [
+          "non_empty",
+          "required_fields",
+          "persist_count_equals_source"
+        ],
+        "slots": [
+          "n.rows"
+        ],
+        "implementations": [
+          "impl@1"
+        ],
+        "platform": "demo",
+        "account": "ac1",
+        "source_kind": "standard",
+        "entity": "product",
+        "config_policies": [
+          "cfg@1"
+        ],
+        "operations": [
+          "prepare",
+          "bind"
+        ],
+        "implementation_trust": "eligible",
+        "ordinary_admission": "current"
+      }
+    },
+    "roots": {
+      "source-root1": {
+        "role": "independent_source_admission",
+        "state": "trusted",
+        "tenant": "t1",
+        "adapter": "adapter@1",
+        "revision": 1,
+        "platform": "demo",
+        "account": "ac1",
+        "definition": "d1",
+        "source_kind": "standard",
+        "entity": "product",
+        "slots": [
+          "n.rows"
+        ],
+        "assertions": [
+          "execution_origin",
+          "platform_authenticity",
+          "pagination_end"
+        ],
+        "write_state": "enabled",
+        "ordinary_admission": "current",
+        "principal": "source-verifier"
+      }
+    },
+    "admission": {
+      "tenant": "t1",
+      "account": "ac1",
+      "job": "j1",
+      "attempt": "a1",
+      "fencing": "7",
+      "definition": "d1",
+      "adapter": "adapter@1",
+      "slot": "n.rows",
+      "input_revision": 1,
+      "root": "source-root1",
+      "root_revision": 1,
+      "state": "committed",
+      "trust": "trusted",
+      "trust_epoch": 1,
+      "members": [
+        "m1",
+        "m2"
+      ],
+      "values": [
+        [
+          "m1",
+          {
+            "external_id": "SKU-1",
+            "title": "A"
+          }
+        ],
+        [
+          "m2",
+          {
+            "external_id": "SKU-2",
+            "title": "B"
+          }
+        ]
+      ],
+      "assertions": [
+        "execution_origin",
+        "platform_authenticity",
+        "pagination_end"
+      ],
+      "evidence_readable": true,
+      "producer_execution": {
+        "attempt": "a1",
+        "definition": "d1",
+        "step": "normalize",
+        "status": "succeeded",
+        "event": "e3",
+        "source_slot": "n.rows",
+        "committed": true
+      },
+      "producer_config": {
+        "step": "normalize",
+        "source": "raw.rows",
+        "operation": "normalize"
+      },
+      "lineage": {
+        "steps": [
+          "extract",
+          "paginate",
+          "normalize"
+        ],
+        "paginate_ancestor": true,
+        "pagination_complete": true,
+        "truncated": false,
+        "load_error": false,
+        "session_error": false,
+        "source_kind": "standard",
+        "entity": "product"
+      },
+      "verification_actor": "source-verifier"
+    },
+    "input": {
+      "tenant": "t1",
+      "account": "ac1",
+      "job": "j1",
+      "attempt": "a1",
+      "fencing": "7",
+      "definition": "d1",
+      "adapter": "adapter@1",
+      "slot": "n.rows",
+      "input_revision": 1,
+      "trust_epoch": 1,
+      "members": [
+        "m1",
+        "m2"
+      ],
+      "values": [
+        [
+          "m1",
+          {
+            "external_id": "SKU-1",
+            "title": "A"
+          }
+        ],
+        [
+          "m2",
+          {
+            "external_id": "SKU-2",
+            "title": "B"
+          }
+        ]
+      ]
+    },
+    "client_claim": {
+      "signed": true,
+      "trusted": true,
+      "count": 999,
+      "sha": "client-asserted"
+    },
+    "persist": {
+      "step": "p1",
+      "source": "n.rows",
+      "origin": "o1",
+      "accepted_count": 2,
+      "receipts": [
+        {
+          "receipt": "r1",
+          "persist": "p1",
+          "origin": "o1",
+          "members": [
+            "m1"
+          ],
+          "accepted": 1,
+          "inserted": 1,
+          "updated": 0,
+          "unchanged": 0
+        },
+        {
+          "receipt": "r2",
+          "persist": "p1",
+          "origin": "o1",
+          "members": [
+            "m2"
+          ],
+          "accepted": 1,
+          "inserted": 0,
+          "updated": 0,
+          "unchanged": 1
+        }
+      ]
+    },
+    "verify": {
+      "step": "v1",
+      "ordinal": 4,
+      "persisted": "p1.accepted_count",
+      "source": "n.rows",
+      "required_fields": [
+        "external_id",
+        "title"
+      ]
+    },
+    "controlled_source_rule": {
+      "rule": "src@1",
+      "definition": "d1",
+      "adapter": "adapter@1",
+      "slot": "n.rows",
+      "required_assertions": [
+        "execution_origin",
+        "platform_authenticity",
+        "pagination_end"
+      ],
+      "source_kind": "standard",
+      "entity": "product",
+      "producer_step": "normalize",
+      "producer_output_slot": "n.rows"
+    },
+    "field_policy": {
+      "version": "synthetic-fields@1",
+      "classification": "synthetic_policy_not_real_entity_acceptance",
+      "entity": "product",
+      "allowed_fields": {
+        "external_id": {
+          "kind": "string",
+          "min_length": 1,
+          "nullable": false
+        },
+        "title": {
+          "kind": "string",
+          "min_length": 1,
+          "nullable": false
+        },
+        "optional_note": {
+          "kind": "string",
+          "min_length": 0,
+          "nullable": true
+        }
+      },
+      "required_fields": [
+        "external_id",
+        "title"
+      ]
+    },
+    "producer_execution": {
+      "attempt": "a1",
+      "definition": "d1",
+      "step": "normalize",
+      "status": "succeeded",
+      "event": "e3",
+      "source_slot": "n.rows",
+      "committed": true
+    },
+    "producer_config": {
+      "step": "normalize",
+      "source": "raw.rows",
+      "operation": "normalize"
+    },
+    "lineage_rule": {
+      "steps": [
+        "extract",
+        "paginate",
+        "normalize"
+      ],
+      "paginate_ancestor": true,
+      "source_kind": "standard",
+      "entity": "product"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "actual_nonempty_ignores_claim_count",
+      "patches": [],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "unknown_authority",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "authority"
+          ],
+          "value": "unknown"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "agent_signature_is_not_authority",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "principal"
+          ],
+          "value": "agent1"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "wrong_tenant",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "tenant"
+          ],
+          "value": "t2"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "wrong_definition",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "definition"
+          ],
+          "value": "d2"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "wrong_adapter_version",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "adapter"
+          ],
+          "value": "adapter@2"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "stale_authority_revision",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "authority_revision"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "authority_write_revoked",
+      "patches": [
+        {
+          "path": [
+            "authorities",
+            "recompute1",
+            "write_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "tampered_implementation",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "implementation"
+          ],
+          "value": "impl@2"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "source_scope_not_granted",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "slot"
+          ],
+          "value": "other.rows"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "uncommitted_source_admission",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "state"
+          ],
+          "value": "scratch"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "root_is_only_agent_signature",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "role"
+          ],
+          "value": "agent_signature"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "root_wrong_tenant",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "tenant"
+          ],
+          "value": "t2"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "source_trust_revoked",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "trust"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "same_members_changed_value",
+      "patches": [
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "MUTATED"
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "same_values_changed_member",
+      "patches": [
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m3"
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "different_input_revision",
+      "patches": [
+        {
+          "path": [
+            "input",
+            "input_revision"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "missing_admission",
+      "patches": [
+        {
+          "path": [
+            "admission"
+          ],
+          "value": null
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "real_zero_nonempty_fails",
+      "patches": [
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "fake_nonempty_claim_zero_rows",
+      "patches": [
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "client_claim",
+            "count"
+          ],
+          "value": 2
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "actual_count_exact_occurrences",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "same_count_duplicate_occurrence",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "persist",
+            "receipts"
+          ],
+          "value": [
+            {
+              "receipt": "r1",
+              "persist": "p1",
+              "origin": "o1",
+              "members": [
+                "m1"
+              ],
+              "accepted": 1,
+              "inserted": 1,
+              "updated": 0,
+              "unchanged": 0
+            },
+            {
+              "receipt": "r2",
+              "persist": "p1",
+              "origin": "o1",
+              "members": [
+                "m1"
+              ],
+              "accepted": 1,
+              "inserted": 0,
+              "updated": 0,
+              "unchanged": 1
+            }
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "wrong_persist_same_source",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "verify",
+            "persisted"
+          ],
+          "value": "p2.accepted_count"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "count_decomposition_wrong",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "persist",
+            "receipts",
+            0,
+            "unchanged"
+          ],
+          "value": 1
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "zero_count_no_empty_receipt",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "persist",
+            "receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "persist",
+            "accepted_count"
+          ],
+          "value": 0
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "zero_count_fake_receipt",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "persist",
+            "accepted_count"
+          ],
+          "value": 0
+        },
+        {
+          "path": [
+            "persist",
+            "receipts"
+          ],
+          "value": [
+            {
+              "receipt": "empty",
+              "persist": "p1",
+              "origin": "o1",
+              "members": [],
+              "accepted": 0,
+              "inserted": 0,
+              "updated": 0,
+              "unchanged": 0
+            }
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "receipt_origin_cross_persist",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "persist",
+            "receipts",
+            1,
+            "origin"
+          ],
+          "value": "o2"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "account_scope_mismatch",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "account"
+          ],
+          "value": "ac2"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "check_not_in_scope",
+      "patches": [
+        {
+          "path": [
+            "authorities",
+            "recompute1",
+            "checks"
+          ],
+          "value": [
+            "required_fields"
+          ]
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "config_policy_unknown",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "config_policy"
+          ],
+          "value": "cfg@2"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "root_missing_pagination_ability",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "assertions"
+          ],
+          "value": [
+            "execution_origin",
+            "platform_authenticity"
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "admission_missing_required_assertion",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "assertions"
+          ],
+          "value": [
+            "execution_origin",
+            "platform_authenticity"
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "evidence_not_readable",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "evidence_readable"
+          ],
+          "value": false
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "root_write_closed_preserves_old_admission",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "write_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "implementation_evidence_revoked",
+      "patches": [
+        {
+          "path": [
+            "authorities",
+            "recompute1",
+            "implementation_trust"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "synthetic_required_fields_actual_rows",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "synthetic_required_fields_later_row_invalid",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A"
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": ""
+              }
+            ]
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A"
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": ""
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "synthetic_nullable_extra_field",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "verify",
+            "required_fields"
+          ],
+          "value": [
+            "external_id",
+            "title",
+            "optional_note"
+          ]
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A",
+                "optional_note": null
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B",
+                "optional_note": null
+              }
+            ]
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A",
+                "optional_note": null
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B",
+                "optional_note": null
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "synthetic_extra_field_without_policy",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "verify",
+            "required_fields"
+          ],
+          "value": [
+            "external_id",
+            "title",
+            "unknown"
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "synthetic_field_policy_missing_version",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "field_policy",
+            "version"
+          ],
+          "value": null
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "synthetic_empty_fields_still_needs_policy",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "field_policy",
+            "version"
+          ],
+          "value": null
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "wrong_job",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "job"
+          ],
+          "value": "j2"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "wrong_attempt",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "attempt"
+          ],
+          "value": "a2"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "wrong_fence",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "fencing"
+          ],
+          "value": "8"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "wrong_operation",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "operation"
+          ],
+          "value": "register-root"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "producer_not_committed",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "producer_execution",
+            "status"
+          ],
+          "value": "scratch"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "producer_wrong_event",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "producer_execution",
+            "event"
+          ],
+          "value": "e99"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "paginate_truncated",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "lineage",
+            "truncated"
+          ],
+          "value": true
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "paginate_incomplete",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "lineage",
+            "pagination_complete"
+          ],
+          "value": false
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "paginate_lineage_removed_from_admission",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "lineage",
+            "steps"
+          ],
+          "value": [
+            "normalize"
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "producer_success_only_scratch",
+      "patches": [
+        {
+          "path": [
+            "producer_execution",
+            "committed"
+          ],
+          "value": false
+        },
+        {
+          "path": [
+            "admission",
+            "producer_execution",
+            "committed"
+          ],
+          "value": false
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "source_actor_not_in_root_policy",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "verification_actor"
+          ],
+          "value": "agent1"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    }
+  ],
+  "histories": [
+    {
+      "case_id": "histories_scratch_only",
+      "actions": [
+        "recompute"
+      ],
+      "expected": {
+        "bound": 0,
+        "step_version": 0,
+        "watermark": 0,
+        "ordinary_outbox": 0,
+        "scratch_effective": false
+      }
+    },
+    {
+      "case_id": "histories_commit_binding",
+      "actions": [
+        "recompute",
+        "bind_and_commit"
+      ],
+      "expected": {
+        "bound": 1,
+        "step_version": 1,
+        "watermark": 1,
+        "ordinary_outbox": 1,
+        "scratch_effective": false
+      }
+    },
+    {
+      "case_id": "histories_rejected_later_item",
+      "actions": [
+        "recompute",
+        "bind_private",
+        "later_item_rejected"
+      ],
+      "expected": {
+        "bound": 0,
+        "step_version": 0,
+        "watermark": 0,
+        "ordinary_outbox": 0,
+        "scratch_effective": false
+      }
+    },
+    {
+      "case_id": "histories_audit_write_failure",
+      "actions": [
+        "recompute",
+        "bind_private",
+        "required_write_fails"
+      ],
+      "expected": {
+        "bound": 0,
+        "step_version": 0,
+        "watermark": 0,
+        "ordinary_outbox": 0,
+        "scratch_effective": false
+      }
+    },
+    {
+      "case_id": "histories_stop_handoff_excludes_candidate",
+      "actions": [
+        "recompute",
+        "later_item_rejected",
+        "save_stop_handoff"
+      ],
+      "expected": {
+        "bound": 0,
+        "step_version": 0,
+        "watermark": 0,
+        "ordinary_outbox": 0,
+        "scratch_effective": false
+      }
+    },
+    {
+      "case_id": "histories_replay_no_rebind",
+      "actions": [
+        "recompute",
+        "bind_and_commit",
+        "same_key_replay"
+      ],
+      "expected": {
+        "bound": 1,
+        "step_version": 1,
+        "watermark": 1,
+        "ordinary_outbox": 1,
+        "scratch_effective": false
+      }
+    },
+    {
+      "case_id": "histories_authority_revoke_before_binding",
+      "actions": [
+        "recompute",
+        "authority_write_revoke",
+        "bind_and_commit"
+      ],
+      "expected": {
+        "bound": 0,
+        "step_version": 0,
+        "watermark": 0,
+        "ordinary_outbox": 0,
+        "scratch_effective": false
+      }
+    },
+    {
+      "case_id": "histories_authority_revoke_after_binding",
+      "actions": [
+        "recompute",
+        "bind_and_commit",
+        "authority_write_revoke"
+      ],
+      "expected": {
+        "bound": 1,
+        "step_version": 1,
+        "watermark": 1,
+        "ordinary_outbox": 1,
+        "scratch_effective": false
+      }
+    }
+  ],
+  "runtime_contexts": [
+    {
+      "name": "real_source_root_and_platform_truth",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "canonical_required_field_policy",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "authority_store_and_revocation",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "wire_identity_and_errors",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "mysql_atomicity_uniqueness_concurrency",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "crash_and_unknown_commit",
+      "status": "planned/not_run"
+    },
+    {
+      "name": "browser_merchant_uat_and_production",
+      "status": "planned/not_run"
+    }
+  ],
+  "binding_cases": [
+    {
+      "case_id": "new_slot",
+      "existing": [],
+      "proposed": {
+        "slot": {
+          "tenant": "t1",
+          "attempt": "a1",
+          "definition": "d1",
+          "step": "v1",
+          "ordinal": 4
+        },
+        "witness": "w1",
+        "event": "e1"
+      },
+      "expected": "insert_once"
+    },
+    {
+      "case_id": "same_bound_fact",
+      "existing": [
+        {
+          "slot": {
+            "tenant": "t1",
+            "attempt": "a1",
+            "definition": "d1",
+            "step": "v1",
+            "ordinal": 4
+          },
+          "witness": "w1",
+          "event": "e1"
+        }
+      ],
+      "proposed": {
+        "slot": {
+          "tenant": "t1",
+          "attempt": "a1",
+          "definition": "d1",
+          "step": "v1",
+          "ordinal": 4
+        },
+        "witness": "w1",
+        "event": "e1"
+      },
+      "expected": "reuse_original"
+    },
+    {
+      "case_id": "same_slot_other_event",
+      "existing": [
+        {
+          "slot": {
+            "tenant": "t1",
+            "attempt": "a1",
+            "definition": "d1",
+            "step": "v1",
+            "ordinal": 4
+          },
+          "witness": "w1",
+          "event": "e1"
+        }
+      ],
+      "proposed": {
+        "slot": {
+          "tenant": "t1",
+          "attempt": "a1",
+          "definition": "d1",
+          "step": "v1",
+          "ordinal": 4
+        },
+        "witness": "w2",
+        "event": "e2"
+      },
+      "expected": "binding_conflict"
+    },
+    {
+      "case_id": "same_event_other_slot",
+      "existing": [
+        {
+          "slot": {
+            "tenant": "t1",
+            "attempt": "a1",
+            "definition": "d1",
+            "step": "v1",
+            "ordinal": 4
+          },
+          "witness": "w1",
+          "event": "e1"
+        }
+      ],
+      "proposed": {
+        "slot": {
+          "tenant": "t1",
+          "attempt": "a1",
+          "definition": "d1",
+          "step": "v2",
+          "ordinal": 5
+        },
+        "witness": "w2",
+        "event": "e1"
+      },
+      "expected": "binding_conflict"
+    },
+    {
+      "case_id": "same_witness_other_slot",
+      "existing": [
+        {
+          "slot": {
+            "tenant": "t1",
+            "attempt": "a1",
+            "definition": "d1",
+            "step": "v1",
+            "ordinal": 4
+          },
+          "witness": "w1",
+          "event": "e1"
+        }
+      ],
+      "proposed": {
+        "slot": {
+          "tenant": "t1",
+          "attempt": "a1",
+          "definition": "d1",
+          "step": "v2",
+          "ordinal": 5
+        },
+        "witness": "w1",
+        "event": "e2"
+      },
+      "expected": "binding_conflict"
+    }
+  ],
+  "trust_cases": [
+    {
+      "case_id": "trust_cases_all_current",
+      "current": {
+        "authority_write": "enabled",
+        "root_write": "enabled",
+        "input_trust": "eligible",
+        "root_trust": "eligible",
+        "implementation_trust": "eligible",
+        "witness_trust": "eligible"
+      },
+      "expected_new_bind": true,
+      "expected_new_complete_uses_existing": true,
+      "historical_fact_preserved": true
+    },
+    {
+      "case_id": "trust_cases_authority_write_revoked",
+      "current": {
+        "authority_write": "revoked",
+        "root_write": "enabled",
+        "input_trust": "eligible",
+        "root_trust": "eligible",
+        "implementation_trust": "eligible",
+        "witness_trust": "eligible"
+      },
+      "expected_new_bind": false,
+      "expected_new_complete_uses_existing": true,
+      "historical_fact_preserved": true
+    },
+    {
+      "case_id": "trust_cases_source_root_write_revoked",
+      "current": {
+        "authority_write": "enabled",
+        "root_write": "revoked",
+        "input_trust": "eligible",
+        "root_trust": "eligible",
+        "implementation_trust": "eligible",
+        "witness_trust": "eligible"
+      },
+      "expected_new_bind": true,
+      "expected_new_complete_uses_existing": true,
+      "historical_fact_preserved": true
+    },
+    {
+      "case_id": "trust_cases_source_input_evidence_revoked",
+      "current": {
+        "authority_write": "enabled",
+        "root_write": "enabled",
+        "input_trust": "revoked",
+        "root_trust": "eligible",
+        "implementation_trust": "eligible",
+        "witness_trust": "eligible"
+      },
+      "expected_new_bind": false,
+      "expected_new_complete_uses_existing": false,
+      "historical_fact_preserved": true
+    },
+    {
+      "case_id": "trust_cases_root_evidence_revoked",
+      "current": {
+        "authority_write": "enabled",
+        "root_write": "enabled",
+        "input_trust": "eligible",
+        "root_trust": "revoked",
+        "implementation_trust": "eligible",
+        "witness_trust": "eligible"
+      },
+      "expected_new_bind": false,
+      "expected_new_complete_uses_existing": false,
+      "historical_fact_preserved": true
+    },
+    {
+      "case_id": "trust_cases_implementation_evidence_revoked",
+      "current": {
+        "authority_write": "enabled",
+        "root_write": "enabled",
+        "input_trust": "eligible",
+        "root_trust": "eligible",
+        "implementation_trust": "revoked",
+        "witness_trust": "eligible"
+      },
+      "expected_new_bind": false,
+      "expected_new_complete_uses_existing": false,
+      "historical_fact_preserved": true
+    },
+    {
+      "case_id": "trust_cases_bound_witness_evidence_revoked",
+      "current": {
+        "authority_write": "enabled",
+        "root_write": "enabled",
+        "input_trust": "eligible",
+        "root_trust": "eligible",
+        "implementation_trust": "eligible",
+        "witness_trust": "revoked"
+      },
+      "expected_new_bind": false,
+      "expected_new_complete_uses_existing": false,
+      "historical_fact_preserved": true
+    }
+  ],
+  "replay_cases": [
+    {
+      "case_id": "original_key_after_revocation",
+      "auth": "current",
+      "owner": "original",
+      "key": "committed",
+      "digest": "same",
+      "ordinary": "expired",
+      "expected": "saved_response"
+    },
+    {
+      "case_id": "revoked_agent_no_cache",
+      "auth": "revoked",
+      "owner": "original",
+      "key": "committed",
+      "digest": "same",
+      "ordinary": "eligible",
+      "expected": "identity_denied"
+    },
+    {
+      "case_id": "changed_original_request",
+      "auth": "current",
+      "owner": "original",
+      "key": "committed",
+      "digest": "different",
+      "ordinary": "eligible",
+      "expected": "key_conflict"
+    },
+    {
+      "case_id": "new_key_history_needs_admission",
+      "auth": "current",
+      "owner": "original",
+      "key": "new",
+      "digest": "same",
+      "ordinary": "expired",
+      "expected": "ordinary_denied"
+    }
+  ],
+  "registration_linkage": [
+    {
+      "case_id": "early_source_before_registration",
+      "has_registration": false,
+      "registration_required_now": false,
+      "slot_matches": true,
+      "current_trust": "none",
+      "expected": true
+    },
+    {
+      "case_id": "late_registration_current_trust",
+      "has_registration": true,
+      "registration_required_now": true,
+      "slot_matches": true,
+      "current_trust": "eligible",
+      "expected": true
+    },
+    {
+      "case_id": "later_registration_revoked",
+      "has_registration": true,
+      "registration_required_now": true,
+      "slot_matches": true,
+      "current_trust": "revoked",
+      "expected": false
+    },
+    {
+      "case_id": "later_registration_missing",
+      "has_registration": false,
+      "registration_required_now": true,
+      "slot_matches": true,
+      "current_trust": "none",
+      "expected": false
+    },
+    {
+      "case_id": "later_registration_other_slot",
+      "has_registration": true,
+      "registration_required_now": true,
+      "slot_matches": false,
+      "current_trust": "eligible",
+      "expected": false
+    }
+  ],
+  "admission_operations": [
+    {
+      "case_id": "new_current_source_admission",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "none",
+      "expected": "create_once"
+    },
+    {
+      "case_id": "new_key_same_slot_expired",
+      "key": "new",
+      "ordinary": "expired",
+      "same_slot": "same",
+      "expected": "ordinary_denied"
+    },
+    {
+      "case_id": "new_key_same_slot_same",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "same",
+      "expected": "reuse_original"
+    },
+    {
+      "case_id": "new_key_same_slot_changed",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "different",
+      "expected": "slot_conflict"
+    },
+    {
+      "case_id": "original_admission_key_after_expiry",
+      "key": "committed",
+      "ordinary": "expired",
+      "same_slot": "same",
+      "expected": "saved_response"
+    }
+  ],
+  "successor_cases": [
+    {
+      "case_id": "successor_lineage_rule_source_kind_mismatch",
+      "patches": [
+        {
+          "path": [
+            "lineage_rule",
+            "source_kind"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "lineage_or_producer_binding",
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_lineage_rule_entity_mismatch",
+      "patches": [
+        {
+          "path": [
+            "lineage_rule",
+            "entity"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "lineage_or_producer_binding",
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_admission_lineage_source_kind_mismatch",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "lineage",
+            "source_kind"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "lineage_or_producer_binding",
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_admission_lineage_entity_mismatch",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "lineage",
+            "entity"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "lineage_or_producer_binding",
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_producer_attempt_both_copies_wrong",
+      "patches": [
+        {
+          "path": [
+            "producer_execution",
+            "attempt"
+          ],
+          "value": "other"
+        },
+        {
+          "path": [
+            "admission",
+            "producer_execution",
+            "attempt"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "lineage_or_producer_binding",
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_producer_definition_both_copies_wrong",
+      "patches": [
+        {
+          "path": [
+            "producer_execution",
+            "definition"
+          ],
+          "value": "other"
+        },
+        {
+          "path": [
+            "admission",
+            "producer_execution",
+            "definition"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "lineage_or_producer_binding",
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_producer_step_both_copies_wrong",
+      "patches": [
+        {
+          "path": [
+            "producer_execution",
+            "step"
+          ],
+          "value": "other"
+        },
+        {
+          "path": [
+            "admission",
+            "producer_execution",
+            "step"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "lineage_or_producer_binding",
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_producer_source_slot_both_copies_wrong",
+      "patches": [
+        {
+          "path": [
+            "producer_execution",
+            "source_slot"
+          ],
+          "value": "other"
+        },
+        {
+          "path": [
+            "admission",
+            "producer_execution",
+            "source_slot"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "lineage_or_producer_binding",
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_root_write_state_none",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "write_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "none",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_ordinary_admission_none",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "ordinary_admission"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "none",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_tenant_none",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "tenant"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "none",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_principal_none",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "principal"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "none",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_revision_none",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "revision"
+          ],
+          "value": 2
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "none",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_source_kind_none",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "source_kind"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "none",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_entity_none",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "entity"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "none",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_slots_none",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "slots"
+          ],
+          "value": []
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "none",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_current_none",
+      "patches": [],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "none",
+      "expected": "create_once"
+    },
+    {
+      "case_id": "successor_root_write_state_same",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "write_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "same",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_ordinary_admission_same",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "ordinary_admission"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "same",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_tenant_same",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "tenant"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "same",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_principal_same",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "principal"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "same",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_revision_same",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "revision"
+          ],
+          "value": 2
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "same",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_source_kind_same",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "source_kind"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "same",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_entity_same",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "entity"
+          ],
+          "value": "other"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "same",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_slots_same",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "slots"
+          ],
+          "value": []
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "same",
+      "expected": "source_authorization_denied"
+    },
+    {
+      "case_id": "successor_root_current_same",
+      "patches": [],
+      "kind": "admission_root_policy",
+      "key": "new",
+      "ordinary": "current",
+      "same_slot": "same",
+      "expected": "reuse_original"
+    },
+    {
+      "case_id": "successor_root_revoked_original_key_readonly",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "write_state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "kind": "admission_root_policy",
+      "key": "committed",
+      "ordinary": "expired",
+      "same_slot": "same",
+      "expected": "saved_response"
+    },
+    {
+      "case_id": "successor_controlled_rule_source_kind_mismatch",
+      "kind": "lineage_or_producer_binding",
+      "patches": [
+        {
+          "path": [
+            "controlled_source_rule",
+            "source_kind"
+          ],
+          "value": "other"
+        }
+      ],
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_controlled_rule_entity_mismatch",
+      "kind": "lineage_or_producer_binding",
+      "patches": [
+        {
+          "path": [
+            "controlled_source_rule",
+            "entity"
+          ],
+          "value": "other"
+        }
+      ],
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_lineage_paginate_ancestor_mismatch",
+      "kind": "lineage_or_producer_binding",
+      "patches": [
+        {
+          "path": [
+            "admission",
+            "lineage",
+            "paginate_ancestor"
+          ],
+          "value": false
+        }
+      ],
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_duplicate_members",
+      "kind": "synthetic_occurrence_identity",
+      "patches": [
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m1"
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m1"
+          ]
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A"
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A"
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_duplicate_row_occurrences",
+      "kind": "synthetic_occurrence_identity",
+      "patches": [
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m2"
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m2"
+          ]
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A"
+              }
+            ],
+            [
+              "m1",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A"
+              }
+            ],
+            [
+              "m1",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_member_row_mismatch",
+      "kind": "synthetic_occurrence_identity",
+      "patches": [
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m2"
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m2"
+          ]
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A"
+              }
+            ],
+            [
+              "m3",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A"
+              }
+            ],
+            [
+              "m3",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_malformed_row_pair",
+      "kind": "synthetic_occurrence_identity",
+      "patches": [
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m2"
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m2"
+          ]
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": [
+            [
+              "m1"
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": [
+            [
+              "m1"
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": "source_denied"
+    },
+    {
+      "case_id": "successor_nonobject_row",
+      "kind": "synthetic_occurrence_identity",
+      "patches": [
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m2"
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": [
+            "m1",
+            "m2"
+          ]
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              "not-a-row"
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              "not-a-row"
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": "source_denied"
+    }
+  ],
+  "successor_limits": {
+    "occurrence_identity": "shape_unresolved",
+    "scope": "Synthetic model correction only; canonical raw/standard row shape, immutable encoding, occurrence validation and read budgets remain ADR-0031 section 7 decisions."
+  },
+  "historical_case_counts": {
+    "pre_unknown_recovery": 121
+  },
+  "submission_unknown_cases": [
+    {
+      "case_id": "submission_unknown_no_proof_forbids_new_action",
+      "resolution": "unknown",
+      "proof": "none",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "indeterminate_no_action"
+    },
+    {
+      "case_id": "submission_one_not_found_no_proof_forbids_new_action",
+      "resolution": "not_found_once",
+      "proof": "none",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "indeterminate_no_action"
+    },
+    {
+      "case_id": "submission_one_not_found_current_gates_still_indeterminate",
+      "resolution": "not_found_once",
+      "proof": "none",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "indeterminate_no_action"
+    },
+    {
+      "case_id": "submission_unknown_plus_authoritative_uncommitted_proof_retries_original",
+      "resolution": "unknown",
+      "proof": "authoritative_uncommitted",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "retry_original"
+    },
+    {
+      "case_id": "submission_not_found_plus_authoritative_uncommitted_proof_retries_original",
+      "resolution": "not_found_once",
+      "proof": "authoritative_uncommitted",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "retry_original"
+    },
+    {
+      "case_id": "submission_proven_uncommitted_retries_original",
+      "resolution": "uncommitted",
+      "proof": "authoritative_uncommitted",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "retry_original"
+    },
+    {
+      "case_id": "submission_proven_uncommitted_expired_lease_denied",
+      "resolution": "uncommitted",
+      "proof": "authoritative_uncommitted",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": false,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "ordinary_denied"
+    },
+    {
+      "case_id": "submission_proven_uncommitted_stop_denied",
+      "resolution": "uncommitted",
+      "proof": "authoritative_uncommitted",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": false,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "ordinary_denied"
+    },
+    {
+      "case_id": "submission_committed_exact_same_request_saved",
+      "resolution": "committed",
+      "proof": "authoritative_committed",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "saved_response"
+    },
+    {
+      "case_id": "submission_committed_stale_auth_denied",
+      "resolution": "committed",
+      "proof": "authoritative_committed",
+      "auth": "stale",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "identity_denied"
+    },
+    {
+      "case_id": "submission_committed_wrong_owner_denied",
+      "resolution": "committed",
+      "proof": "authoritative_committed",
+      "auth": "current",
+      "owner": "other",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "identity_denied"
+    },
+    {
+      "case_id": "submission_unknown_changed_key_rejected",
+      "resolution": "unknown",
+      "proof": "none",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "new-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "request_identity_conflict"
+    },
+    {
+      "case_id": "submission_uncommitted_changed_key_rejected",
+      "resolution": "uncommitted",
+      "proof": "authoritative_uncommitted",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "new-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "request_identity_conflict"
+    },
+    {
+      "case_id": "submission_uncommitted_changed_event_rejected",
+      "resolution": "uncommitted",
+      "proof": "authoritative_uncommitted",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "new-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "request_identity_conflict"
+    },
+    {
+      "case_id": "submission_uncommitted_changed_digest_rejected",
+      "resolution": "uncommitted",
+      "proof": "authoritative_uncommitted",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "new-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "request_identity_conflict"
+    },
+    {
+      "case_id": "submission_committed_changed_key_rejected",
+      "resolution": "committed",
+      "proof": "authoritative_committed",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "changed-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "request_identity_conflict"
+    },
+    {
+      "case_id": "submission_committed_changed_event_rejected",
+      "resolution": "committed",
+      "proof": "authoritative_committed",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "changed-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "request_identity_conflict"
+    },
+    {
+      "case_id": "submission_committed_changed_digest_rejected",
+      "resolution": "committed",
+      "proof": "authoritative_committed",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "changed-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "request_identity_conflict"
+    },
+    {
+      "case_id": "submission_committed_uncommitted_proof_contradiction_no_action",
+      "resolution": "committed",
+      "proof": "authoritative_uncommitted",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "event_step_batch_valid": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "indeterminate_no_action"
+    },
+    {
+      "case_id": "submission_uncommitted_missing_ordinary_gate_denied",
+      "resolution": "uncommitted",
+      "proof": "authoritative_uncommitted",
+      "auth": "current",
+      "owner": "original",
+      "original": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "request": {
+        "key": "original-key",
+        "event": "original-event",
+        "digest": "original-digest"
+      },
+      "ordinary_gates": {
+        "tenant_resource_visible": true,
+        "original_attempt_open": true,
+        "lease_fencing_current": true,
+        "account_lock_held": true,
+        "no_stop_cancel_risk": true,
+        "authority_source_trust_readset_current": true
+      },
+      "expected": "ordinary_denied"
+    }
+  ],
+  "content_context_successor_cases": [
+    {
+      "case_id": "content_context_policy_entity_wrong_rows",
+      "kind": "policy_entity",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "field_policy"
+          ],
+          "value": {
+            "version": "synthetic-fields@1",
+            "classification": "synthetic_policy_not_real_entity_acceptance",
+            "entity": "order",
+            "allowed_fields": {
+              "external_id": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "title": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "optional_note": {
+                "kind": "string",
+                "min_length": 0,
+                "nullable": true
+              }
+            },
+            "required_fields": [
+              "external_id",
+              "title"
+            ]
+          }
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "content_context_policy_entity_wrong_empty_rows",
+      "kind": "policy_entity",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "field_policy"
+          ],
+          "value": {
+            "version": "synthetic-fields@1",
+            "classification": "synthetic_policy_not_real_entity_acceptance",
+            "entity": "order",
+            "allowed_fields": {
+              "external_id": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "title": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "optional_note": {
+                "kind": "string",
+                "min_length": 0,
+                "nullable": true
+              }
+            },
+            "required_fields": [
+              "external_id",
+              "title"
+            ]
+          }
+        },
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "content_context_policy_entity_empty_rows",
+      "kind": "policy_entity",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "field_policy"
+          ],
+          "value": {
+            "version": "synthetic-fields@1",
+            "classification": "synthetic_policy_not_real_entity_acceptance",
+            "entity": "",
+            "allowed_fields": {
+              "external_id": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "title": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "optional_note": {
+                "kind": "string",
+                "min_length": 0,
+                "nullable": true
+              }
+            },
+            "required_fields": [
+              "external_id",
+              "title"
+            ]
+          }
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "content_context_policy_entity_empty_empty_rows",
+      "kind": "policy_entity",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "field_policy"
+          ],
+          "value": {
+            "version": "synthetic-fields@1",
+            "classification": "synthetic_policy_not_real_entity_acceptance",
+            "entity": "",
+            "allowed_fields": {
+              "external_id": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "title": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "optional_note": {
+                "kind": "string",
+                "min_length": 0,
+                "nullable": true
+              }
+            },
+            "required_fields": [
+              "external_id",
+              "title"
+            ]
+          }
+        },
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "content_context_policy_entity_none_rows",
+      "kind": "policy_entity",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "field_policy"
+          ],
+          "value": {
+            "version": "synthetic-fields@1",
+            "classification": "synthetic_policy_not_real_entity_acceptance",
+            "entity": null,
+            "allowed_fields": {
+              "external_id": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "title": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "optional_note": {
+                "kind": "string",
+                "min_length": 0,
+                "nullable": true
+              }
+            },
+            "required_fields": [
+              "external_id",
+              "title"
+            ]
+          }
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "content_context_policy_entity_none_empty_rows",
+      "kind": "policy_entity",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "field_policy"
+          ],
+          "value": {
+            "version": "synthetic-fields@1",
+            "classification": "synthetic_policy_not_real_entity_acceptance",
+            "entity": null,
+            "allowed_fields": {
+              "external_id": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "title": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "optional_note": {
+                "kind": "string",
+                "min_length": 0,
+                "nullable": true
+              }
+            },
+            "required_fields": [
+              "external_id",
+              "title"
+            ]
+          }
+        },
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "content_context_policy_entity_missing_rows",
+      "kind": "policy_entity",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "field_policy"
+          ],
+          "value": {
+            "version": "synthetic-fields@1",
+            "classification": "synthetic_policy_not_real_entity_acceptance",
+            "allowed_fields": {
+              "external_id": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "title": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "optional_note": {
+                "kind": "string",
+                "min_length": 0,
+                "nullable": true
+              }
+            },
+            "required_fields": [
+              "external_id",
+              "title"
+            ]
+          }
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "content_context_policy_entity_missing_empty_rows",
+      "kind": "policy_entity",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "field_policy"
+          ],
+          "value": {
+            "version": "synthetic-fields@1",
+            "classification": "synthetic_policy_not_real_entity_acceptance",
+            "allowed_fields": {
+              "external_id": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "title": {
+                "kind": "string",
+                "min_length": 1,
+                "nullable": false
+              },
+              "optional_note": {
+                "kind": "string",
+                "min_length": 0,
+                "nullable": true
+              }
+            },
+            "required_fields": [
+              "external_id",
+              "title"
+            ]
+          }
+        },
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "policy_unavailable"
+      ]
+    },
+    {
+      "case_id": "content_context_non_empty_wrong_verify_source",
+      "kind": "source_binding",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "non_empty"
+        },
+        {
+          "path": [
+            "verify",
+            "source"
+          ],
+          "value": "other.rows"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "content_context_non_empty_empty_verify_source",
+      "kind": "source_binding",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "non_empty"
+        },
+        {
+          "path": [
+            "verify",
+            "source"
+          ],
+          "value": ""
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "content_context_required_fields_wrong_verify_source",
+      "kind": "source_binding",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "verify",
+            "source"
+          ],
+          "value": "other.rows"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "content_context_required_fields_empty_verify_source",
+      "kind": "source_binding",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "verify",
+            "source"
+          ],
+          "value": ""
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "content_context_count_both_wrong_source",
+      "kind": "source_binding",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "verify",
+            "source"
+          ],
+          "value": "other.rows"
+        },
+        {
+          "path": [
+            "persist",
+            "source"
+          ],
+          "value": "other.rows"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "content_context_count_verify_wrong_source",
+      "kind": "source_binding",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "verify",
+            "source"
+          ],
+          "value": "other.rows"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "content_context_count_persist_wrong_source",
+      "kind": "source_binding",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "persist",
+            "source"
+          ],
+          "value": "other.rows"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "content_context_non_empty_correct_context",
+      "kind": "positive",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "non_empty"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "content_context_required_fields_correct_context",
+      "kind": "positive",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "content_context_persist_count_equals_source_correct_context",
+      "kind": "positive",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "content_context_required_fields_empty_rows_valid_policy",
+      "kind": "positive",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "content_context_count_empty_rows_valid_context",
+      "kind": "positive",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "persist_count_equals_source"
+        },
+        {
+          "path": [
+            "input",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "members"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "persist",
+            "receipts"
+          ],
+          "value": []
+        },
+        {
+          "path": [
+            "persist",
+            "accepted_count"
+          ],
+          "value": 0
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "content_context_nullable_none_accepted",
+      "kind": "positive",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "verify",
+            "required_fields"
+          ],
+          "value": [
+            "external_id",
+            "title",
+            "optional_note"
+          ]
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A",
+                "optional_note": null
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B",
+                "optional_note": null
+              }
+            ]
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": "A",
+                "optional_note": null
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B",
+                "optional_note": null
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "content_context_nonnullable_none_rejected",
+      "kind": "positive",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "check"
+          ],
+          "value": "required_fields"
+        },
+        {
+          "path": [
+            "input",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": null
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        },
+        {
+          "path": [
+            "admission",
+            "values"
+          ],
+          "value": [
+            [
+              "m1",
+              {
+                "external_id": "SKU-1",
+                "title": null
+              }
+            ],
+            [
+              "m2",
+              {
+                "external_id": "SKU-2",
+                "title": "B"
+              }
+            ]
+          ]
+        }
+      ],
+      "expected": [
+        "eligible",
+        "admitted",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "content_context_self_selected_request_and_verify_slot",
+      "kind": "orthogonal",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "slot"
+          ],
+          "value": "other.rows"
+        },
+        {
+          "path": [
+            "verify",
+            "source"
+          ],
+          "value": "other.rows"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "source_denied",
+        "fail"
+      ]
+    },
+    {
+      "case_id": "content_context_only_request_slot_wrong_content_independent",
+      "kind": "orthogonal",
+      "patches": [
+        {
+          "path": [
+            "request",
+            "slot"
+          ],
+          "value": "other.rows"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "content_context_missing_admission_content_independent",
+      "kind": "orthogonal",
+      "patches": [
+        {
+          "path": [
+            "admission"
+          ],
+          "value": null
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "content_context_authority_revoked_content_independent",
+      "kind": "orthogonal",
+      "patches": [
+        {
+          "path": [
+            "authorities",
+            "recompute1",
+            "write_state"
+          ],
+          "value": "disabled"
+        }
+      ],
+      "expected": [
+        "authority_denied",
+        "admitted",
+        "pass"
+      ]
+    },
+    {
+      "case_id": "content_context_root_revoked_content_independent",
+      "kind": "orthogonal",
+      "patches": [
+        {
+          "path": [
+            "roots",
+            "source-root1",
+            "state"
+          ],
+          "value": "revoked"
+        }
+      ],
+      "expected": [
+        "eligible",
+        "source_denied",
+        "pass"
+      ]
+    }
+  ]
+}

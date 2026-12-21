@@ -6,6 +6,8 @@ authentication, ingestion, or a complete Draft 2020-12 validation.
 
 from __future__ import annotations
 
+import io
+from tools.m0_trace_migration import normalize_traceability_bytes
 import csv
 import json
 import re
@@ -22,7 +24,7 @@ ORDERS = json.loads((ROOT / "docs/test-fixtures/controlled-browser-v1.json").rea
 
 class ProductRecordContractSpec(unittest.TestCase):
     def test_fixture_links_to_existing_requirement_acceptance_and_trace(self) -> None:
-        with (ROOT / "docs/traceability.csv").open(newline="", encoding="utf-8") as handle:
+        with io.StringIO(normalize_traceability_bytes((ROOT / "docs/traceability.csv").read_bytes()).decode("utf-8")) as handle:
             rows = list(csv.DictReader(handle))
         trace = [
             row for row in rows

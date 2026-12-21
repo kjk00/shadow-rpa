@@ -1,0 +1,50 @@
+[
+  {
+    "review_run": "audit01",
+    "exit_code": 1,
+    "raw_sha256_match": true,
+    "inputs_unchanged": true
+  },
+  {
+    "review_run": "audit02",
+    "exit_code": 0,
+    "raw_sha256_match": true,
+    "inputs_unchanged": true
+  },
+  {
+    "review_run": "target01",
+    "exit_code": 0,
+    "raw_sha256_match": true,
+    "inputs_unchanged": true
+  },
+  {
+    "test_run": "target",
+    "recorded_input_files": 54,
+    "current_inputs_match": true
+  },
+  {
+    "test_run": "full-spec",
+    "recorded_input_files": 54,
+    "current_inputs_match": true
+  },
+  {
+    "file": "docs/adr/0027-receipt-persist-provenance.md",
+    "sha256": "c6b38c97a539596c235386206dea3915d9147ee799bcf5bb79c651aa751203d2"
+  },
+  {
+    "file": "docs/test-fixtures/s3-receipt-persist-provenance-v1.json",
+    "sha256": "710c09f723b3e2d0f191ef829ec26ea3a878027ea96e758b8019d336d01110f5"
+  },
+  {
+    "file": "docs/test-plans/s3-receipt-persist-provenance-v1.md",
+    "sha256": "2596b1603506d9148f3a59f5cee4481f2a40fd7fafc6ee73cf193d7058196bb8"
+  },
+  {
+    "file": "tests/spec/test_receipt_persist_provenance_spec.py",
+    "sha256": "4ee594d5fe92d8711ea816d5a36d302ea28f50614e02e91663bade6e11107a7a"
+  },
+  {
+    "file": "docs/reviews/s3-receipt-persist-provenance-2026-12-09.md",
+    "sha256": "1eb252643cfc12e059b07c2435b00b2698dd0475ac691305651f32419658e05b"
+  }
+]

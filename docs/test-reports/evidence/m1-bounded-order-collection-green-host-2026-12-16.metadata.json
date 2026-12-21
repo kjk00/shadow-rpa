@@ -1,0 +1,130 @@
+{
+  "classification": "m1_bounded_order_collection_green_host_regression",
+  "recorded_utc": "2026-12-16T03:41:00.328712+00:00",
+  "runs": [
+    {
+      "name": "unit",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-v"
+      ],
+      "started_utc": "2026-12-16T03:40:53.252933+00:00",
+      "finished_utc": "2026-12-16T03:40:53.928318+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-bounded-order-collection-green-unit-2026-12-16.txt",
+      "output_sha256": "728a47ea7dc961ec744428fe7c8fd190e41529c6c94bcb2da08765e8850c9c08"
+    },
+    {
+      "name": "spec",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-v"
+      ],
+      "started_utc": "2026-12-16T03:40:53.934181+00:00",
+      "finished_utc": "2026-12-16T03:40:58.830848+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-bounded-order-collection-green-spec-2026-12-16.txt",
+      "output_sha256": "a61e551ab7c64c4629c8eb5a407277c36c925376a0f3aaa8e550c80a85c7e70f"
+    },
+    {
+      "name": "m0",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "tools/check_m0.py"
+      ],
+      "started_utc": "2026-12-16T03:40:58.835974+00:00",
+      "finished_utc": "2026-12-16T03:40:59.645553+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-bounded-order-collection-green-m0-2026-12-16.txt",
+      "output_sha256": "c74467d7f9f146fc06d451e88c3da6cd7a6f95aac7b63ad6639d1cb4262c7510"
+    },
+    {
+      "name": "poetry_lock",
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "check",
+        "--lock"
+      ],
+      "started_utc": "2026-12-16T03:40:59.650695+00:00",
+      "finished_utc": "2026-12-16T03:41:00.264382+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-bounded-order-collection-green-poetry-lock-2026-12-16.txt",
+      "output_sha256": "a2428ed4ae02d9dbfff2895449321f5a297182c3fd189cddfe630c6e0fa76747"
+    },
+    {
+      "name": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_utc": "2026-12-16T03:41:00.269672+00:00",
+      "finished_utc": "2026-12-16T03:41:00.295873+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-bounded-order-collection-green-diff-check-2026-12-16.txt",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inputs_before": {
+    "src/shadow_rpa/collection/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/shadow_rpa/collection/bounded.py": "6e9c58fe163c065775098f31bb6175937252868de173e50e9a28689a38fe54c3",
+    "src/shadow_rpa/browser/__init__.py": "fc329f355248f15d566d7bf0099a9f885ebd811f9faa98200d9fe38558b6aea2",
+    "src/shadow_rpa/browser/_faults.py": "68f5dc95de41f936e50f28956046487df6042646deb51e385a9743c5b8349edb",
+    "src/shadow_rpa/browser/_fixture.py": "670444b306d767bc378a479d570beece2e211cbabda93e19d9e3df3aec4b51f1",
+    "src/shadow_rpa/browser/_network.py": "195145f8b967df34dde9d23f5e5c517bb41824a420189b0b860e9a78278a60e2",
+    "src/shadow_rpa/browser/boundary.py": "bd42dc6bffd319c17a9a29b9d0c9a913dd8dec437f1ab3742e976fd051b361fe",
+    "tests/collection/test_bounded_order_collection.py": "87bb201d52da0e03e47031f4e3ce5ee3d8fd874b0017b1be60aa4670fddb6a5d",
+    "tests/browser/test_controlled_store_adapter.py": "1a5b067df85e33051875e85be12a485ba5ada6fa2dcc377a1ca80c3aaeac34b5",
+    "tests/security/test_restricted_execution.py": "2b879531487d9ffdcc2a72854e80f4a4dbb269954bcb5f96447ec4457d387dff",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "fe1c548f8416db01787f9271bda311c8eab34f6c0ca4ccf8524ed02a7153b6e2",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "11fbb124a3ca756c60ca6c25bb8bcb680168341b4afb3db2c43f48959ac4eec1",
+    "tests/spec/test_rejected_batch_stop_spec.py": "885ec69a3049d49c7079d89e5a0128248a650b503f5a3fe6b5dbd8fc04daa3f7",
+    "tests/spec/test_safety_incident_spec.py": "94708c886fb5ad647e5bcac82208b21df0cb233095ad7eb43cde4232d971e9ed",
+    "tests/spec/test_step_service_linkage_spec.py": "32bda06136787ccc8d1e3c117974864b1a56d7e8ea1abbde16d14171077c7c85",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "d26674d55e03ee0ef0445178405aad1da7c13875c856a6052b84a13d21a4faf5",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v6-2026-12-16.json": "7a4b4110c23efe02551753e42316f5d7ce5dc0634f3c8555a6b042cc7092182f",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v6-2026-12-16.json": "b235bff025ada47fb048cfbdfc8a5d5e58270ff87410965be068809eda0c7c1d",
+    "docs/test-fixtures/controlled-browser-v1.json": "342e4e03d57b10636933420e910916604be603e0322929c21289d78497c61dcb",
+    "docs/test-fixtures/controlled-browser-v2.json": "9ecf9994ef36cc0e8d31df785c357ff263d1ba5ec481b855f210521379ef6651",
+    "docs/adr/0049-m1-bounded-order-collection-contract.md": "61a4eb13805aa79e2a6b7bf1e358d1b1b8c7d0c47c06bcba761cb99db6aab55e",
+    "docs/test-plans/m1-bounded-order-collection-v1.md": "0f95381139ccf0f7b142098b60ac1044a715e239bd3ede3eff74647936074e32"
+  },
+  "inputs_after": {
+    "src/shadow_rpa/collection/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/shadow_rpa/collection/bounded.py": "6e9c58fe163c065775098f31bb6175937252868de173e50e9a28689a38fe54c3",
+    "src/shadow_rpa/browser/__init__.py": "fc329f355248f15d566d7bf0099a9f885ebd811f9faa98200d9fe38558b6aea2",
+    "src/shadow_rpa/browser/_faults.py": "68f5dc95de41f936e50f28956046487df6042646deb51e385a9743c5b8349edb",
+    "src/shadow_rpa/browser/_fixture.py": "670444b306d767bc378a479d570beece2e211cbabda93e19d9e3df3aec4b51f1",
+    "src/shadow_rpa/browser/_network.py": "195145f8b967df34dde9d23f5e5c517bb41824a420189b0b860e9a78278a60e2",
+    "src/shadow_rpa/browser/boundary.py": "bd42dc6bffd319c17a9a29b9d0c9a913dd8dec437f1ab3742e976fd051b361fe",
+    "tests/collection/test_bounded_order_collection.py": "87bb201d52da0e03e47031f4e3ce5ee3d8fd874b0017b1be60aa4670fddb6a5d",
+    "tests/browser/test_controlled_store_adapter.py": "1a5b067df85e33051875e85be12a485ba5ada6fa2dcc377a1ca80c3aaeac34b5",
+    "tests/security/test_restricted_execution.py": "2b879531487d9ffdcc2a72854e80f4a4dbb269954bcb5f96447ec4457d387dff",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "fe1c548f8416db01787f9271bda311c8eab34f6c0ca4ccf8524ed02a7153b6e2",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "11fbb124a3ca756c60ca6c25bb8bcb680168341b4afb3db2c43f48959ac4eec1",
+    "tests/spec/test_rejected_batch_stop_spec.py": "885ec69a3049d49c7079d89e5a0128248a650b503f5a3fe6b5dbd8fc04daa3f7",
+    "tests/spec/test_safety_incident_spec.py": "94708c886fb5ad647e5bcac82208b21df0cb233095ad7eb43cde4232d971e9ed",
+    "tests/spec/test_step_service_linkage_spec.py": "32bda06136787ccc8d1e3c117974864b1a56d7e8ea1abbde16d14171077c7c85",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "d26674d55e03ee0ef0445178405aad1da7c13875c856a6052b84a13d21a4faf5",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v6-2026-12-16.json": "7a4b4110c23efe02551753e42316f5d7ce5dc0634f3c8555a6b042cc7092182f",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v6-2026-12-16.json": "b235bff025ada47fb048cfbdfc8a5d5e58270ff87410965be068809eda0c7c1d",
+    "docs/test-fixtures/controlled-browser-v1.json": "342e4e03d57b10636933420e910916604be603e0322929c21289d78497c61dcb",
+    "docs/test-fixtures/controlled-browser-v2.json": "9ecf9994ef36cc0e8d31df785c357ff263d1ba5ec481b855f210521379ef6651",
+    "docs/adr/0049-m1-bounded-order-collection-contract.md": "61a4eb13805aa79e2a6b7bf1e358d1b1b8c7d0c47c06bcba761cb99db6aab55e",
+    "docs/test-plans/m1-bounded-order-collection-v1.md": "0f95381139ccf0f7b142098b60ac1044a715e239bd3ede3eff74647936074e32"
+  },
+  "inputs_stable": true
+}

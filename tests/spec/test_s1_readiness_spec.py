@@ -6,6 +6,8 @@ They are not business behavior tests and do not establish TDD Red evidence.
 
 from __future__ import annotations
 
+import io
+from tools.m0_trace_migration import normalize_traceability_bytes
 import csv
 import json
 import re
@@ -57,7 +59,7 @@ class S1ReadinessSpec(unittest.TestCase):
             with self.subTest(case_id=case_id):
                 self.assertIn(case_id, plan)
 
-        with (ROOT / "docs/traceability.csv").open(newline="", encoding="utf-8") as handle:
+        with io.StringIO(normalize_traceability_bytes((ROOT / "docs/traceability.csv").read_bytes()).decode("utf-8")) as handle:
             trace_rows = list(csv.DictReader(handle))
         data_trace = [
             row for row in trace_rows
@@ -77,7 +79,7 @@ class S1ReadinessSpec(unittest.TestCase):
 
         requirements = (ROOT / "docs/01-requirements.md").read_text(encoding="utf-8")
         acceptance = (ROOT / "docs/07-test-and-acceptance.md").read_text(encoding="utf-8")
-        with (ROOT / "docs/traceability.csv").open(newline="", encoding="utf-8") as handle:
+        with io.StringIO(normalize_traceability_bytes((ROOT / "docs/traceability.csv").read_bytes()).decode("utf-8")) as handle:
             trace_rows = list(csv.DictReader(handle))
 
         self.assertIn("REQ-DATA-001", requirements)
@@ -126,7 +128,7 @@ class S1ReadinessSpec(unittest.TestCase):
         self.assertRegex(tenant_scope, r"不声明已实现或通过运行时租户隔离")
         self.assertRegex(tenant_scope, r"AC-TEN-001-03.{0,80}仍须独立验收")
 
-        with (ROOT / "docs/traceability.csv").open(newline="", encoding="utf-8") as handle:
+        with io.StringIO(normalize_traceability_bytes((ROOT / "docs/traceability.csv").read_bytes()).decode("utf-8")) as handle:
             trace_rows = list(csv.DictReader(handle))
         matching = [
             row for row in trace_rows

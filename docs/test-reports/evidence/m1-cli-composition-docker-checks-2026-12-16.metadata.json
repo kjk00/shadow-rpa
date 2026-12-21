@@ -1,0 +1,59 @@
+{
+  "classification": "m1_cli_composition_docker_checks_green_after_explicit_evidence_allowlist",
+  "recorded_utc": "2026-12-16T06:57:20.141561+00:00",
+  "commands": [
+    {
+      "name": "build",
+      "command": "docker compose --project-directory /Users/jj/ai-project/lunwenxiugai/shadow-rpa -f /Users/jj/ai-project/lunwenxiugai/shadow-rpa/compose.yaml build checks",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-cli-composition-docker-checks-build-2026-12-16.txt",
+      "output_sha256": "2334e7a7d16298709c1a62c7506eda9b2a31089e73f735fa82952f73f931aae6"
+    },
+    {
+      "name": "run",
+      "command": "docker compose --project-directory /Users/jj/ai-project/lunwenxiugai/shadow-rpa -f /Users/jj/ai-project/lunwenxiugai/shadow-rpa/compose.yaml run --rm checks",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-cli-composition-docker-checks-green-2026-12-16.txt",
+      "output_sha256": "464eef97dd4bb78233d75e8c4a6b957cbdf519387f47b03ad619deea3a1ce76c"
+    }
+  ],
+  "result": {
+    "unit_tests": 1015,
+    "unit_result": "OK",
+    "spec_tests": 764,
+    "spec_result": "OK",
+    "m0": {
+      "ok": 195,
+      "warnings": 1,
+      "failures": 0,
+      "warning": "32 planned test paths are absent; expected before implementation"
+    }
+  },
+  "environment": {
+    "docker_server_version": "29.9.3",
+    "checks_image": "shadow-rpa-checks:latest",
+    "checks_image_id": "sha256:c8444930cf49c5b6c72d7643cbfdf1e103aaae94b837488954780217c1b3cd2b",
+    "network_mode": "none",
+    "read_only": true,
+    "user": "10001:10001",
+    "cap_drop": ["ALL"],
+    "security_opt": ["no-new-privileges:true"],
+    "tmpfs": ["/tmp"]
+  },
+  "inputs": {
+    ".dockerignore": "062155d4a18808a9bd4bf25cc85158fe9721389c6512cb371ad392fd8c36bf4e",
+    "Dockerfile": "08ab2d15dcba4d1b517bc5e27d8626f195675ac275af6cf454df9a379c4b755a",
+    "compose.yaml": "3860b54450eb1941e6a1040c14394c77dd42beff826c1489a625ef9629d7d782",
+    "tests/spec/test_docker_contract.py": "c2316e26ec1d18b8cb76d8890f535a90e2f2c7f8be0acb36580d17835912deb4",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v9-2026-12-16.json": "5cf02c46c3141f2adeecbd8e6e7549a9b20f2a530790415b9c1a2d36af8d39e3",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v9-2026-12-16.json": "86c3e73e8091346821f920a161d9f83cb90ca429df73d7007b150a0712576550"
+  },
+  "pre_fix_failure": {
+    "description": "The first checks run failed because v9 protected-input manifests and relative Markdown links referenced evidence files absent from the opt-in build context.",
+    "output_path": "docs/test-reports/evidence/m1-cli-composition-docker-checks-failed-2026-12-16.txt",
+    "output_sha256": "7e7be01b2b7cfc06dcacd6826ed9b68178a9ff576ae958357731df0f1caac5d9",
+    "summary": "Unit OK; Spec failures=2, errors=18; M0 check_m0 returned 1 with 468 missing relative-link failures inside the image."
+  },
+  "fix": "Replaced the short evidence allow-list with an explicit sorted allow-list of 404 evidence files derived from reviewed relative Markdown links, v9 protected-input sha256 keys, and the previously reviewed historical logs. Unlisted evidence paths remain excluded, including the contract deny vectors.",
+  "notes": "The recorded Green run is the post-independent-review rerun after the R-02/N-01 implementation fix, v9 successor update and separate C17 regression test; Unit count is 1015. Docker checks Green covers only the configured development checks. It does not cover MySQL, browser, E2E, deployment, production acceptance, or full M1 readiness; those remain independently evidenced or not_run."
+}

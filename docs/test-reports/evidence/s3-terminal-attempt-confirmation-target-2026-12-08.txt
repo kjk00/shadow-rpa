@@ -1,0 +1,13 @@
+test_case_coverage_and_four_original_snapshots (test_terminal_attempt_confirmation_spec.TerminalAttemptConfirmationSpecTests.test_case_coverage_and_four_original_snapshots) ... ok
+test_evidence_receipts_and_watermark (test_terminal_attempt_confirmation_spec.TerminalAttemptConfirmationSpecTests.test_evidence_receipts_and_watermark) ... ok
+test_frozen_fixture_scope_and_trace (test_terminal_attempt_confirmation_spec.TerminalAttemptConfirmationSpecTests.test_frozen_fixture_scope_and_trace) ... ok
+test_historical_responses_and_all_resource_deltas (test_terminal_attempt_confirmation_spec.TerminalAttemptConfirmationSpecTests.test_historical_responses_and_all_resource_deltas) ... ok
+test_key_replay_sealing_and_context_boundaries (test_terminal_attempt_confirmation_spec.TerminalAttemptConfirmationSpecTests.test_key_replay_sealing_and_context_boundaries) ... ok
+test_outcomes_bindings_and_authentication (test_terminal_attempt_confirmation_spec.TerminalAttemptConfirmationSpecTests.test_outcomes_bindings_and_authentication) ... ok
+test_window_boundaries_and_unknown_closure_survival (test_terminal_attempt_confirmation_spec.TerminalAttemptConfirmationSpecTests.test_window_boundaries_and_unknown_closure_survival) ... ok
+test_wire_and_business_inputs_unchanged (test_terminal_attempt_confirmation_spec.TerminalAttemptConfirmationSpecTests.test_wire_and_business_inputs_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK

@@ -1,0 +1,757 @@
+test_cyclic_invalid_values_are_rejected_without_recursive_retention (test_event_sequence.EventSequenceTests.test_cyclic_invalid_values_are_rejected_without_recursive_retention) ... FAIL
+test_decisions_are_frozen_and_slotted_on_success_and_each_rejection (test_event_sequence.EventSequenceTests.test_decisions_are_frozen_and_slotted_on_success_and_each_rejection) ... FAIL
+test_digest_format_and_native_string_boundaries (test_event_sequence.EventSequenceTests.test_digest_format_and_native_string_boundaries) ... FAIL
+test_every_required_summary_field_is_mandatory (test_event_sequence.EventSequenceTests.test_every_required_summary_field_is_mandatory) ... FAIL
+test_exact_maximum_batch_of_one_hundred_is_accepted (test_event_sequence.EventSequenceTests.test_exact_maximum_batch_of_one_hundred_is_accepted) ... FAIL
+test_extra_fields_are_rejected_without_echoing_private_values (test_event_sequence.EventSequenceTests.test_extra_fields_are_rejected_without_echoing_private_values) ... FAIL
+test_fixture_after_history_start_gap (test_event_sequence.EventSequenceTests.test_fixture_after_history_start_gap)
+Reviewed fixture: after_history_start_gap ... FAIL
+test_fixture_batch_id_reused (test_event_sequence.EventSequenceTests.test_fixture_batch_id_reused)
+Reviewed fixture: batch_id_reused ... FAIL
+test_fixture_batch_sequence_reused (test_event_sequence.EventSequenceTests.test_fixture_batch_sequence_reused)
+Reviewed fixture: batch_sequence_reused ... FAIL
+test_fixture_conflict_has_priority_over_earlier_gap (test_event_sequence.EventSequenceTests.test_fixture_conflict_has_priority_over_earlier_gap)
+Reviewed fixture: conflict_has_priority_over_earlier_gap ... FAIL
+test_fixture_descending_without_identity_conflict (test_event_sequence.EventSequenceTests.test_fixture_descending_without_identity_conflict)
+Reviewed fixture: descending_without_identity_conflict ... FAIL
+test_fixture_empty_history_start_gap (test_event_sequence.EventSequenceTests.test_fixture_empty_history_start_gap)
+Reviewed fixture: empty_history_start_gap ... FAIL
+test_fixture_empty_incoming (test_event_sequence.EventSequenceTests.test_fixture_empty_incoming)
+Reviewed fixture: empty_incoming ... FAIL
+test_fixture_equal_digest_distinct_ids (test_event_sequence.EventSequenceTests.test_fixture_equal_digest_distinct_ids)
+Reviewed fixture: equal_digest_distinct_ids ... FAIL
+test_fixture_first_event (test_event_sequence.EventSequenceTests.test_fixture_first_event)
+Reviewed fixture: first_event ... FAIL
+test_fixture_fresh_three (test_event_sequence.EventSequenceTests.test_fixture_fresh_three)
+Reviewed fixture: fresh_three ... FAIL
+test_fixture_full_replay (test_event_sequence.EventSequenceTests.test_fixture_full_replay)
+Reviewed fixture: full_replay ... FAIL
+test_fixture_gap_inside_new_suffix (test_event_sequence.EventSequenceTests.test_fixture_gap_inside_new_suffix)
+Reviewed fixture: gap_inside_new_suffix ... FAIL
+test_fixture_historical_id_reused_at_new_sequence (test_event_sequence.EventSequenceTests.test_fixture_historical_id_reused_at_new_sequence)
+Reviewed fixture: historical_id_reused_at_new_sequence ... FAIL
+test_fixture_history_descending (test_event_sequence.EventSequenceTests.test_fixture_history_descending)
+Reviewed fixture: history_descending ... FAIL
+test_fixture_history_duplicate_identity (test_event_sequence.EventSequenceTests.test_fixture_history_duplicate_identity)
+Reviewed fixture: history_duplicate_identity ... FAIL
+test_fixture_history_error_precedes_batch_error (test_event_sequence.EventSequenceTests.test_fixture_history_error_precedes_batch_error)
+Reviewed fixture: history_error_precedes_batch_error ... FAIL
+test_fixture_history_gap (test_event_sequence.EventSequenceTests.test_fixture_history_gap)
+Reviewed fixture: history_gap ... FAIL
+test_fixture_history_starts_after_one (test_event_sequence.EventSequenceTests.test_fixture_history_starts_after_one)
+Reviewed fixture: history_starts_after_one ... FAIL
+test_fixture_last_event_replay (test_event_sequence.EventSequenceTests.test_fixture_last_event_replay)
+Reviewed fixture: last_event_replay ... FAIL
+test_fixture_late_conflict_is_atomic (test_event_sequence.EventSequenceTests.test_fixture_late_conflict_is_atomic)
+Reviewed fixture: late_conflict_is_atomic ... FAIL
+test_fixture_late_gap_is_atomic (test_event_sequence.EventSequenceTests.test_fixture_late_gap_is_atomic)
+Reviewed fixture: late_gap_is_atomic ... FAIL
+test_fixture_malformed_batch_has_priority_over_conflict (test_event_sequence.EventSequenceTests.test_fixture_malformed_batch_has_priority_over_conflict)
+Reviewed fixture: malformed_batch_has_priority_over_conflict ... FAIL
+test_fixture_malformed_history (test_event_sequence.EventSequenceTests.test_fixture_malformed_history)
+Reviewed fixture: malformed_history ... FAIL
+test_fixture_max_uuid_without_version_restriction (test_event_sequence.EventSequenceTests.test_fixture_max_uuid_without_version_restriction)
+Reviewed fixture: max_uuid_without_version_restriction ... FAIL
+test_fixture_middle_subrange_keeps_watermark (test_event_sequence.EventSequenceTests.test_fixture_middle_subrange_keeps_watermark)
+Reviewed fixture: middle_subrange_keeps_watermark ... FAIL
+test_fixture_new_id_at_old_sequence (test_event_sequence.EventSequenceTests.test_fixture_new_id_at_old_sequence)
+Reviewed fixture: new_id_at_old_sequence ... FAIL
+test_fixture_new_suffix (test_event_sequence.EventSequenceTests.test_fixture_new_suffix)
+Reviewed fixture: new_suffix ... FAIL
+test_fixture_nil_uuid_is_canonical (test_event_sequence.EventSequenceTests.test_fixture_nil_uuid_is_canonical)
+Reviewed fixture: nil_uuid_is_canonical ... FAIL
+test_fixture_replay_digest_changed (test_event_sequence.EventSequenceTests.test_fixture_replay_digest_changed)
+Reviewed fixture: replay_digest_changed ... FAIL
+test_fixture_replay_id_changed (test_event_sequence.EventSequenceTests.test_fixture_replay_id_changed)
+Reviewed fixture: replay_id_changed ... FAIL
+test_fixture_replay_prefix_then_new (test_event_sequence.EventSequenceTests.test_fixture_replay_prefix_then_new)
+Reviewed fixture: replay_prefix_then_new ... FAIL
+test_fixture_same_triple_twice (test_event_sequence.EventSequenceTests.test_fixture_same_triple_twice)
+Reviewed fixture: same_triple_twice ... FAIL
+test_generators_and_iterators_are_not_consumed (test_event_sequence.EventSequenceTests.test_generators_and_iterators_are_not_consumed) ... FAIL
+test_history_is_not_limited_to_the_request_batch_limit (test_event_sequence.EventSequenceTests.test_history_is_not_limited_to_the_request_batch_limit) ... FAIL
+test_keys_must_be_exact_native_strings (test_event_sequence.EventSequenceTests.test_keys_must_be_exact_native_strings) ... FAIL
+test_large_positive_sequence_is_a_gap_rather_than_invalid_shape (test_event_sequence.EventSequenceTests.test_large_positive_sequence_is_a_gap_rather_than_invalid_shape) ... FAIL
+test_late_batch_collision_precedes_earlier_new_sequence_gap (test_event_sequence.EventSequenceTests.test_late_batch_collision_precedes_earlier_new_sequence_gap) ... FAIL
+test_native_list_and_tuple_inputs_are_accepted (test_event_sequence.EventSequenceTests.test_native_list_and_tuple_inputs_are_accepted) ... FAIL
+test_new_summaries_are_frozen_and_slotted (test_event_sequence.EventSequenceTests.test_new_summaries_are_frozen_and_slotted) ... FAIL
+test_non_native_containers_are_rejected (test_event_sequence.EventSequenceTests.test_non_native_containers_are_rejected) ... FAIL
+test_one_hundred_and_one_is_rejected_without_truncation (test_event_sequence.EventSequenceTests.test_one_hundred_and_one_is_rejected_without_truncation) ... FAIL
+test_public_package_exports_new_and_existing_state_machine_apis (test_event_sequence.EventSequenceTests.test_public_package_exports_new_and_existing_state_machine_apis) ... FAIL
+test_sequence_requires_positive_native_integer (test_event_sequence.EventSequenceTests.test_sequence_requires_positive_native_integer) ... FAIL
+test_success_snapshots_survive_mutation_of_both_inputs (test_event_sequence.EventSequenceTests.test_success_snapshots_survive_mutation_of_both_inputs) ... FAIL
+test_summary_must_be_a_native_dict (test_event_sequence.EventSequenceTests.test_summary_must_be_a_native_dict) ... FAIL
+test_uuid_format_and_native_string_boundaries (test_event_sequence.EventSequenceTests.test_uuid_format_and_native_string_boundaries) ... FAIL
+
+======================================================================
+FAIL: test_cyclic_invalid_values_are_rejected_without_recursive_retention (test_event_sequence.EventSequenceTests.test_cyclic_invalid_values_are_rejected_without_recursive_retention)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 303, in test_cyclic_invalid_values_are_rejected_without_recursive_retention
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_decisions_are_frozen_and_slotted_on_success_and_each_rejection (test_event_sequence.EventSequenceTests.test_decisions_are_frozen_and_slotted_on_success_and_each_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 273, in test_decisions_are_frozen_and_slotted_on_success_and_each_rejection
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_digest_format_and_native_string_boundaries (test_event_sequence.EventSequenceTests.test_digest_format_and_native_string_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 229, in test_digest_format_and_native_string_boundaries
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_every_required_summary_field_is_mandatory (test_event_sequence.EventSequenceTests.test_every_required_summary_field_is_mandatory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 182, in test_every_required_summary_field_is_mandatory
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_exact_maximum_batch_of_one_hundred_is_accepted (test_event_sequence.EventSequenceTests.test_exact_maximum_batch_of_one_hundred_is_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 114, in test_exact_maximum_batch_of_one_hundred_is_accepted
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_extra_fields_are_rejected_without_echoing_private_values (test_event_sequence.EventSequenceTests.test_extra_fields_are_rejected_without_echoing_private_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 190, in test_extra_fields_are_rejected_without_echoing_private_values
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_after_history_start_gap (test_event_sequence.EventSequenceTests.test_fixture_after_history_start_gap)
+Reviewed fixture: after_history_start_gap
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_batch_id_reused (test_event_sequence.EventSequenceTests.test_fixture_batch_id_reused)
+Reviewed fixture: batch_id_reused
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_batch_sequence_reused (test_event_sequence.EventSequenceTests.test_fixture_batch_sequence_reused)
+Reviewed fixture: batch_sequence_reused
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_conflict_has_priority_over_earlier_gap (test_event_sequence.EventSequenceTests.test_fixture_conflict_has_priority_over_earlier_gap)
+Reviewed fixture: conflict_has_priority_over_earlier_gap
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_descending_without_identity_conflict (test_event_sequence.EventSequenceTests.test_fixture_descending_without_identity_conflict)
+Reviewed fixture: descending_without_identity_conflict
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_empty_history_start_gap (test_event_sequence.EventSequenceTests.test_fixture_empty_history_start_gap)
+Reviewed fixture: empty_history_start_gap
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_empty_incoming (test_event_sequence.EventSequenceTests.test_fixture_empty_incoming)
+Reviewed fixture: empty_incoming
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_equal_digest_distinct_ids (test_event_sequence.EventSequenceTests.test_fixture_equal_digest_distinct_ids)
+Reviewed fixture: equal_digest_distinct_ids
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_first_event (test_event_sequence.EventSequenceTests.test_fixture_first_event)
+Reviewed fixture: first_event
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_fresh_three (test_event_sequence.EventSequenceTests.test_fixture_fresh_three)
+Reviewed fixture: fresh_three
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_full_replay (test_event_sequence.EventSequenceTests.test_fixture_full_replay)
+Reviewed fixture: full_replay
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_gap_inside_new_suffix (test_event_sequence.EventSequenceTests.test_fixture_gap_inside_new_suffix)
+Reviewed fixture: gap_inside_new_suffix
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_historical_id_reused_at_new_sequence (test_event_sequence.EventSequenceTests.test_fixture_historical_id_reused_at_new_sequence)
+Reviewed fixture: historical_id_reused_at_new_sequence
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_history_descending (test_event_sequence.EventSequenceTests.test_fixture_history_descending)
+Reviewed fixture: history_descending
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_history_duplicate_identity (test_event_sequence.EventSequenceTests.test_fixture_history_duplicate_identity)
+Reviewed fixture: history_duplicate_identity
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_history_error_precedes_batch_error (test_event_sequence.EventSequenceTests.test_fixture_history_error_precedes_batch_error)
+Reviewed fixture: history_error_precedes_batch_error
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_history_gap (test_event_sequence.EventSequenceTests.test_fixture_history_gap)
+Reviewed fixture: history_gap
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_history_starts_after_one (test_event_sequence.EventSequenceTests.test_fixture_history_starts_after_one)
+Reviewed fixture: history_starts_after_one
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_last_event_replay (test_event_sequence.EventSequenceTests.test_fixture_last_event_replay)
+Reviewed fixture: last_event_replay
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_late_conflict_is_atomic (test_event_sequence.EventSequenceTests.test_fixture_late_conflict_is_atomic)
+Reviewed fixture: late_conflict_is_atomic
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_late_gap_is_atomic (test_event_sequence.EventSequenceTests.test_fixture_late_gap_is_atomic)
+Reviewed fixture: late_gap_is_atomic
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_malformed_batch_has_priority_over_conflict (test_event_sequence.EventSequenceTests.test_fixture_malformed_batch_has_priority_over_conflict)
+Reviewed fixture: malformed_batch_has_priority_over_conflict
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_malformed_history (test_event_sequence.EventSequenceTests.test_fixture_malformed_history)
+Reviewed fixture: malformed_history
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_max_uuid_without_version_restriction (test_event_sequence.EventSequenceTests.test_fixture_max_uuid_without_version_restriction)
+Reviewed fixture: max_uuid_without_version_restriction
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_middle_subrange_keeps_watermark (test_event_sequence.EventSequenceTests.test_fixture_middle_subrange_keeps_watermark)
+Reviewed fixture: middle_subrange_keeps_watermark
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_new_id_at_old_sequence (test_event_sequence.EventSequenceTests.test_fixture_new_id_at_old_sequence)
+Reviewed fixture: new_id_at_old_sequence
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_new_suffix (test_event_sequence.EventSequenceTests.test_fixture_new_suffix)
+Reviewed fixture: new_suffix
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_nil_uuid_is_canonical (test_event_sequence.EventSequenceTests.test_fixture_nil_uuid_is_canonical)
+Reviewed fixture: nil_uuid_is_canonical
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_replay_digest_changed (test_event_sequence.EventSequenceTests.test_fixture_replay_digest_changed)
+Reviewed fixture: replay_digest_changed
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_replay_id_changed (test_event_sequence.EventSequenceTests.test_fixture_replay_id_changed)
+Reviewed fixture: replay_id_changed
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_replay_prefix_then_new (test_event_sequence.EventSequenceTests.test_fixture_replay_prefix_then_new)
+Reviewed fixture: replay_prefix_then_new
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_fixture_same_triple_twice (test_event_sequence.EventSequenceTests.test_fixture_same_triple_twice)
+Reviewed fixture: same_triple_twice
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 325, in test
+    self.check_fixture(case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 84, in check_fixture
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_generators_and_iterators_are_not_consumed (test_event_sequence.EventSequenceTests.test_generators_and_iterators_are_not_consumed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 149, in test_generators_and_iterators_are_not_consumed
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_history_is_not_limited_to_the_request_batch_limit (test_event_sequence.EventSequenceTests.test_history_is_not_limited_to_the_request_batch_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 127, in test_history_is_not_limited_to_the_request_batch_limit
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_keys_must_be_exact_native_strings (test_event_sequence.EventSequenceTests.test_keys_must_be_exact_native_strings)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 198, in test_keys_must_be_exact_native_strings
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_large_positive_sequence_is_a_gap_rather_than_invalid_shape (test_event_sequence.EventSequenceTests.test_large_positive_sequence_is_a_gap_rather_than_invalid_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 249, in test_large_positive_sequence_is_a_gap_rather_than_invalid_shape
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_late_batch_collision_precedes_earlier_new_sequence_gap (test_event_sequence.EventSequenceTests.test_late_batch_collision_precedes_earlier_new_sequence_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 254, in test_late_batch_collision_precedes_earlier_new_sequence_gap
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_native_list_and_tuple_inputs_are_accepted (test_event_sequence.EventSequenceTests.test_native_list_and_tuple_inputs_are_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 106, in test_native_list_and_tuple_inputs_are_accepted
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_new_summaries_are_frozen_and_slotted (test_event_sequence.EventSequenceTests.test_new_summaries_are_frozen_and_slotted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 291, in test_new_summaries_are_frozen_and_slotted
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_non_native_containers_are_rejected (test_event_sequence.EventSequenceTests.test_non_native_containers_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 134, in test_non_native_containers_are_rejected
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_one_hundred_and_one_is_rejected_without_truncation (test_event_sequence.EventSequenceTests.test_one_hundred_and_one_is_rejected_without_truncation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 120, in test_one_hundred_and_one_is_rejected_without_truncation
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_public_package_exports_new_and_existing_state_machine_apis (test_event_sequence.EventSequenceTests.test_public_package_exports_new_and_existing_state_machine_apis)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 314, in test_public_package_exports_new_and_existing_state_machine_apis
+    module = self.api()
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_sequence_requires_positive_native_integer (test_event_sequence.EventSequenceTests.test_sequence_requires_positive_native_integer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 239, in test_sequence_requires_positive_native_integer
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_success_snapshots_survive_mutation_of_both_inputs (test_event_sequence.EventSequenceTests.test_success_snapshots_survive_mutation_of_both_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 258, in test_success_snapshots_survive_mutation_of_both_inputs
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_summary_must_be_a_native_dict (test_event_sequence.EventSequenceTests.test_summary_must_be_a_native_dict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 172, in test_summary_must_be_a_native_dict
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+======================================================================
+FAIL: test_uuid_format_and_native_string_boundaries (test_event_sequence.EventSequenceTests.test_uuid_format_and_native_string_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 212, in test_uuid_format_and_native_string_boundaries
+    assess = self.api().assess_event_batch
+             ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_event_sequence.py", line 47, in api
+    self.assertIsNotNone(spec, "REQ-EXEC-001 missing ADR-0009 event summary assessment API")
+AssertionError: unexpectedly None : REQ-EXEC-001 missing ADR-0009 event summary assessment API
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.007s
+
+FAILED (failures=52)

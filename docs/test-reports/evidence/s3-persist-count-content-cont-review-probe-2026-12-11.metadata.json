@@ -1,0 +1,12 @@
+{
+  "utc_start": "2026-12-11T05:58:50.807564+00:00",
+  "utc_end": "2026-12-11T05:58:50.867302+00:00",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "docs/test-reports/evidence/s3-persist-count-content-cont-review-probe-2026-12-11.py"
+  ],
+  "exit_code": 0,
+  "runner_sha256": "68db5d9f25e7d87b1cc022fdcbb4ece202d51141baca8ed15449d8cf4183855d",
+  "raw_sha256": "33592ef10e41b810fd09cca493c713513ba1c97964ef32a28873249e24f2c30d"
+}

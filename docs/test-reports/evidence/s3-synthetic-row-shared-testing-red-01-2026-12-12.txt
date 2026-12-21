@@ -1,0 +1,425 @@
+test_checkpoint_constructor_strict_cutoff (test_synthetic_row_shared.SharedSyntheticRowTests.test_checkpoint_constructor_strict_cutoff) ... FAIL
+test_complete_exact_cutoff_and_before_result (test_synthetic_row_shared.SharedSyntheticRowTests.test_complete_exact_cutoff_and_before_result) ... FAIL
+test_complete_float_lexeme_before_integer_bits (test_synthetic_row_shared.SharedSyntheticRowTests.test_complete_float_lexeme_before_integer_bits) ... FAIL
+test_context_subclasses_are_not_accepted (test_synthetic_row_shared.SharedSyntheticRowTests.test_context_subclasses_are_not_accepted) ... FAIL
+test_deep_iterative_parse_freeze_and_copy (test_synthetic_row_shared.SharedSyntheticRowTests.test_deep_iterative_parse_freeze_and_copy) ... FAIL
+test_depth_each_root_and_bits_each_integer (test_synthetic_row_shared.SharedSyntheticRowTests.test_depth_each_root_and_bits_each_integer) ... FAIL
+test_failure_closes_ledger_before_any_checkpoint_access (test_synthetic_row_shared.SharedSyntheticRowTests.test_failure_closes_ledger_before_any_checkpoint_access) ... FAIL
+test_float_conversion_before_after_and_nonfinite_no_after (test_synthetic_row_shared.SharedSyntheticRowTests.test_float_conversion_before_after_and_nonfinite_no_after) ... FAIL
+test_format_encoding_and_mismatch_poison_and_prior_success_survives (test_synthetic_row_shared.SharedSyntheticRowTests.test_format_encoding_and_mismatch_poison_and_prior_success_survives) ... FAIL
+test_framing_checks_each_byte_and_interrupts_before_bad_tail (test_synthetic_row_shared.SharedSyntheticRowTests.test_framing_checks_each_byte_and_interrupts_before_bad_tail) ... FAIL
+test_freeze_each_payload_node_and_container_atomic_boundaries (test_synthetic_row_shared.SharedSyntheticRowTests.test_freeze_each_payload_node_and_container_atomic_boundaries) ... FAIL
+test_independent_ledgers_and_public_wrapper_do_not_share_budget (test_synthetic_row_shared.SharedSyntheticRowTests.test_independent_ledgers_and_public_wrapper_do_not_share_budget) ... FAIL
+test_ledger_constructor_strict_policy_and_fixed_error (test_synthetic_row_shared.SharedSyntheticRowTests.test_ledger_constructor_strict_policy_and_fixed_error) ... FAIL
+test_long_integer_scan_and_construction_interruptible (test_synthetic_row_shared.SharedSyntheticRowTests.test_long_integer_scan_and_construction_interruptible) ... FAIL
+test_long_string_exact_scan_and_codepoint_counts_and_mid_interrupt (test_synthetic_row_shared.SharedSyntheticRowTests.test_long_string_exact_scan_and_codepoint_counts_and_mid_interrupt) ... FAIL
+test_long_whitespace_interrupts_inside_syntax_scan (test_synthetic_row_shared.SharedSyntheticRowTests.test_long_whitespace_interrupts_inside_syntax_scan) ... FAIL
+test_malformed_number_and_nonfinite_precede_integer_budget (test_synthetic_row_shared.SharedSyntheticRowTests.test_malformed_number_and_nonfinite_precede_integer_budget) ... FAIL
+test_metadata_exempt_and_bytes_are_per_row (test_synthetic_row_shared.SharedSyntheticRowTests.test_metadata_exempt_and_bytes_are_per_row) ... FAIL
+test_parameter_rejection_preserves_context_and_never_runs_hooks (test_synthetic_row_shared.SharedSyntheticRowTests.test_parameter_rejection_preserves_context_and_never_runs_hooks) ... FAIL
+test_plain_integer_number_scan_and_digit_counts (test_synthetic_row_shared.SharedSyntheticRowTests.test_plain_integer_number_scan_and_digit_counts) ... FAIL
+test_policy_snapshot_detached_from_mutation (test_synthetic_row_shared.SharedSyntheticRowTests.test_policy_snapshot_detached_from_mutation) ... FAIL
+test_readonly_slots_redaction_and_identity_contexts (test_synthetic_row_shared.SharedSyntheticRowTests.test_readonly_slots_redaction_and_identity_contexts) ... FAIL
+test_required_private_signatures (test_synthetic_row_shared.SharedSyntheticRowTests.test_required_private_signatures) ... FAIL
+test_second_row_node_over_one_poison_no_rollback (test_synthetic_row_shared.SharedSyntheticRowTests.test_second_row_node_over_one_poison_no_rollback) ... FAIL
+test_second_row_text_over_one_poison_no_rollback (test_synthetic_row_shared.SharedSyntheticRowTests.test_second_row_text_over_one_poison_no_rollback) ... FAIL
+test_stop_precedes_same_step_budget_but_mismatch_precedes_before_result (test_synthetic_row_shared.SharedSyntheticRowTests.test_stop_precedes_same_step_budget_but_mismatch_precedes_before_result) ... FAIL
+test_stopped_checkpoint_cannot_be_reused_and_closed_has_priority (test_synthetic_row_shared.SharedSyntheticRowTests.test_stopped_checkpoint_cannot_be_reused_and_closed_has_priority) ... FAIL
+test_success_copy_is_independent_and_does_not_consume_checkpoint (test_synthetic_row_shared.SharedSyntheticRowTests.test_success_copy_is_independent_and_does_not_consume_checkpoint) ... FAIL
+test_trace_native_immutable_ordinals_and_cross_row_continuity (test_synthetic_row_shared.SharedSyntheticRowTests.test_trace_native_immutable_ordinals_and_cross_row_continuity) ... FAIL
+test_two_rows_nodes_and_text_exact_limits (test_synthetic_row_shared.SharedSyntheticRowTests.test_two_rows_nodes_and_text_exact_limits) ... FAIL
+test_unicode_escape_digits_and_surrogate_codepoint_step (test_synthetic_row_shared.SharedSyntheticRowTests.test_unicode_escape_digits_and_surrogate_codepoint_step) ... FAIL
+test_unknown_context_inputs_do_not_run_hooks (test_synthetic_row_shared.SharedSyntheticRowTests.test_unknown_context_inputs_do_not_run_hooks) ... FAIL
+test_utf8_atomic_before_and_after_boundaries (test_synthetic_row_shared.SharedSyntheticRowTests.test_utf8_atomic_before_and_after_boundaries) ... FAIL
+test_wide_freeze_not_only_one_container_close_step (test_synthetic_row_shared.SharedSyntheticRowTests.test_wide_freeze_not_only_one_container_close_step) ... FAIL
+test_zero_and_one_cutoff_do_not_consume_rejected_step (test_synthetic_row_shared.SharedSyntheticRowTests.test_zero_and_one_cutoff_do_not_consume_rejected_step) ... FAIL
+
+======================================================================
+FAIL: test_checkpoint_constructor_strict_cutoff (test_synthetic_row_shared.SharedSyntheticRowTests.test_checkpoint_constructor_strict_cutoff)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 129, in test_checkpoint_constructor_strict_cutoff
+    m = self.api()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_complete_exact_cutoff_and_before_result (test_synthetic_row_shared.SharedSyntheticRowTests.test_complete_exact_cutoff_and_before_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 291, in test_complete_exact_cutoff_and_before_result
+    m = self.api(); raw = line()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_complete_float_lexeme_before_integer_bits (test_synthetic_row_shared.SharedSyntheticRowTests.test_complete_float_lexeme_before_integer_bits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 366, in test_complete_float_lexeme_before_integer_bits
+    m = self.api()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_context_subclasses_are_not_accepted (test_synthetic_row_shared.SharedSyntheticRowTests.test_context_subclasses_are_not_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 166, in test_context_subclasses_are_not_accepted
+    m = self.api()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_deep_iterative_parse_freeze_and_copy (test_synthetic_row_shared.SharedSyntheticRowTests.test_deep_iterative_parse_freeze_and_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 414, in test_deep_iterative_parse_freeze_and_copy
+    m = self.api(); depth = 1500
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_depth_each_root_and_bits_each_integer (test_synthetic_row_shared.SharedSyntheticRowTests.test_depth_each_root_and_bits_each_integer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 220, in test_depth_each_root_and_bits_each_integer
+    m = self.api(); ledger, checkpoint = self.contexts(m, max_depth=2, max_integer_bits=2)
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_failure_closes_ledger_before_any_checkpoint_access (test_synthetic_row_shared.SharedSyntheticRowTests.test_failure_closes_ledger_before_any_checkpoint_access)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 237, in test_failure_closes_ledger_before_any_checkpoint_access
+    m = self.api(); ledger, checkpoint = self.contexts(m, max_nodes=0)
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_float_conversion_before_after_and_nonfinite_no_after (test_synthetic_row_shared.SharedSyntheticRowTests.test_float_conversion_before_after_and_nonfinite_no_after)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 384, in test_float_conversion_before_after_and_nonfinite_no_after
+    m = self.api(); raw = line(b'{"x":-0.0}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_format_encoding_and_mismatch_poison_and_prior_success_survives (test_synthetic_row_shared.SharedSyntheticRowTests.test_format_encoding_and_mismatch_poison_and_prior_success_survives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 247, in test_format_encoding_and_mismatch_poison_and_prior_success_survives
+    m = self.api()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_framing_checks_each_byte_and_interrupts_before_bad_tail (test_synthetic_row_shared.SharedSyntheticRowTests.test_framing_checks_each_byte_and_interrupts_before_bad_tail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 300, in test_framing_checks_each_byte_and_interrupts_before_bad_tail
+    m = self.api(); raw = line(b'{"x":1}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_freeze_each_payload_node_and_container_atomic_boundaries (test_synthetic_row_shared.SharedSyntheticRowTests.test_freeze_each_payload_node_and_container_atomic_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 396, in test_freeze_each_payload_node_and_container_atomic_boundaries
+    m = self.api(); raw = line(b'{"x":[null,3]}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_independent_ledgers_and_public_wrapper_do_not_share_budget (test_synthetic_row_shared.SharedSyntheticRowTests.test_independent_ledgers_and_public_wrapper_do_not_share_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 438, in test_independent_ledgers_and_public_wrapper_do_not_share_budget
+    m = self.api(); raw = line(b'{"x":1}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_ledger_constructor_strict_policy_and_fixed_error (test_synthetic_row_shared.SharedSyntheticRowTests.test_ledger_constructor_strict_policy_and_fixed_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 115, in test_ledger_constructor_strict_policy_and_fixed_error
+    m = self.api()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_long_integer_scan_and_construction_interruptible (test_synthetic_row_shared.SharedSyntheticRowTests.test_long_integer_scan_and_construction_interruptible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 357, in test_long_integer_scan_and_construction_interruptible
+    m = self.api(); token = b'1'+b'0'*5000; raw = line(b'{"x":'+token+b'}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_long_string_exact_scan_and_codepoint_counts_and_mid_interrupt (test_synthetic_row_shared.SharedSyntheticRowTests.test_long_string_exact_scan_and_codepoint_counts_and_mid_interrupt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 328, in test_long_string_exact_scan_and_codepoint_counts_and_mid_interrupt
+    m = self.api(); raw = line(b'{"x":"'+b'a'*10000+b'"}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_long_whitespace_interrupts_inside_syntax_scan (test_synthetic_row_shared.SharedSyntheticRowTests.test_long_whitespace_interrupts_inside_syntax_scan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 320, in test_long_whitespace_interrupts_inside_syntax_scan
+    m = self.api(); raw = b' '*10000 + line()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_malformed_number_and_nonfinite_precede_integer_budget (test_synthetic_row_shared.SharedSyntheticRowTests.test_malformed_number_and_nonfinite_precede_integer_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 375, in test_malformed_number_and_nonfinite_precede_integer_budget
+    m = self.api()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_metadata_exempt_and_bytes_are_per_row (test_synthetic_row_shared.SharedSyntheticRowTests.test_metadata_exempt_and_bytes_are_per_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 228, in test_metadata_exempt_and_bytes_are_per_row
+    m = self.api(); raw = line(); ledger, checkpoint = self.contexts(
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_parameter_rejection_preserves_context_and_never_runs_hooks (test_synthetic_row_shared.SharedSyntheticRowTests.test_parameter_rejection_preserves_context_and_never_runs_hooks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 151, in test_parameter_rejection_preserves_context_and_never_runs_hooks
+    m = self.api()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_plain_integer_number_scan_and_digit_counts (test_synthetic_row_shared.SharedSyntheticRowTests.test_plain_integer_number_scan_and_digit_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 348, in test_plain_integer_number_scan_and_digit_counts
+    m = self.api(); raw = line(b'{"x":123}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_policy_snapshot_detached_from_mutation (test_synthetic_row_shared.SharedSyntheticRowTests.test_policy_snapshot_detached_from_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 189, in test_policy_snapshot_detached_from_mutation
+    m = self.api(); policy = dict(POLICY, max_nodes=1, max_text_codepoints=0)
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_readonly_slots_redaction_and_identity_contexts (test_synthetic_row_shared.SharedSyntheticRowTests.test_readonly_slots_redaction_and_identity_contexts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 175, in test_readonly_slots_redaction_and_identity_contexts
+    m = self.api(); ledger, checkpoint = self.contexts(m)
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_required_private_signatures (test_synthetic_row_shared.SharedSyntheticRowTests.test_required_private_signatures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 102, in test_required_private_signatures
+    m = self.api()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_second_row_node_over_one_poison_no_rollback (test_synthetic_row_shared.SharedSyntheticRowTests.test_second_row_node_over_one_poison_no_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 205, in test_second_row_node_over_one_poison_no_rollback
+    m = self.api(); ledger, checkpoint = self.contexts(m, max_nodes=9, max_text_codepoints=2)
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_second_row_text_over_one_poison_no_rollback (test_synthetic_row_shared.SharedSyntheticRowTests.test_second_row_text_over_one_poison_no_rollback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 212, in test_second_row_text_over_one_poison_no_rollback
+    m = self.api(); ledger, checkpoint = self.contexts(m, max_nodes=10, max_text_codepoints=1)
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_stop_precedes_same_step_budget_but_mismatch_precedes_before_result (test_synthetic_row_shared.SharedSyntheticRowTests.test_stop_precedes_same_step_budget_but_mismatch_precedes_before_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 426, in test_stop_precedes_same_step_budget_but_mismatch_precedes_before_result
+    m = self.api(); raw = line(b'{"x":"abc"}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_stopped_checkpoint_cannot_be_reused_and_closed_has_priority (test_synthetic_row_shared.SharedSyntheticRowTests.test_stopped_checkpoint_cannot_be_reused_and_closed_has_priority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 265, in test_stopped_checkpoint_cannot_be_reused_and_closed_has_priority
+    m = self.api(); ledger, checkpoint = self.contexts(m, stop=0)
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_success_copy_is_independent_and_does_not_consume_checkpoint (test_synthetic_row_shared.SharedSyntheticRowTests.test_success_copy_is_independent_and_does_not_consume_checkpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 448, in test_success_copy_is_independent_and_does_not_consume_checkpoint
+    m = self.api(); raw = line(b'{"secret":[{"x":-0.0}],"z":[]}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_trace_native_immutable_ordinals_and_cross_row_continuity (test_synthetic_row_shared.SharedSyntheticRowTests.test_trace_native_immutable_ordinals_and_cross_row_continuity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 274, in test_trace_native_immutable_ordinals_and_cross_row_continuity
+    m = self.api(); ledger, checkpoint = self.contexts(m)
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_two_rows_nodes_and_text_exact_limits (test_synthetic_row_shared.SharedSyntheticRowTests.test_two_rows_nodes_and_text_exact_limits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 197, in test_two_rows_nodes_and_text_exact_limits
+    m = self.api(); raw = line(b'{"x":[null,3]}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_unicode_escape_digits_and_surrogate_codepoint_step (test_synthetic_row_shared.SharedSyntheticRowTests.test_unicode_escape_digits_and_surrogate_codepoint_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 339, in test_unicode_escape_digits_and_surrogate_codepoint_step
+    m = self.api(); raw = line(br'{"x":"\ud83d\ude00"}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_unknown_context_inputs_do_not_run_hooks (test_synthetic_row_shared.SharedSyntheticRowTests.test_unknown_context_inputs_do_not_run_hooks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 138, in test_unknown_context_inputs_do_not_run_hooks
+    m = self.api()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_utf8_atomic_before_and_after_boundaries (test_synthetic_row_shared.SharedSyntheticRowTests.test_utf8_atomic_before_and_after_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 308, in test_utf8_atomic_before_and_after_boundaries
+    m = self.api(); raw = line('{"x":"汉"}'.encode())
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_wide_freeze_not_only_one_container_close_step (test_synthetic_row_shared.SharedSyntheticRowTests.test_wide_freeze_not_only_one_container_close_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 405, in test_wide_freeze_not_only_one_container_close_step
+    m = self.api(); raw = line(b'{"x":['+b','.join([b'null']*1000)+b']}')
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+======================================================================
+FAIL: test_zero_and_one_cutoff_do_not_consume_rejected_step (test_synthetic_row_shared.SharedSyntheticRowTests.test_zero_and_one_cutoff_do_not_consume_rejected_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 256, in test_zero_and_one_cutoff_do_not_consume_rejected_step
+    m = self.api()
+        ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_row_shared.py", line 58, in api
+    self.assertTrue(callable(getattr(module, name, None)),
+AssertionError: False is not true : REQ-DATA-002 missing ADR41 private API: _RowLedger
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.020s
+
+FAILED (failures=35)

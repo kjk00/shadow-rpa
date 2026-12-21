@@ -1,0 +1,57 @@
+{
+  "review_role": "review_final successor; independently reran retained prior reviewer script",
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "/tmp/s3-synthetic-row-review-2026-12-12.py"
+  ],
+  "script_path": "/tmp/s3-synthetic-row-review-2026-12-12.py",
+  "script_sha256": "6d11d7822bf96836af1a55d4943d82bf091b2f04d5792ded1eb217354ca102ba",
+  "started_at": "2026-12-12T06:33:06.985552+00:00",
+  "ended_at": "2026-12-12T06:33:07.110799+00:00",
+  "returncode": 0,
+  "source_sha256_before": "bb53df3f13a8bb617b342378d5709ba035913100071e3cfa56ed9efdc96effbe",
+  "source_sha256_after": "bb53df3f13a8bb617b342378d5709ba035913100071e3cfa56ed9efdc96effbe",
+  "raw_path": "docs/test-reports/evidence/s3-synthetic-row-review-probes-2026-12-12.txt",
+  "raw_sha256": "49fd9c60410639e05f99d0e1010bf7680ca7485eacd47ef24d963e18dc074785",
+  "risk_checks": 42,
+  "frozen": {
+    "docs/adr/0039-bounded-synthetic-row-decoding.md": "6208613ab1f2d56794448695e729b03ea8d12db887e852330d90dea0c54fd112",
+    "docs/test-plans/s3-synthetic-row-v1.md": "86ccc1dda25300b549cb7d9b38b1dc29b6dc0eb5468fddf0959f579c61c7863e",
+    "tests/unit/test_synthetic_row.py": "52dddc4cdb162f273f7279a4e940cc114461c04fa1ab863e78664f914c67e566"
+  },
+  "protected_baseline_count": 109,
+  "unchanged_baseline_count": 103,
+  "reversible_inventory_guards": [
+    "tests/spec/test_attempt_receipt_budget_spec.py",
+    "tests/spec/test_durable_rejection_handoff_spec.py",
+    "tests/spec/test_rejected_batch_stop_spec.py",
+    "tests/spec/test_safety_incident_spec.py",
+    "tests/spec/test_step_service_linkage_spec.py",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py"
+  ],
+  "integer_refinement_exact": true,
+  "v2_manifest_checks": [
+    {
+      "path": "docs/test-reports/evidence/s3-synthetic-row-handoff-successor-protected-inputs-v2-2026-12-12.json",
+      "sha256": "8ac456edf8540feccd4288c8b04ab5d080c27ac58620601d0e01a7d384e581ad",
+      "changed_hashes": [
+        "src/shadow_rpa/execution/synthetic_row.py",
+        "tests/spec/test_rejected_batch_stop_spec.py"
+      ],
+      "previous_manifest_sha256": "a82f97f60890c80c5c965271d874a07b87d0ac84c586f9dc67b660d6150ade94"
+    },
+    {
+      "path": "docs/test-reports/evidence/s3-synthetic-row-budget-successor-protected-inputs-v2-2026-12-12.json",
+      "sha256": "2ad965fc1e2862a5224e1fc06e7f40c7f6c773c55afae3d69d9757fa3788ff88",
+      "changed_hashes": [
+        "src/shadow_rpa/execution/synthetic_row.py",
+        "tests/spec/test_durable_rejection_handoff_spec.py",
+        "tests/spec/test_rejected_batch_stop_spec.py"
+      ],
+      "previous_manifest_sha256": "87437fe452fab71d9121db581b47a542bd1234092191cb1e9c0fd0371a53929f"
+    }
+  ],
+  "green2_and_final2_raw_verified": true,
+  "prior_500_generated_cases": "reported by previous reviewer only; not rerun by successor and not included in 42 count"
+}

@@ -1,0 +1,1 @@
+checked_files=6 trailing_whitespace=0

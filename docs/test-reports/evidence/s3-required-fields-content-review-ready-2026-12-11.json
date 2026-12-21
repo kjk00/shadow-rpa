@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-11T07:58:33.113745+00:00",
+  "conclusion": "Ready_for_bounded_pure_content_contract_only",
+  "adr_sha256": "fda168ced820b0ee519981d3a5f3100dd6b2bd2d7b3d9e4fc29de126f8c58d76",
+  "baseline_sha256": "bce266906ce8f9790753fe2bd8a533cde3c5e3c3ead0679aa1df9961a5389808",
+  "baseline_26_files_unchanged": true,
+  "target_module_absent": true,
+  "checks": {
+    "entity_matches_DSL_singular": true,
+    "explicit_version_entity_pair": true,
+    "full_9_7_business_fields": true,
+    "source_complete_scan_before_policy": true,
+    "empty_source_still_requires_policy": true,
+    "all_declared_extras_need_rules_or_unavailable": true,
+    "None_only_per_explicit_rule_no_synthetic_fixture_promotion": true,
+    "UTC_Z_subset_no_IANA_IO_or_business_policy_invention": true,
+    "raw_offset_max_length_32": true,
+    "date_ASCII_and_calendar_before_unsupported_offset": true,
+    "all_rows_values_before_time_pair_relation": true,
+    "no_hook_type_identity_checks": true,
+    "budgets_explicit_no_production_defaults": true,
+    "no_source_authority_or_execution_rights": true,
+    "actual_red_and_primary_authorization_required_before_src": true
+  },
+  "resolved_pre_freeze_issue": "Original plural entities orders/products differed from DSL; revised to order/product with matching singular version tokens before this Ready."
+}

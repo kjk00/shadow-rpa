@@ -1,0 +1,25 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "docs/test-reports/evidence/s3-receipt-persist-provenance-review-audit.py"
+  ],
+  "started_utc": "2026-12-09T05:19:46.428171+00:00",
+  "ended_utc": "2026-12-09T05:19:46.502639+00:00",
+  "exit_code": 1,
+  "input_before": {
+    "docs/adr/0027-receipt-persist-provenance.md": "c6b38c97a539596c235386206dea3915d9147ee799bcf5bb79c651aa751203d2",
+    "docs/test-fixtures/s3-receipt-persist-provenance-v1.json": "710c09f723b3e2d0f191ef829ec26ea3a878027ea96e758b8019d336d01110f5",
+    "tests/spec/test_receipt_persist_provenance_spec.py": "10294016a78cf74a79220b57856f03b95d42d4c1994b9fa08ab8166dc118b308",
+    "docs/test-reports/evidence/s3-receipt-persist-provenance-review-audit.py": "97c1b60db0725f39b6b7cfeca17f85deda9ba340a6a72e1e828e2f20c2751569",
+    "docs/test-reports/evidence/s3-receipt-persist-provenance-review-protected-inputs.txt": "c1f5283f802ea572238e79ee596d22e2385ced5058720ba8d83978a85e879cf1"
+  },
+  "input_after": {
+    "docs/adr/0027-receipt-persist-provenance.md": "c6b38c97a539596c235386206dea3915d9147ee799bcf5bb79c651aa751203d2",
+    "docs/test-fixtures/s3-receipt-persist-provenance-v1.json": "710c09f723b3e2d0f191ef829ec26ea3a878027ea96e758b8019d336d01110f5",
+    "tests/spec/test_receipt_persist_provenance_spec.py": "10294016a78cf74a79220b57856f03b95d42d4c1994b9fa08ab8166dc118b308",
+    "docs/test-reports/evidence/s3-receipt-persist-provenance-review-audit.py": "97c1b60db0725f39b6b7cfeca17f85deda9ba340a6a72e1e828e2f20c2751569",
+    "docs/test-reports/evidence/s3-receipt-persist-provenance-review-protected-inputs.txt": "c1f5283f802ea572238e79ee596d22e2385ced5058720ba8d83978a85e879cf1"
+  },
+  "raw_sha256": "f05ff607d4e4338960784d9c8131a6498769a46d460676c4ee4123eaaa6b3d19"
+}

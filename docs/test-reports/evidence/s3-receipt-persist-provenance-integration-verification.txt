@@ -1,0 +1,40 @@
+{
+  "classification": "M0_static_evidence_verification",
+  "verified": true,
+  "artifacts": [
+    {
+      "test_evidence": "s3-receipt-persist-provenance-test-target-01.txt",
+      "sha256": "120ca05ddba07142b8ab7b056400c5fbff245ca7c7093aa0746df0bd4b5447bc",
+      "input_count": 54
+    },
+    {
+      "test_evidence": "s3-receipt-persist-provenance-test-full-spec-01.txt",
+      "sha256": "06fd91c48824f5ef619de35285057708f674a4ed358ad9849d70070ea3adac9b",
+      "input_count": 54
+    },
+    {
+      "review_evidence": "s3-receipt-persist-provenance-review-audit01.txt",
+      "sha256": "f05ff607d4e4338960784d9c8131a6498769a46d460676c4ee4123eaaa6b3d19",
+      "exit_code": 1,
+      "metadata_sha256": "610889efb90f8ebe8b9ca2daa4a79532200c2a5d01f3b5515e25a91ccaeaef67"
+    },
+    {
+      "review_evidence": "s3-receipt-persist-provenance-review-audit02.txt",
+      "sha256": "ed308c1d60cfc634021657151ff6e5e2db2e3a752d4c8119794fd71265461627",
+      "exit_code": 0,
+      "metadata_sha256": "95daaebca22679822ebbc01193bce0bd11dab3f3e47bc5fd6dd73d3bedae459f"
+    },
+    {
+      "review_evidence": "s3-receipt-persist-provenance-review-target01.txt",
+      "sha256": "a3a0cf3ecceb248dda6ad4b29111fa067ec52702f4b53bf60f41d5b691b969f9",
+      "exit_code": 0,
+      "metadata_sha256": "edae9cbae886685faab2d4943da007c010cee9f74951c4a2aa3c01a0035e453f"
+    },
+    {
+      "integration_evidence": "s3-receipt-persist-provenance-integration-final-checks.txt",
+      "sha256": "11d412d8a47bd9cba3fcf0fe8e954e729ebca7957acad5720a0182861e8d45f6",
+      "input_count": 174,
+      "protected_count": 76
+    }
+  ]
+}

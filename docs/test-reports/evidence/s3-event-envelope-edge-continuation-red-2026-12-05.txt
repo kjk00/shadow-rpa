@@ -1,0 +1,101 @@
+test_complete_date_time_vectors_at_event_and_nested_request_paths (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_complete_date_time_vectors_at_event_and_nested_request_paths) ... ok
+test_date_time_checker_is_registered_and_executes (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_date_time_checker_is_registered_and_executes) ... ok
+test_event_and_nested_request_validation_do_not_mutate_inputs (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_event_and_nested_request_validation_do_not_mutate_inputs) ... ok
+test_meta_schema_local_references_and_offline_retrieval (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_meta_schema_local_references_and_offline_retrieval) ... ok
+test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) ... 
+  test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_started', case_id='step_id_trailing_lf') ... FAIL
+  test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_succeeded', case_id='step_id_trailing_lf') ... FAIL
+  test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_failed', case_id='step_id_trailing_lf') ... FAIL
+  test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_waiting_human', case_id='step_id_trailing_lf') ... FAIL
+  test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_resumed', case_id='step_id_trailing_lf') ... FAIL
+  test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_cancelled', case_id='step_id_trailing_lf') ... FAIL
+  test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_uncertain', case_id='step_id_trailing_lf') ... FAIL
+
+======================================================================
+FAIL: test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_started', case_id='step_id_trailing_lf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 154, in test_step_id_vectors_cover_all_seven_complete_step_events
+    self.assert_step_id_vector(vector, event_case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 128, in assert_step_id_vector
+    self.assert_schema_validity("ExecutionEvent", instance, expected, vector["case_id"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 102, in assert_schema_validity
+    self.assertEqual(
+AssertionError: True != False : case=step_id_trailing_lf; schema=ExecutionEvent; failed_keywords=[]
+
+======================================================================
+FAIL: test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_succeeded', case_id='step_id_trailing_lf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 154, in test_step_id_vectors_cover_all_seven_complete_step_events
+    self.assert_step_id_vector(vector, event_case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 128, in assert_step_id_vector
+    self.assert_schema_validity("ExecutionEvent", instance, expected, vector["case_id"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 102, in assert_schema_validity
+    self.assertEqual(
+AssertionError: True != False : case=step_id_trailing_lf; schema=ExecutionEvent; failed_keywords=[]
+
+======================================================================
+FAIL: test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_failed', case_id='step_id_trailing_lf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 154, in test_step_id_vectors_cover_all_seven_complete_step_events
+    self.assert_step_id_vector(vector, event_case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 128, in assert_step_id_vector
+    self.assert_schema_validity("ExecutionEvent", instance, expected, vector["case_id"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 102, in assert_schema_validity
+    self.assertEqual(
+AssertionError: True != False : case=step_id_trailing_lf; schema=ExecutionEvent; failed_keywords=[]
+
+======================================================================
+FAIL: test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_waiting_human', case_id='step_id_trailing_lf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 154, in test_step_id_vectors_cover_all_seven_complete_step_events
+    self.assert_step_id_vector(vector, event_case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 128, in assert_step_id_vector
+    self.assert_schema_validity("ExecutionEvent", instance, expected, vector["case_id"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 102, in assert_schema_validity
+    self.assertEqual(
+AssertionError: True != False : case=step_id_trailing_lf; schema=ExecutionEvent; failed_keywords=[]
+
+======================================================================
+FAIL: test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_resumed', case_id='step_id_trailing_lf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 154, in test_step_id_vectors_cover_all_seven_complete_step_events
+    self.assert_step_id_vector(vector, event_case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 128, in assert_step_id_vector
+    self.assert_schema_validity("ExecutionEvent", instance, expected, vector["case_id"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 102, in assert_schema_validity
+    self.assertEqual(
+AssertionError: True != False : case=step_id_trailing_lf; schema=ExecutionEvent; failed_keywords=[]
+
+======================================================================
+FAIL: test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_cancelled', case_id='step_id_trailing_lf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 154, in test_step_id_vectors_cover_all_seven_complete_step_events
+    self.assert_step_id_vector(vector, event_case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 128, in assert_step_id_vector
+    self.assert_schema_validity("ExecutionEvent", instance, expected, vector["case_id"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 102, in assert_schema_validity
+    self.assertEqual(
+AssertionError: True != False : case=step_id_trailing_lf; schema=ExecutionEvent; failed_keywords=[]
+
+======================================================================
+FAIL: test_step_id_vectors_cover_all_seven_complete_step_events (test_execution_event_edge_contract.ExecutionEventEdgeContractTests.test_step_id_vectors_cover_all_seven_complete_step_events) (event_case='step_uncertain', case_id='step_id_trailing_lf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 154, in test_step_id_vectors_cover_all_seven_complete_step_events
+    self.assert_step_id_vector(vector, event_case)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 128, in assert_step_id_vector
+    self.assert_schema_validity("ExecutionEvent", instance, expected, vector["case_id"])
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_execution_event_edge_contract.py", line 102, in assert_schema_validity
+    self.assertEqual(
+AssertionError: True != False : case=step_id_trailing_lf; schema=ExecutionEvent; failed_keywords=[]
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.049s
+
+FAILED (failures=7)

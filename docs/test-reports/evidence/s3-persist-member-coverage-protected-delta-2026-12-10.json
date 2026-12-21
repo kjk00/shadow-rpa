@@ -1,0 +1,39 @@
+{
+  "baseline": "docs/test-reports/evidence/s3-persist-member-coverage-test-baseline.json",
+  "baseline_sha256": "d62ac624c0eb00e0ddd4aacd49a58d2791d2f98801dba1602112819280df264a",
+  "changed_baseline_entries": {
+    "tests/spec/test_attempt_receipt_budget_spec.py": {
+      "before": "0277e629240f43bc16dc37fd15aa50e7896fc969e938e0f7976a7928e732a0aa",
+      "after": "1022594427507e763bb63d4b72c99a165ac93728afd41fe73dbcee3b639770fb"
+    },
+    "tests/spec/test_durable_rejection_handoff_spec.py": {
+      "before": "89717156e6dd0207131b36bdae8257807e92d5c11905732be2dd430251ade41e",
+      "after": "f091a08277e9ff18f09e9efafb6ed95655c8473dcae01506bafc841b6964de27"
+    },
+    "tests/spec/test_rejected_batch_stop_spec.py": {
+      "before": "d5152cb0538e31b30467d3274f3227d8db552bd3e78d0e8bc3dd632b435a6f01",
+      "after": "ef04f32cce9520432a74e9cc1d9e46c3d85aa38cd37280cc1fc106f25812ec39"
+    },
+    "tests/spec/test_safety_incident_spec.py": {
+      "before": "c3d57426b2ac9cbf0dbdf1c301d2f292e4e1408d75bcfd5ba9924e9ad30a84f2",
+      "after": "2d18e17fbe2e7378013226bd277cef6f676671b1f098cc21b3de857806c1b5db"
+    },
+    "tests/spec/test_step_service_linkage_spec.py": {
+      "before": "e56eb9f9cd6e26aa9c2596b385741247122ef567fcec87d8c9620efc9b01c50a",
+      "after": "85c83b825f9a9a6a97c4c4439c7ea1cb459799fe4307902eb8f050e436a4e429"
+    },
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": {
+      "before": "6b0d91651ec9bedf961ada115ff8f353a200c4a8f7a07659d630524ecb30d3cb",
+      "after": "be12a08433bbfeeb8a1f63f8946aa5be680678b06e79f035c77c88570f91b8cf"
+    },
+    "tests/spec/test_terminal_attempt_confirmation_spec.py": {
+      "before": "52419e39675fb63824fb5708df228a589f0d364078ef0b6c00c7af39b9226d80",
+      "after": "de165661d245010b35aac866897ea4441cd1ddf9855ce1bcbd9691d20aa81bad"
+    }
+  },
+  "new_module_sha256": "51605bcf59e4cf96723f250217c237e875d4f29eebb3b5621e58af985cfba370",
+  "historical_manifests": {
+    "s3-attempt-receipt-budget-test-protected-inputs-2026-12-09.json": "4657638857d75341439dab39c2eb7a7ea4a159e8c3d7f0cf7c7f1f460a050a7b",
+    "s3-durable-rejection-handoff-test-protected-inputs-2026-12-09.json": "aadf49f15a4f6c05792610a1b12a7c1ee4b0a1d01f8466ddf8ea440358880ff5"
+  }
+}

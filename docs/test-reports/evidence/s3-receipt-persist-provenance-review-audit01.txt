@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/docs/test-reports/evidence/s3-receipt-persist-provenance-review-audit.py", line 58, in <module>
+    check(e['batch_gate'] == wanted, label)
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/docs/test-reports/evidence/s3-receipt-persist-provenance-review-audit.py", line 18, in check
+    raise AssertionError(label)
+AssertionError: same_batch_same_origin

@@ -1,0 +1,25 @@
+{
+  "classification": "m1_control_plane_order_ingestion_m20_mysql_restart_persistence_metadata",
+  "script_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-m20-restart-2026-12-16.py",
+  "script_sha256": "3370f5a9ca7c271f92d4ce9ee0ee485d62827e173ecfde16ed6db5c1718ca369",
+  "output_path": "docs/test-reports/evidence/m1-control-plane-order-ingestion-m20-restart-2026-12-16.json",
+  "output_sha256": "a021f77c6113ba41032e0b0a674c605fbdeb25e41b8f2f8a46bda3ed38cd7e70",
+  "all_checks_passed": true,
+  "started_utc": "2026-12-16T05:31:24.266262+00:00",
+  "finished_utc": "2026-12-16T05:31:37.668319+00:00",
+  "image": "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+  "container_id": "325c733e88e9",
+  "container_port": 52009,
+  "synthetic_credentials_only": true,
+  "inputs": {
+    "docs/test-fixtures/controlled-browser-v1.json": "342e4e03d57b10636933420e910916604be603e0322929c21289d78497c61dcb",
+    "src/shadow_rpa/control/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/shadow_rpa/control/ingestion.py": "53506d5a56b7c058cbdfcedb68ac0d1087196f411f104d13b0bd9b2c28f461ed",
+    "src/shadow_rpa/control/mysql_store.py": "3a0a737c8805241f9e7196cd99709c3d0b4bd6e1bfffd9aa772548a7a840c56e",
+    "src/shadow_rpa/control/migrations.py": "ad0b25f898b050770183776f8356d5d141510abb16582c5ebdd5772733750fee",
+    "docs/adr/0050-m1-control-plane-order-ingestion-contract.md": "04247bc21d3682c0bed22f4903af67bcfa8ff63f0fa3512c35e19c171b48cce5",
+    "docs/test-plans/m1-control-plane-order-ingestion-v1.md": "d4159ed0f2376b7f8cdc28a9b4fca2ab1ea01cd9eeba9fe21c2090a3bcba25b7",
+    "pyproject.toml": "2b12de7f7c9784bec0368222e3124ba539f286a249d84470b7409d67d0dae49b",
+    "poetry.lock": "806e00e4da1805e0483e13ba4dd1d86dafb91ce41dcf6269bd5eee3bfe0a9979"
+  }
+}

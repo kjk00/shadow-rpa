@@ -1,0 +1,42 @@
+{
+  "classification": "business_red_missing_target_module_after_environment_ready",
+  "commands": [
+    [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests/browser",
+      "-v"
+    ],
+    [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests/security",
+      "-v"
+    ]
+  ],
+  "started_utc": "2026-12-15T03:58:21.686445+00:00",
+  "finished_utc": "2026-12-15T03:58:21.803263+00:00",
+  "exit_codes": [
+    1,
+    1
+  ],
+  "inputs": {
+    "docs/adr/0045-m1-browser-boundary-contract.md": "651072a4b2546ef1320f2a5baea5678dae4290643d87640a3c44381db51d048f",
+    "docs/adr/0047-m1-browser-isolated-environment.md": "08148ab1f43729a0bd6800c0a840cd5e2356401dcf600176952f38c181bb646f",
+    "docs/adr/0048-m1-browser-boundary-v2-fixture-and-fault-seams.md": "2d841f930cad30f4c7a41283596888bac9a6f7ac56294ac5a0776f62d3323674",
+    "docs/test-fixtures/controlled-browser-v1.json": "342e4e03d57b10636933420e910916604be603e0322929c21289d78497c61dcb",
+    "docs/test-fixtures/controlled-browser-v2.json": "9ecf9994ef36cc0e8d31df785c357ff263d1ba5ec481b855f210521379ef6651",
+    "tests/browser/test_controlled_store_adapter.py": "14b6bc6281f2e5053b032484824b5b4b7358ed9fecf87fa1320a2ee057058f38",
+    "tests/security/test_restricted_execution.py": "ce669d40b39000e7f872bfcd54ddcf142705bc126b33f0c33d6c8d1c1badf6ad"
+  },
+  "output_path": "docs/test-reports/evidence/m1-browser-boundary-red-2026-12-15.txt",
+  "output_sha256": "5e7d090be01d50ad3de0b7f86d7ded834c54bc53b2302cb3a2de7c9150b3d8f5"
+}

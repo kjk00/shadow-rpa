@@ -1,0 +1,88 @@
+{
+  "classification": "independent_exact_inventory_maintenance_review_not_behavior_red",
+  "utc": "2026-12-11T04:44:47.182357+00:00",
+  "before_snapshot_sha256": "ece0ee5aaf6bf1b55eec07bb3030c1e20af08e9af15cab0a3643c59cd891aecb",
+  "integration_inventory_sha256": "307032a8d36a6481f51dd1d110c7fb082872717fff6d00fcc688dfa4bd33388c",
+  "guards": {
+    "tests/spec/test_safety_incident_spec.py": {
+      "before_sha256": "2d18e17fbe2e7378013226bd277cef6f676671b1f098cc21b3de857806c1b5db",
+      "after_sha256": "eb63bfdec3410fed2a20d28fe74a4932ad8cd731c4d785c304feab1530028a61",
+      "exact_expected_text_diff": true,
+      "changed": true
+    },
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": {
+      "before_sha256": "be12a08433bbfeeb8a1f63f8946aa5be680678b06e79f035c77c88570f91b8cf",
+      "after_sha256": "6c8439e8366cac595fc39ebde74131b341aea4e24a8c0ba0d3e1fcf837da273a",
+      "exact_expected_text_diff": true,
+      "changed": true
+    },
+    "tests/spec/test_terminal_attempt_confirmation_spec.py": {
+      "before_sha256": "de165661d245010b35aac866897ea4441cd1ddf9855ce1bcbd9691d20aa81bad",
+      "after_sha256": "de165661d245010b35aac866897ea4441cd1ddf9855ce1bcbd9691d20aa81bad",
+      "exact_expected_text_diff": true,
+      "changed": false
+    },
+    "tests/spec/test_step_service_linkage_spec.py": {
+      "before_sha256": "85c83b825f9a9a6a97c4c4439c7ea1cb459799fe4307902eb8f050e436a4e429",
+      "after_sha256": "ae22a0a27f8627d98fcf4d5da360e19a13875697979103fdcac7c3f6a4bdb184",
+      "exact_expected_text_diff": true,
+      "changed": true
+    },
+    "tests/spec/test_rejected_batch_stop_spec.py": {
+      "before_sha256": "ef04f32cce9520432a74e9cc1d9e46c3d85aa38cd37280cc1fc106f25812ec39",
+      "after_sha256": "c179c1d86cadb4baff65cd945fef85ef32553f30bb48e5c9c6c67bfc80dcdcb3",
+      "exact_expected_text_diff": true,
+      "changed": true
+    },
+    "tests/spec/test_durable_rejection_handoff_spec.py": {
+      "before_sha256": "f091a08277e9ff18f09e9efafb6ed95655c8473dcae01506bafc841b6964de27",
+      "after_sha256": "31a59be828d6b9848d7d08ff31b5ac1bd8f64d771431b31e0dc037c73f8aa7e6",
+      "exact_expected_text_diff": true,
+      "changed": true
+    },
+    "tests/spec/test_attempt_receipt_budget_spec.py": {
+      "before_sha256": "1022594427507e763bb63d4b72c99a165ac93728afd41fe73dbcee3b639770fb",
+      "after_sha256": "dbd940e2692715c44b458181b6c22c2b6620f718495164a4c763c100fc0ff31b",
+      "exact_expected_text_diff": true,
+      "changed": true
+    }
+  },
+  "successors": {
+    "handoff": {
+      "previous_manifest": "docs/test-reports/evidence/s3-persist-member-coverage-handoff-successor-protected-inputs-2026-12-10.json",
+      "previous_manifest_sha256": "0c532304d23b172a27cd8f966748b2e5af85424e64117de5a479b618392f7d06",
+      "successor_manifest": "docs/test-reports/evidence/s3-non-empty-content-handoff-successor-protected-inputs-2026-12-11.json",
+      "successor_manifest_sha256": "82a00eba593d63d5f7d49d2c7db8d76d35324705a212f99fb196476e23a3b458",
+      "hash_count_before": 37,
+      "hash_count_after": 38,
+      "new_paths": [
+        "src/shadow_rpa/execution/non_empty.py"
+      ],
+      "updated_guard_hashes": [
+        "tests/spec/test_rejected_batch_stop_spec.py"
+      ],
+      "other_prior_metadata_unchanged": true,
+      "all_current_hashes_match": true,
+      "exact_source_list_matches": true
+    },
+    "budget": {
+      "previous_manifest": "docs/test-reports/evidence/s3-persist-member-coverage-budget-successor-protected-inputs-2026-12-10.json",
+      "previous_manifest_sha256": "e2d32d4d0800f2deabed4769073e06442fee72cfaa440919b78c61ee9dd33b69",
+      "successor_manifest": "docs/test-reports/evidence/s3-non-empty-content-budget-successor-protected-inputs-2026-12-11.json",
+      "successor_manifest_sha256": "824669e965a55247285661613cf4c2149b776c1eba2aebe5eb5fc766e2d23e03",
+      "hash_count_before": 51,
+      "hash_count_after": 52,
+      "new_paths": [
+        "src/shadow_rpa/execution/non_empty.py"
+      ],
+      "updated_guard_hashes": [
+        "tests/spec/test_rejected_batch_stop_spec.py",
+        "tests/spec/test_durable_rejection_handoff_spec.py"
+      ],
+      "other_prior_metadata_unchanged": true,
+      "all_current_hashes_match": true,
+      "exact_source_list_matches": true
+    }
+  },
+  "passed": true
+}

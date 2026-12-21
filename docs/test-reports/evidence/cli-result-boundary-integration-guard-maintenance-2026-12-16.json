@@ -1,0 +1,56 @@
+{
+  "created_utc": "2026-12-16T10:43:43.900576+00:00",
+  "source": {
+    "path": "src/shadow_rpa/cli/main.py",
+    "before": "23ae1a409b25efcd2a62669f2f42aa5db23b95f95abcde252482a6130894f306",
+    "after": "d220a065c6173dea1964d2e99a64833d73dd354eba2f70e7b9e3da6ec5ab1e5a"
+  },
+  "guard_changes": [
+    {
+      "path": "tests/spec/test_attempt_receipt_budget_spec.py",
+      "before": "aa7d4852eb7301fe563050b096d3d7a79cefb7d36e78678dd437e8af8ef97806",
+      "after": "25cc70fc4dc565e0505a6fde36f703659e8531d48e014236aaa71dbc2d58aa1e"
+    },
+    {
+      "path": "tests/spec/test_durable_rejection_handoff_spec.py",
+      "before": "955087e561b961ffe9e8883ee74a1ee08bc9a85ccd39818797c43ead4925d5a2",
+      "after": "1f8a07b1445c822d2dfbc10cf287f58d2d771e88f50f912afc264abc39a2663a"
+    },
+    {
+      "path": "tests/spec/test_rejected_batch_stop_spec.py",
+      "before": "82fbf186b91424f2e54b873f4c884e3bcb2de3286c005dd2dd81c47b11ffeb7f",
+      "after": "db4059dabafe27216d22464d5b236fed013ca328c4dc0a5d6408e99afc54fddb"
+    },
+    {
+      "path": "tests/spec/test_safety_incident_spec.py",
+      "before": "d8304a5ae4db0f0384fd2b8014686062f2305a34a2d16b363926ee134ae9188a",
+      "after": "b296690253fef56faf9b153c089a5a105939ac524cb2c6077e812525f6306606"
+    },
+    {
+      "path": "tests/spec/test_step_service_linkage_spec.py",
+      "before": "56bf589eeab9a7b5bd9e8f8786565ecc6e1f699f6fb0ed4de54a6d80043069be",
+      "after": "162b49ea50c972acb25001f1b4a24f8d94d084f3d8ee580f9940dd503c34d8c4"
+    },
+    {
+      "path": "tests/spec/test_terminal_attempt_cleanup_spec.py",
+      "before": "1af7619b6ab6ef9ae11999258257af15640785359dae1199e0da4a57a8957486",
+      "after": "606bdc90b3fc96ff61117941bb3490036249a5d8901c6f7fb6f02d51ee0da400"
+    }
+  ],
+  "manifests": [
+    {
+      "path": "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v10-2026-12-16.json",
+      "sha256": "12b94d9d5a0d2984d05141a6a9ab990fcaca4ae23a55e1ad72457f607dc2858e",
+      "entries": 69,
+      "source_files": 32
+    },
+    {
+      "path": "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v10-2026-12-16.json",
+      "sha256": "3b0063fc85d5d3172f0f608c3625d241beba698f0ccc437e92116b629a3e247e",
+      "entries": 55,
+      "source_files": 32
+    }
+  ],
+  "inverse_reconstruction_verified": true,
+  "historical_v9_unchanged": true
+}

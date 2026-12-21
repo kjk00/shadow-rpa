@@ -1,0 +1,488 @@
+UTC_START=2026-12-19T04:56:08Z
+COMMAND=docker compose build --no-cache checks && docker compose run --rm checks
+ Image shadow-rpa-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 570B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.55kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12.15-slim-bookworm
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 38.96kB done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 122.42kB 0.1s done
+#5 DONE 0.1s
+
+#6 [builder 1/7] FROM docker.io/library/python:3.12.15-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70
+#6 resolve docker.io/library/python:3.12.15-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70 0.2s done
+#6 CACHED
+
+#7 [checks  2/11] RUN groupadd --gid 10001 checks &&     useradd --uid 10001 --gid 10001 --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin checks
+#7 DONE 0.6s
+
+#8 [builder 2/7] RUN python -m venv /opt/poetry &&     /opt/poetry/bin/python -m pip install --no-cache-dir "poetry==2.5.1" &&     python -m venv /opt/venv
+#8 4.705 Collecting poetry==2.5.1
+#8 5.271   Downloading poetry-2.5.1-py3-none-any.whl.metadata (7.6 kB)
+#8 5.431 Collecting build<2.0.0,>=1.2.1 (from poetry==2.5.1)
+#8 5.541   Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+#8 5.681 Collecting cachecontrol<0.15.0,>=0.14.0 (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry==2.5.1)
+#8 5.804   Downloading cachecontrol-0.14.4-py3-none-any.whl.metadata (3.1 kB)
+#8 5.969 Collecting cleo<3.0.0,>=2.1.0 (from poetry==2.5.1)
+#8 6.198   Downloading cleo-2.1.0-py3-none-any.whl.metadata (12 kB)
+#8 6.880 Collecting dulwich<2,>=0.25.0 (from poetry==2.5.1)
+#8 7.049   Downloading dulwich-1.2.22-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (6.2 kB)
+#8 7.175 Collecting fastjsonschema<3.0.0,>=2.18.0 (from poetry==2.5.1)
+#8 7.290   Downloading fastjsonschema-2.22.3-py3-none-any.whl.metadata (2.1 kB)
+#8 7.407 Collecting findpython<0.9.0,>=0.6.2 (from poetry==2.5.1)
+#8 7.541   Downloading findpython-0.8.0-py3-none-any.whl.metadata (5.4 kB)
+#8 7.661 Collecting installer<2.0.0,>=0.7.0 (from poetry==2.5.1)
+#8 7.776   Downloading installer-1.1.0-py3-none-any.whl.metadata (1.3 kB)
+#8 8.063 Collecting keyring<26.0.0,>=25.1.0 (from poetry==2.5.1)
+#8 8.203   Downloading keyring-25.7.0-py3-none-any.whl.metadata (21 kB)
+#8 8.355 Collecting packaging>=24.2 (from poetry==2.5.1)
+#8 8.477   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#8 8.649 Collecting pbs-installer>=2025.6.10 (from pbs-installer[download,install]>=2025.6.10->poetry==2.5.1)
+#8 8.771   Downloading pbs_installer-2026.12.15-py3-none-any.whl.metadata (1.2 kB)
+#8 8.915 Collecting pkginfo<2.0,>=1.12 (from poetry==2.5.1)
+#8 9.068   Downloading pkginfo-1.13.3-py3-none-any.whl.metadata (14 kB)
+#8 9.234 Collecting platformdirs<5,>=3.0.0 (from poetry==2.5.1)
+#8 9.386   Downloading platformdirs-4.16.0-py3-none-any.whl.metadata (5.7 kB)
+#8 9.518 Collecting poetry-core==2.5.0 (from poetry==2.5.1)
+#8 9.658   Downloading poetry_core-2.5.0-py3-none-any.whl.metadata (3.8 kB)
+#8 9.811 Collecting pyproject-hooks<2.0.0,>=1.0.0 (from poetry==2.5.1)
+#8 9.938   Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+#8 10.10 Collecting requests<3.0,>=2.26 (from poetry==2.5.1)
+#8 10.26   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#8 10.38 Collecting requests-toolbelt<2.0.0,>=1.0.0 (from poetry==2.5.1)
+#8 10.49   Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+#8 10.65 Collecting shellingham<2.0,>=1.5 (from poetry==2.5.1)
+#8 10.76   Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+#8 10.88 Collecting tomlkit<1.0.0,>=0.11.4 (from poetry==2.5.1)
+#8 10.99   Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+#8 11.29 Collecting trove-classifiers>=2022.5.19 (from poetry==2.5.1)
+#8 11.40   Downloading trove_classifiers-2026.9.21.13-py3-none-any.whl.metadata (2.4 kB)
+#8 11.59 Collecting virtualenv>=20.26.6 (from poetry==2.5.1)
+#8 11.70   Downloading virtualenv-21.19.0-py3-none-any.whl.metadata (3.9 kB)
+#8 11.89 Collecting msgpack<2.0.0,>=0.5.2 (from cachecontrol<0.15.0,>=0.14.0->cachecontrol[filecache]<0.15.0,>=0.14.0->poetry==2.5.1)
+#8 12.00   Downloading msgpack-1.2.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (8.3 kB)
+#8 12.16 Collecting filelock>=3.8.0 (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry==2.5.1)
+#8 12.27   Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+#8 12.38 Collecting crashtest<0.5.0,>=0.4.1 (from cleo<3.0.0,>=2.1.0->poetry==2.5.1)
+#8 12.49   Downloading crashtest-0.4.1-py3-none-any.whl.metadata (1.1 kB)
+#8 13.21 Collecting rapidfuzz<4.0.0,>=3.0.0 (from cleo<3.0.0,>=2.1.0->poetry==2.5.1)
+#8 13.35   Downloading rapidfuzz-3.14.7-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl.metadata (12 kB)
+#8 13.47 Collecting urllib3>=2.2.2 (from dulwich<2,>=0.25.0->poetry==2.5.1)
+#8 13.59   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+#8 13.74 Collecting SecretStorage>=3.2 (from keyring<26.0.0,>=25.1.0->poetry==2.5.1)
+#8 13.86   Downloading secretstorage-3.5.0-py3-none-any.whl.metadata (4.0 kB)
+#8 13.98 Collecting jeepney>=0.4.2 (from keyring<26.0.0,>=25.1.0->poetry==2.5.1)
+#8 14.09   Downloading jeepney-0.9.0-py3-none-any.whl.metadata (1.2 kB)
+#8 14.21 Collecting jaraco.classes (from keyring<26.0.0,>=25.1.0->poetry==2.5.1)
+#8 14.33   Downloading jaraco.classes-3.4.0-py3-none-any.whl.metadata (2.6 kB)
+#8 14.46 Collecting jaraco.functools (from keyring<26.0.0,>=25.1.0->poetry==2.5.1)
+#8 14.58   Downloading jaraco_functools-4.6.0-py3-none-any.whl.metadata (2.9 kB)
+#8 14.71 Collecting jaraco.context (from keyring<26.0.0,>=25.1.0->poetry==2.5.1)
+#8 14.82   Downloading jaraco_context-6.1.2-py3-none-any.whl.metadata (4.2 kB)
+#8 14.95 Collecting httpx2<3,>=2.14.0 (from pbs-installer[download,install]>=2025.6.10->poetry==2.5.1)
+#8 15.08   Downloading httpx2-2.18.1-py3-none-any.whl.metadata (9.7 kB)
+#8 15.40 Collecting backports.zstd>=1.0.0 (from pbs-installer[download,install]>=2025.6.10->poetry==2.5.1)
+#8 15.52   Downloading backports_zstd-1.9.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (6.8 kB)
+#8 15.74 Collecting charset_normalizer<4,>=2 (from requests<3.0,>=2.26->poetry==2.5.1)
+#8 15.88   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
+#8 16.08 Collecting idna<4,>=2.5 (from requests<3.0,>=2.26->poetry==2.5.1)
+#8 16.19   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#8 16.47 Collecting certifi>=2023.5.7 (from requests<3.0,>=2.26->poetry==2.5.1)
+#8 16.58   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#8 17.24 Collecting distlib<1,>=0.4.3 (from virtualenv>=20.26.6->poetry==2.5.1)
+#8 17.35   Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+#8 18.00 Collecting python-discovery>=1.9.2 (from virtualenv>=20.26.6->poetry==2.5.1)
+#8 18.12   Downloading python_discovery-1.9.15-py3-none-any.whl.metadata (4.2 kB)
+#8 18.73 Collecting anyio>=4.10 (from httpx2<3,>=2.14.0->pbs-installer[download,install]>=2025.6.10->poetry==2.5.1)
+#8 18.85   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 19.16 Collecting httpcore2==2.18.1 (from httpx2<3,>=2.14.0->pbs-installer[download,install]>=2025.6.10->poetry==2.5.1)
+#8 19.30   Downloading httpcore2-2.18.1-py3-none-any.whl.metadata (31 kB)
+#8 19.53 Collecting truststore>=0.10 (from httpx2<3,>=2.14.0->pbs-installer[download,install]>=2025.6.10->poetry==2.5.1)
+#8 19.65   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+#8 20.04 Collecting typing-extensions>=4.5.0 (from httpx2<3,>=2.14.0->pbs-installer[download,install]>=2025.6.10->poetry==2.5.1)
+#8 20.15   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 20.34 Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.14.0->pbs-installer[download,install]>=2025.6.10->poetry==2.5.1)
+#8 20.46   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 22.55 Collecting cryptography>=2.0 (from SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry==2.5.1)
+#8 22.66   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_aarch64.whl.metadata (4.5 kB)
+#8 22.82 Collecting more-itertools (from jaraco.classes->keyring<26.0.0,>=25.1.0->poetry==2.5.1)
+#8 22.96   Downloading more_itertools-11.2.1-py3-none-any.whl.metadata (42 kB)
+#8 23.49 Collecting cffi>=2.0.0 (from cryptography>=2.0->SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry==2.5.1)
+#8 23.60   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.5 kB)
+#8 23.72 Collecting pycparser (from cffi>=2.0.0->cryptography>=2.0->SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry==2.5.1)
+#8 23.84   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#8 23.98 Downloading poetry-2.5.1-py3-none-any.whl (307 kB)
+#8 24.55 Downloading poetry_core-2.5.0-py3-none-any.whl (413 kB)
+#8 24.89 Downloading build-1.6.1-py3-none-any.whl (31 kB)
+#8 25.13 Downloading cachecontrol-0.14.4-py3-none-any.whl (22 kB)
+#8 25.24 Downloading cleo-2.1.0-py3-none-any.whl (78 kB)
+#8 25.36 Downloading dulwich-1.2.22-cp312-cp312-manylinux_2_28_aarch64.whl (1.6 MB)
+#8 25.66    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 5.2 MB/s eta 0:00:00
+#8 25.77 Downloading fastjsonschema-2.22.3-py3-none-any.whl (28 kB)
+#8 25.88 Downloading findpython-0.8.0-py3-none-any.whl (21 kB)
+#8 26.00 Downloading installer-1.1.0-py3-none-any.whl (464 kB)
+#8 26.29 Downloading keyring-25.7.0-py3-none-any.whl (39 kB)
+#8 26.40 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#8 26.52 Downloading pbs_installer-2026.12.15-py3-none-any.whl (118 kB)
+#8 26.64 Downloading pkginfo-1.13.3-py3-none-any.whl (35 kB)
+#8 26.76 Downloading platformdirs-4.16.0-py3-none-any.whl (95 kB)
+#8 26.87 Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+#8 26.98 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#8 27.22 Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+#8 27.34 Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+#8 27.45 Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+#8 27.56 Downloading trove_classifiers-2026.9.21.13-py3-none-any.whl (14 kB)
+#8 27.68 Downloading virtualenv-21.19.0-py3-none-any.whl (3.0 MB)
+#8 27.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 11.3 MB/s eta 0:00:00
+#8 28.06 Downloading backports_zstd-1.9.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (483 kB)
+#8 28.34 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#8 28.46 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (239 kB)
+#8 28.59 Downloading crashtest-0.4.1-py3-none-any.whl (7.6 kB)
+#8 28.70 Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+#8 29.09 Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
+#8 29.22 Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
+#8 29.33 Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
+#8 29.45 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#8 29.56 Downloading jeepney-0.9.0-py3-none-any.whl (49 kB)
+#8 29.68 Downloading msgpack-1.2.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (461 kB)
+#8 29.83 Downloading python_discovery-1.9.15-py3-none-any.whl (101 kB)
+#8 29.95 Downloading rapidfuzz-3.14.7-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl (1.4 MB)
+#8 30.22    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 4.5 MB/s eta 0:00:00
+#8 30.33 Downloading secretstorage-3.5.0-py3-none-any.whl (15 kB)
+#8 30.45 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#8 30.60 Downloading jaraco.classes-3.4.0-py3-none-any.whl (6.8 kB)
+#8 30.71 Downloading jaraco_context-6.1.2-py3-none-any.whl (7.9 kB)
+#8 30.82 Downloading jaraco_functools-4.6.0-py3-none-any.whl (11 kB)
+#8 30.93 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 31.08 Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_aarch64.whl (4.9 MB)
+#8 32.30    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 4.1 MB/s eta 0:00:00
+#8 32.47 Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+#8 32.59 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 32.71 Downloading more_itertools-11.2.1-py3-none-any.whl (74 kB)
+#8 32.83 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (222 kB)
+#8 32.99 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 33.10 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#8 33.23 Installing collected packages: trove-classifiers, distlib, urllib3, typing-extensions, truststore, tomlkit, shellingham, rapidfuzz, pyproject-hooks, pycparser, poetry-core, platformdirs, pkginfo, pbs-installer, packaging, msgpack, more-itertools, jeepney, jaraco.context, installer, idna, h11, filelock, fastjsonschema, crashtest, charset_normalizer, certifi, backports.zstd, requests, python-discovery, jaraco.functools, jaraco.classes, httpcore2, findpython, dulwich, cleo, cffi, build, anyio, virtualenv, requests-toolbelt, httpx2, cryptography, cachecontrol, SecretStorage, keyring, poetry
+#8 35.89 Successfully installed SecretStorage-3.5.0 anyio-4.16.0 backports.zstd-1.9.0 build-1.6.1 cachecontrol-0.14.4 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cleo-2.1.0 crashtest-0.4.1 cryptography-51.0.1 distlib-0.4.5 dulwich-1.2.22 fastjsonschema-2.22.3 filelock-4.7.0 findpython-0.8.0 h11-0.16.0 httpcore2-2.18.1 httpx2-2.18.1 idna-3.22 installer-1.1.0 jaraco.classes-3.4.0 jaraco.context-6.1.2 jaraco.functools-4.6.0 jeepney-0.9.0 keyring-25.7.0 more-itertools-11.2.1 msgpack-1.2.4 packaging-26.4 pbs-installer-2026.12.15 pkginfo-1.13.3 platformdirs-4.16.0 poetry-2.5.1 poetry-core-2.5.0 pycparser-3.12 pyproject-hooks-1.3.3 python-discovery-1.9.15 rapidfuzz-3.14.7 requests-2.34.2 requests-toolbelt-1.0.0 shellingham-1.5.4 tomlkit-0.15.3 trove-classifiers-2026.9.21.13 truststore-0.10.5 typing-extensions-4.16.0 urllib3-2.8.1 virtualenv-21.19.0
+#8 DONE 38.7s
+
+#9 [builder 3/7] WORKDIR /workspace
+#9 DONE 0.1s
+
+#10 [builder 4/7] COPY pyproject.toml poetry.lock ./
+#10 DONE 0.0s
+
+#11 [builder 5/7] RUN poetry check --lock &&     poetry install --only main --no-root --no-ansi
+#11 1.091 All set!
+#11 2.010 Installing dependencies from lock file
+#11 2.030 
+#11 2.030 Package operations: 6 installs, 0 updates, 0 removals
+#11 2.030 
+#11 2.031   - Installing attrs (26.1.0)
+#11 2.032   - Installing jsonschema (4.26.0)
+#11 2.034   - Installing jsonschema-specifications (2025.9.1)
+#11 2.036   - Installing referencing (0.37.0)
+#11 2.037   - Installing rpds-py (2026.9.1)
+#11 2.038   - Installing typing-extensions (4.16.0)
+#11 DONE 3.7s
+
+#12 [builder 6/7] COPY src ./src
+#12 DONE 0.0s
+
+#13 [builder 7/7] RUN poetry build --format wheel --no-ansi &&     python -m pip install --no-cache-dir --no-deps --no-build-isolation dist/*.whl
+#13 0.825 Building shadow-rpa (0.1.0)
+#13 0.827 Building wheel
+#13 0.828   - Building wheel
+#13 0.845   - Built shadow_rpa-0.1.0-py3-none-any.whl
+#13 1.453 Processing ./dist/shadow_rpa-0.1.0-py3-none-any.whl
+#13 1.457 Installing collected packages: shadow-rpa
+#13 1.530 Successfully installed shadow-rpa-0.1.0
+#13 DONE 1.6s
+
+#14 [checks  3/11] COPY --from=builder /opt/venv /opt/venv
+#14 DONE 0.2s
+
+#15 [checks  4/11] WORKDIR /workspace
+#15 DONE 0.0s
+
+#16 [checks  5/11] COPY pyproject.toml poetry.lock ./
+#16 DONE 0.0s
+
+#17 [checks  6/11] COPY src ./src
+#17 DONE 0.0s
+
+#18 [checks  7/11] COPY tests ./tests
+#18 DONE 0.0s
+
+#19 [checks  8/11] COPY tools ./tools
+#19 DONE 0.0s
+
+#20 [checks  9/11] COPY docs ./docs
+#20 DONE 0.3s
+
+#21 [checks 10/11] COPY README.md CONTRIBUTING.md AGENTS.md .gitignore ./
+#21 DONE 0.0s
+
+#22 [checks 11/11] COPY Dockerfile .dockerignore compose.yaml ./
+#22 DONE 0.0s
+
+#23 exporting to image
+#23 exporting layers
+#23 exporting layers 0.6s done
+#23 exporting manifest sha256:5c86aa26f5d98421bd6676daaa6bea5d1c7f62b5924d5124629fad84672081f3 done
+#23 exporting config sha256:68a0a5a732ca39dc5c8f7d8ef0366d53ab9f0d1a87b98df0af3af657af21d110 done
+#23 exporting attestation manifest sha256:808e685d98e3360a22cdc1d633a5d1ae252bb3d500c885e8a2b03095f5232731 done
+#23 exporting manifest list sha256:08b07705d80a3a7f7d33d5299eb5912685b295ab2a46c6f302167a6a2ae7a604 done
+#23 naming to docker.io/library/shadow-rpa-checks:latest done
+#23 unpacking to docker.io/library/shadow-rpa-checks:latest
+#23 unpacking to docker.io/library/shadow-rpa-checks:latest 0.5s done
+#23 DONE 1.1s
+
+#24 resolving provenance for metadata file
+#24 DONE 0.0s
+ Image shadow-rpa-checks Built 
+ Container shadow-rpa-checks-run-834adea3beac Creating 
+ Container shadow-rpa-checks-run-834adea3beac Created 
+................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 1120 tests in 1.919s
+
+OK
+............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 764 tests in 4.963s
+
+OK
+M0 checks: /workspace
+OK   markdown relative links checked (2020)
+OK   JSON parsed: docs/test-fixtures/s3-cancel-observation-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-receipt-persist-provenance-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-step-event-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-safety-incident-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-content-read-boundary-v1.json
+OK   JSON parsed: docs/test-fixtures/controlled-browser-v2.json
+OK   JSON parsed: docs/test-fixtures/s1-products-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-event-batch-contract-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-terminal-attempt-confirmation-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-verification-authority-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-step-batch-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-step-service-linkage-v1.json
+OK   JSON parsed: docs/test-fixtures/s1-order-boundaries-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-execution-evidence-v1.json
+OK   JSON parsed: docs/test-fixtures/controlled-browser-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-rejected-batch-stop-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-event-envelope-edge-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-attempt-receipt-budget-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-fencing-token-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-terminal-attempt-cleanup-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-event-sequence-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-persist-member-coverage-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-durable-rejection-handoff-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-attempt-event-matrix-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-successful-completion-evidence-v1.json
+OK   JSON parsed: docs/test-fixtures/s2-workflow-v1.json
+OK   JSON parsed: docs/test-fixtures/s3-origin-context-grant-v1.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-red-unit-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v11-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-test-final-identities-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-docker-run-2026-12-17.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-mysql-env-probe-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-review-probes-01-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-review-final-spec-evidence-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-testing-green-spec-continuation02-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-review-contract-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-review-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-env-probe-2026-12-15-02.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-continuation-gate-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v15-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-test-ready-final-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-green-mysql-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-review-baseline-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-test-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-env-probe-2026-12-15-03.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v9-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v3-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-unknown-recovery-2026-12-11-final.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v16-2026-12-19.json
+OK   JSON parsed: docs/test-reports/evidence/s3-successful-completion-review-protected-baseline-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-final2-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m0-signoff-2026-12-15-results.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-review-2026-12-11-binding-probe.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-red-final-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-test-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-review-model-preflight-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-review-final-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-implementation-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m0-final-testing-2026-12-14-initial-results.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-probe-successor-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v4-2026-12-15.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-testing-green-spec-02-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-local-synthetic-content-source-integration-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-protected-delta-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-final-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-content-context-green-initial.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-test-green-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-review-script-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v12-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-review-final-test-verification-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-preparation-freeze-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-ready-final-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v8-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-testing-red-01-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m1-mysql-env-probe-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-green-container-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-review-green-host-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-green-container-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-env-probe-2026-12-15.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-continuation-integration-final-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-test-initial-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-test-preflight-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-test-red-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-initial-m0-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v8-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-review-baseline-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-review-fix-red-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-final2-2026-12-10.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-integration-implementation-authorization-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v6-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-content-context-red.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-red-container-2026-12-15.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-baseline-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-green-host-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v9-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-review-continuation-guards-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-m20-restart-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m0-baseline-acceptance-results-final-01-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-review-probes-02-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-execution-authorization-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-integration-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v7-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-source-runtime-review-protected-inputs-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-review-probe-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-cancel-observation-corrected-red-2026-12-07-metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-test-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-cont-review-inventory-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m0-technical-exit-review-independent-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-oracle-successor-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-red-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-inventory-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-test-initial-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-guard-original-proof-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-green2-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-red-2026-12-15.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m0-trace-migration-final-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-initial-spec-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-review-final-inventory-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-review-probe-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-test-final-spec-2-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v5-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-integration-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-r1-r5-red-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-source-runtime-integration-final-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-initial-target-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-review-fix-green-host-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-red-successor-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v14-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-test-continuation-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-integration-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-green-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-test-final-spec-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-review-fix-green-container-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-review-oracle-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-network-isolation-probe-2026-12-15.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-green-container-2026-12-15.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v15-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-red-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m0-baseline-acceptance-results-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-prepare-01-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v10-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-final-spec-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v6-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-red-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v4-2026-12-15.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-red-final-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-review-blueprint-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-test-red-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-successful-completion-review-execution-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v17-2026-12-19.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-evidence-final-2026-12-10.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-review-continuation-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v17-2026-12-19.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-final-successor-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m0-final-testing-2026-12-14-final-results.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-test-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-initial-unit-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-review-baseline-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-inventory-cardinality-followup-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-content-context-green.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m0-trace-migration-test-red-2026-12-13.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-review-baseline-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-review-probes-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-green-host-2026-12-15.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-handoff-successor-protected-inputs-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-review-red-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-test-red-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-required-fields-content-integration-final-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-test-red-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v14-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v7-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-boundary-direct-red-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-review-oracle-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-red-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-attempt-event-matrix-checks-2026-12-08.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-budget-successor-protected-inputs-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-baseline-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/s3-independent-synthetic-fixture-spec-01-2026-12-12.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-count-content-review-ready-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-integration-guard-maintenance-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-test-green-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-red-subset-proof-2026-12-10.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-inventory-maintenance-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/cli-result-boundary-testing-green-final-m0-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-freeze-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-m20-restart-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/m0-final-review-2026-12-14-initial-audit.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v16-2026-12-19.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v12-2026-12-18.json
+OK   JSON parsed: docs/test-reports/evidence/s3-content-read-boundary-review-final-identities-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-control-plane-order-ingestion-red-mysql-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/m1-browser-env-probe-2026-12-15-04.json
+OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-test-red-2026-12-10.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v10-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v5-2026-12-16.json
+OK   JSON parsed: docs/test-reports/evidence/s3-non-empty-content-test-green-2026-12-11.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-native-correspondence-review-inventory-successor-2026-12-11.json
+OK   JSON parsed: docs/test-reports/evidence/m1-bounded-order-collection-green-host-2026-12-16.metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-verification-authority-final-test-2026-12-11-metadata.json
+OK   JSON parsed: docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v11-2026-12-18.json
+OK   JSON parsed: docs/contracts/workflow.schema.json
+OK   JSON parsed: docs/contracts/openapi.json
+OK   JSON parsed: docs/contracts/examples/collection.workflow.json
+OK   JSON parsed: src/shadow_rpa/workflow/workflow.schema.json
+OK   OpenAPI version is 3.1.0
+OK   OpenAPI $ref targets checked (197; external=1)
+OK   OpenAPI required Agent and artifact paths are present
+OK   workflow JSON Schema is a JSON object
+OK   workflow example basic boundaries passed
+OK   traceability rows checked (42)
+WARN 32 planned test paths are absent; expected before implementation
+SUMMARY ok=219 warnings=1 failures=0

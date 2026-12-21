@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-12T08:36:19.123321+00:00",
+  "scope": "Replacement reviewer independently reread frozen scoped Ready; no source implementation or Green inferred",
+  "protected_count": 59,
+  "protected_unchanged": true,
+  "frozen_sha256": {
+    "docs/adr/0041-shared-synthetic-row-core.md": "a3d483047568818ebfcd6b53c81be9689525fd73146ca26eb550ef09e28291d5",
+    "docs/test-plans/s3-synthetic-row-shared-v1.md": "61f2e92bcd8c3aa85b87947a9ffa514e0f62759cd6d87d3c474f43cd00d16716",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-integration-ready-2026-12-12.json": "2405f41d485abe7cde7739b2c82277bfdb7bb6456b91b76c7c320728c8f420c6"
+  },
+  "new_behavior_test_exists": false
+}

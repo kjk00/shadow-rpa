@@ -1,0 +1,369 @@
+test_r01_creation_decision_rejects_duplicate_take_runtime (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r01_creation_decision_rejects_duplicate_take_runtime) ... FAIL
+test_r01_factory_public_surface (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r01_factory_public_surface) ... FAIL
+test_r02_policy_exact_keys_and_native_ints (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r02_policy_exact_keys_and_native_ints) ... FAIL
+test_r02_policy_trap_does_not_trigger_hooks (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r02_policy_trap_does_not_trigger_hooks) ... FAIL
+test_r02_zero_time_budget_is_budget_exceeded (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r02_zero_time_budget_is_budget_exceeded) ... FAIL
+test_r04_control_fixture_deep_copies_inputs (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r04_control_fixture_deep_copies_inputs) ... FAIL
+test_r04_control_fixture_exact_tuple_and_dicts (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r04_control_fixture_exact_tuple_and_dicts) ... FAIL
+test_r04_control_fixture_scope_must_reference_existing_output (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r04_control_fixture_scope_must_reference_existing_output) ... FAIL
+test_r04_control_management_full_validation_before_change (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r04_control_management_full_validation_before_change) ... FAIL
+test_r18_clock_advance_rejects_non_native_delta (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r18_clock_advance_rejects_non_native_delta) ... FAIL
+test_r18_clock_exact_modes_and_initial_ns (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r18_clock_exact_modes_and_initial_ns) ... FAIL
+test_r19_probe_exact_script_shape_and_actions (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r19_probe_exact_script_shape_and_actions) ... FAIL
+test_r19_probe_rejects_duplicate_stage_ordinal_and_label (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r19_probe_rejects_duplicate_stage_ordinal_and_label) ... FAIL
+test_r29_runtime_disabled_methods_are_visible_contract (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r29_runtime_disabled_methods_are_visible_contract) ... FAIL
+
+======================================================================
+FAIL: test_r01_creation_decision_rejects_duplicate_take_runtime (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r01_creation_decision_rejects_duplicate_take_runtime)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 101, in test_r01_creation_decision_rejects_duplicate_take_runtime
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r01_factory_public_surface (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r01_factory_public_surface)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 93, in test_r01_factory_public_surface
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r02_policy_exact_keys_and_native_ints (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r02_policy_exact_keys_and_native_ints)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 112, in test_r02_policy_exact_keys_and_native_ints
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r02_policy_trap_does_not_trigger_hooks (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r02_policy_trap_does_not_trigger_hooks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 130, in test_r02_policy_trap_does_not_trigger_hooks
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r02_zero_time_budget_is_budget_exceeded (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r02_zero_time_budget_is_budget_exceeded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 143, in test_r02_zero_time_budget_is_budget_exceeded
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r04_control_fixture_deep_copies_inputs (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r04_control_fixture_deep_copies_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 175, in test_r04_control_fixture_deep_copies_inputs
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r04_control_fixture_exact_tuple_and_dicts (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r04_control_fixture_exact_tuple_and_dicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 153, in test_r04_control_fixture_exact_tuple_and_dicts
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r04_control_fixture_scope_must_reference_existing_output (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r04_control_fixture_scope_must_reference_existing_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 167, in test_r04_control_fixture_scope_must_reference_existing_output
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r04_control_management_full_validation_before_change (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r04_control_management_full_validation_before_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 189, in test_r04_control_management_full_validation_before_change
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r18_clock_advance_rejects_non_native_delta (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r18_clock_advance_rejects_non_native_delta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 215, in test_r18_clock_advance_rejects_non_native_delta
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r18_clock_exact_modes_and_initial_ns (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r18_clock_exact_modes_and_initial_ns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 200, in test_r18_clock_exact_modes_and_initial_ns
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r19_probe_exact_script_shape_and_actions (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r19_probe_exact_script_shape_and_actions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 224, in test_r19_probe_exact_script_shape_and_actions
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r19_probe_rejects_duplicate_stage_ordinal_and_label (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r19_probe_rejects_duplicate_stage_ordinal_and_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 240, in test_r19_probe_rejects_duplicate_stage_ordinal_and_label
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+======================================================================
+FAIL: test_r29_runtime_disabled_methods_are_visible_contract (test_synthetic_source_skeleton.SyntheticSourceSkeletonTests.test_r29_runtime_disabled_methods_are_visible_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 76, in module
+    module = importlib.import_module(MODULE)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/jj/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'shadow_rpa.execution.synthetic_source'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 249, in test_r29_runtime_disabled_methods_are_visible_contract
+    module = self.module()
+             ^^^^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_synthetic_source_skeleton.py", line 78, in module
+    self.fail(MISSING)
+AssertionError: RED: target module shadow_rpa.execution.synthetic_source is not implemented
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.009s
+
+FAILED (failures=14)

@@ -1,0 +1,179 @@
+{
+  "evidence_id": "m0-technical-exit-review-independent-2026-12-13",
+  "reviewer": "independent review role",
+  "created_at_utc": "2026-12-13T04:11:16Z",
+  "verdict": "approve M0 technical exit within ADR-0043/0044 scope; does not approve business requirements, UAT, production release, or M1 readiness",
+  "environment": {
+    "project_python": "Python 3.12.15 (.venv)",
+    "system_python": "Python 3.15.0",
+    "poetry": "not on PATH",
+    "pytest": "not installed in project environment",
+    "jsonschema": "available in project environment; unavailable in system Python",
+    "dependency_changes": "none"
+  },
+  "independent_commands": [
+    {
+      "command": ".venv/bin/python -B -m unittest discover -s tests/spec -p test_m0_trace_migration.py -q",
+      "started_at_utc": "2026-12-13T04:07:57.596Z",
+      "finished_at_utc": "2026-12-13T04:07:57.832Z",
+      "exit_code": 0,
+      "result": "5 tests passed, including existing exit report and exact row binding"
+    },
+    {
+      "command": ".venv/bin/python -B -m unittest discover -s tests/spec -p test_traceability_contract.py -q",
+      "started_at_utc": "2026-12-13T04:07:57.599Z",
+      "finished_at_utc": "2026-12-13T04:07:57.791Z",
+      "exit_code": 0,
+      "result": "6 tests passed"
+    },
+    {
+      "command": ".venv/bin/python -B -m unittest discover -s tests/spec -p test_state_spec_consistency.py -q",
+      "started_at_utc": "2026-12-13T04:07:57.599Z",
+      "finished_at_utc": "2026-12-13T04:07:57.800Z",
+      "exit_code": 0,
+      "result": "6 tests passed"
+    },
+    {
+      "command": ".venv/bin/python -B -m unittest discover -s tests/spec -p test_proposed_operating_targets.py -q",
+      "started_at_utc": "2026-12-13T04:07:57.599Z",
+      "finished_at_utc": "2026-12-13T04:07:57.797Z",
+      "exit_code": 0,
+      "result": "6 tests passed"
+    },
+    {
+      "command": ".venv/bin/python -B -m unittest discover -s tests/spec -q",
+      "started_at_utc": "2026-12-13T04:07:57.599Z",
+      "finished_at_utc": "2026-12-13T04:07:59.936Z",
+      "exit_code": 0,
+      "result": "764 specification tests passed"
+    },
+    {
+      "command": ".venv/bin/python -B -m unittest discover -s tests/unit -q",
+      "started_at_utc": "2026-12-13T04:07:57.599Z",
+      "finished_at_utc": "2026-12-13T04:07:58.452Z",
+      "exit_code": 0,
+      "result": "974 unit tests passed"
+    },
+    {
+      "command": "python3 -B tools/check_m0.py",
+      "started_at_utc": "2026-12-13T04:07:57.599Z",
+      "finished_at_utc": "2026-12-13T04:07:58.086Z",
+      "exit_code": 0,
+      "result": "293 OK, 1 expected warning for 36 future planned paths, 0 failures"
+    },
+    {
+      "command": "git diff --check",
+      "started_at_utc": "2026-12-13T04:07:57.599Z",
+      "finished_at_utc": "2026-12-13T04:07:57.764Z",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "command": ".venv/bin/python -B -c [independent byte round-trip, 24 target-cell mutations, one business-row mutation, and two v3 manifest-chain checks]",
+      "started_at_utc": "2026-12-13T04:08:40.751Z",
+      "finished_at_utc": "2026-12-13T04:08:40.901Z",
+      "exit_code": 0,
+      "result": "baseline restored byte-for-byte; all 24 target status/evidence variants and the business-row mutation rejected; both v3 successor chains linked and protected identities matched"
+    }
+  ],
+  "trace_integrity": {
+    "baseline_sha256": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c",
+    "current_sha256": "b249df0c1f527d7179f98f031bbe43dddeef6c8aa45996956596315402005629",
+    "changed_cells": [
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ]
+    ],
+    "rows": 42,
+    "columns": 9,
+    "reverse_normalization_exact": true,
+    "remaining_39_rows_byte_identical": true,
+    "exit_report_exists_and_bound": true
+  },
+  "historical_protection": {
+    "temporary_baseline_entries": 69,
+    "unchanged": 45,
+    "changed": 24,
+    "changed_scope": "trace.csv and 23 old specification guards adapted to use exact byte normalization",
+    "transitive_old_new_hash_references": "only old trace baseline digest references were found; all v3 manifest protected identities independently matched normalized/current inputs",
+    "v3_manifest_hash_diffs": {
+      "budget": [
+        "tests/spec/test_rejected_batch_stop_spec.py",
+        "tests/spec/test_durable_rejection_handoff_spec.py"
+      ],
+      "handoff": [
+        "tests/spec/test_rejected_batch_stop_spec.py"
+      ]
+    }
+  },
+  "recorded_raw_outputs": {
+    "metadata": {
+      "path": "docs/test-reports/evidence/m0-trace-migration-final-2026-12-13.json",
+      "sha256": "48dcf6ddb274b5915f038f5f43b63bf745030b70532eb0861c0862386b73e3ee"
+    },
+    "migration": {
+      "path": "docs/test-reports/evidence/m0-trace-migration-final-01-2026-12-13.txt",
+      "sha256": "8f4d808e32a22858edeb6850e97ebf238ff238f95376e10af052ce5515331a84"
+    },
+    "spec": {
+      "path": "docs/test-reports/evidence/m0-trace-migration-final-02-2026-12-13.txt",
+      "sha256": "5ba8f50df13d0f7a7ed973ccd6ff10accdd450aa6fcc5ae64ad6dad4579298b1"
+    },
+    "unit": {
+      "path": "docs/test-reports/evidence/m0-trace-migration-final-03-2026-12-13.txt",
+      "sha256": "10c9ad2f48aeceea50784df1ac1cbc5e79f7c8f0ad1148954ee594356be22f6d"
+    },
+    "m0": {
+      "path": "docs/test-reports/evidence/m0-trace-migration-final-04-2026-12-13.txt",
+      "sha256": "4ff008ce81ba919d9c69b34176ef59df8471436b7aaa773e773129556d0c00f5"
+    },
+    "diff": {
+      "path": "docs/test-reports/evidence/m0-trace-migration-final-05-2026-12-13.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "checked_input_sha256": {
+    "docs/traceability.csv": "b249df0c1f527d7179f98f031bbe43dddeef6c8aa45996956596315402005629",
+    "docs/test-fixtures/m0-traceability-pre-migration.csv": "de589584497c083ed24318fad973957a93b5f7f101e36ee2c486d9bcb267fc1c",
+    "docs/test-reports/m0-technical-exit-2026-12-13.md": "ff34438b3bcd3ee499eff3e147a0c087181fe9359ad1b063c12bf427ffd63f21",
+    "tools/m0_trace_migration.py": "033bbc9517a153e28360ccb646ba827d71b789818aa189918bd132701f9d87c1",
+    "tests/spec/test_m0_trace_migration.py": "7dcbdaf04808725786dcaa48933209378a7d89ebd8fc5e6eb19ed7d4c95f38cc",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v3-2026-12-13.json": "17c7ccd3a2b38f44d6e5df74ad8542bd142c1e874ba86e59b03dc1026b9c120c",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v3-2026-12-13.json": "26845f24c3b29e61a84eff289a91cb907522e99ad68e2d131761247788387fce"
+  },
+  "final_document_checks": {
+    "command": "python3 -B tools/check_m0.py",
+    "started_at_utc": "2026-12-13T04:13:37.234Z",
+    "finished_at_utc": "2026-12-13T04:13:37.592Z",
+    "exit_code": 0,
+    "result": "295 OK, 1 expected warning, 0 failures; 1393 markdown links checked"
+  },
+  "final_diff_check": {
+    "command": "git diff --check",
+    "started_at_utc": "2026-12-13T04:13:37.240Z",
+    "finished_at_utc": "2026-12-13T04:13:37.386Z",
+    "exit_code": 0
+  },
+  "m1_readiness": "not Ready: planned browser-boundary scenarios require real Chromium startup/navigation and observed network isolation; no such environment evidence exists yet"
+}

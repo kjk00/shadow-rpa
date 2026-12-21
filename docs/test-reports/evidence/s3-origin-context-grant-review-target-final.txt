@@ -1,0 +1,36 @@
+S3.11 independent review target evidence
+command: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -B -m unittest discover -s tests/spec -p test_origin_context_grant_spec.py -v
+utc_start: 2026-12-09T13:10:22.322427Z
+utc_end: 2026-12-09T13:10:22.427607Z
+exit_code: 0
+result: 13/13 passed; failures=0; errors=0; skipped=0
+classification: M0 synthetic static specification only; no business implementation or TDD claim
+input_sha256:
+  docs/adr/0028-origin-context-grant.md: 534214719b852a54db9367d196994b115178fbf306c338d36a2e306a682a7606
+  docs/test-fixtures/s3-origin-context-grant-v1.json: 17a2318c71acb5ae38c8c2897f27f2b2a3ec6e32bd27cf79e865e22e0e3b4eb1
+  docs/test-plans/s3-origin-context-grant-v1.md: 34162421f28cb97c5e913c5dd8b0658f297a205ca7a5c78cd41a4952ba828fe4
+  tests/spec/test_origin_context_grant_spec.py: c24f42827581b10fd3daa9f0e33254629775b5f0bd386e59d4bcb8314dbeeca9
+protection_stability: four core hashes match frozen values; 49 protected inputs and exact 13-file source set matched by independent audit
+stdout_summary: unittest ran 13 tests in 0.001s; OK
+RAW STDOUT
+
+RAW STDERR
+test_aliases_share_origin_registration_and_group_generation (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_aliases_share_origin_registration_and_group_generation) ... ok
+test_closed_and_revoked_authorization_do_not_revoke_input_trust (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_closed_and_revoked_authorization_do_not_revoke_input_trust) ... ok
+test_commit_binding_current_gates_and_new_batch_qualification (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_commit_binding_current_gates_and_new_batch_qualification) ... ok
+test_context_lookup_does_not_make_handle_bearer_authority (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_context_lookup_does_not_make_handle_bearer_authority) ... ok
+test_fixture_identity_requirement_and_static_scope (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_fixture_identity_requirement_and_static_scope) ... ok
+test_grant_atomic_target_rollback_and_unknown (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_grant_atomic_target_rollback_and_unknown) ... ok
+test_grant_issue_current_facts_and_saved_key_precedence (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_grant_issue_current_facts_and_saved_key_precedence) ... ok
+test_group_close_revoke_and_repeat_share_all_aliases (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_group_close_revoke_and_repeat_share_all_aliases) ... ok
+test_registration_needs_independent_members_and_bound_execution (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_registration_needs_independent_members_and_bound_execution) ... ok
+test_registration_slot_cannot_replace_immutable_inputs (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_registration_slot_cannot_replace_immutable_inputs) ... ok
+test_runtime_and_trace_remain_unexecuted (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_runtime_and_trace_remain_unexecuted) ... ok
+test_two_serialized_group_revocation_orders_keep_input_trust (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_two_serialized_group_revocation_orders_keep_input_trust) ... ok
+test_two_serialized_input_revocation_orders_preserve_prior_commits (test_origin_context_grant_spec.OriginContextGrantSpecTests.test_two_serialized_input_revocation_orders_preserve_prior_commits) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
+

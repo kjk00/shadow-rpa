@@ -1,0 +1,10 @@
+host command: poetry check --lock
+host result: not_run (poetry executable absent in this host shell; exit code 127)
+
+container equivalent: Dockerfile builder step
+  RUN poetry check --lock && poetry install --only main --no-root --no-ansi
+evidence: docs/test-reports/evidence/m1-cli-composition-docker-checks-build-2026-12-16.txt
+  line 34 shows the step; `docker compose ... build checks` completed with exit code 0.
+
+No dependency or lock file was modified by this slice; pyproject.toml and poetry.lock
+remain at the frozen hashes recorded in the implementation report.

@@ -1,0 +1,14 @@
+test_current_traceability_is_the_unique_exact_three_row_migration (test_m0_trace_migration.M0TraceMigrationTests.test_current_traceability_is_the_unique_exact_three_row_migration) ... FAIL
+
+======================================================================
+FAIL: test_current_traceability_is_the_unique_exact_three_row_migration (test_m0_trace_migration.M0TraceMigrationTests.test_current_traceability_is_the_unique_exact_three_row_migration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_m0_trace_migration.py", line 56, in test_current_traceability_is_the_unique_exact_three_row_migration
+    self.assertEqual(actual, self.migrated, "only the three approved M0 status/evidence cells may change")
+AssertionError: b'req[201 chars].py,planned,not_run\nREQ-EXEC-001,AC-EXEC-001-[5418 chars]un\n' != b'req[201 chars].py,passed,docs/test-reports/m0-technical-exit[5541 chars]un\n' : only the three approved M0 status/evidence cells may change
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

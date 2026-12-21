@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-12T10:48:30.679625+00:00",
+  "decision": "Authorize one bounded preparatory fixture execution on runner-owned temporary parent/two roots and identity-checked cleanup. No runtime/control/business implementation or reader Ready.",
+  "frozen_sha256": {
+    "docs/adr/0042-independent-synthetic-fixture-publication.md": "702cb4c13f1a9a965c14e1e9f8c63d81164c7fe3ba0dbd2bc99a18b8fa627f43",
+    "docs/test-plans/s3-independent-synthetic-fixture-v1.md": "e745c681908e80723e47ef45cbb5530f2cc2e2902a5fa740d0fda1fe12bc9115",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-prepare-2026-12-12.py": "5821e5b8e7e3c1a70cf08ebe5085fd36fcd37f14ee9282f46f56f89cca271a97"
+  },
+  "independent_review": "docs/test-reports/evidence/s3-independent-synthetic-fixture-review-script-2026-12-12.json",
+  "qualified_publication": false,
+  "reader_ready": false
+}

@@ -1,0 +1,34 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/spec",
+    "-p",
+    "test_receipt_persist_provenance_spec.py",
+    "-v"
+  ],
+  "started_utc": "2026-12-09T05:21:22.229887+00:00",
+  "ended_utc": "2026-12-09T05:21:22.290444+00:00",
+  "exit_code": 0,
+  "input_before": {
+    "docs/adr/0027-receipt-persist-provenance.md": "c6b38c97a539596c235386206dea3915d9147ee799bcf5bb79c651aa751203d2",
+    "docs/test-fixtures/s3-receipt-persist-provenance-v1.json": "710c09f723b3e2d0f191ef829ec26ea3a878027ea96e758b8019d336d01110f5",
+    "docs/test-plans/s3-receipt-persist-provenance-v1.md": "2596b1603506d9148f3a59f5cee4481f2a40fd7fafc6ee73cf193d7058196bb8",
+    "tests/spec/test_receipt_persist_provenance_spec.py": "4ee594d5fe92d8711ea816d5a36d302ea28f50614e02e91663bade6e11107a7a",
+    "docs/test-reports/evidence/s3-receipt-persist-provenance-review-audit.py": "f4422e74611f8e99258dc241519bc5f4f0caa92b3b4230d2c212591dbf49bd87",
+    "docs/test-reports/evidence/s3-receipt-persist-provenance-review-protected-inputs.txt": "c1f5283f802ea572238e79ee596d22e2385ced5058720ba8d83978a85e879cf1"
+  },
+  "input_after": {
+    "docs/adr/0027-receipt-persist-provenance.md": "c6b38c97a539596c235386206dea3915d9147ee799bcf5bb79c651aa751203d2",
+    "docs/test-fixtures/s3-receipt-persist-provenance-v1.json": "710c09f723b3e2d0f191ef829ec26ea3a878027ea96e758b8019d336d01110f5",
+    "docs/test-plans/s3-receipt-persist-provenance-v1.md": "2596b1603506d9148f3a59f5cee4481f2a40fd7fafc6ee73cf193d7058196bb8",
+    "tests/spec/test_receipt_persist_provenance_spec.py": "4ee594d5fe92d8711ea816d5a36d302ea28f50614e02e91663bade6e11107a7a",
+    "docs/test-reports/evidence/s3-receipt-persist-provenance-review-audit.py": "f4422e74611f8e99258dc241519bc5f4f0caa92b3b4230d2c212591dbf49bd87",
+    "docs/test-reports/evidence/s3-receipt-persist-provenance-review-protected-inputs.txt": "c1f5283f802ea572238e79ee596d22e2385ced5058720ba8d83978a85e879cf1"
+  },
+  "raw_sha256": "a3a0cf3ecceb248dda6ad4b29111fa067ec52702f4b53bf60f41d5b691b969f9"
+}

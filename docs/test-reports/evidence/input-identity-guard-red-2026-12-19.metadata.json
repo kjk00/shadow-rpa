@@ -1,0 +1,34 @@
+{
+  "node": "ADR-0059 input identity three-way guard",
+  "kind": "red_behavior_observation",
+  "utc_start": "2026-12-19T11:03:32Z",
+  "command": ".venv/bin/python -B -m unittest tests.spec.test_input_identity_guard_spec -v",
+  "exit_code": 1,
+  "tests_run": 10,
+  "failures": 6,
+  "errors": 0,
+  "failed_cases": [
+    "test_g02_baseline_drift_n1_core",
+    "test_g03_window_drift",
+    "test_g04_missing_in_before",
+    "test_g05_extra_in_before",
+    "test_g06_after_only_missing",
+    "test_g07_compound_with_mutual_exclusion"
+  ],
+  "failure_type": "AssertionError",
+  "red_is_behavioral": true,
+  "notes": "Legacy two-way baseline implementation (input_stable = before == after) fails G02/G03/G04/G05/G06/G07 with AssertionError; no ImportError/ModuleNotFoundError/TypeError/signature mismatch. G02 is the N1 core: before==after but before!=baseline is misjudged stable=True by the legacy logic.",
+  "test_file": "tests/spec/test_input_identity_guard_spec.py",
+  "test_file_sha256": "dca531f76398a37c790308cf62eef25fc979eb785e08c76f9a22ab9918c6e7e5",
+  "baseline_impl": "docs/test-reports/evidence/input-identity-guard-red-baseline-2026-12-19.py",
+  "baseline_impl_sha256": "6124da3c4526877d9f51e4bf1fc34b9ced959193c064e8aaafec74df08c6a5e2",
+  "raw_file": "docs/test-reports/evidence/input-identity-guard-red-2026-12-19.txt",
+  "raw_sha256": "c73981ee86f57b9705ff97cd16e1735600c15a4994a2d1aa9be0d925b2591cd0",
+  "spec_freeze": {
+    "adr": "docs/adr/0059-input-identity-three-way-guard.md",
+    "adr_sha256": "a3422cae13031844f6efe2a09d55876385f0f6e136e9c478b73ffab240f82b93",
+    "test_plan": "docs/test-plans/input-identity-three-way-guard-v1.md",
+    "test_plan_sha256": "e2e3d12f6017bd37c19c538c4f3dd6a2c8dffb6f73fe5c9f9e0724a54728194b"
+  },
+  "boundary": "Pure engineering guard; not business behavior; no product source, runner, frozen evidence, protected manifest, business AC/trace changed; no commit/publish/.legacy."
+}

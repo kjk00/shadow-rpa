@@ -1,0 +1,128 @@
+{
+  "classification": "m1_bounded_order_collection_review_fix_green_host_regression",
+  "recorded_utc": "2026-12-16T03:53:19.955531+00:00",
+  "runs": [
+    {
+      "name": "unit",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-v"
+      ],
+      "started_utc": "2026-12-16T03:53:13.121712+00:00",
+      "finished_utc": "2026-12-16T03:53:13.801551+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-bounded-order-collection-review-fix-green-unit-2026-12-16.txt",
+      "output_sha256": "e4080bb0533822dd4767e8331ef0e3b9d47591a102f910ad7158c727c205ed61"
+    },
+    {
+      "name": "spec",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-v"
+      ],
+      "started_utc": "2026-12-16T03:53:13.807132+00:00",
+      "finished_utc": "2026-12-16T03:53:18.512881+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-bounded-order-collection-review-fix-green-spec-2026-12-16.txt",
+      "output_sha256": "ff1e703316bb1ac655f10d15670299b5ce20be5efa54abb7ae39008953a92f19"
+    },
+    {
+      "name": "m0",
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "tools/check_m0.py"
+      ],
+      "started_utc": "2026-12-16T03:53:18.518905+00:00",
+      "finished_utc": "2026-12-16T03:53:19.322469+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-bounded-order-collection-review-fix-green-m0-2026-12-16.txt",
+      "output_sha256": "6dc68bd23f8d89ccc6f2dffbc21e9eb428d209734759f4f609b7e48344f492bd"
+    },
+    {
+      "name": "poetry_lock",
+      "command": [
+        "/Users/jj/.local/bin/poetry",
+        "check",
+        "--lock"
+      ],
+      "started_utc": "2026-12-16T03:53:19.327271+00:00",
+      "finished_utc": "2026-12-16T03:53:19.890296+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-bounded-order-collection-review-fix-green-poetry-lock-2026-12-16.txt",
+      "output_sha256": "a2428ed4ae02d9dbfff2895449321f5a297182c3fd189cddfe630c6e0fa76747"
+    },
+    {
+      "name": "diff_check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_utc": "2026-12-16T03:53:19.895192+00:00",
+      "finished_utc": "2026-12-16T03:53:19.924749+00:00",
+      "exit_code": 0,
+      "output_path": "docs/test-reports/evidence/m1-bounded-order-collection-review-fix-green-diff-check-2026-12-16.txt",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inputs_before": {
+    "src/shadow_rpa/collection/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/shadow_rpa/collection/bounded.py": "062f55d4a9bb0b6d133fb489763f30df4f3d7aaa6f716a0d3a4ba8e00bc4bcb9",
+    "src/shadow_rpa/browser/__init__.py": "fc329f355248f15d566d7bf0099a9f885ebd811f9faa98200d9fe38558b6aea2",
+    "src/shadow_rpa/browser/_faults.py": "68f5dc95de41f936e50f28956046487df6042646deb51e385a9743c5b8349edb",
+    "src/shadow_rpa/browser/_fixture.py": "670444b306d767bc378a479d570beece2e211cbabda93e19d9e3df3aec4b51f1",
+    "src/shadow_rpa/browser/_network.py": "195145f8b967df34dde9d23f5e5c517bb41824a420189b0b860e9a78278a60e2",
+    "src/shadow_rpa/browser/boundary.py": "bd42dc6bffd319c17a9a29b9d0c9a913dd8dec437f1ab3742e976fd051b361fe",
+    "tests/collection/test_bounded_order_collection.py": "1a9295b757b2d669c33b4b8f2235e5c668a788527ca3cc0ae3abde866e016b45",
+    "tests/browser/test_controlled_store_adapter.py": "1a5b067df85e33051875e85be12a485ba5ada6fa2dcc377a1ca80c3aaeac34b5",
+    "tests/security/test_restricted_execution.py": "2b879531487d9ffdcc2a72854e80f4a4dbb269954bcb5f96447ec4457d387dff",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "596bb00e374f4cb44ae4bbadc7feeb1f3ea20667c23ffa3b3b4784d99dbd3624",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "74bd95de58d0cbf0c7dd866c8fa22283b0c5ebc6b7673bf25232a6ef3cb4832a",
+    "tests/spec/test_rejected_batch_stop_spec.py": "09455b742eb8d10579a5eb18b81aa60043adbffa948fa2b4f4fe70c2b17df12a",
+    "tests/spec/test_safety_incident_spec.py": "cafba8cf650dfe2619435c471d4c5f03907940e4acdd95da8b4bf509bf10cdee",
+    "tests/spec/test_step_service_linkage_spec.py": "3c5952ee50d220462ab177a9f24d9608c528ef633bf4010ec814cbbc436a66f5",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "c78ad5da028b4f60b30224d0daac3626787e16879ce98c89e2f6762c34e2dc98",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v7-2026-12-16.json": "e9909e79c0bd66a5462faed8d5e3f9dd307ec48d7b9cd26c4a4aa7a563893a72",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v7-2026-12-16.json": "b9ab27db4a095b8b920d2a6f25d30de8ee3e9ba08815c8002dd0de1aad15a6dc",
+    "docs/test-fixtures/controlled-browser-v1.json": "342e4e03d57b10636933420e910916604be603e0322929c21289d78497c61dcb",
+    "docs/test-fixtures/controlled-browser-v2.json": "9ecf9994ef36cc0e8d31df785c357ff263d1ba5ec481b855f210521379ef6651",
+    "docs/adr/0049-m1-bounded-order-collection-contract.md": "61a4eb13805aa79e2a6b7bf1e358d1b1b8c7d0c47c06bcba761cb99db6aab55e"
+  },
+  "inputs_after": {
+    "src/shadow_rpa/collection/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/shadow_rpa/collection/bounded.py": "062f55d4a9bb0b6d133fb489763f30df4f3d7aaa6f716a0d3a4ba8e00bc4bcb9",
+    "src/shadow_rpa/browser/__init__.py": "fc329f355248f15d566d7bf0099a9f885ebd811f9faa98200d9fe38558b6aea2",
+    "src/shadow_rpa/browser/_faults.py": "68f5dc95de41f936e50f28956046487df6042646deb51e385a9743c5b8349edb",
+    "src/shadow_rpa/browser/_fixture.py": "670444b306d767bc378a479d570beece2e211cbabda93e19d9e3df3aec4b51f1",
+    "src/shadow_rpa/browser/_network.py": "195145f8b967df34dde9d23f5e5c517bb41824a420189b0b860e9a78278a60e2",
+    "src/shadow_rpa/browser/boundary.py": "bd42dc6bffd319c17a9a29b9d0c9a913dd8dec437f1ab3742e976fd051b361fe",
+    "tests/collection/test_bounded_order_collection.py": "1a9295b757b2d669c33b4b8f2235e5c668a788527ca3cc0ae3abde866e016b45",
+    "tests/browser/test_controlled_store_adapter.py": "1a5b067df85e33051875e85be12a485ba5ada6fa2dcc377a1ca80c3aaeac34b5",
+    "tests/security/test_restricted_execution.py": "2b879531487d9ffdcc2a72854e80f4a4dbb269954bcb5f96447ec4457d387dff",
+    "tests/spec/test_attempt_receipt_budget_spec.py": "596bb00e374f4cb44ae4bbadc7feeb1f3ea20667c23ffa3b3b4784d99dbd3624",
+    "tests/spec/test_durable_rejection_handoff_spec.py": "74bd95de58d0cbf0c7dd866c8fa22283b0c5ebc6b7673bf25232a6ef3cb4832a",
+    "tests/spec/test_rejected_batch_stop_spec.py": "09455b742eb8d10579a5eb18b81aa60043adbffa948fa2b4f4fe70c2b17df12a",
+    "tests/spec/test_safety_incident_spec.py": "cafba8cf650dfe2619435c471d4c5f03907940e4acdd95da8b4bf509bf10cdee",
+    "tests/spec/test_step_service_linkage_spec.py": "3c5952ee50d220462ab177a9f24d9608c528ef633bf4010ec814cbbc436a66f5",
+    "tests/spec/test_terminal_attempt_cleanup_spec.py": "c78ad5da028b4f60b30224d0daac3626787e16879ce98c89e2f6762c34e2dc98",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v7-2026-12-16.json": "e9909e79c0bd66a5462faed8d5e3f9dd307ec48d7b9cd26c4a4aa7a563893a72",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v7-2026-12-16.json": "b9ab27db4a095b8b920d2a6f25d30de8ee3e9ba08815c8002dd0de1aad15a6dc",
+    "docs/test-fixtures/controlled-browser-v1.json": "342e4e03d57b10636933420e910916604be603e0322929c21289d78497c61dcb",
+    "docs/test-fixtures/controlled-browser-v2.json": "9ecf9994ef36cc0e8d31df785c357ff263d1ba5ec481b855f210521379ef6651",
+    "docs/adr/0049-m1-bounded-order-collection-contract.md": "61a4eb13805aa79e2a6b7bf1e358d1b1b8c7d0c47c06bcba761cb99db6aab55e"
+  },
+  "inputs_stable": true
+}

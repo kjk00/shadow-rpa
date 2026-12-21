@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-19T05:09:56Z",
+  "command": ".venv/bin/python -B -m unittest discover -s tests/unit -p test_synthetic_source_reader_close_hardening.py -v",
+  "exit": 1,
+  "result": "4 tests, 13 failures, 0 errors",
+  "red_is_behavioral": true,
+  "note": "Unhardened source f5beb7de: success paths C01-C09 become rejected/UNAVAILABLE on close OSError; E01/E02 mask SNAPSHOT/PACKAGE as UNAVAILABLE. C00 ordinal probe is a regression guard passing pre-implementation.",
+  "sha256": {
+    "docs/adr/0058-synthetic-reader-close-isolation.md": "182188df013be490ddb49d29d127c315181c7fe69de0a0be589ab6be6e90a581",
+    "docs/test-plans/s3-synthetic-reader-close-hardening-v1.md": "5eff9787e851571534616df6bca90c390a58de13ba6b5050089dbf8e8f11f3e1",
+    "docs/reviews/s3-synthetic-reader-close-hardening-ready-2026-12-19.md": "4a37f7e3014199dbbc624676e78d2e3a308a28d94a378d4529c826c97ff77c50",
+    "tests/unit/test_synthetic_source_reader_close_hardening.py": "59a5823673aa39647b5d61c207a34d55f0cbdd3ccfa696d631a4071129f060e8",
+    "src/shadow_rpa/execution/synthetic_source.py": "f5beb7ded3a9635717929b8c52f67a3a90ad36cf8345f06ff53cef7a3018957e",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-synthetic-reader-close-hardening-red-2026-12-19.txt": "31d8e20ea1d0c371dea738b0adca1b2daae92c683a30671b5ad64f6e9a8345fa"
+  },
+  "post_red_hardened_source_sha256": "9c31ac24a589cc95fdb7ed1e1a5b70bcd4b8036562e25954e18fa860c8a493c5"
+}

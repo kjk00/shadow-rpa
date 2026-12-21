@@ -1,0 +1,58 @@
+{
+  "tests/spec/test_step_service_linkage_spec.py": {
+    "original_sha256": "e56eb9f9cd6e26aa9c2596b385741247122ef567fcec87d8c9620efc9b01c50a",
+    "final_sha256": "85c83b825f9a9a6a97c4c4439c7ea1cb459799fe4307902eb8f050e436a4e429",
+    "reconstructed_original_matches_preexisting_baseline": true,
+    "original_ast_test_methods": 14,
+    "final_ast_test_methods": 14,
+    "allowed_maintenance_only": true
+  },
+  "tests/spec/test_safety_incident_spec.py": {
+    "original_sha256": "c3d57426b2ac9cbf0dbdf1c301d2f292e4e1408d75bcfd5ba9924e9ad30a84f2",
+    "final_sha256": "2d18e17fbe2e7378013226bd277cef6f676671b1f098cc21b3de857806c1b5db",
+    "reconstructed_original_matches_preexisting_baseline": true,
+    "original_ast_test_methods": 14,
+    "final_ast_test_methods": 14,
+    "allowed_maintenance_only": true
+  },
+  "tests/spec/test_terminal_attempt_confirmation_spec.py": {
+    "original_sha256": "52419e39675fb63824fb5708df228a589f0d364078ef0b6c00c7af39b9226d80",
+    "final_sha256": "de165661d245010b35aac866897ea4441cd1ddf9855ce1bcbd9691d20aa81bad",
+    "reconstructed_original_matches_preexisting_baseline": true,
+    "original_ast_test_methods": 8,
+    "final_ast_test_methods": 8,
+    "allowed_maintenance_only": true
+  },
+  "tests/spec/test_terminal_attempt_cleanup_spec.py": {
+    "original_sha256": "6b0d91651ec9bedf961ada115ff8f353a200c4a8f7a07659d630524ecb30d3cb",
+    "final_sha256": "be12a08433bbfeeb8a1f63f8946aa5be680678b06e79f035c77c88570f91b8cf",
+    "reconstructed_original_matches_preexisting_baseline": true,
+    "original_ast_test_methods": 14,
+    "final_ast_test_methods": 14,
+    "allowed_maintenance_only": true
+  },
+  "tests/spec/test_rejected_batch_stop_spec.py": {
+    "original_sha256": "d5152cb0538e31b30467d3274f3227d8db552bd3e78d0e8bc3dd632b435a6f01",
+    "final_sha256": "ef04f32cce9520432a74e9cc1d9e46c3d85aa38cd37280cc1fc106f25812ec39",
+    "reconstructed_original_matches_preexisting_baseline": true,
+    "original_ast_test_methods": 18,
+    "final_ast_test_methods": 18,
+    "allowed_maintenance_only": true
+  },
+  "tests/spec/test_attempt_receipt_budget_spec.py": {
+    "original_sha256": "0277e629240f43bc16dc37fd15aa50e7896fc969e938e0f7976a7928e732a0aa",
+    "final_sha256": "1022594427507e763bb63d4b72c99a165ac93728afd41fe73dbcee3b639770fb",
+    "reconstructed_original_matches_preexisting_baseline": true,
+    "original_ast_test_methods": 19,
+    "final_ast_test_methods": 19,
+    "allowed_maintenance_only": true
+  },
+  "tests/spec/test_durable_rejection_handoff_spec.py": {
+    "original_sha256": "89717156e6dd0207131b36bdae8257807e92d5c11905732be2dd430251ade41e",
+    "final_sha256": "f091a08277e9ff18f09e9efafb6ed95655c8473dcae01506bafc841b6964de27",
+    "reconstructed_original_matches_preexisting_baseline": true,
+    "original_ast_test_methods": 28,
+    "final_ast_test_methods": 28,
+    "allowed_maintenance_only": true
+  }
+}

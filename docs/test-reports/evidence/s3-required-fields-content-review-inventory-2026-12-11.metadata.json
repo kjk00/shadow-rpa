@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-12-11T09:17:54.875915+00:00",
+  "finished_utc": "2026-12-11T09:17:54.958905+00:00",
+  "command": [
+    "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+    "-B",
+    "docs/test-reports/evidence/s3-required-fields-content-review-inventory-2026-12-11.py"
+  ],
+  "exit_code": 0,
+  "runner_sha256": "424d01858635de4b2cf987bbc5d15cf33c92ad1e26de5ae2b5da2b586f5f1111",
+  "raw_path": "docs/test-reports/evidence/s3-required-fields-content-review-inventory-2026-12-11.txt",
+  "raw_sha256": "fe017c80cc7c7fe75437316d0b4dc17a2faf464e0ec879dcb354c1e34c2ec6c0"
+}

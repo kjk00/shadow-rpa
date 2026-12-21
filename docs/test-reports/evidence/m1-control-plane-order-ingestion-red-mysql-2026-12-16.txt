@@ -1,0 +1,185 @@
+test_m01_migrations (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m01_migrations) ... FAIL
+test_m02_schema_constraint_behavior (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m02_schema_constraint_behavior) ... FAIL
+test_m03_first_ingest_baseline (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m03_first_ingest_baseline) ... FAIL
+test_m04_replay_same_key_same_content (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m04_replay_same_key_same_content) ... FAIL
+test_m05_same_key_different_content (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m05_same_key_different_content) ... FAIL
+test_m06_same_batch_new_key_reuse (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m06_same_batch_new_key_reuse) ... FAIL
+test_m07_same_batch_conflicts (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m07_same_batch_conflicts) ... FAIL
+test_m08_cross_tenant_and_account_isolation (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m08_cross_tenant_and_account_isolation) ... FAIL
+test_m09_cross_shop_and_platform_conflicts (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m09_cross_shop_and_platform_conflicts) ... FAIL
+test_m10_newer_version_updates (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m10_newer_version_updates) ... FAIL
+test_m11_repeat_run_same_version_unchanged (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m11_repeat_run_same_version_unchanged) ... FAIL
+test_m12_same_version_different_content_conflict (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m12_same_version_different_content_conflict) ... FAIL
+test_m13_older_version_unchanged_no_overwrite (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m13_older_version_unchanged_no_overwrite) ... FAIL
+test_m14_receipt_budget_boundaries (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m14_receipt_budget_boundaries) ... FAIL
+test_m15_budget_inconsistency (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m15_budget_inconsistency) ... FAIL
+test_m16_concurrency_same_batch_and_last_slot (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m16_concurrency_same_batch_and_last_slot) ... FAIL
+test_m17_mid_transaction_failure_rolls_back_everything (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m17_mid_transaction_failure_rolls_back_everything) ... FAIL
+test_m18_storage_failure_mapping_and_exact_types (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m18_storage_failure_mapping_and_exact_types) ... FAIL
+test_m19_sql_metacharacters_and_no_secret_echo (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m19_sql_metacharacters_and_no_secret_echo) ... FAIL
+test_m21_lock_wait_timeout_maps_to_storage_failed (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m21_lock_wait_timeout_maps_to_storage_failed) ... FAIL
+
+======================================================================
+FAIL: test_m01_migrations (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m01_migrations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m02_schema_constraint_behavior (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m02_schema_constraint_behavior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m03_first_ingest_baseline (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m03_first_ingest_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m04_replay_same_key_same_content (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m04_replay_same_key_same_content)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m05_same_key_different_content (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m05_same_key_different_content)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m06_same_batch_new_key_reuse (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m06_same_batch_new_key_reuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m07_same_batch_conflicts (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m07_same_batch_conflicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m08_cross_tenant_and_account_isolation (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m08_cross_tenant_and_account_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m09_cross_shop_and_platform_conflicts (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m09_cross_shop_and_platform_conflicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m10_newer_version_updates (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m10_newer_version_updates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m11_repeat_run_same_version_unchanged (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m11_repeat_run_same_version_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m12_same_version_different_content_conflict (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m12_same_version_different_content_conflict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m13_older_version_unchanged_no_overwrite (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m13_older_version_unchanged_no_overwrite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m14_receipt_budget_boundaries (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m14_receipt_budget_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m15_budget_inconsistency (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m15_budget_inconsistency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m16_concurrency_same_batch_and_last_slot (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m16_concurrency_same_batch_and_last_slot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m17_mid_transaction_failure_rolls_back_everything (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m17_mid_transaction_failure_rolls_back_everything)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m18_storage_failure_mapping_and_exact_types (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m18_storage_failure_mapping_and_exact_types)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m19_sql_metacharacters_and_no_secret_echo (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m19_sql_metacharacters_and_no_secret_echo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+======================================================================
+FAIL: test_m21_lock_wait_timeout_maps_to_storage_failed (test_mysql_business_idempotency.MySqlIngestionIntegrationTests.test_m21_lock_wait_timeout_maps_to_storage_failed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/integration/test_mysql_business_idempotency.py", line 222, in setUp
+    self.assertIsNotNone(
+AssertionError: unexpectedly None : target module shadow_rpa.control.ingestion is missing (Red)
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.003s
+
+FAILED (failures=20)

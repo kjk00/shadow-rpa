@@ -1,0 +1,55 @@
+[
+  {
+    "path": "docs/test-reports/evidence/s3-origin-context-grant-test-full-spec-02-recorded.txt",
+    "sha256": "7373011c4be46f77c878588c4906ab4210454a49a7f4c22ea30cb313a15f1e29",
+    "exit_code": 0,
+    "input_count": 58,
+    "differences": [],
+    "metadata": {
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec"
+      ],
+      "utc_start": "2026-12-09T12:19:55.431386+00:00",
+      "utc_end": "2026-12-09T12:19:56.855724+00:00",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "protected_54_match": true,
+      "exact_src_set_matches": true
+    },
+    "raw_passed": true
+  },
+  {
+    "path": "docs/test-reports/evidence/s3-origin-context-grant-test-target-02-recorded.txt",
+    "sha256": "924833ffefad25da9b02d4ecdeeca335d3f26d9c575875e3330901bc5b4d880e",
+    "exit_code": 0,
+    "input_count": 58,
+    "differences": [],
+    "metadata": {
+      "command": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-p",
+        "test_origin_context_grant_spec.py",
+        "-v"
+      ],
+      "utc_start": "2026-12-09T12:19:55.362191+00:00",
+      "utc_end": "2026-12-09T12:19:55.425614+00:00",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "protected_54_match": true,
+      "exact_src_set_matches": true
+    },
+    "raw_passed": true
+  }
+]

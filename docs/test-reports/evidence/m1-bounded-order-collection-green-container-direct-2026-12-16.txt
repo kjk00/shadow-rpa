@@ -1,0 +1,32 @@
+test_c01_baseline_two_pages_field_by_field (test_bounded_order_collection.C01BaselineCollectionTests.test_c01_baseline_two_pages_field_by_field) ... ok
+test_c02_new_scope_and_untrusted_source_fields (test_bounded_order_collection.C01BaselineCollectionTests.test_c02_new_scope_and_untrusted_source_fields) ... ok
+test_c03_empty_page_true_zero_succeeds (test_bounded_order_collection.C03EmptyPageTests.test_c03_empty_page_true_zero_succeeds) ... ok
+test_c04_delayed_load_matches_expected (test_bounded_order_collection.C04VariantTests.test_c04_delayed_load_matches_expected) ... ok
+test_c04_iframe_rows_matches_expected (test_bounded_order_collection.C04VariantTests.test_c04_iframe_rows_matches_expected) ... ok
+test_c05_session_invalid_waiting_human (test_bounded_order_collection.C05SessionInvalidTests.test_c05_session_invalid_waiting_human) ... ok
+test_c06_blocked_external_egress_fails_network (test_bounded_order_collection.C06BoundaryFailureTests.test_c06_blocked_external_egress_fails_network) ... ok
+test_c06_selector_drift_fails_structure (test_bounded_order_collection.C06BoundaryFailureTests.test_c06_selector_drift_fails_structure) ... ok
+test_c07_duplicate_external_id_within_page (test_bounded_order_collection.C07RowValidationTests.test_c07_duplicate_external_id_within_page) ... ok
+test_c07_excess_money_precision_reports_field_issue (test_bounded_order_collection.C07RowValidationTests.test_c07_excess_money_precision_reports_field_issue) ... ok
+test_c07_missing_required_amount_reports_field_issue (test_bounded_order_collection.C07RowValidationTests.test_c07_missing_required_amount_reports_field_issue) ... ok
+test_c08_cross_page_duplicate (test_bounded_order_collection.C08SourceMismatchTests.test_c08_cross_page_duplicate) ... ok
+test_c08_missing_extra_and_reordered_rows_mismatch (test_bounded_order_collection.C08SourceMismatchTests.test_c08_missing_extra_and_reordered_rows_mismatch) ... ok
+test_c08_wrong_page_mismatch (test_bounded_order_collection.C08SourceMismatchTests.test_c08_wrong_page_mismatch) ... ok
+test_c09_boundary_page_budget_maps_to_page_limit (test_bounded_order_collection.C09BudgetTests.test_c09_boundary_page_budget_maps_to_page_limit) ... ok
+test_c09_page_limit (test_bounded_order_collection.C09BudgetTests.test_c09_page_limit) ... ok
+test_c09_pre_cancel (test_bounded_order_collection.C09BudgetTests.test_c09_pre_cancel) ... ok
+test_c09_record_limit (test_bounded_order_collection.C09BudgetTests.test_c09_record_limit) ... ok
+test_c09_time_budget_during_delayed_load (test_bounded_order_collection.C09BudgetTests.test_c09_time_budget_during_delayed_load) ... ok
+test_c10_cancel_overrides_budget_and_probe_result (test_bounded_order_collection.C10PriorityTests.test_c10_cancel_overrides_budget_and_probe_result) ... ok
+test_c11_budget_and_request_validation (test_bounded_order_collection.C11ApiShapeTests.test_c11_budget_and_request_validation) ... ok
+test_c11_public_exports_and_signature (test_bounded_order_collection.C11ApiShapeTests.test_c11_public_exports_and_signature) ... ok
+test_c11_result_sealed_and_shape (test_bounded_order_collection.C11ApiShapeTests.test_c11_result_sealed_and_shape) ... ok
+test_c11_source_rows_validation_and_snapshot (test_bounded_order_collection.C11ApiShapeTests.test_c11_source_rows_validation_and_snapshot) ... ok
+test_c11_start_page_and_argument_validation (test_bounded_order_collection.C11ApiShapeTests.test_c11_start_page_and_argument_validation) ... ok
+test_c12_run_not_closed_by_collection (test_bounded_order_collection.C12StaticAndOwnershipTests.test_c12_run_not_closed_by_collection) ... ok
+test_c12_static_imports_and_no_bypass_switches (test_bounded_order_collection.C12StaticAndOwnershipTests.test_c12_static_imports_and_no_bypass_switches) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 11.405s
+
+OK

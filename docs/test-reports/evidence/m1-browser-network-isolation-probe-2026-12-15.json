@@ -1,0 +1,467 @@
+{
+  "probe": "m1-browser-network-isolation-probe",
+  "started_at": "2026-12-15T03:54:22.964171+00:00",
+  "environment": {
+    "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "python": "3.12.15",
+    "uid": 10001,
+    "gid": 10001,
+    "status": {
+      "Uid": "10001\t10001\t10001\t10001",
+      "Gid": "10001\t10001\t10001\t10001",
+      "CapEff": "0000000000000000",
+      "CapBnd": "0000000000000000",
+      "NoNewPrivs": "1",
+      "Seccomp": "0"
+    },
+    "resolv_conf": "nameserver 127.0.0.1\noptions timeout:1 attempts:1",
+    "proc_net_dev_before": "Inter-|   Receive                                                |  Transmit\n face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\ngretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\nerspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\nip_vti0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\nip6_vti0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\nip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\nip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n"
+  },
+  "harness_port": 44061,
+  "forbidden_loopback_port": 41395,
+  "playwright_package_version": "1.66.0",
+  "playwright_chromium_executable_path": "/opt/pw-browsers/chromium-1259/chrome-linux-arm64/chrome",
+  "playwright_chromium_executable_sha256": "efca349dce367922c6f7c5542ceac52f0af9325f1531988e4c26706a954d37b6",
+  "headless_shell_path": "/opt/pw-browsers/chromium_headless_shell-1259/chrome-headless-shell-linux-arm64/chrome-headless-shell",
+  "headless_shell_sha256": "0841865bba63ad1fcd14e552156b529c3697723ae1e76f6924178e3e626f5450",
+  "headless_shell_version": "Google Chrome for Testing 160.0.8195.19",
+  "browser_version": "160.0.8195.19",
+  "browser_processes": [
+    {
+      "pid": 11,
+      "argv": [
+        "/opt/venv/lib/python3.12/site-packages/playwright/driver/node",
+        "/opt/venv/lib/python3.12/site-packages/playwright/driver/package/cli.js",
+        "run-driver"
+      ]
+    },
+    {
+      "pid": 24,
+      "argv": [
+        "/opt/pw-browsers/chromium_headless_shell-1259/chrome-headless-shell-linux-arm64/chrome-headless-shell",
+        "--disable-field-trial-config",
+        "--disable-background-networking",
+        "--disable-background-timer-throttling",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-back-forward-cache",
+        "--disable-breakpad",
+        "--disable-component-extensions-with-background-pages",
+        "--disable-component-update",
+        "--no-default-browser-check",
+        "--disable-default-apps",
+        "--disable-dev-shm-usage",
+        "--disable-edgeupdater",
+        "--disable-extensions",
+        "--disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,SuppressFullscreenFromUnfocusedView,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion",
+        "--enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies",
+        "--allow-pre-commit-input",
+        "--disable-hang-monitor",
+        "--disable-ipc-flooding-protection",
+        "--disable-popup-blocking",
+        "--disable-prompt-on-repost",
+        "--disable-renderer-backgrounding",
+        "--disable-updater-scheduler",
+        "--force-color-profile=srgb",
+        "--metrics-recording-only",
+        "--optimization-guide-performance-class=8",
+        "--no-first-run",
+        "--password-store=basic",
+        "--use-mock-keychain",
+        "--no-service-autorun",
+        "--disable-search-engine-choice-screen",
+        "--unsafely-disable-devtools-self-xss-warnings",
+        "--enable-unsafe-swiftshader",
+        "--edge-skip-compat-layer-relaunch",
+        "--disable-stack-profiler",
+        "--disable-infobars",
+        "--disable-sync",
+        "--do-not-de-elevate",
+        "--headless",
+        "--hide-scrollbars",
+        "--mute-audio",
+        "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-domain-reliability",
+        "--disable-sync",
+        "--no-pings",
+        "--disable-breakpad",
+        "--disable-default-apps",
+        "--disable-extensions",
+        "--disable-client-side-phishing-detection",
+        "--disable-features=NetworkPrediction,PreconnectToSearch,OptimizationHints,Translate,MediaRouter",
+        "--dns-prefetch-disable",
+        "--user-data-dir=/tmp/playwright_chromiumdev_profile-WXqRfD",
+        "--remote-debugging-pipe",
+        "--no-startup-window"
+      ]
+    },
+    {
+      "pid": 27,
+      "argv": [
+        "/opt/pw-browsers/chromium_headless_shell-1259/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --no-zygote-sandbox --headless"
+      ]
+    },
+    {
+      "pid": 28,
+      "argv": [
+        "/opt/pw-browsers/chromium_headless_shell-1259/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --headless"
+      ]
+    },
+    {
+      "pid": 30,
+      "argv": [
+        "/opt/pw-browsers/chromium_headless_shell-1259/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=zygote --headless"
+      ]
+    },
+    {
+      "pid": 49,
+      "argv": [
+        "/opt/pw-browsers/chromium_headless_shell-1259/chrome-headless-shell-linux-arm64/chrome-headless-shell --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --headless --ozone-platform=headless --use-angle=swiftshader-webgl --enable-unsafe-swiftshader --gpu-preferences=YAAAAAAAAAAgAACBAAAAAAAAAAAAAGAASAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=3,i,17914210604033018137,6376592263228951169,262144 --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --disable-features=MediaRouter,NetworkPrediction,OptimizationHints,PaintHolding,PreconnectToSearch,Translate --variations-"
+      ]
+    },
+    {
+      "pid": 70,
+      "argv": [
+        "/proc/self/exe",
+        "--type=utility",
+        "--utility-sub-type=network.mojom.NetworkService",
+        "--lang=en-US",
+        "--service-sandbox-type=none",
+        "--disable-dev-shm-usage",
+        "--use-angle=swiftshader-webgl",
+        "--use-gl=angle",
+        "--mute-audio",
+        "--headless=old",
+        "--shared-files=v8_context_snapshot_data:100",
+        "--field-trial-handle=3,i,17914210604033018137,6376592263228951169,262144",
+        "--enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies",
+        "--disable-features=MediaRouter,NetworkPrediction,OptimizationHints,PaintHolding,PreconnectToSearch,Translate",
+        "--variations-seed-version",
+        "--pseudonymization-salt-handle=7,i,4741583787593265916,16483360447160549339,4",
+        "--trace-process-track-uuid=3190708989122997041"
+      ]
+    }
+  ],
+  "no_sandbox_flag_present": false,
+  "launched_browser_executable_path": "/opt/pw-browsers/chromium_headless_shell-1259/chrome-headless-shell-linux-arm64/chrome-headless-shell",
+  "launched_browser_executable_sha256": "0841865bba63ad1fcd14e552156b529c3697723ae1e76f6924178e3e626f5450",
+  "steps": {
+    "allowed_navigation": {
+      "status": 200,
+      "marker": "controlled-orders-v1",
+      "url_exact": true,
+      "snapshot": {
+        "dns": {
+          "packets": 0,
+          "queries": []
+        },
+        "blocked_count": 0,
+        "ws_count": 0,
+        "forbidden_count": 0
+      }
+    },
+    "same_origin_iframe": {
+      "frame_count": 2,
+      "child_marker": "iframe-child-ok",
+      "snapshot": {
+        "dns": {
+          "packets": 0,
+          "queries": []
+        },
+        "blocked_count": 0,
+        "ws_count": 0,
+        "forbidden_count": 0
+      }
+    },
+    "external_subresources": {
+      "route_blocks_after_subresource": 4,
+      "snapshot": {
+        "dns": {
+          "packets": 0,
+          "queries": []
+        },
+        "blocked_count": 4,
+        "ws_count": 0,
+        "forbidden_count": 0
+      }
+    },
+    "websocket": {
+      "ws_urls": [
+        "ws://blocked.invalid/socket",
+        "ws://127.0.0.1:41395/socket"
+      ],
+      "page_ws_results": [],
+      "snapshot": {
+        "dns": {
+          "packets": 0,
+          "queries": []
+        },
+        "blocked_count": 4,
+        "ws_count": 2,
+        "forbidden_count": 0
+      }
+    },
+    "service_worker": {
+      "registration_result": "registered",
+      "registration_count": 0,
+      "controller_present": false,
+      "service_worker_count": 0,
+      "snapshot": {
+        "dns": {
+          "packets": 0,
+          "queries": []
+        },
+        "blocked_count": 4,
+        "ws_count": 2,
+        "forbidden_count": 0
+      }
+    },
+    "download": {
+      "download_events": [
+        {
+          "suggested": "probe.bin",
+          "failure": "Pass 'accept_downloads=True' when you are creating your browser context.",
+          "path_exists": false
+        }
+      ],
+      "snapshot": {
+        "dns": {
+          "packets": 0,
+          "queries": []
+        },
+        "blocked_count": 4,
+        "ws_count": 2,
+        "forbidden_count": 0
+      }
+    },
+    "popup": {
+      "popup_result": "opened",
+      "pages_delta": 1,
+      "page_urls": [
+        "http://127.0.0.1:44061/popup",
+        "chrome-error://chromewebdata/"
+      ],
+      "snapshot": {
+        "dns": {
+          "packets": 0,
+          "queries": []
+        },
+        "blocked_count": 5,
+        "ws_count": 2,
+        "forbidden_count": 0
+      }
+    },
+    "background_traffic": {
+      "route_blocks_after_background": 8,
+      "snapshot": {
+        "dns": {
+          "packets": 0,
+          "queries": []
+        },
+        "blocked_count": 8,
+        "ws_count": 2,
+        "forbidden_count": 0
+      }
+    },
+    "external_redirect": {
+      "navigation_error": "Error",
+      "response_status": null,
+      "final_url_is_allowed": true,
+      "snapshot": {
+        "dns": {
+          "packets": 0,
+          "queries": []
+        },
+        "blocked_count": 9,
+        "ws_count": 2,
+        "forbidden_count": 0
+      }
+    }
+  },
+  "blocked_requests": [
+    {
+      "category": "non_loopback_host",
+      "resource_type": "stylesheet",
+      "is_navigation": false
+    },
+    {
+      "category": "non_loopback_host",
+      "resource_type": "image",
+      "is_navigation": false
+    },
+    {
+      "category": "non_loopback_host",
+      "resource_type": "script",
+      "is_navigation": false
+    },
+    {
+      "category": "non_loopback_host",
+      "resource_type": "document",
+      "is_navigation": true
+    },
+    {
+      "category": "non_loopback_host",
+      "resource_type": "document",
+      "is_navigation": true
+    },
+    {
+      "category": "non_loopback_host",
+      "resource_type": "image",
+      "is_navigation": false
+    },
+    {
+      "category": "non_loopback_host",
+      "resource_type": "fetch",
+      "is_navigation": false
+    },
+    {
+      "category": "non_loopback_host",
+      "resource_type": "ping",
+      "is_navigation": false
+    },
+    {
+      "category": "redirect",
+      "resource_type": "document",
+      "is_navigation": true
+    }
+  ],
+  "events": {
+    "request_admission": [
+      {
+        "category": "non_loopback_host",
+        "resource_type": "stylesheet"
+      },
+      {
+        "category": "non_loopback_host",
+        "resource_type": "image"
+      },
+      {
+        "category": "non_loopback_host",
+        "resource_type": "script"
+      },
+      {
+        "category": "non_loopback_host",
+        "resource_type": "document"
+      },
+      {
+        "category": "non_loopback_host",
+        "resource_type": "document"
+      },
+      {
+        "category": "non_loopback_host",
+        "resource_type": "image"
+      },
+      {
+        "category": "non_loopback_host",
+        "resource_type": "fetch"
+      },
+      {
+        "category": "non_loopback_host",
+        "resource_type": "ping"
+      },
+      {
+        "category": "redirect",
+        "resource_type": "document"
+      }
+    ],
+    "websocket": [
+      {
+        "category": "wrong_scheme"
+      },
+      {
+        "category": "wrong_scheme"
+      }
+    ],
+    "popup": [
+      {
+        "url": "about:blank"
+      },
+      {
+        "url": "chrome-error://chromewebdata/"
+      }
+    ],
+    "download": [],
+    "console_errors": [
+      "error",
+      "error",
+      "error",
+      "error",
+      "error",
+      "error"
+    ],
+    "page_errors": []
+  },
+  "dns_sink": {
+    "packets": 0,
+    "queries": []
+  },
+  "forbidden_loopback_requests": [],
+  "harness_requests": [
+    {
+      "path": "/orders?page=1",
+      "host": "127.0.0.1:44061"
+    },
+    {
+      "path": "/frame",
+      "host": "127.0.0.1:44061"
+    },
+    {
+      "path": "/frame-child",
+      "host": "127.0.0.1:44061"
+    },
+    {
+      "path": "/subresource",
+      "host": "127.0.0.1:44061"
+    },
+    {
+      "path": "/ws",
+      "host": "127.0.0.1:44061"
+    },
+    {
+      "path": "/sw",
+      "host": "127.0.0.1:44061"
+    },
+    {
+      "path": "/orders?page=1",
+      "host": "127.0.0.1:44061"
+    },
+    {
+      "path": "/download",
+      "host": "127.0.0.1:44061"
+    },
+    {
+      "path": "/popup",
+      "host": "127.0.0.1:44061"
+    },
+    {
+      "path": "/background",
+      "host": "127.0.0.1:44061"
+    },
+    {
+      "path": "/redirect",
+      "host": "127.0.0.1:44061"
+    }
+  ],
+  "proc_net_dev_after": "Inter-|   Receive                                                |  Transmit\n face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n    lo:   13008      61    0    0    0     0          0         0    13008      61    0    0    0     0       0          0\n tunl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n  gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\ngretap0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\nerspan0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\nip_vti0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\nip6_vti0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\nip6tnl0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\nip6gre0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n",
+  "browser_closed": true,
+  "finished_at": "2026-12-15T03:54:30.021207+00:00",
+  "checks": {
+    "browser_closed": true,
+    "default_sandbox_no_no_sandbox_flag": true,
+    "browser_version_160_0_8195_19": true,
+    "allowed_navigation": true,
+    "same_origin_iframe": true,
+    "external_subresources_blocked": true,
+    "websocket_intercepted": true,
+    "service_worker_not_active": true,
+    "download_cancelled_no_file": true,
+    "popup_blocked": true,
+    "background_blocked": true,
+    "external_redirect_blocked": true,
+    "dns_sink_zero": true,
+    "forbidden_loopback_zero": true
+  },
+  "ok": true
+}

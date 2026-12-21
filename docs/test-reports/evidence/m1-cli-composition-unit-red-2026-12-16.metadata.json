@@ -1,0 +1,28 @@
+{
+  "classification": "m1_cli_composition_host_unit_red",
+  "command": [
+    ".venv/bin/python", "-B", "-m", "unittest", "discover",
+    "-s", "tests/unit", "-p", "test_cli_contract.py", "-v"
+  ],
+  "workspace": "temporary copy of the repository with src/shadow_rpa/cli removed; final test bytes and frozen fixture",
+  "started_utc": "2026-12-16T06:32:08.266637+00:00",
+  "finished_utc": "2026-12-16T06:32:08.497523+00:00",
+  "exit_code": 1,
+  "output_path": "docs/test-reports/evidence/m1-cli-composition-unit-red-2026-12-16.txt",
+  "output_sha256": "1df69af2a339bc17fea49bbe389eab9c0808aed62d20078856a650bd3d9b5d41",
+  "result": {
+    "tests_run": 32,
+    "failures": 32,
+    "errors": 0,
+    "explicit_missing_module_failures": 32,
+    "explicit_missing_module_message": "RED: target module shadow_rpa.cli.main is not implemented; spec Ready is recorded in ADR-0052"
+  },
+  "red_definition": "Every failure is an explicit setUp assertion that shadow_rpa.cli.main is absent; no environment, driver, browser or database failure was counted as business Red.",
+  "inputs": {
+    "tests/unit/test_cli_contract.py": "c7b4a0db48da003b70fd56bf39f6253fea6193c02a929e44e8ae03a904b30e3e",
+    "docs/adr/0052-m1-cli-composition-and-ingestion-entry-contract.md": "4b6c69c35abe98032acf8d2aceec420628862e0225fea3b53bfd344111d1dab4",
+    "docs/test-plans/m1-cli-composition-v1.md": "a298400f1dd2caaa29507fe76cefee9cfc758d401593b47bd62453e67a33cf9",
+    "docs/test-fixtures/controlled-browser-v1.json": "342e4e03d57b10636933420e910916604be603e0322929c21289d78497c61dcb"
+  },
+  "notes": "Replayed with final test bytes after the initial 32-failure Red; no implementation, dependency installation, commit or publication is implied."
+}

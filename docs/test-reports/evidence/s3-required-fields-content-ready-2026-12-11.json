@@ -1,0 +1,16 @@
+{
+  "classification": "local_contract_ready_not_business_approval",
+  "utc": "2026-12-11T08:03:07.430553+00:00",
+  "adr_sha256": "fda168ced820b0ee519981d3a5f3100dd6b2bd2d7b3d9e4fc29de126f8c58d76",
+  "plan_sha256": "5c46c786b7cf697d96e15954a370b37e6dbf6ceb139440aa4a5a65b0dfe4a0c7",
+  "independent_test_ready": true,
+  "independent_review_ready": true,
+  "module_absent": true,
+  "test_absent": true,
+  "python": "3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]",
+  "poetry_lock": {
+    "exit_code": 0,
+    "output": "All set!\n"
+  },
+  "scope": "required_fields bounded canonical UTC/Z business-field content only"
+}

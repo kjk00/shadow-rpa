@@ -1,0 +1,307 @@
+test_complete_template_baselines_and_nested_paths (test_fencing_token_contract.FencingTokenContractTests.test_complete_template_baselines_and_nested_paths) ... ok
+test_exact_direct_shared_reference_paths (test_fencing_token_contract.FencingTokenContractTests.test_exact_direct_shared_reference_paths) ... ok
+test_fixture_identity_trace_and_contexts (test_fencing_token_contract.FencingTokenContractTests.test_fixture_identity_trace_and_contexts) ... ok
+test_meta_schemas_and_original_local_references (test_fencing_token_contract.FencingTokenContractTests.test_meta_schemas_and_original_local_references) ... ok
+test_only_authorized_pattern_delta_preserves_complete_openapi (test_fencing_token_contract.FencingTokenContractTests.test_only_authorized_pattern_delta_preserves_complete_openapi) ... ok
+test_scalar_vectors (test_fencing_token_contract.FencingTokenContractTests.test_scalar_vectors) ... 
+  test_scalar_vectors (test_fencing_token_contract.FencingTokenContractTests.test_scalar_vectors) (vector='lf_suffix') ... FAIL
+test_template_artifact_confirm (test_fencing_token_contract.FencingTokenContractTests.test_template_artifact_confirm)
+artifact_confirm — complete object with only the target token replaced ... 
+  test_template_artifact_confirm (test_fencing_token_contract.FencingTokenContractTests.test_template_artifact_confirm) (vector='lf_suffix')
+artifact_confirm — complete object with only the target token replaced ... FAIL
+test_template_artifact_upload (test_fencing_token_contract.FencingTokenContractTests.test_template_artifact_upload)
+artifact_upload — complete object with only the target token replaced ... 
+  test_template_artifact_upload (test_fencing_token_contract.FencingTokenContractTests.test_template_artifact_upload) (vector='lf_suffix')
+artifact_upload — complete object with only the target token replaced ... FAIL
+test_template_attempt_status (test_fencing_token_contract.FencingTokenContractTests.test_template_attempt_status)
+attempt_status — complete object with only the target token replaced ... 
+  test_template_attempt_status (test_fencing_token_contract.FencingTokenContractTests.test_template_attempt_status) (vector='lf_suffix')
+attempt_status — complete object with only the target token replaced ... FAIL
+test_template_cancel_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_cancel_observation)
+cancel_observation — complete object with only the target token replaced ... 
+  test_template_cancel_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_cancel_observation) (vector='lf_suffix')
+cancel_observation — complete object with only the target token replaced ... FAIL
+test_template_cancel_observed_request (test_fencing_token_contract.FencingTokenContractTests.test_template_cancel_observed_request)
+cancel_observed_request — complete object with only the target token replaced ... 
+  test_template_cancel_observed_request (test_fencing_token_contract.FencingTokenContractTests.test_template_cancel_observed_request) (vector='lf_suffix')
+cancel_observed_request — complete object with only the target token replaced ... FAIL
+test_template_claim_response (test_fencing_token_contract.FencingTokenContractTests.test_template_claim_response)
+claim_response — complete object with only the target token replaced ... 
+  test_template_claim_response (test_fencing_token_contract.FencingTokenContractTests.test_template_claim_response) (vector='lf_suffix')
+claim_response — complete object with only the target token replaced ... FAIL
+test_template_command_observed (test_fencing_token_contract.FencingTokenContractTests.test_template_command_observed)
+command_observed — complete object with only the target token replaced ... 
+  test_template_command_observed (test_fencing_token_contract.FencingTokenContractTests.test_template_command_observed) (vector='lf_suffix')
+command_observed — complete object with only the target token replaced ... FAIL
+test_template_command_pending (test_fencing_token_contract.FencingTokenContractTests.test_template_command_pending)
+command_pending — complete object with only the target token replaced ... 
+  test_template_command_pending (test_fencing_token_contract.FencingTokenContractTests.test_template_command_pending) (vector='lf_suffix')
+command_pending — complete object with only the target token replaced ... FAIL
+test_template_complete_cancelled (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_cancelled)
+complete_cancelled — complete object with only the target token replaced ... 
+  test_template_complete_cancelled (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_cancelled) (vector='lf_suffix')
+complete_cancelled — complete object with only the target token replaced ... FAIL
+test_template_complete_failed (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_failed)
+complete_failed — complete object with only the target token replaced ... 
+  test_template_complete_failed (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_failed) (vector='lf_suffix')
+complete_failed — complete object with only the target token replaced ... FAIL
+test_template_complete_succeeded (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_succeeded)
+complete_succeeded — complete object with only the target token replaced ... 
+  test_template_complete_succeeded (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_succeeded) (vector='lf_suffix')
+complete_succeeded — complete object with only the target token replaced ... FAIL
+test_template_complete_uncertain (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_uncertain)
+complete_uncertain — complete object with only the target token replaced ... 
+  test_template_complete_uncertain (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_uncertain) (vector='lf_suffix')
+complete_uncertain — complete object with only the target token replaced ... FAIL
+test_template_event_attempt (test_fencing_token_contract.FencingTokenContractTests.test_template_event_attempt)
+event_attempt — complete object with only the target token replaced ... 
+  test_template_event_attempt (test_fencing_token_contract.FencingTokenContractTests.test_template_event_attempt) (vector='lf_suffix')
+event_attempt — complete object with only the target token replaced ... FAIL
+test_template_event_step (test_fencing_token_contract.FencingTokenContractTests.test_template_event_step)
+event_step — complete object with only the target token replaced ... 
+  test_template_event_step (test_fencing_token_contract.FencingTokenContractTests.test_template_event_step) (vector='lf_suffix')
+event_step — complete object with only the target token replaced ... FAIL
+test_template_heartbeat_cancel (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_cancel)
+heartbeat_cancel — complete object with only the target token replaced ... 
+  test_template_heartbeat_cancel (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_cancel) (vector='lf_suffix')
+heartbeat_cancel — complete object with only the target token replaced ... FAIL
+test_template_heartbeat_continue (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_continue)
+heartbeat_continue — complete object with only the target token replaced ... 
+  test_template_heartbeat_continue (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_continue) (vector='lf_suffix')
+heartbeat_continue — complete object with only the target token replaced ... FAIL
+test_template_heartbeat_request (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_request)
+heartbeat_request — complete object with only the target token replaced ... 
+  test_template_heartbeat_request (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_request) (vector='lf_suffix')
+heartbeat_request — complete object with only the target token replaced ... FAIL
+test_template_nested_command_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_command_observation)
+nested_command_observation — complete object with only the target token replaced ... 
+  test_template_nested_command_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_command_observation) (vector='lf_suffix')
+nested_command_observation — complete object with only the target token replaced ... FAIL
+test_template_nested_status_command (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_status_command)
+nested_status_command — complete object with only the target token replaced ... 
+  test_template_nested_status_command (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_status_command) (vector='lf_suffix')
+nested_status_command — complete object with only the target token replaced ... FAIL
+test_template_nested_status_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_status_observation)
+nested_status_observation — complete object with only the target token replaced ... 
+  test_template_nested_status_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_status_observation) (vector='lf_suffix')
+nested_status_observation — complete object with only the target token replaced ... FAIL
+test_template_records_order (test_fencing_token_contract.FencingTokenContractTests.test_template_records_order)
+records_order — complete object with only the target token replaced ... 
+  test_template_records_order (test_fencing_token_contract.FencingTokenContractTests.test_template_records_order) (vector='lf_suffix')
+records_order — complete object with only the target token replaced ... FAIL
+test_template_records_product (test_fencing_token_contract.FencingTokenContractTests.test_template_records_product)
+records_product — complete object with only the target token replaced ... 
+  test_template_records_product (test_fencing_token_contract.FencingTokenContractTests.test_template_records_product) (vector='lf_suffix')
+records_product — complete object with only the target token replaced ... FAIL
+test_unregistered_remote_reference_is_denied (test_fencing_token_contract.FencingTokenContractTests.test_unregistered_remote_reference_is_denied) ... ok
+
+======================================================================
+FAIL: test_scalar_vectors (test_fencing_token_contract.FencingTokenContractTests.test_scalar_vectors) (vector='lf_suffix')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=FencingToken; template=scalar; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_artifact_confirm (test_fencing_token_contract.FencingTokenContractTests.test_template_artifact_confirm) (vector='lf_suffix')
+artifact_confirm — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=ArtifactConfirmRequest; template=artifact_confirm; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_artifact_upload (test_fencing_token_contract.FencingTokenContractTests.test_template_artifact_upload) (vector='lf_suffix')
+artifact_upload — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=ArtifactUploadRequest; template=artifact_upload; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_attempt_status (test_fencing_token_contract.FencingTokenContractTests.test_template_attempt_status) (vector='lf_suffix')
+attempt_status — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=AttemptStatus; template=attempt_status; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_cancel_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_cancel_observation) (vector='lf_suffix')
+cancel_observation — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=CancelObservation; template=cancel_observation; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_cancel_observed_request (test_fencing_token_contract.FencingTokenContractTests.test_template_cancel_observed_request) (vector='lf_suffix')
+cancel_observed_request — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=CancelObservedRequest; template=cancel_observed_request; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_claim_response (test_fencing_token_contract.FencingTokenContractTests.test_template_claim_response) (vector='lf_suffix')
+claim_response — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=ClaimResponse; template=claim_response; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_command_observed (test_fencing_token_contract.FencingTokenContractTests.test_template_command_observed) (vector='lf_suffix')
+command_observed — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=CancelCommandStatus; template=command_observed; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_command_pending (test_fencing_token_contract.FencingTokenContractTests.test_template_command_pending) (vector='lf_suffix')
+command_pending — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=CancelCommandStatus; template=command_pending; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_complete_cancelled (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_cancelled) (vector='lf_suffix')
+complete_cancelled — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=CompleteRequest; template=complete_cancelled; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_complete_failed (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_failed) (vector='lf_suffix')
+complete_failed — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=CompleteRequest; template=complete_failed; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_complete_succeeded (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_succeeded) (vector='lf_suffix')
+complete_succeeded — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=CompleteRequest; template=complete_succeeded; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_complete_uncertain (test_fencing_token_contract.FencingTokenContractTests.test_template_complete_uncertain) (vector='lf_suffix')
+complete_uncertain — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=CompleteRequest; template=complete_uncertain; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_event_attempt (test_fencing_token_contract.FencingTokenContractTests.test_template_event_attempt) (vector='lf_suffix')
+event_attempt — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=EventBatchRequest; template=event_attempt; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_event_step (test_fencing_token_contract.FencingTokenContractTests.test_template_event_step) (vector='lf_suffix')
+event_step — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=EventBatchRequest; template=event_step; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_heartbeat_cancel (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_cancel) (vector='lf_suffix')
+heartbeat_cancel — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=HeartbeatResponse; template=heartbeat_cancel; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_heartbeat_continue (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_continue) (vector='lf_suffix')
+heartbeat_continue — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=HeartbeatResponse; template=heartbeat_continue; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_heartbeat_request (test_fencing_token_contract.FencingTokenContractTests.test_template_heartbeat_request) (vector='lf_suffix')
+heartbeat_request — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=HeartbeatRequest; template=heartbeat_request; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_nested_command_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_command_observation) (vector='lf_suffix')
+nested_command_observation — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=CancelCommandStatus; template=nested_command_observation; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_nested_status_command (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_status_command) (vector='lf_suffix')
+nested_status_command — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=AttemptStatus; template=nested_status_command; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_nested_status_observation (test_fencing_token_contract.FencingTokenContractTests.test_template_nested_status_observation) (vector='lf_suffix')
+nested_status_observation — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=AttemptStatus; template=nested_status_observation; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_records_order (test_fencing_token_contract.FencingTokenContractTests.test_template_records_order) (vector='lf_suffix')
+records_order — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=RecordsRequest; template=records_order; failed_keywords=[]
+
+======================================================================
+FAIL: test_template_records_product (test_fencing_token_contract.FencingTokenContractTests.test_template_records_product) (vector='lf_suffix')
+records_product — complete object with only the target token replaced
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_fencing_token_contract.py", line 72, in check_vectors
+    self.assertEqual(not errors, vector["expected_valid"],
+AssertionError: True != False : schema=RecordsRequest; template=records_product; failed_keywords=[]
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.247s
+
+FAILED (failures=23)

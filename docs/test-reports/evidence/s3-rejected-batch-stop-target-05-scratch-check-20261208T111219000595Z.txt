@@ -1,0 +1,50 @@
+test_ADR_crosslinks_protected_inputs_and_implementation_gates (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_ADR_crosslinks_protected_inputs_and_implementation_gates) ... ok
+test_T1_T2_lifecycle_and_step_histories_are_explainable (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_T1_T2_lifecycle_and_step_histories_are_explainable) ... 
+  test_T1_T2_lifecycle_and_step_histories_are_explainable (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_T1_T2_lifecycle_and_step_histories_are_explainable) [known_active_cancelled_prefix] ... FAIL
+  test_T1_T2_lifecycle_and_step_histories_are_explainable (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_T1_T2_lifecycle_and_step_histories_are_explainable) [waiting_active_cancelled_keeps_source] ... FAIL
+  test_T1_T2_lifecycle_and_step_histories_are_explainable (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_T1_T2_lifecycle_and_step_histories_are_explainable) [closed_original_cancelled] ... FAIL
+test_T2_expired_lease_is_stop_only_and_quarantine_preserves_existing_risk (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_T2_expired_lease_is_stop_only_and_quarantine_preserves_existing_risk) ... ok
+test_all_explicit_oracles_from_independent_service_fact_predicates (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_all_explicit_oracles_from_independent_service_fact_predicates) ... ok
+test_all_unrelated_resources_are_zero_and_trace_runtime_contexts_stay_planned (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_all_unrelated_resources_are_zero_and_trace_runtime_contexts_stay_planned) ... ok
+test_closed_original_and_new_holder_are_distinct_from_invalid_active_holder (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_closed_original_and_new_holder_are_distinct_from_invalid_active_holder) ... ok
+test_commit_failure_unknown_and_post_commit_crashes_are_distinct (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_commit_failure_unknown_and_post_commit_crashes_are_distinct) ... ok
+test_current_auth_and_historical_binding_precede_cache_query (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_current_auth_and_historical_binding_precede_cache_query) ... ok
+test_digest_and_cache_competitors_cannot_overwrite_immutable_originals (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_digest_and_cache_competitors_cannot_overwrite_immutable_originals) ... ok
+test_fact_dedupe_and_new_original_request_association_are_separate (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_fact_dedupe_and_new_original_request_association_are_separate) ... ok
+test_failed_cancelled_and_cancel_command_do_not_create_public_outcomes (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_failed_cancelled_and_cancel_command_do_not_create_public_outcomes) ... ok
+test_frozen_fixture_requirement_chain_and_static_only (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_frozen_fixture_requirement_chain_and_static_only) ... ok
+test_matrix_shape_and_source_domains (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_matrix_shape_and_source_domains) ... ok
+test_minimal_T1_trigger_excludes_earlier_errors_and_late_material (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_minimal_T1_trigger_excludes_earlier_errors_and_late_material) ... ok
+test_original_snapshot_never_recomputed_from_current_closed_state (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_original_snapshot_never_recomputed_from_current_closed_state) ... ok
+test_queries_and_recovery_never_imply_current_execution_or_browser_stopped (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_queries_and_recovery_never_imply_current_execution_or_browser_stopped) ... ok
+test_rolled_back_wait_resume_start_never_become_authoritative_history (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_rolled_back_wait_resume_start_never_become_authoritative_history) ... ok
+test_verified_unknown_and_contradiction_require_ADR21_without_faking_execution (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_verified_unknown_and_contradiction_require_ADR21_without_faking_execution) ... ok
+
+======================================================================
+FAIL: test_T1_T2_lifecycle_and_step_histories_are_explainable (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_T1_T2_lifecycle_and_step_histories_are_explainable) [known_active_cancelled_prefix]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_rejected_batch_stop_spec.py", line 239, in test_T1_T2_lifecycle_and_step_histories_are_explainable
+    self.assertIn(required,scratch[:first_invalid])
+AssertionError: 'step.cancelled' not found in ['step.failed']
+
+======================================================================
+FAIL: test_T1_T2_lifecycle_and_step_histories_are_explainable (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_T1_T2_lifecycle_and_step_histories_are_explainable) [waiting_active_cancelled_keeps_source]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_rejected_batch_stop_spec.py", line 239, in test_T1_T2_lifecycle_and_step_histories_are_explainable
+    self.assertIn(required,scratch[:first_invalid])
+AssertionError: 'step.cancelled' not found in ['step.failed']
+
+======================================================================
+FAIL: test_T1_T2_lifecycle_and_step_histories_are_explainable (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_T1_T2_lifecycle_and_step_histories_are_explainable) [closed_original_cancelled]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/spec/test_rejected_batch_stop_spec.py", line 239, in test_T1_T2_lifecycle_and_step_histories_are_explainable
+    self.assertIn(required,scratch[:first_invalid])
+AssertionError: 'step.cancelled' not found in ['step.failed']
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.008s
+
+FAILED (failures=3)

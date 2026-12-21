@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-12-11T10:27:31.118895+00:00",
+  "classification": "inventory_cardinality_followup_not_behavior_fix",
+  "path": "tests/spec/test_safety_incident_spec.py",
+  "before_sha256": "2aba04c3a6b00b904aae8567a8cbb72d5cc83711a8db9a4a8eee07da300cb205",
+  "after_sha256": "58a07e0c31ce8e5e519d094b849d712f1a7c4b59eadd54dc47830d2c4bbe5c5e",
+  "change": "exact PROTECTED_INPUTS cardinality 20 to 21 for single authorized new module",
+  "missed_in_initial_maintenance": true,
+  "preserved_failed_check_metadata_sha256": "8b2d77c3eadc3ed84b781554597bdadf9d05dcdd1ff47118f4ea1f2353049981",
+  "source_and_frozen_behavior_unchanged": true
+}

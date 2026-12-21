@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-19T04:56:08Z",
+  "command": "docker compose build --no-cache checks && docker compose run --rm checks",
+  "exit": 0,
+  "result": "SUMMARY ok=219 warnings=1 failures=0; unit 1120 OK; spec 764 OK; v17 manifests referenced",
+  "kind": "green_docker_checks",
+  "evidence_sha256": "323433857db70fdee5920529e4893ed37e0e3799b16248dbccaa26aead84ab83",
+  "key_sha256": {
+    "docs/adr/0057-synthetic-runtime-observation-hardening.md": "21a1057c78854dd02473ffa36e6d6963301108bc0edb74efe80bc3665d2067d8",
+    "docs/test-plans/s3-synthetic-runtime-observation-hardening-v1.md": "ba1fb5061edfa3933bbd63ef931c2bc0d82dde6da474d3defb6b48a690f82397",
+    "docs/reviews/s3-synthetic-runtime-observation-hardening-ready-2026-12-19.md": "67b0bb35f0c85186c66c4817dcd11e5edf593eb2b25f2ef3a4474c399b51d3bc",
+    "tests/unit/test_synthetic_source_observation_hardening.py": "99d1d684c13a00e32c01b60d6f003db2b847057be25d89fb93108dd52067c8b9",
+    "src/shadow_rpa/execution/synthetic_source.py": "f5beb7ded3a9635717929b8c52f67a3a90ad36cf8345f06ff53cef7a3018957e",
+    "docs/test-reports/evidence/s3-independent-synthetic-fixture-blueprint-v1-2026-12-12.json": "3b884e8dcc5ff8a42068413acb351fd26d4b974dde23093d74240972c8b7fb68",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v17-2026-12-19.json": "f43d8b6574a84f4732e664adc3977f082090bc44c2e03b7e65cd83f44bdf37c8",
+    "docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v17-2026-12-19.json": "a708dddf112d32302457e7f7fe2169440eeb2ff215bc356c4152df9e170fd583",
+    ".dockerignore": "44c17bd202cdd25817e0bdab8ada7ed1e68300fde89690b3f6801eefc014f640",
+    "tests/spec/test_docker_contract.py": "e9e875f1d222e0c8355ae100b2f42a37958b5e288da628eefdeb32c3e969c25c"
+  },
+  "evidence": {
+    "path": "docs/test-reports/evidence/s3-synthetic-runtime-observation-hardening-docker-checks-2026-12-19.txt",
+    "sha256": "323433857db70fdee5920529e4893ed37e0e3799b16248dbccaa26aead84ab83"
+  },
+  "image": {
+    "repository": "shadow-rpa-checks:latest",
+    "id": "08b07705d80a",
+    "created_at": "2026-12-19 12:56:54 +0800 CST"
+  },
+  "note": "Image rebuilt with --no-cache after review fixes; container ran unit 1120 and spec 764 with v17 manifests in context."
+}

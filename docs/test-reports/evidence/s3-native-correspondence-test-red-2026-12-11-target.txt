@@ -1,0 +1,341 @@
+test_adapted_budget_errors_before_correspondence (test_native_correspondence.NativeCorrespondenceTests.test_adapted_budget_errors_before_correspondence) ... FAIL
+test_alias_topology_not_content_identity (test_native_correspondence.NativeCorrespondenceTests.test_alias_topology_not_content_identity) ... FAIL
+test_api_frozen_slots_redacted (test_native_correspondence.NativeCorrespondenceTests.test_api_frozen_slots_redacted) ... FAIL
+test_complete_adapted_before_member_or_payload_difference (test_native_correspondence.NativeCorrespondenceTests.test_complete_adapted_before_member_or_payload_difference) ... FAIL
+test_complete_original_before_any_adapted_error (test_native_correspondence.NativeCorrespondenceTests.test_complete_original_before_any_adapted_error) ... FAIL
+test_cross_row_budget_cumulative_and_row_limit (test_native_correspondence.NativeCorrespondenceTests.test_cross_row_budget_cumulative_and_row_limit) ... FAIL
+test_cycles_same_identity_never_bypass_validation (test_native_correspondence.NativeCorrespondenceTests.test_cycles_same_identity_never_bypass_validation) ... FAIL
+test_deep_iterative_correspondence_beyond_recursion (test_native_correspondence.NativeCorrespondenceTests.test_deep_iterative_correspondence_beyond_recursion) ... FAIL
+test_duplicate_and_bijection_prefixed (test_native_correspondence.NativeCorrespondenceTests.test_duplicate_and_bijection_prefixed) ... FAIL
+test_empty_zero_budgets_and_empty_object_row (test_native_correspondence.NativeCorrespondenceTests.test_empty_zero_budgets_and_empty_object_row) ... FAIL
+test_envelope_key_order_ignored_payload_order_preserved (test_native_correspondence.NativeCorrespondenceTests.test_envelope_key_order_ignored_payload_order_preserved) ... FAIL
+test_expected_source_maximum_and_no_coercion (test_native_correspondence.NativeCorrespondenceTests.test_expected_source_maximum_and_no_coercion) ... FAIL
+test_hostile_parameters_keys_values_no_hooks (test_native_correspondence.NativeCorrespondenceTests.test_hostile_parameters_keys_values_no_hooks) ... FAIL
+test_independent_member_and_row_orders_preserved (test_native_correspondence.NativeCorrespondenceTests.test_independent_member_and_row_orders_preserved) ... FAIL
+test_member_sequence_length_identity_and_order (test_native_correspondence.NativeCorrespondenceTests.test_member_sequence_length_identity_and_order) ... FAIL
+test_native_envelopes_no_mapping_or_iterator_adapters (test_native_correspondence.NativeCorrespondenceTests.test_native_envelopes_no_mapping_or_iterator_adapters) ... FAIL
+test_native_scalars_unicode_surrogate_exact (test_native_correspondence.NativeCorrespondenceTests.test_native_scalars_unicode_surrogate_exact) ... FAIL
+test_nonfinite_and_unsupported_values_both_sides (test_native_correspondence.NativeCorrespondenceTests.test_nonfinite_and_unsupported_values_both_sides) ... FAIL
+test_parameters_native_before_both_snapshots (test_native_correspondence.NativeCorrespondenceTests.test_parameters_native_before_both_snapshots) ... FAIL
+test_payload_container_type_length_and_sequence (test_native_correspondence.NativeCorrespondenceTests.test_payload_container_type_length_and_sequence) ... FAIL
+test_per_side_budget_exact_not_shared (test_native_correspondence.NativeCorrespondenceTests.test_per_side_budget_exact_not_shared) ... FAIL
+test_required_arguments_no_defaults (test_native_correspondence.NativeCorrespondenceTests.test_required_arguments_no_defaults) ... FAIL
+test_row_occurrence_sequence_before_any_payload (test_native_correspondence.NativeCorrespondenceTests.test_row_occurrence_sequence_before_any_payload) ... FAIL
+test_side_specific_metadata_and_source_codes (test_native_correspondence.NativeCorrespondenceTests.test_side_specific_metadata_and_source_codes) ... FAIL
+test_success_failure_input_unchanged_no_live_reference (test_native_correspondence.NativeCorrespondenceTests.test_success_failure_input_unchanged_no_live_reference) ... FAIL
+test_tail_rows_unknown_payload_and_metadata_checked (test_native_correspondence.NativeCorrespondenceTests.test_tail_rows_unknown_payload_and_metadata_checked) ... FAIL
+test_unknown_metaclass_no_equality_or_hash (test_native_correspondence.NativeCorrespondenceTests.test_unknown_metaclass_no_equality_or_hash) ... FAIL
+test_wide_container_lower_bound_precedes_bad_tail (test_native_correspondence.NativeCorrespondenceTests.test_wide_container_lower_bound_precedes_bad_tail) ... FAIL
+
+======================================================================
+FAIL: test_adapted_budget_errors_before_correspondence (test_native_correspondence.NativeCorrespondenceTests.test_adapted_budget_errors_before_correspondence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 157, in test_adapted_budget_errors_before_correspondence
+    m=self.api();left=snapshot([{}])
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_alias_topology_not_content_identity (test_native_correspondence.NativeCorrespondenceTests.test_alias_topology_not_content_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 147, in test_alias_topology_not_content_identity
+    m=self.api();shared={'n':None};left=snapshot([{'a':shared,'b':shared}]);right=snapshot([{'a':{'n':None},'b':{'n':None}}])
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_api_frozen_slots_redacted (test_native_correspondence.NativeCorrespondenceTests.test_api_frozen_slots_redacted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 64, in test_api_frozen_slots_redacted
+    m=self.api();result=self.call(m,snapshot(),snapshot());self.result(m,result,1)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_complete_adapted_before_member_or_payload_difference (test_native_correspondence.NativeCorrespondenceTests.test_complete_adapted_before_member_or_payload_difference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 88, in test_complete_adapted_before_member_or_payload_difference
+    m=self.api();left=snapshot([{'x':1},{}]);right=snapshot([{'x':2},{'tail':object()}]);right['member_ids'].reverse()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_complete_original_before_any_adapted_error (test_native_correspondence.NativeCorrespondenceTests.test_complete_original_before_any_adapted_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 84, in test_complete_original_before_any_adapted_error
+    m=self.api();left=snapshot([{}, {'tail':object()}]);self.reject(m,left,None,'ORIGINAL_INVALID_NON_EMPTY_CONTENT')
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_cross_row_budget_cumulative_and_row_limit (test_native_correspondence.NativeCorrespondenceTests.test_cross_row_budget_cumulative_and_row_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 161, in test_cross_row_budget_cumulative_and_row_limit
+    m=self.api();left=snapshot([{'x':[None,3]},{'x':[None,3]}]);right=snapshot([{'x':[None,3]},{'x':[None,3]}])
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_cycles_same_identity_never_bypass_validation (test_native_correspondence.NativeCorrespondenceTests.test_cycles_same_identity_never_bypass_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 180, in test_cycles_same_identity_never_bypass_validation
+    m=self.api();cycle={};cycle['self']=cycle;value=snapshot([cycle])
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_deep_iterative_correspondence_beyond_recursion (test_native_correspondence.NativeCorrespondenceTests.test_deep_iterative_correspondence_beyond_recursion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 172, in test_deep_iterative_correspondence_beyond_recursion
+    m=self.api();left=right=None
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_duplicate_and_bijection_prefixed (test_native_correspondence.NativeCorrespondenceTests.test_duplicate_and_bijection_prefixed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 103, in test_duplicate_and_bijection_prefixed
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_empty_zero_budgets_and_empty_object_row (test_native_correspondence.NativeCorrespondenceTests.test_empty_zero_budgets_and_empty_object_row)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 112, in test_empty_zero_budgets_and_empty_object_row
+    m=self.api();self.result(m,self.call(m,snapshot([]),snapshot([]),**dict.fromkeys(BUDGETS,0)),0)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_envelope_key_order_ignored_payload_order_preserved (test_native_correspondence.NativeCorrespondenceTests.test_envelope_key_order_ignored_payload_order_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 129, in test_envelope_key_order_ignored_payload_order_preserved
+    m=self.api();left=snapshot([{'a':1,'b':2}]);right=dict(reversed(list(snapshot([{'a':1,'b':2}]).items())))
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_expected_source_maximum_and_no_coercion (test_native_correspondence.NativeCorrespondenceTests.test_expected_source_maximum_and_no_coercion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 81, in test_expected_source_maximum_and_no_coercion
+    m=self.api();ref='steps.'+'s'*128+'.rows';left=snapshot();right=snapshot();left['source_ref']=right['source_ref']=ref
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_hostile_parameters_keys_values_no_hooks (test_native_correspondence.NativeCorrespondenceTests.test_hostile_parameters_keys_values_no_hooks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 195, in test_hostile_parameters_keys_values_no_hooks
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_independent_member_and_row_orders_preserved (test_native_correspondence.NativeCorrespondenceTests.test_independent_member_and_row_orders_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 126, in test_independent_member_and_row_orders_preserved
+    m=self.api();left,right=snapshot([{'x':1},{'x':1}]),snapshot([{'x':1},{'x':1}]);left['member_ids'].reverse();right['member_ids'].reverse()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_member_sequence_length_identity_and_order (test_native_correspondence.NativeCorrespondenceTests.test_member_sequence_length_identity_and_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 116, in test_member_sequence_length_identity_and_order
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_native_envelopes_no_mapping_or_iterator_adapters (test_native_correspondence.NativeCorrespondenceTests.test_native_envelopes_no_mapping_or_iterator_adapters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 190, in test_native_envelopes_no_mapping_or_iterator_adapters
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_native_scalars_unicode_surrogate_exact (test_native_correspondence.NativeCorrespondenceTests.test_native_scalars_unicode_surrogate_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 133, in test_native_scalars_unicode_surrogate_exact
+    m=self.api();values=[None,False,True,0,-3,1.0,-2.5,0.0,-0.0,'','汉字','e\u0301','\ud800']
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_nonfinite_and_unsupported_values_both_sides (test_native_correspondence.NativeCorrespondenceTests.test_nonfinite_and_unsupported_values_both_sides)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 184, in test_nonfinite_and_unsupported_values_both_sides
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_parameters_native_before_both_snapshots (test_native_correspondence.NativeCorrespondenceTests.test_parameters_native_before_both_snapshots)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 74, in test_parameters_native_before_both_snapshots
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_payload_container_type_length_and_sequence (test_native_correspondence.NativeCorrespondenceTests.test_payload_container_type_length_and_sequence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 138, in test_payload_container_type_length_and_sequence
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_per_side_budget_exact_not_shared (test_native_correspondence.NativeCorrespondenceTests.test_per_side_budget_exact_not_shared)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 152, in test_per_side_budget_exact_not_shared
+    m=self.api();left=snapshot([{'x':[None,3]}]);right=snapshot([{'x':[None,3]}])
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_required_arguments_no_defaults (test_native_correspondence.NativeCorrespondenceTests.test_required_arguments_no_defaults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 68, in test_required_arguments_no_defaults
+    m=self.api();config=dict(BUDGETS,expected_source=SOURCE)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_row_occurrence_sequence_before_any_payload (test_native_correspondence.NativeCorrespondenceTests.test_row_occurrence_sequence_before_any_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 122, in test_row_occurrence_sequence_before_any_payload
+    m=self.api();left=snapshot([{'x':1},{'x':2}]);right=snapshot([{'x':9},{'x':2}]);right['rows'].reverse()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_side_specific_metadata_and_source_codes (test_native_correspondence.NativeCorrespondenceTests.test_side_specific_metadata_and_source_codes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 92, in test_side_specific_metadata_and_source_codes
+    m=self.api()
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_success_failure_input_unchanged_no_live_reference (test_native_correspondence.NativeCorrespondenceTests.test_success_failure_input_unchanged_no_live_reference)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 214, in test_success_failure_input_unchanged_no_live_reference
+    m=self.api();left,right=snapshot(),snapshot();before_left,before_right=copy.deepcopy(left),copy.deepcopy(right)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_tail_rows_unknown_payload_and_metadata_checked (test_native_correspondence.NativeCorrespondenceTests.test_tail_rows_unknown_payload_and_metadata_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 142, in test_tail_rows_unknown_payload_and_metadata_checked
+    m=self.api();left=snapshot([{}, {'provenance':{'page':None},'unknown':{'x':1}}]);right=copy.deepcopy(left)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_unknown_metaclass_no_equality_or_hash (test_native_correspondence.NativeCorrespondenceTests.test_unknown_metaclass_no_equality_or_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 210, in test_unknown_metaclass_no_equality_or_hash
+    m=self.api();self.reject(m,None,None,'INVALID_CORRESPONDENCE_INPUT',expected_source=MetaTrap())
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+======================================================================
+FAIL: test_wide_container_lower_bound_precedes_bad_tail (test_native_correspondence.NativeCorrespondenceTests.test_wide_container_lower_bound_precedes_bad_tail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 167, in test_wide_container_lower_bound_precedes_bad_tail
+    m=self.api();left=snapshot([{'wide':[None]*100+[object()]}]);self.reject(m,left,None,'ORIGINAL_CONTENT_NODE_BUDGET_EXCEEDED',node_budget=10)
+      ^^^^^^^^^^
+  File "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/tests/unit/test_native_correspondence.py", line 45, in api
+    self.assertIsNotNone(spec,'REQ-DATA-002 missing ADR36 native correspondence API')
+AssertionError: unexpectedly None : REQ-DATA-002 missing ADR36 native correspondence API
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.010s
+
+FAILED (failures=28)

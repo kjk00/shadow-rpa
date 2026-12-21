@@ -1,0 +1,26 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/spec",
+    "-v"
+  ],
+  "started_utc": "2026-12-05T15:01:15.548733+00:00",
+  "finished_utc": "2026-12-05T15:01:16.943821+00:00",
+  "exit_code": 1,
+  "python": "3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]",
+  "platform": "macOS-15.7.7-arm64-arm-64bit",
+  "jsonschema": "4.26.0",
+  "referencing": "0.37.0",
+  "input_sha256": {
+    "docs/test-plans/s3-event-envelope-edge-v1.md": "72a0526d61c3b4a471c0f92246b2a5802182dd11769baf194f609a9dd5c91623",
+    "docs/test-fixtures/s3-event-envelope-edge-v1.json": "cd06637e3d015dc69d9964d874fdb53e31f67d824abdfb39dd2067628d242fba",
+    "tests/spec/test_execution_event_edge_contract.py": "f2790279f082c0ced7488fef98a3a9350cab315c6f8128b419f255ece9e252f0",
+    "docs/contracts/openapi.json": "1d89e0539f49d444cca19c645f0cced9c5ecf4699898675a591bd17607aed556"
+  },
+  "output_file": "docs/test-reports/evidence/s3-event-envelope-edge-spec-green-2026-12-05.txt",
+  "output_sha256": "f8a84cf83a0ed5ceff65534f1d93587f77879ad0be829aa6f3bc3fa6eb69031c"
+}

@@ -1,0 +1,123 @@
+{
+  "started_utc": "2026-12-10T04:20:26.215188+00:00",
+  "python": "3.12.15 (main, Oct  9 2026, 15:10:57) [Clang 22.1.3 ]",
+  "commands": {
+    "persist_target": {
+      "argv": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "tests.unit.test_persist_member_coverage",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "Ran 25 tests in 0.019s",
+        "OK"
+      ]
+    },
+    "unit_suite": {
+      "argv": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/unit",
+        "-v"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "Ran 769 tests in 0.331s",
+        "OK"
+      ]
+    },
+    "spec_suite": {
+      "argv": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/spec",
+        "-v"
+      ],
+      "exit_code": 1,
+      "summary": [
+        "FAIL: test_protected_input_hashes_and_exact_src_set (test_attempt_receipt_budget_spec.AttemptReceiptBudgetSpecTests.test_protected_input_hashes_and_exact_src_set) [src/shadow_rpa/execution/__init__.py]",
+        "FAIL: test_protected_input_hashes_and_exact_src_set (test_attempt_receipt_budget_spec.AttemptReceiptBudgetSpecTests.test_protected_input_hashes_and_exact_src_set)",
+        "FAIL: test_protected_inputs_and_exact_source_set_unchanged (test_durable_rejection_handoff_spec.DurableRejectionHandoffSpecTests.test_protected_inputs_and_exact_source_set_unchanged) [src/shadow_rpa/execution/__init__.py]",
+        "FAIL: test_protected_inputs_and_exact_source_set_unchanged (test_durable_rejection_handoff_spec.DurableRejectionHandoffSpecTests.test_protected_inputs_and_exact_source_set_unchanged)",
+        "FAIL: test_ADR_crosslinks_protected_inputs_and_implementation_gates (test_rejected_batch_stop_spec.RejectedBatchStopStaticSpecTests.test_ADR_crosslinks_protected_inputs_and_implementation_gates)",
+        "FAIL: test_business_wire_and_trace_inputs_stay_byte_identical (test_safety_incident_spec.SafetyIncidentStaticSpecTests.test_business_wire_and_trace_inputs_stay_byte_identical)",
+        "FAIL: test_new_adr_crosslinks_and_immutable_business_contract_inputs (test_step_service_linkage_spec.StepServiceLinkageSpecTests.test_new_adr_crosslinks_and_immutable_business_contract_inputs)",
+        "FAIL: test_business_wire_example_trace_and_historical_adr_bytes_unchanged (test_terminal_attempt_cleanup_spec.TerminalAttemptCleanupSpecTests.test_business_wire_example_trace_and_historical_adr_bytes_unchanged)",
+        "FAIL: test_wire_and_business_inputs_unchanged (test_terminal_attempt_confirmation_spec.TerminalAttemptConfirmationSpecTests.test_wire_and_business_inputs_unchanged)",
+        "Ran 700 tests in 1.214s",
+        "FAILED (failures=9)"
+      ]
+    },
+    "m0_static": {
+      "argv": [
+        "/Users/jj/ai-project/lunwenxiugai/shadow-rpa/.venv/bin/python",
+        "-B",
+        "tools/check_m0.py"
+      ],
+      "exit_code": 0,
+      "summary": [
+        "OK   JSON parsed: docs/test-reports/evidence/s3-fencing-token-target-green-2026-12-07-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-cancel-observation-diff-final-2026-12-07-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-ecmascript-green-metadata-2026-12-05.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-rejected-batch-stop-protected-inputs-2026-12-08.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-terminal-attempt-cleanup-target-01-20261208T101130215167Z-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-rejected-batch-stop-target-06-final-20261208T111328479397Z-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-cancel-observation-lock-final-2026-12-07-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-durable-rejection-handoff-review-20261209T024034807868Z-383a8bca-audit.metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-attempt-receipt-budget-test-final-identities-2026-12-09.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-fencing-token-ecmascript-2026-12-07-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-durable-rejection-handoff-test-target-01-20261209T023233063853Z.metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-attempt-receipt-budget-test-target-02-final-20261209T050417856083Z.metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-fencing-token-red-2026-12-07-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-durable-rejection-handoff-test-target-02-20261209T023340304882Z.metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-rejected-batch-stop-full-spec-01-20261208T110613295794Z-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-rejected-batch-stop-target-05-scratch-check-20261208T111219000595Z-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-rejected-batch-stop-review-20261208T111502730668Z-c33c5653-audit.metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-attempt-receipt-budget-test-protected-inputs-2026-12-09.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-m0-green-metadata-2026-12-05.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-cancel-observation-unit-green-2026-12-07-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-unit-green-metadata-2026-12-05.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-rejected-batch-stop-target-01-20261208T105950094344Z-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-fencing-token-final-full-spec-2026-12-07-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-fencing-token-unit-green-2026-12-07-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-durable-rejection-handoff-test-full-spec-01-final-20261209T023547128689Z.metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-terminal-attempt-confirmation-checks-2026-12-08.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-persist-member-coverage-test-red-2026-12-10.metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-lock-green-metadata-2026-12-05.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-cancel-observation-environment-2026-12-07-metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-durable-rejection-handoff-test-target-04-boundary-fixed-20261209T023458007962Z.metadata.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-terminal-attempt-confirmation-protected-inputs-2026-12-08.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-event-envelope-edge-diff-green-metadata-2026-12-05.json",
+        "OK   JSON parsed: docs/test-reports/evidence/s3-safety-incident-protected-inputs-2026-12-08.json",
+        "OK   JSON parsed: src/shadow_rpa/workflow/workflow.schema.json",
+        "OK   OpenAPI version is 3.1.0",
+        "OK   OpenAPI $ref targets checked (197; external=1)",
+        "OK   OpenAPI required Agent and artifact paths are present",
+        "OK   workflow JSON Schema is a JSON object",
+        "OK   workflow example basic boundaries passed",
+        "OK   traceability rows checked (42)"
+      ]
+    }
+  },
+  "files": {
+    "docs/adr/0029-persist-member-coverage.md": "b297b8c8cd3c30609ff5caecf3551a73ac05c4b2118f4681aea549a16b27c31f",
+    "docs/test-plans/s3-persist-member-coverage-v1.md": "cb84f460cbd91893503bddfd05874c4672471d16423eb9fcaa9d84eecc20786c",
+    "docs/test-fixtures/s3-persist-member-coverage-v1.json": "81ede1fc46404b7991832c68dcbfb2e7666e6926c852422d0651b62a23e9a197",
+    "tests/unit/test_persist_member_coverage.py": "d250725e12b0e4124328040ce030d9de6c9d8e14c73b4a5fbde0455cfcca3833",
+    "src/shadow_rpa/execution/persist_coverage.py": "51605bcf59e4cf96723f250217c237e875d4f29eebb3b5621e58af985cfba370",
+    "src/shadow_rpa/execution/__init__.py": "77e6de88610c506aa6c3e6aac73de68e39cfef1c4970f80bf95698d241c875a1"
+  },
+  "finished_utc": "2026-12-10T04:20:28.158042+00:00"
+}

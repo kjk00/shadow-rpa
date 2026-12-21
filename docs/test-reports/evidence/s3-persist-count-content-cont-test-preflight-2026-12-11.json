@@ -1,0 +1,16 @@
+{
+  "classification": "independent_continuation_test_preflight_not_service_acceptance",
+  "utc": "2026-12-11T05:53:36.799139+00:00",
+  "core_sha256": {
+    "docs/adr/0033-persist-count-content-assessment.md": "46e812a208f3359b08df15c087bf7d451232c38a7b26e0e3a1d195ee7eceb8ba",
+    "docs/test-plans/s3-persist-count-content-v1.md": "bd87611b369f6faf2af5183f45701e6d432a6140b66ec706a5eecfc64318d440",
+    "tests/unit/test_persist_count_content.py": "851622356b7fa0cffcfa7e89300d4d52d8cfcc63b92e9a34c23238ca7a4b72d9"
+  },
+  "ready_and_red_verified": true,
+  "red_failure_count": 38,
+  "red_error_count": 0,
+  "red_raw_sha256": "65eedb1f7624dc9640babba8dd4d49cf83f27e02a36b393450b026b8a51b36c3",
+  "prior_sources_unchanged": true,
+  "oracle_review": "38 methods directly assert ADR33 ordered behavior; no imported helper oracle or mock decisions",
+  "target_module_present": false
+}

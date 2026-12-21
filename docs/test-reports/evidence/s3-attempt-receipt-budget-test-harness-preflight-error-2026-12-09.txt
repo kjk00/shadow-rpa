@@ -1,0 +1,9 @@
+Classification: harness preparation error copied from actual exec output, not a specification test run or business Red.
+Command: .venv/bin/python docs/test-reports/evidence/s3-attempt-receipt-budget-test-run.py target-01
+Exit code: 1
+The first wrapper did not start unittest or emit metadata because generated source line 24 contained an unintended newline inside a string literal. The tool returned:
+  File ".../docs/test-reports/evidence/s3-attempt-receipt-budget-test-run.py", line 24
+    output.with_suffix(".metadata.json").write_text(json.dumps(meta,ensure_ascii=False,indent=2)+"
+                                                                                                 ^
+SyntaxError: unterminated string literal (detected at line 24)
+Fix: use chr(10) in wrapper write_text; no fixture/test/ADR changes were made to address this harness error. Precise UTC start/end were not captured for this failed wrapper invocation.

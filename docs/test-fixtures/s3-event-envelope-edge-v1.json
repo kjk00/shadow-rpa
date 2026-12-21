@@ -1,0 +1,110 @@
+{
+  "fixture_id": "s3-event-envelope-edge-v1",
+  "classification": "synthetic_only",
+  "status": "draft_pending_independent_ready",
+  "requirement_id": "REQ-EXEC-001",
+  "acceptance_id": "AC-EXEC-001-01",
+  "test_id": "T-EXEC-001-01",
+  "related_adrs": [
+    "ADR-0010",
+    "ADR-0015",
+    "ADR-0016"
+  ],
+  "scope": "Complete Draft 2020-12 ExecutionEvent and EventBatchRequest schema instances for date-time and step_id only; no service semantics",
+  "date_time_policy": {
+    "semantics": "RFC3339 UTC instant; accept upper/lowercase T and Z, and numeric +/-HH:MM offsets including -00:00",
+    "unknown_local_offset": "accept -00:00 as UTC-known with unknown local offset, semantically same instant as Z",
+    "naive_or_date_only": "reject",
+    "fractional_seconds": "one or more digits; do not inherit UtcTimestamp six-digit precision limit",
+    "leap_second": "reject second=60 in this project ordinary RFC3339 subset",
+    "checker_implementation": "Test-only ASCII grammar fullmatch plus standard-library calendar.monthrange proleptic Gregorian calendar validation and explicit clock/offset ranges; fractions validated by grammar without datetime precision truncation; no new dependency or production registration",
+    "checker_registration": "Register date-time on the actual jsonschema FormatChecker used by Draft202012Validator; prove invocation with conforms and complete schema instances",
+    "absolute_end": "Full-string match; reject all trailing characters including CR/LF",
+    "checker_requirement": "The actual FormatChecker used by Draft202012Validator must register and execute date-time; construction alone is insufficient"
+  },
+  "date_time_vectors": [
+    {"case_id": "utc_z", "value": "2026-12-04T00:00:00Z", "expected_valid": true, "contract_rule": "UTC Z form"},
+    {"case_id": "leap_day_z", "value": "2024-02-29T23:59:59Z", "expected_valid": true, "contract_rule": "valid Gregorian leap day"},
+    {"case_id": "year_zero_leap_day", "value": "0000-02-29T23:59:59Z", "expected_valid": true, "contract_rule": "four-digit year zero is valid in this RFC3339 grammar profile"},
+    {"case_id": "positive_offset_fraction_nine_digits", "value": "2026-12-04T12:34:56.123456789+05:30", "expected_valid": true, "contract_rule": "positive numeric offset and nine-digit fraction"},
+    {"case_id": "fraction_thirty_digits", "value": "2026-12-04T12:34:56.123456789012345678901234567890Z", "expected_valid": true, "contract_rule": "fractional digits are grammar-validated without datetime precision truncation"},
+    {"case_id": "negative_offset", "value": "2026-12-03T18:34:56-05:00", "expected_valid": true, "contract_rule": "negative numeric offset"},
+    {"case_id": "zero_numeric_offset", "value": "2026-12-04T00:00:00+00:00", "expected_valid": true, "contract_rule": "known zero numeric offset"},
+    {"case_id": "unknown_local_offset_minus_zero", "value": "2026-12-04T00:00:00-00:00", "expected_valid": true, "contract_rule": "UTC instant is known while local offset is unknown"},
+    {"case_id": "lowercase_t_z", "value": "2026-12-04t00:00:00z", "expected_valid": true, "contract_rule": "RFC3339 lowercase t and z are accepted"},
+    {"case_id": "maximum_numeric_offset", "value": "2026-12-04T23:59:59+23:59", "expected_valid": true, "contract_rule": "numeric offset hour 23 and minute 59 are within grammar range"},
+    {"case_id": "not_date_time", "value": "not-a-date-time", "expected_valid": false, "contract_rule": "not a date-time"},
+    {"case_id": "date_only", "value": "2026-12-04", "expected_valid": false, "contract_rule": "time and offset required"},
+    {"case_id": "space_separator", "value": "2026-12-04 00:00:00Z", "expected_valid": false, "contract_rule": "RFC3339 T separator required"},
+    {"case_id": "missing_offset", "value": "2026-12-04T00:00:00", "expected_valid": false, "contract_rule": "absolute offset required"},
+    {"case_id": "non_leap_february_29", "value": "2026-02-29T00:00:00Z", "expected_valid": false, "contract_rule": "invalid calendar day"},
+    {"case_id": "month_13", "value": "2026-13-01T00:00:00Z", "expected_valid": false, "contract_rule": "month out of range"},
+    {"case_id": "day_zero", "value": "2026-12-00T00:00:00Z", "expected_valid": false, "contract_rule": "day out of range"},
+    {"case_id": "hour_24", "value": "2026-12-04T24:00:00Z", "expected_valid": false, "contract_rule": "hour out of range"},
+    {"case_id": "minute_60", "value": "2026-12-04T00:60:00Z", "expected_valid": false, "contract_rule": "minute out of range"},
+    {"case_id": "positive_offset_hour_24", "value": "2026-12-04T00:00:00+24:00", "expected_valid": false, "contract_rule": "offset hour out of range"},
+    {"case_id": "positive_offset_minute_60", "value": "2026-12-04T00:00:00+08:60", "expected_valid": false, "contract_rule": "offset minute out of range"},
+    {"case_id": "positive_offset_hour_23_minute_60", "value": "2026-12-04T00:00:00+23:60", "expected_valid": false, "contract_rule": "offset minute 60 is outside grammar range"},
+    {"case_id": "empty_fraction", "value": "2026-12-04T00:00:00.Z", "expected_valid": false, "contract_rule": "fraction requires at least one digit"},
+    {"case_id": "leap_second_project_subset", "value": "2016-12-31T23:59:60Z", "expected_valid": false, "contract_rule": "second=60 is explicitly unsupported by this project checker profile"},
+    {"case_id": "occurred_at_trailing_lf", "value": "2026-12-04T00:00:00Z\n", "expected_valid": false, "contract_rule": "no trailing line feed"},
+    {"case_id": "occurred_at_trailing_cr", "value": "2026-12-04T00:00:00Z\r", "expected_valid": false, "contract_rule": "no trailing carriage return"},
+    {"case_id": "occurred_at_trailing_crlf", "value": "2026-12-04T00:00:00Z\r\n", "expected_valid": false, "contract_rule": "no trailing CRLF"},
+    {"case_id": "occurred_at_trailing_line_separator", "value": "2026-12-04T00:00:00Z\u2028", "expected_valid": false, "contract_rule": "no trailing Unicode line separator"},
+    {"case_id": "occurred_at_trailing_paragraph_separator", "value": "2026-12-04T00:00:00Z\u2029", "expected_valid": false, "contract_rule": "no trailing Unicode paragraph separator"}
+  ],
+  "step_id_policy": {
+    "first_character": "ASCII A-Z or a-z",
+    "remaining_characters": "ASCII A-Z, a-z, 0-9, underscore, hyphen",
+    "minimum_length": 1,
+    "maximum_length": 128,
+    "absolute_end": true,
+    "line_terminators_rejected": ["LF", "CR", "CRLF", "U+2028", "U+2029"]
+  },
+  "step_id_vectors": [
+    {"case_id": "one_character_uppercase", "value": "A", "expected_valid": true, "contract_rule": "minimum length and uppercase ASCII initial"},
+    {"case_id": "one_character_lowercase", "value": "z", "expected_valid": true, "contract_rule": "lowercase ASCII initial"},
+    {"case_id": "all_allowed_characters", "value": "a0_-", "expected_valid": true, "contract_rule": "allowed ASCII character set"},
+    {"case_id": "maximum_128", "prefix": "A", "repeat_character": "_", "repeat_count": 127, "expected_valid": true, "contract_rule": "maximum length is inclusive"},
+    {"case_id": "empty", "value": "", "expected_valid": false, "contract_rule": "minimum length is one"},
+    {"case_id": "maximum_plus_one_129", "prefix": "A", "repeat_character": "x", "repeat_count": 128, "expected_valid": false, "contract_rule": "maximum length plus one"},
+    {"case_id": "leading_digit", "value": "0step", "expected_valid": false, "contract_rule": "first character must be ASCII letter"},
+    {"case_id": "leading_underscore", "value": "_step", "expected_valid": false, "contract_rule": "first character must be ASCII letter"},
+    {"case_id": "leading_hyphen", "value": "-step", "expected_valid": false, "contract_rule": "first character must be ASCII letter"},
+    {"case_id": "non_ascii", "value": "步骤", "expected_valid": false, "contract_rule": "ASCII identifiers only"},
+    {"case_id": "internal_space", "value": "step one", "expected_valid": false, "contract_rule": "spaces are not allowed"},
+    {"case_id": "leading_space", "value": " step", "expected_valid": false, "contract_rule": "spaces are not allowed"},
+    {"case_id": "trailing_space", "value": "step ", "expected_valid": false, "contract_rule": "spaces are not allowed"},
+    {"case_id": "step_id_trailing_lf", "value": "step_one\n", "expected_valid": false, "contract_rule": "absolute end rejects trailing LF"},
+    {"case_id": "step_id_trailing_cr", "value": "step_one\r", "expected_valid": false, "contract_rule": "absolute end rejects trailing CR"},
+    {"case_id": "step_id_trailing_crlf", "value": "step_one\r\n", "expected_valid": false, "contract_rule": "absolute end rejects trailing CRLF"},
+    {"case_id": "step_id_trailing_line_separator", "value": "step_one\u2028", "expected_valid": false, "contract_rule": "absolute end rejects U+2028"},
+    {"case_id": "step_id_trailing_paragraph_separator", "value": "step_one\u2029", "expected_valid": false, "contract_rule": "absolute end rejects U+2029"}
+  ],
+  "event_templates": {
+    "attempt": {
+      "event_id": "00000000-0000-4000-8000-000000000001",
+      "sequence": 1,
+      "occurred_at": "2026-12-04T00:00:00Z",
+      "type": "attempt.started"
+    },
+    "steps": [
+      {"case_id": "step_started", "event": {"event_id": "00000000-0000-4000-8000-000000000001", "sequence": 1, "occurred_at": "2026-12-04T00:00:00Z", "type": "step.started", "step_id": "step_one"}},
+      {"case_id": "step_succeeded", "event": {"event_id": "00000000-0000-4000-8000-000000000001", "sequence": 1, "occurred_at": "2026-12-04T00:00:00Z", "type": "step.succeeded", "step_id": "step_one"}},
+      {"case_id": "step_failed", "event": {"event_id": "00000000-0000-4000-8000-000000000001", "sequence": 1, "occurred_at": "2026-12-04T00:00:00Z", "type": "step.failed", "step_id": "step_one", "data": {"error": {"code": "SYNTHETIC_FAILURE", "message": "Synthetic known failure", "retryable": false}}}},
+      {"case_id": "step_waiting_human", "event": {"event_id": "00000000-0000-4000-8000-000000000001", "sequence": 1, "occurred_at": "2026-12-04T00:00:00Z", "type": "step.waiting_human", "step_id": "step_one"}},
+      {"case_id": "step_resumed", "event": {"event_id": "00000000-0000-4000-8000-000000000001", "sequence": 1, "occurred_at": "2026-12-04T00:00:00Z", "type": "step.resumed", "step_id": "step_one"}},
+      {"case_id": "step_cancelled", "event": {"event_id": "00000000-0000-4000-8000-000000000001", "sequence": 1, "occurred_at": "2026-12-04T00:00:00Z", "type": "step.cancelled", "step_id": "step_one"}},
+      {"case_id": "step_uncertain", "event": {"event_id": "00000000-0000-4000-8000-000000000001", "sequence": 1, "occurred_at": "2026-12-04T00:00:00Z", "type": "step.uncertain", "step_id": "step_one", "data": {"uncertain_reason": "合成未知结果"}}}
+    ]
+  },
+  "request_template": {"fencing_token": "1"},
+  "excluded_scope": [
+    "tenant and attempt authorization",
+    "lease and fencing freshness",
+    "event ordering and state transitions",
+    "HTTP status and idempotency",
+    "database transactions and recovery",
+    "business UAT and production acceptance"
+  ]
+}
