@@ -1,6 +1,6 @@
 # ADR-0060：claim 操作身份与响应丢失恢复
 
-状态：M0 内部协议目标 Ready；开发/测试/审查独立复核通过。日期：2026-12-21。关联 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，并关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0017](0017-cancel-command-observation-contract.md)、[ADR-0019](0019-attempt-event-and-retry-matrix.md)、[项目章程 DEC-008](../00-project-charter.md) 与 [claim 恢复准入清单](../test-plans/s3-claim-response-recovery-entry-v1.md)。本 Ready 只冻结内部协议目标；OpenAPI/Agent wire 同步、服务实现与真实依赖验收仍未完成，不表示任何业务 AC 已验收。
+状态：M0 内部协议目标 Ready；摘要/解析边界扩展已由开发/测试/审查独立复核。日期：2026-12-21。关联 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，并关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。此 Ready 冻结内部身份、恢复及摘要规范与向量边界；不表示跨语言 parser/JCS 运行实现已验证、服务/Agent 已实现或任何业务 AC 已验收。
 
 ## 1. 背景与决策
 
@@ -10,7 +10,13 @@
 
 每个操作身份作用域为 `(tenant_id, authenticated_agent_id, operation_scope="agent_claim", Idempotency-Key)`。tenant/Agent 只取自当前认证上下文，不接受请求体影子值。身份与 ClaimRequest 的规范化摘要绑定：同 key、同规范化请求表示同一操作；同 key、异摘要为冲突，不得覆盖首次记录或创建另一 attempt。不同 key 是独立操作，仍须通过全部当前 claim 门禁。
 
-摘要必须覆盖 ClaimRequest 的全部已定义字段。对象键顺序与 insignificant whitespace 不影响摘要；数组顺序保留且影响摘要；未知字段先由 Schema 拒绝。具体 canonicalization、Unicode/数字边界、哈希算法和固定向量列为服务合同 Ready 前置条件，本 ADR 不据此提前宣称实现合同可执行。
+摘要必须覆盖 ClaimRequest 的全部已定义字段，并按 RFC 8785 JSON Canonicalization Scheme (JCS) 生成 canonical bytes，再对 UTF-8 bytes 计算 SHA-256；摘要身份使用固定 32-byte digest 的等值比较。HTTP Idempotency-Key 不纳入 body digest，而与认证作用域、operation scope 和该 digest 一起确定 operation identity。
+
+原始 JSON 文档解析阶段在任何对象层级、所有字符串属性名和值中，必须拒绝重复对象键（包括 JSON 转义后解码为同名的键）、非法 UTF-8 与无法无损表示的孤立高/低 surrogate；不能让解析器静默覆盖重复键或替换非法码点。合法 surrogate pair 对应的非 BMP Unicode scalar 允许正常处理。其后按 ClaimRequest Schema 验证，未知字段、缺失字段、null/错误类型、枚举或长度错误必须在摘要前拒绝。JCS 对对象属性使用 RFC 8785 规定的 UTF-16 code unit 排序；只移除 JSON insignificant whitespace 并作规范 JSON 字符串转义。字符串值不得 trim、改大小写或做 Unicode 归一化；解码后码点序列不同即摘要不同，等值 JSON 字符转义在解析后摘要相同。`dsl_versions` 与 `adapters` 数组按输入顺序编码，保留重复项，不排序或去重。
+
+当前 ClaimRequest 只含字符串、枚举、对象与数组，没有 JSON number 字段；数字规范化不作用于当前请求。未来若增加数字属性，须先审查 JCS binary64 number model 是否可无损表达 schema 域，否则新增协议决策和向量后方可扩展，不能静默转成浮点或沿用语言默认 encoder。
+
+跨语言固定输入、预期 canonical UTF-8 bytes、digest 以及等价/不等价关系见[测试向量](../test-fixtures/s3-claim-response-recovery-vectors-v1.json)。该夹具固定协议向量与预期关系，不证明任一 Agent 或服务已实现 JCS。CR-CANON-09 是独立 JCS 排序原语探针：当前 ClaimRequest 只允许 ASCII schema 属性名，因此该 probe 不属于有效 claim body，也不产生 claim body digest；它锁定 JCS 的 UTF-16 code unit 排序，并提供 canonical UTF-8 hex 与原语输出 SHA-256 供跨语言复算。其余重复键与 surrogate rejection 使用 raw JSON 文本向量，避免夹具解析时已丢失重复成员。服务 Ready 仍需用独立 checker/运行测试验证 raw parser rejection、JCS canonicalization 和 SHA-256 实现对全部向量一致。RFC 8785 为该内部 wire identity 算法输入规范，不要求项目增加依赖包；实现语言选择必须经向量一致性验证。
 
 ## 2. 重放与恢复
 

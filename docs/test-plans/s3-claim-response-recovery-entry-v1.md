@@ -30,7 +30,7 @@
 5. **队列与 Agent 恢复**：重复投递、Agent 崩溃重启、迟到响应和并发新 claim 如何关联；何时允许启动新 identity；未知提交期间禁止重做原领取，但不把它扩展成对无关账号工作的全局停止。恢复预算、退避与运维升级由适用部署责任人提供输入。
 6. **持久化与事务**：operation reservation、claim 副作用、结果快照与 audit/outbox 的原子边界；逻辑锁序、唯一操作结果、version/token/budget 零增量及成功增量；真实表/索引/CAS/MySQL 崩溃机制留给服务 Ready 验证。
 
-责任边界：DEC-008 授权主代理裁决内部技术合同；ADR-0060 的 operation identity、状态机、版本及安全边界已通过独立 Ready。后续 HTTP wire 同步、canonicalization 向量、错误映射、同 key 等待行为、物理表/索引/锁/CAS、commit unknown 持久恢复、墓碑备份清理及真实 MySQL 故障验证属于服务/API Ready。真实平台授权、商家样本及 UAT 不阻断本地规格节点；数据地域、个人信息和生产保留决策不由本清单设值，仍阻断真实数据 UAT/生产放行。
+责任边界：DEC-008 授权主代理裁决内部技术合同；ADR-0060 的 operation identity、状态机、版本、安全边界、JCS/SHA-256 目标和向量输入已通过独立规格 Ready。跨语言 parser/JCS/hash 实现仍须在服务 Ready 验证。后续 HTTP 错误映射、同 key 等待行为、物理表/索引/锁/CAS、commit unknown 持久恢复、墓碑备份清理及真实 MySQL 故障验证属于服务/API Ready。真实平台授权、商家样本及 UAT 不阻断本地规格节点；数据地域、个人信息和生产保留决策不由本清单设值，仍阻断真实数据 UAT/生产放行。
 
 ## 4. 独立 Ready 后的最小故障矩阵
 

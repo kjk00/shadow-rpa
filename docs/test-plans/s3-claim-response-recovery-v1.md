@@ -1,6 +1,6 @@
 # S3 claim 响应丢失恢复纯规格测试计划
 
-日期：2026-12-21。状态：M0 内部协议规格 Ready；本计划作为独立矩阵输入与证据边界通过复核。此状态不表示 HTTP/Agent 合同已同步、服务行为已实现或业务 AC 已验收。主链 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0060](../adr/0060-claim-operation-identity-and-response-recovery.md)、[ADR-0017](../adr/0017-cancel-command-observation-contract.md)、[ADR-0019](../adr/0019-attempt-event-and-retry-matrix.md)、[领域与数据](../04-domain-and-data.md)及[Agent 协议](../contracts/agent-protocol.md)。本计划只核对内部状态目标、状态迁移和资源不变量，不新增 OpenAPI、wire、服务或数据库行为。
+日期：2026-12-21。状态：M0 内部协议状态/版本矩阵与摘要规范输入 Ready；本计划作为独立矩阵输入与证据边界通过复核。向量只冻结协议预期关系，未验证任何跨语言运行 parser/JCS/hash 实现。此状态不表示服务行为已实现或业务 AC 已验收。主链 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0060](../adr/0060-claim-operation-identity-and-response-recovery.md)、[ADR-0017](../adr/0017-cancel-command-observation-contract.md)、[ADR-0019](../adr/0019-attempt-event-and-retry-matrix.md)、[领域与数据](../04-domain-and-data.md)及[Agent 协议](../contracts/agent-protocol.md)。本计划只核对内部状态目标、摘要规范输入和资源不变量，不新增服务或数据库行为。
 
 ## 1. 证据范围
 
@@ -71,6 +71,8 @@
 
 ## 5. 保留的未决项与测试边界
 
-本纯规格计划不选择 HTTP 状态码、响应 envelope、错误码、查询路由、Idempotency-Key 格式、哈希算法、数据库表/索引、保留/墓碑期限、容量、重试/退避/核对次数或运维升级数值。精确拒绝类别到内部终结状态的映射、同 key 竞争固定 HTTP 行为、key/canonicalization 向量、reservation 与资源锁的真实原子实现、commit-unknown 权威核对及清理后墓碑期限仍须对应责任人/后续协议冻结。
+ClaimRequest 摘要的 M0 canonicalization 向量见[固定夹具](../test-fixtures/s3-claim-response-recovery-vectors-v1.json)，覆盖 JCS/SHA-256、对象次序与空白等价、数组次序敏感、字符串转义、Unicode 不归一化、Schema 与 raw JSON parser 拒绝边界。CR-CANON-09 明确为不进入 ClaimRequest 摘要的独立 JCS UTF-16 排序原语探针；重复键和孤立 surrogate 以 raw JSON 文本向量保存，合法 surrogate pair 保持允许。该夹具只固定规范输入和预期关系，不表示 Agent/服务已实现摘要。
+
+本纯规格计划不选择 HTTP 状态码、响应 envelope、错误码、查询路由、数据库表/索引、保留/墓碑期限、容量、重试/退避/核对次数或运维升级数值。精确拒绝类别到内部终结状态的映射、同 key 竞争固定 HTTP 行为、reservation 与资源锁的真实原子实现、commit-unknown 权威核对及清理后墓碑期限仍须对应责任人/后续协议冻结。
 
 真实 MySQL reservation 唯一性、CAS/锁顺序、deadlock、提交前后崩溃、commit unknown、scanner/incident/quarantine 竞争、认证/吊销运行时行为和 audit/outbox 原子性属于服务 Ready 后的行为验收。本计划不得被用作这些能力的 Red/Green 或运行证据。完整业务 AC、trace、真实 Agent 行为、业务 UAT 与生产验收保持原状态。

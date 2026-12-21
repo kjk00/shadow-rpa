@@ -1,0 +1,96 @@
+{
+  "fixture_id": "s3-claim-response-recovery-vectors-v1",
+  "version": 1,
+  "scope": "synthetic-canonicalization-contract-only",
+  "base_request": {
+    "os": "linux",
+    "os_version": "1",
+    "architecture": "x86_64",
+    "agent_version": "1",
+    "dsl_versions": ["1"],
+    "adapters": []
+  },
+  "base_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+  "base_sha256": "9cb1edb2112d583562741af844aef8cbe763b45d8178f159308854ea0a91ca97",
+  "vectors": [
+    {
+      "id": "CR-CANON-01",
+      "input_relation": "same parsed object, top-level keys reordered and JSON whitespace changed",
+      "expected": "same canonical UTF-8 bytes and same digest as base"
+    },
+    {
+      "id": "CR-CANON-02",
+      "input_relation": "same parsed capability object with id/version member order reversed",
+      "expected": "same canonical UTF-8 bytes and same digest as corresponding ordered object"
+    },
+    {
+      "id": "CR-CANON-03",
+      "input_relation": "dsl_versions array elements reordered",
+      "expected": "different canonical UTF-8 bytes and different digest"
+    },
+    {
+      "id": "CR-CANON-04",
+      "input_relation": "two distinct adapters reordered",
+      "expected": "different canonical UTF-8 bytes and different digest"
+    },
+    {
+      "id": "CR-CANON-05",
+      "input_relation": "duplicate array element retained rather than deduplicated",
+      "expected": "different canonical UTF-8 bytes and different digest"
+    },
+    {
+      "id": "CR-CANON-06",
+      "input_relation": "ordinary Unicode character versus equivalent JSON unicode escape",
+      "expected": "same parsed string, same canonical UTF-8 bytes and same digest"
+    },
+    {
+      "id": "CR-CANON-07",
+      "input_relation": "NFC string versus visually equivalent NFD code-point sequence",
+      "expected": "different canonical UTF-8 bytes and different digest; no Unicode normalization"
+    },
+    {
+      "id": "CR-CANON-08",
+      "input_relation": "string differs by case, leading/trailing whitespace, or code-point sequence",
+      "expected": "different canonical UTF-8 bytes and different digest"
+    },
+    {
+      "id": "CR-CANON-09",
+      "kind": "jcs-primitive-probe-not-a-ClaimRequest",
+      "raw_json": "{\"\\uE000\":\"1\",\"\\uD800\\uDC00\":\"2\"}",
+      "canonical_property_order": ["U+10000 (UTF-16 D800 DC00)", "U+E000"],
+      "canonical_utf8": "{\"𐀀\":\"2\",\"\":\"1\"}",
+      "canonical_utf8_hex": "7b22f0908080223a2232222c22ee8080223a2231227d",
+      "canonical_sha256": "459bc94d3974e6d9ad96bb68ee8de32fe4ce183cd9bcaef4ba38cfeae08c2756",
+      "expected": "JCS UTF-16 code-unit order puts U+10000 before U+E000; Unicode scalar-value order would be reversed. This primitive probe is not schema-valid ClaimRequest input and has no claim body digest."
+    },
+    {
+      "id": "CR-CANON-10",
+      "kind": "raw-json-parser-rejection",
+      "raw_json_cases": [
+        "{\"os\":\"linux\",\"os\":\"windows\"}",
+        "{\"os\":\"linux\",\"\\u006f\\u0073\":\"windows\"}",
+        "{\"os\":\"linux\",\"adapters\":[{\"id\":\"a\",\"\\u0069d\":\"b\",\"version\":\"1\"}]}",
+        "{\"os\":\"linux\",\"os_version\":\"\\uD800\"}",
+        "{\"os\":\"linux\",\"os_version\":\"\\uDC00\"}",
+        "{\"\\uD800\":\"x\"}",
+        "{\"\\uDC00\":\"x\"}"
+      ],
+      "expected": "reject raw JSON before schema validation and before digest; never silently keep first/last duplicate value or replace an isolated surrogate. Valid surrogate pairs remain allowed."
+    },
+    {
+      "id": "CR-CANON-11",
+      "input_relation": "unknown property, missing required field, null, invalid enum/type, or out-of-range string",
+      "expected": "reject before digest"
+    },
+    {
+      "id": "CR-CANON-12",
+      "input_relation": "attempt to supply JSON number as any current ClaimRequest value",
+      "expected": "reject by current schema; current request has no numeric property"
+    },
+    {
+      "id": "CR-CANON-13",
+      "input_relation": "Idempotency-Key changes while ClaimRequest is identical",
+      "expected": "body digest unchanged; operation identity differs because key is outside body digest"
+    }
+  ]
+}

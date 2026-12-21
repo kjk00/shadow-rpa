@@ -185,6 +185,7 @@ class StateSpecificationConsistencyTests(unittest.TestCase):
         openapi = json.loads(read("docs/contracts/openapi.json"))
         claim = openapi["paths"]["/agents/claim"]["post"]
         claim_schema = openapi["components"]["schemas"]["ClaimRequest"]
+        digest_vectors = json.loads(read("docs/test-fixtures/s3-claim-response-recovery-vectors-v1.json"))
 
         # Preserve ADR-0019's dated statement as historical truth; ADR-0060 is current.
         self.assertIn("现有 `/agents/claim` 没有 Idempotency-Key", adr)
@@ -193,6 +194,26 @@ class StateSpecificationConsistencyTests(unittest.TestCase):
         self.assertNotIn("当前 claim 无幂等键", domain)
         self.assertIn("内部协议目标 Ready", recovery_adr)
         self.assertIn("每次逻辑领取使用由 Agent 生成并持久化的 `Idempotency-Key`", recovery_adr)
+        self.assertIn("RFC 8785", recovery_adr)
+        self.assertIn("SHA-256", recovery_adr)
+        self.assertIn("拒绝重复对象键", recovery_adr)
+        self.assertIn("不得 trim、改大小写或做 Unicode 归一化", recovery_adr)
+        self.assertIn("UTF-16 code unit", recovery_adr)
+        self.assertIn("s3-claim-response-recovery-vectors-v1.json", recovery_adr)
+        self.assertEqual(len(digest_vectors["vectors"]), 13)
+        self.assertEqual(digest_vectors["base_sha256"], "9cb1edb2112d583562741af844aef8cbe763b45d8178f159308854ea0a91ca97")
+        jcs_order_vector = digest_vectors["vectors"][8]
+        self.assertEqual(jcs_order_vector["kind"], "jcs-primitive-probe-not-a-ClaimRequest")
+        self.assertEqual(jcs_order_vector["canonical_property_order"], ["U+10000 (UTF-16 D800 DC00)", "U+E000"])
+        self.assertNotIn("sha256", jcs_order_vector)
+        self.assertEqual(jcs_order_vector["canonical_utf8_hex"], "7b22f0908080223a2232222c22ee8080223a2231227d")
+        self.assertEqual(jcs_order_vector["canonical_sha256"], "459bc94d3974e6d9ad96bb68ee8de32fe4ce183cd9bcaef4ba38cfeae08c2756")
+        parser_rejections = digest_vectors["vectors"][9]
+        self.assertEqual(parser_rejections["kind"], "raw-json-parser-rejection")
+        self.assertGreaterEqual(len(parser_rejections["raw_json_cases"]), 6)
+        self.assertIn("Valid surrogate pairs remain allowed", parser_rejections["expected"])
+        self.assertEqual(set(claim_schema["properties"]), {"os", "os_version", "architecture", "agent_version", "dsl_versions", "adapters"})
+        self.assertIn("RFC 8785 JCS and SHA-256", claim["description"])
         self.assertEqual(claim.get("parameters"), [{"$ref": "#/components/parameters/IdempotencyKey"}])
         idem_param = openapi["components"]["parameters"]["IdempotencyKey"]
         self.assertEqual((idem_param["name"], idem_param["in"], idem_param["required"]), ("Idempotency-Key", "header", True))
