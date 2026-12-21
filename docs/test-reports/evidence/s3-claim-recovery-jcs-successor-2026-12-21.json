@@ -4,7 +4,7 @@
     "s3-synthetic-row-shared-budget-successor-protected-inputs-v18-2026-12-19",
     "s3-synthetic-row-shared-handoff-successor-protected-inputs-v18-2026-12-19"
   ],
-  "reason": "Controlled successor after current Agent protocol wording was narrowed to separate the frozen logical claim reservation order from deferred physical lock coordination; prior manifests remain unchanged.",
+  "reason": "Controlled successor after the claim test plan was aligned with the already frozen HTTP 200 committed replay and HTTP 204 no_candidate wire outcomes; unknown/refusal/tombstone mappings remain deferred and prior manifests remain unchanged.",
   "scope": "specification-only; no src/runtime implementation",
   "sha256": {
     "docs/adr/0011-step-event-projection.md": "972e0efb1af2368267f34aae6aa4e9eba2660bf5a4f46b4f112896caad35df63",
@@ -84,11 +84,13 @@
     "docs/test-fixtures/s3-fencing-token-v1.json": "cbb5a27e2944add2ca94bd82bdceaf1f545b5601689ef595918aacbccf482413",
     "docs/test-plans/s3-claim-response-recovery-entry-v1.md": "31494a7f1f9de5a9cb4613661230dcf74e23619256e0edd98dbb725e8ad67c7e",
     "tests/spec/test_claim_recovery_adr_wire_consistency_spec.py": "ecb6bd217c3ef03dd6a27f353b7ad5ca4be5dabe44f9e90679aad2c8698ba7b3",
-    "tests/spec/test_claim_recovery_entry_consistency_spec.py": "78a24979482d238cd8d8cba7d9e3782cf176e27e18acf34ec13a872d625adfd6",
+    "tests/spec/test_claim_recovery_entry_consistency_spec.py": "de355ea9015ddd0713df66e7d28a7b3e78e28148bf95e2a0f62a39856426addd",
     "docs/test-reports/s3-claim-recovery-wire-status-reconciliation-2026-12-21.md": "470b2af1b7ca4f58bdfd8e57027c14683d7c841217f5c704601daf668372ff08",
     "docs/contracts/agent-protocol.md": "4e894177782fba61f1cc9b588731fd0023348c31fc0828b10726fc35a0118484",
     "tests/spec/test_claim_recovery_lock_boundary_spec.py": "b50f3efeb65bd10c8c6925595c4e23ce889d61495804259811726f4057607d2f",
-    "docs/test-reports/s3-claim-recovery-lock-order-boundary-2026-12-21.md": "c0e86ac8c39f2262241ce0fc99714ed08b36d67a45d4805cc67187261703f118"
+    "docs/test-reports/s3-claim-recovery-lock-order-boundary-2026-12-21.md": "c0e86ac8c39f2262241ce0fc99714ed08b36d67a45d4805cc67187261703f118",
+    "docs/test-plans/s3-claim-response-recovery-v1.md": "7558b621007786e2fb74c33f07d91384833b574a2d46a8ce3fa9a39315406b06",
+    "docs/test-reports/s3-claim-recovery-wire-outcome-alignment-2026-12-21.md": "89c89eb8e701e3c69e3cc1ad1876b59a070cffbff43e2fbdeebcdbe07776f413"
   },
   "exact_src_files": [
     "src/shadow_rpa/__init__.py",

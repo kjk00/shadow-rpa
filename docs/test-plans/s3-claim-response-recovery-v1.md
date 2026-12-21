@@ -14,17 +14,17 @@
 
 对已识别的同一操作，最多有一个成功创建结果。成功提交时 attempt、job→leased、账号 held/token、lease、`attempts_started` 与适用 audit/outbox 处于一个逻辑原子边界。成功创建只使实际改变的 job、account_lock、attempt 聚合各增加一次 version，`attempts_started` 增加一次且 fencing token 严格递增一次。回滚、拒绝、观察、冲突、重放、墓碑读取及其他不创建分支不得重复改变这些资源。`commit_unknown` 下不得推断上述资源是否变化。
 
-历史 ClaimResponse 是创建时快照，不是当前执行授权。历史重放或墓碑读取不得续租、推进 token、创建 attempt、清除 quarantine/stop、替换当前 holder 或授予浏览器动作。每个历史结果读取分支均先核验当前认证、tenant 可见性、稳定 Agent 主体及历史绑定；吊销主体和无权主体不得读取缓存或获知其他主体记录是否存在。
+历史 ClaimResponse 是创建时快照，不是当前执行授权。当前 wire 规定同 key、同 ClaimRequest 的已提交重放返回 HTTP 200 原 ClaimResponse；无候选返回 HTTP 204，并保留同一 reservation 为非终结 `no_candidate`，后续同 key 可重新评估。历史重放或墓碑读取不得续租、推进 token、创建 attempt、清除 quarantine/stop、替换当前 holder 或授予浏览器动作。每个历史结果读取分支均先核验当前认证、tenant 可见性、稳定 Agent 主体及历史绑定；吊销主体和无权主体不得读取缓存或获知其他主体记录是否存在。commit-unknown、稳定拒绝和墓碑的其他 HTTP 映射仍待服务合同。
 
 ## 3. 纯规格状态矩阵
 
 | 内部状态/观察 | 前置事实 | 同 key、同摘要目标 | 同 key、异摘要目标 | 创建及资源不变量 |
 | --- | --- | --- | --- | --- |
 | `unreserved` | 服务权威证明该 identity 从未取得 reservation，且不存在相关 reservation、attempt、job/账号副作用、待裁决事务或非终态墓碑 | 可首次进入 reservation 和正常 claim 门禁 | 依当前授权/可见性规则裁决，不得泄漏记录存在性 | 尚无操作副作用；仅成功提交后创建一次 |
-| `no_candidate` | 已取得唯一 reservation，但本次没有候选、候选暂被占用或时间/依赖门禁暂不满足 | 非终结观察；后续同 key 串行重评同一 reservation | 同 key 异摘要不改变 reservation | 不创建 attempt、不增预算/token/job/account/attempt version；reservation version 不变 |
+| `no_candidate` | 已取得唯一 reservation，但本次没有候选、候选暂被占用或时间/依赖门禁暂不满足 | 当前 wire 返回 HTTP 204 非终结观察；后续同 key 串行重评同一 reservation | 同 key 异摘要不改变 reservation | 不创建 attempt、不增预算/token/job/account/attempt version；reservation version 不变 |
 | `reserved` | 已取得唯一 reservation，尚无完成结果 | 只能关联到该 reservation | 不改变 reservation 或候选 | 不能另建 reservation、重选候选或产生第二个创建 |
 | `processing` | 同一 reservation 的裁决仍处理中 | 观察/等待该 reservation，或依冻结合同继续核对 | 不改变原摘要和 reservation | 不产生第二个创建；资源变化只能由权威提交结果确定 |
-| `committed` | 成功创建已权威提交 | 当前主体仍有读取权限时返回原不可变 ClaimResponse 快照 | 冲突，不覆盖结果 | attempt、job、account_lock/held、lease、预算、token 和适用 audit/outbox 不重复变化；不续租 |
+| `committed` | 成功创建已权威提交 | 当前主体仍有读取权限时，按当前 wire 返回 HTTP 200 原不可变 ClaimResponse 快照 | 冲突，不覆盖结果 | attempt、job、account_lock/held、lease、预算、token 和适用 audit/outbox 不重复变化；不续租 |
 | `rejected_without_creation` | 操作以稳定终结理由权威结束且无创建 | 返回该操作终结裁决；不得同 key 改选候选 | 冲突，不覆盖原裁决 | attempt/预算/token/job/account_lock/attempt version 零增量 |
 | `rolled_back_without_creation` | 权威事务证据证明创建未提交且无残留副作用，操作已终结 | 返回回滚终结裁决 | 冲突，不覆盖原裁决 | attempt/预算/token/job/account_lock/attempt version 零增量 |
 | `commit_unknown` | reservation 或提交边界证据存在，无法证明 committed 或无创建终结 | 只沿原 identity 权威核对；客户端观察不推进状态 | 不得改写 unknown 或另建创建 | 不推断 attempt/预算/token/锁/version 为零变化，不创建第二个 attempt |
@@ -41,7 +41,7 @@
 - 同 key 与 reservation 竞争：验证候选选择前已建立 reservation；并发请求只能观察同一 reservation，不能扫描并预约另一个 job；`no_candidate → processing` 是一次 operation 状态迁移，连续 `no_candidate` 观察为零增量。
 - `reserved → processing` 首次进入候选选择/准入核验使 operation version 恰 +1；job/account_lock/attempt version、预算和 token 均零增量。
 - `reserved` / `processing`：同 key 同摘要并发观察不创建第二个 reservation；异摘要不能改变原摘要、状态或候选。
-- `committed`：响应丢失后同 key 重放返回历史创建快照；分别在 lease 有效、lease 过期、token 已推进、新 holder、quarantine 存在时验证历史读与当前授权分离。
+- `committed`：响应丢失后同 key、同请求重放返回 HTTP 200 历史创建快照；分别在 lease 有效、lease 过期、token 已推进、新 holder、quarantine 存在时验证历史读与当前授权分离。
 - `rejected_without_creation`：稳定终结裁决同 key 重放不改选 job；与瞬时占用、时间门禁、无候选和依赖暂不可用区分。
 - `rolled_back_without_creation`：只有权威无残留回滚证据才能得到该终态；客户端网络异常、超时、重启、队列状态和 not-found 均不得代替证据。
 - `commit_unknown`：模拟提交边界证据存在但结果未决；同 key 只能核对，客户端查询次数不改变结论；不把未知当作无副作用，也不允许新 key 重做同一逻辑领取。

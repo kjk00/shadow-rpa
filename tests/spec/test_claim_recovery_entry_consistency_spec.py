@@ -47,6 +47,13 @@ class ClaimRecoveryEntryConsistencyTests(unittest.TestCase):
         ):
             self.assertIn(phrase, self.entry)
 
+    def test_claim_test_plan_matches_frozen_success_and_no_candidate_wire(self) -> None:
+        plan = (ROOT / "docs/test-plans/s3-claim-response-recovery-v1.md").read_text(encoding="utf-8")
+        self.assertIn("已提交重放返回 HTTP 200 原 ClaimResponse", plan)
+        self.assertIn("当前 wire 返回 HTTP 204 非终结观察", plan)
+        self.assertIn("commit-unknown、稳定拒绝和墓碑的其他 HTTP 映射仍待服务合同", plan)
+        self.assertNotIn("claim 重传是否可返回历史创建结果仍待决定", plan)
+
 
 if __name__ == "__main__":
     unittest.main()
