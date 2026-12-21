@@ -67,7 +67,7 @@ HeartbeatResponse 的 command=cancel 必含 cancel_command_id，可附既有最�
 
 Agent 收到 cancel 即停止新动作并及时确认；确认前仅可冲刷收到命令前已完成且已知的合法事件，禁止等待在途动作完成来延迟确认、提高水位。确认后才确定的在途结果按停止后规则提交，不能用更早 occurred_at 归入观察前。服务水位仅证明事件提交先后，不独立证明平台真实完成时间，仍须既有可信结果/verify/receipt 链。确认响应丢失后仅同 key 重放或只读查询，不换 key 试图重采水位。
 
-取消登记、claim、新 attempt、heartbeat、事件追加、观察确认、complete 与租约扫描器按同一逻辑锁序串行化：有 Idempotency-Key 先处理 key reservation，然后按实际存在资源 `account_lock → job → attempt → cancel_command → event_watermark → step rows (published workflow ordinal) → receipt rows (stable UUID order)`，最后提交幂等响应、audit/outbox，并在事务内重验认证/归属/版本及适用的执行租约或 ADR-0020 限权确认资格。无 key 操作从 account_lock 起使用同一后缀顺序。确认之前已提交事件属于回执水位内；确认后新增事件的序号大于水位，历史事件重放不会推进水位。该约束是目标事务合同，真实 MySQL 并发/崩溃性质仍未验证。
+取消登记、新 attempt、heartbeat、事件追加、观察确认、complete 与租约扫描器按同一资源锁序串行化：先按实际存在资源 `account_lock → job → attempt → cancel_command → event_watermark → step rows (published workflow ordinal) → receipt rows (stable UUID order)`，最后提交幂等响应、audit/outbox，并在事务内重验认证/归属/版本及适用的执行租约或 ADR-0020 限权确认资格。claim 的逻辑合同要求先取得唯一 operation reservation，再在账号门禁内按 ADR-0017 顺序重核验候选；reservation 与该资源锁序如何物理协调仍待服务 Ready 验证，不由本段指定物理锁序。其他有 Idempotency-Key 的操作仍须在相应幂等提交边界内处理 reservation；无 key 操作从 account_lock 起使用上述资源顺序。确认之前已提交事件属于回执水位内；确认后新增事件的序号大于水位，历史事件重放不会推进水位。该约束是目标事务合同，真实 MySQL 并发/崩溃性质仍未验证。
 
 取消已登记时，`complete(succeeded)` 必须引用当前绑定回执的 cancel_observation_id，要求的成功事件先于确认提交，且既有完整步骤/最终核对/receipt 全集/最新水位检查均通过。普通无取消 succeeded 不要求该字段；failed/cancelled/uncertain 禁止携带。缺失/错绑/未知回执不能产生成功；可能已有副作用则走 uncertain/quarantine 核对，不能把拒绝成功理解为未执行。Schema 只验证字段条件，跨对象身份和先后关系仍是运行时门禁。
 
