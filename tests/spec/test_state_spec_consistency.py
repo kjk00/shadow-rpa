@@ -113,6 +113,23 @@ class StateSpecificationConsistencyTests(unittest.TestCase):
         self.assertIn("AF-WAIT-FINAL", adr)
         self.assertIn("AF-CANCEL-FINAL", adr)
 
+    def test_wait_and_cancel_have_no_retry_edge_and_budget_is_claim_scoped(self) -> None:
+        domain = section(read("docs/04-domain-and-data.md"), "## 3. 任务状态机")
+        adr = read("docs/adr/0019-attempt-event-and-retry-matrix.md")
+        table = "| 当前状态 |" + domain.split("| 当前状态 |", 1)[1].split("\n\n", 1)[0]
+        edges = table_edges(table)
+
+        self.assertNotIn(("waiting_human", "queued"), edges)
+        self.assertNotIn(("cancel_requested", "queued"), edges)
+        domain_document = read("docs/04-domain-and-data.md")
+        self.assertIn("job 创建时冻结正整数 max_attempts（包含首次）", domain_document)
+        self.assertIn("新领取产生新 UUID 和更大的 fencing_token", domain_document)
+        self.assertIn("BUDGET = attempts_started < max_attempts", adr)
+        self.assertIn("安全失败使 job→queued", adr)
+        self.assertIn("不变，不重复扣减预算", adr)
+        self.assertIn("安全失败使 job→queued", adr)
+        self.assertIn("不变，不重复扣减预算", adr)
+
     def test_current_execution_and_historical_confirmation_are_separate(self) -> None:
         operations = read("docs/09-operations.md")
         self.assertIn("普通执行结果、进度和后续执行授权都核对当前尝试、有效租约及 token", operations)
