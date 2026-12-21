@@ -164,6 +164,19 @@ class StateSpecificationConsistencyTests(unittest.TestCase):
         self.assertIn("不设本 ADR 默认值", adr)
         self.assertIn("不凭空提供秒数、次数或业务规模默认值", adr)
 
+    def test_retry_policy_input_remains_service_owned_and_uninvented(self) -> None:
+        adr = read("docs/adr/0019-attempt-event-and-retry-matrix.md")
+        plan = read("docs/test-plans/s3-attempt-event-matrix-v1.md")
+        protocol = read("docs/contracts/agent-protocol.md")
+
+        self.assertIn("服务端冻结的重试策略允许", adr)
+        self.assertIn("具体时间算法另行冻结", adr)
+        self.assertIn("退避、抖动、deadline/总时限", adr)
+        self.assertIn("不构成默认容量/业务策略", plan)
+        self.assertIn("退避/deadline/检查点/receipt预算", plan)
+        self.assertNotIn("retry_policy", json.loads(read("docs/contracts/openapi.json"))["components"]["schemas"]["ClaimRequest"]["properties"])
+        self.assertIn("不定义新 HTTP 路由、DTO", adr)
+
     def test_current_execution_and_historical_confirmation_are_separate(self) -> None:
         operations = read("docs/09-operations.md")
         self.assertIn("普通执行结果、进度和后续执行授权都核对当前尝试、有效租约及 token", operations)
