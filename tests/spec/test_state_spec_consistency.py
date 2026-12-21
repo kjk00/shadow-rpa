@@ -98,6 +98,21 @@ class StateSpecificationConsistencyTests(unittest.TestCase):
         self.assertIn("安全边界停止", cancel)
         self.assertIn("没有无法判断的操作结果", cancel)
 
+    def test_known_failure_from_wait_or_cancel_requires_complete_safe_evidence(self) -> None:
+        domain = section(read("docs/04-domain-and-data.md"), "## 3. 任务状态机")
+        adr = read("docs/adr/0019-attempt-event-and-retry-matrix.md")
+        waiting = next(line for line in domain.splitlines() if line.startswith("| waiting_human | cancel_requested / failed / uncertain |"))
+        cancelling = next(line for line in domain.splitlines() if line.startswith("| cancel_requested | failed / uncertain |"))
+
+        self.assertIn("SAFE = SETTLED∧STOPPED∧IDLE", waiting)
+        for fact in ("结果已结清", "执行已安全停止", "无活动操作"):
+            self.assertIn(fact, cancelling)
+        self.assertIn("SAFE 未全部证明", adr)
+        self.assertIn("job uncertain", adr)
+        self.assertIn("账号 quarantined", adr)
+        self.assertIn("AF-WAIT-FINAL", adr)
+        self.assertIn("AF-CANCEL-FINAL", adr)
+
     def test_current_execution_and_historical_confirmation_are_separate(self) -> None:
         operations = read("docs/09-operations.md")
         self.assertIn("普通执行结果、进度和后续执行授权都核对当前尝试、有效租约及 token", operations)

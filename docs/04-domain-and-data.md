@@ -99,7 +99,7 @@ S3.1 的首个实现只裁决本节允许边及显式 guard，不涉及数据库
 | running | queued | 仅在安全结清、停止及无活动操作均已证明，且安全重试、策略/时限和剩余预算允许时；旧尝试同事务关闭，重排不消费次数，后续新 claim 创建提交 attempt 时才计数（ADR-0019） |
 | running | cancel_requested / succeeded / failed / uncertain | 分别对应取消、全部验证通过、结果已知失败、结果未知 |
 | waiting_human | running | 人工处理后成功探针通过且租约有效 |
-| waiting_human | cancel_requested / failed / uncertain | 用户取消、可信已知失败、或结果/停止无法确定；failed/uncertain 均在同一权威事务关闭旧 attempt 并按 ADR-0019 收敛 job/账号锁；该源态没有直接 queued 边，不得将人工等待或超时自行视为安全重试 |
+| waiting_human | cancel_requested / failed / uncertain | 用户取消或可信已知失败；attempt.failed 只有 SAFE = SETTLED∧STOPPED∧IDLE 全部证明时才使 job failed 并安全释放旧活动绑定，SAFE 任一项未证明则使 job uncertain、账号 quarantined；该源态没有直接 queued 边，人工等待/超时本身不构成安全重试（ADR-0019） |
 | cancel_requested | cancelled | Agent 确认已在安全边界停止，且没有无法判断的操作结果 |
 | cancel_requested | succeeded | 取消被执行端观察前已完成，服务端收到完整可核对成功证据；记录取消竞争，不伪称已取消 |
 | cancel_requested | failed / uncertain | 可信已知失败时，只有 SAFE = 结果已结清、执行已安全停止且无活动操作均有证明，才在同一权威事务关闭旧 attempt、使 job failed 并安全释放旧活动绑定；SAFE 任一项未证明则 job uncertain、账号 quarantined。取消命令/审计保留；无论哪种结果都没有直接 queued 边（ADR-0019） |
