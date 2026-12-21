@@ -1,6 +1,6 @@
 # S3 claim 响应丢失恢复纯规格测试计划
 
-日期：2026-12-21。状态：独立纯规格计划草案；不表示 ADR-0060 Ready、HTTP/Agent 合同已同步、服务行为已实现或业务 AC 已验收。主链 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0060](../adr/0060-claim-operation-identity-and-response-recovery.md)、[ADR-0017](../adr/0017-cancel-command-observation-contract.md)、[ADR-0019](../adr/0019-attempt-event-and-retry-matrix.md)、[领域与数据](../04-domain-and-data.md)及[Agent 协议](../contracts/agent-protocol.md)。本计划只核对内部状态目标、状态迁移和资源不变量，不新增 OpenAPI、wire、服务或数据库行为。
+日期：2026-12-21。状态：M0 内部协议规格 Ready；本计划作为独立矩阵输入与证据边界通过复核。此状态不表示 HTTP/Agent 合同已同步、服务行为已实现或业务 AC 已验收。主链 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0060](../adr/0060-claim-operation-identity-and-response-recovery.md)、[ADR-0017](../adr/0017-cancel-command-observation-contract.md)、[ADR-0019](../adr/0019-attempt-event-and-retry-matrix.md)、[领域与数据](../04-domain-and-data.md)及[Agent 协议](../contracts/agent-protocol.md)。本计划只核对内部状态目标、状态迁移和资源不变量，不新增 OpenAPI、wire、服务或数据库行为。
 
 ## 1. 证据范围
 
@@ -37,8 +37,9 @@
 ### 4.1 状态与转换
 
 - 权威 `unreserved` 首次请求：先取得唯一 reservation，再分别构造成功候选、无候选和依赖暂不可用；验证只有成功提交创建 attempt，其余保留 reservation 且无资源副作用。
-- reservation 下 `no_candidate` 后候选变为可领取：同 key 后续请求在同一 reservation 内串行重评并可成功；第一次观察不增加 operation/resource version、预算或 token。
+- `processing → no_candidate` 首次无候选迁移使 operation version 恰 +1；连续 `no_candidate` 观察/仍不可领取不再增加 operation version、预算、token 或资源 version。候选变为可领取后同 key 后续求值仍可成功；第一次观察不留下永久拒绝。
 - 同 key 与 reservation 竞争：验证候选选择前已建立 reservation；并发请求只能观察同一 reservation，不能扫描并预约另一个 job；`no_candidate → processing` 是一次 operation 状态迁移，连续 `no_candidate` 观察为零增量。
+- `reserved → processing` 首次进入候选选择/准入核验使 operation version 恰 +1；job/account_lock/attempt version、预算和 token 均零增量。
 - `reserved` / `processing`：同 key 同摘要并发观察不创建第二个 reservation；异摘要不能改变原摘要、状态或候选。
 - `committed`：响应丢失后同 key 重放返回历史创建快照；分别在 lease 有效、lease 过期、token 已推进、新 holder、quarantine 存在时验证历史读与当前授权分离。
 - `rejected_without_creation`：稳定终结裁决同 key 重放不改选 job；与瞬时占用、时间门禁、无候选和依赖暂不可用区分。
@@ -61,8 +62,9 @@
 - 同 key、同摘要并发：无论竞争在 reservation 前、reservation 后或创建提交边界，至多一个 reservation 和一个成功创建结果；资源预算最多 +1，账号 token 最多严格推进一次。
 - 同 key、异摘要并发：获胜的权威身份不被覆盖；另一请求不得创建 attempt，也不得凭冲突响应读取无权记录。
 - 不同 key 并发：各自必须在账号门禁与 job 当前版本下重新核验；不能都基于相同旧状态成功占用同一账号/job。若一个成功，其他请求按当时权威状态重新裁决。
-- `no_candidate`、拒绝、回滚终结、异摘要冲突、纯观察、历史响应读取和墓碑读取：job/account_lock/attempt version、attempts_started 与 fencing token 均零增量；`no_candidate` 连续观察也不增加 operation version。
+- `processing → no_candidate` 首次状态迁移使 operation version +1；其后的 `no_candidate` 连续观察为 operation version 零增量。两者都使 job/account_lock/attempt version、attempts_started 与 fencing token 零增量。拒绝、回滚终结、异摘要冲突、纯观察、历史响应读取和墓碑读取也不得改变这些资源。
 - `reserved` 首次建立只改变 operation identity 的内部 version；job/account_lock/attempt、预算和 token 不变。
+- `reserved → processing` 首次迁移使 operation version +1；后续 processing 观察不重复增加 version，资源仍零增量。
 - 成功提交：只对实际改变的 job/account_lock/attempt 聚合各 +1；`attempts_started` +1、token 严格递增一次。资源未改变则其 version 不增。
 - `processing`、`commit_unknown`：operation version 仅随权威状态迁移增加；不得根据观察推断任一资源 version/token/预算是否增减，只能以权威恢复结果确认。
 - `audit/outbox` 写失败或任一必需资源写失败：不得有孤立审计/发件记录或部分 claim 副作用；若提交结论未知则保持 unknown，不伪报全回滚。

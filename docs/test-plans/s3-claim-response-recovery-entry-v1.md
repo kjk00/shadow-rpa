@@ -1,6 +1,6 @@
 # S3 claim 响应丢失恢复协议准入清单
 
-日期：2026-12-21。状态：M0/S3 规格准入盘点；协议决策与实现均未 Ready。主链 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0019](../adr/0019-attempt-event-and-retry-matrix.md)、[领域与数据](../04-domain-and-data.md)、[Agent 协议](../contracts/agent-protocol.md) 与 [Claim OpenAPI](../contracts/openapi.json)。本清单只界定相邻合同目标、决策责任和未来验证面，不新增 HTTP/API、wire 字段、数据库结构或业务行为。
+日期：2026-12-21。状态：M0/S3 claim 恢复协议准入盘点已完成；内部协议已按 [ADR-0060](../adr/0060-claim-operation-identity-and-response-recovery.md) 通过独立 Ready。HTTP/Agent wire、服务实现与业务验收仍未 Ready。主链 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0019](../adr/0019-attempt-event-and-retry-matrix.md)、[领域与数据](../04-domain-and-data.md)、[Agent 协议](../contracts/agent-protocol.md) 与 [Claim OpenAPI](../contracts/openapi.json)。本清单记录内部协议入口及后续服务门禁，不新增 wire 字段、数据库结构或业务行为。
 
 ## 1. 已冻结的相邻合同边界
 
@@ -21,16 +21,16 @@
 
 ## 3. Ready 前必须由责任方决定
 
-内部合成规格可由主代理在既有授权和边界内推进，不等待真实平台或商家样本。进入精确协议 Ready 前，主代理须让技术角色对内部选择形成可审查的一致方案；涉及安全/运维策略的决策须由适用责任方提供依据。未确定项保持阻断，不以默认值补齐：
+内部合成规格已由主代理在 DEC-008 授权下形成技术选择，并经开发、测试和审查角色独立复核为 Ready；不等待真实平台或商家样本。以下未决项属于 HTTP/Agent 服务合同或部署门禁，不能反向解释为内部协议未 Ready：
 
-1. **操作身份与重放**：候选内部决定已写入 [ADR-0060](../adr/0060-claim-operation-identity-and-response-recovery.md)：每次逻辑 claim 使用稳定 Idempotency-Key，绑定 tenant、认证 Agent、scope 和请求摘要。该决定仍待独立 Ready；OpenAPI/Agent wire 尚未同步。复核需确认重试、进程重启、并发请求、新一次领取与同 key 异摘要冲突的语义。
+1. **操作身份与重放**：内部目标已在 ADR-0060 Ready：每次逻辑 claim 使用稳定 Idempotency-Key，绑定 tenant、认证 Agent、scope 和请求摘要。同 key 重传与异摘要冲突边界已冻结；OpenAPI/Agent wire 尚待受控同步。
 2. **结果恢复接缝**：响应丢失后如何在不知道 `attempt_id` 时恢复原操作；POST 重传与只读查询如何分工；当前认证、tenant/Agent 可见性、凭据吊销、轮换和历史主体绑定如何核验。不能只依赖未知 attempt ID，也不能让 key 成为 bearer capability。
-3. **状态机与终结条件**：候选状态集合与 `not_found`/`invisible`/`unavailable` 的观察边界已列入 ADR-0060，仍需独立核对状态转移闭合性。ADR-0060 将 reservation 固定在候选选择前，故 `no_candidate` 是 reservation 下非终结观察；必须核对此语义与版本矩阵一致。权威恢复证据及服务恢复责任仍需在服务 Ready 细化；稳定拒绝类别须保持不与回滚证明混淆。
+3. **状态机与终结条件**：内部状态迁移、`not_found`/`invisible`/`unavailable` 观察边界、`no_candidate` reservation 保留及 operation version 矩阵已独立核对通过。服务实现仍须定义权威恢复执行者/证据接线及 HTTP 状态映射；稳定拒绝不得与回滚证明混淆。
 4. **墓碑与保留**：响应清理后墓碑作用域、原 attempt 引用、摘要冲突、已提交/无创建/未知结论和不可见行为；墓碑清理后必须保持无法核实语义。精确保存期限、备份/删除和恢复目标未提供前不设默认窗口。
 5. **队列与 Agent 恢复**：重复投递、Agent 崩溃重启、迟到响应和并发新 claim 如何关联；何时允许启动新 identity；未知提交期间禁止重做原领取，但不把它扩展成对无关账号工作的全局停止。恢复预算、退避与运维升级由适用部署责任人提供输入。
 6. **持久化与事务**：operation reservation、claim 副作用、结果快照与 audit/outbox 的原子边界；逻辑锁序、唯一操作结果、version/token/budget 零增量及成功增量；真实表/索引/CAS/MySQL 崩溃机制留给服务 Ready 验证。
 
-责任边界：DEC-008 授权主代理裁决内部技术合同；ADR-0060 已提出的 operation identity、摘要和状态方案须由开发、测试、审查角色独立核验后才可能 Ready。HTTP wire 同步需在 ADR Ready 后进行，服务/API Ready 另有独立门禁。tenant/Agent 可见性与吊销继承现有安全合同并须交叉核对。真实 MySQL 表/索引/锁/CAS、崩溃与 outbox 属于后续服务 Ready。真实平台授权、商家样本及 UAT 不阻断本地规格节点；数据地域、个人信息和生产保留决策不由本清单设值，仍阻断真实数据 UAT/生产放行。
+责任边界：DEC-008 授权主代理裁决内部技术合同；ADR-0060 的 operation identity、状态机、版本及安全边界已通过独立 Ready。后续 HTTP wire 同步、canonicalization 向量、错误映射、同 key 等待行为、物理表/索引/锁/CAS、commit unknown 持久恢复、墓碑备份清理及真实 MySQL 故障验证属于服务/API Ready。真实平台授权、商家样本及 UAT 不阻断本地规格节点；数据地域、个人信息和生产保留决策不由本清单设值，仍阻断真实数据 UAT/生产放行。
 
 ## 4. 独立 Ready 后的最小故障矩阵
 

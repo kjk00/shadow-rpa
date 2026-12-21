@@ -1,6 +1,6 @@
 # ADR-0060：claim 操作身份与响应丢失恢复
 
-状态：M0 内部协议目标草案；待测试与审查独立 Ready。日期：2026-12-21。关联 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，并关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0017](0017-cancel-command-observation-contract.md)、[ADR-0019](0019-attempt-event-and-retry-matrix.md)、[项目章程 DEC-008](../00-project-charter.md) 与 [claim 恢复准入清单](../test-plans/s3-claim-response-recovery-entry-v1.md)。本 ADR 冻结未发布 v1 的内部技术目标；不表示 OpenAPI 已同步、服务/Agent 已实现或完整业务 AC 已验收。
+状态：M0 内部协议目标 Ready；开发/测试/审查独立复核通过。日期：2026-12-21。关联 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，并关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0017](0017-cancel-command-observation-contract.md)、[ADR-0019](0019-attempt-event-and-retry-matrix.md)、[项目章程 DEC-008](../00-project-charter.md) 与 [claim 恢复准入清单](../test-plans/s3-claim-response-recovery-entry-v1.md)。本 Ready 只冻结内部协议目标；OpenAPI/Agent wire 同步、服务实现与真实依赖验收仍未完成，不表示任何业务 AC 已验收。
 
 ## 1. 背景与决策
 
@@ -60,7 +60,9 @@ reservation 创建后必须与同一 key 的摘要唯一绑定；后续同 key �
 | claim operation 分支 | operation 结论/version | job / account_lock / attempt version | `attempts_started` / fencing token |
 | --- | --- | --- | --- |
 | 权威 `unreserved` 请求首次取得 reservation | operation version 建立一次 | 0 / 0 / 无 attempt | 0 / 不变 |
-| reservation 下 `no_candidate` 连续观察/仍不可领 | 状态未变、version 不变 | 0 / 0 / 0 | 0 / 不变 |
+| `reserved → processing` 首次进入候选选择/准入核验 | operation version +1 | 0 / 0 / 0 | 0 / 不变 |
+| `processing → no_candidate` 首次记录本轮无候选 | operation version +1 | 0 / 0 / 0 | 0 / 不变 |
+| reservation 下 `no_candidate` 连续观察/重评仍不可领 | 状态未变、version 不变 | 0 / 0 / 0 | 0 / 不变 |
 | reservation 下 `no_candidate → processing` 重评 | operation version +1 | 0 / 0 / 0 | 0 / 不变 |
 | 成功创建并提交 | operation 进入 committed，一次合法迁移 | 实际改变的 job、account_lock、attempt 各 +1 | +1 / 严格递增一次 |
 | `processing → rejected_without_creation` | operation version +1；不表示数据库回滚 | 0 / 0 / 0 | 0 / 不变 |
