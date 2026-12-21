@@ -140,6 +140,21 @@ class StateSpecificationConsistencyTests(unittest.TestCase):
         self.assertIn("安全失败使 job→queued", adr)
         self.assertIn("不变，不重复扣减预算", adr)
 
+    def test_claim_wire_does_not_accept_or_return_retry_budget_authority(self) -> None:
+        schemas = json.loads(read("docs/contracts/openapi.json"))["components"]["schemas"]
+        request_fields = set(schemas["ClaimRequest"]["properties"])
+        response_fields = set(schemas["ClaimResponse"]["properties"])
+        claimed_job_fields = set(schemas["ClaimedJob"]["properties"])
+        budget_names = {"max_attempts", "attempts_started", "retry_budget", "budget_remaining"}
+
+        self.assertTrue(budget_names.isdisjoint(request_fields))
+        self.assertTrue(budget_names.isdisjoint(response_fields))
+        self.assertTrue(budget_names.isdisjoint(claimed_job_fields))
+        domain = read("docs/04-domain-and-data.md")
+        job_row = next(line for line in domain.splitlines() if line.startswith("| job |"))
+        self.assertIn("retry_budget（仅表达 max_attempts−attempts_started 的派生剩余量）", job_row)
+        self.assertIn("attempts_started` 是该 job 已成功创建并提交的 attempt 数", read("docs/adr/0019-attempt-event-and-retry-matrix.md"))
+
     def test_current_execution_and_historical_confirmation_are_separate(self) -> None:
         operations = read("docs/09-operations.md")
         self.assertIn("普通执行结果、进度和后续执行授权都核对当前尝试、有效租约及 token", operations)
