@@ -72,6 +72,12 @@ class ClaimRecoveryEntryConsistencyTests(unittest.TestCase):
         self.assertIn("AC-EXEC-001-01", entry)
         self.assertIn("planned/not_run", entry)
 
+    def test_recovery_plan_prohibits_new_mappings_but_keeps_frozen_200_204(self) -> None:
+        plan = (ROOT / "docs/test-plans/s3-claim-response-recovery-v1.md").read_text(encoding="utf-8")
+        self.assertIn("遵守已冻结的 HTTP 200 committed snapshot 与 HTTP 204 `no_candidate`", plan)
+        self.assertIn("不得自行指定其他 HTTP 状态码", plan)
+        self.assertNotIn("不得自行指定 HTTP 状态码", plan.replace("不得自行指定其他 HTTP 状态码", ""))
+
 
 if __name__ == "__main__":
     unittest.main()

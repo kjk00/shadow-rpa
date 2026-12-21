@@ -6,7 +6,7 @@
 
 本计划的夹具和检查若建立，只能证明规格字段、状态分类、场景覆盖和版本/副作用断言与 ADR-0060 一致。它们不能证明真实 HTTP 认证、Agent 行为、reservation 并发、MySQL 原子性、锁/CAS、commit unknown 恢复或生产保留策略。静态检查不得称为行为 Red/Green、服务 Ready 或完整 AC 通过。
 
-测试数据必须为合成标识，不含真实租户、Agent 凭据、商家数据、Cookie、页面内容或个人信息。期望结果只使用 ADR-0060 的内部结论与不变量；不得自行指定 HTTP 状态码、响应 envelope、错误码、key 格式、重试/退避/期限或容量数值。
+测试数据必须为合成标识，不含真实租户、Agent 凭据、商家数据、Cookie、页面内容或个人信息。期望结果只使用 ADR-0060 的内部结论与不变量，并遵守已冻结的 HTTP 200 committed snapshot 与 HTTP 204 `no_candidate`；不得自行指定其他 HTTP 状态码、响应 envelope、错误码、key 格式、重试/退避/期限或容量数值。
 
 ## 2. 操作身份及不变量
 
