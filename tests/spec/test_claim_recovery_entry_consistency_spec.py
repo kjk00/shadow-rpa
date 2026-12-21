@@ -64,6 +64,14 @@ class ClaimRecoveryEntryConsistencyTests(unittest.TestCase):
         self.assertIn("现行 claim wire 与内部协议状态以 ADR-0060、OpenAPI 和 Agent 协议为准", roadmap)
         self.assertIn("没有 Idempotency-Key", adr0019)
 
+    def test_entry_does_not_reopen_completed_internal_wire_prerequisites(self) -> None:
+        entry = ENTRY.read_text(encoding="utf-8")
+        self.assertIn("内部协议矩阵与 wire 同步已完成", entry)
+        self.assertIn("仍须先形成对应服务/API Ready", entry)
+        self.assertNotIn("责任方决策已记录；内部协议 ADR 与需求/领域/Agent/OpenAPI 一致性矩阵冻结", entry)
+        self.assertIn("AC-EXEC-001-01", entry)
+        self.assertIn("planned/not_run", entry)
+
 
 if __name__ == "__main__":
     unittest.main()

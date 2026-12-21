@@ -6,8 +6,8 @@
 
 - 当前 `POST /agents/claim` 已在 OpenAPI 与 Agent 协议声明必需的 `Idempotency-Key`，并按 ADR-0060 绑定 claim operation identity；相同 `ClaimRequest` 仍不足以证明是同一次创建操作，也不能用能力集合匹配历史 claim。该 wire 同步是规格合同变更，不是服务运行时实现或业务验收证据。
 - ADR-0019 与领域文档定义的目标是：成功 claim 创建新 attempt、推进账号 fencing token、将 job 置为 leased、建立租约，并使 `attempts_started` 增加一次；已提交 attempt 即使尚未 started、进程崩溃或租约到期也不退款。这些仍是服务目标合同，不是本地实现或真实事务证据。
-- ADR-0019 明确尚未决定 claim 响应丢失后的关联键、是否返回原分配、重领/恢复及队列重复投递关联。由此可确认的是“不得从当前 ClaimRequest 推断操作相同”，而非已存在一套 claim 恢复实现。
-- events/complete 已有的幂等响应规则不能直接推定适用于 claim。恢复操作是否存在、如何识别及返回何种结果，仍待专属合同决定。
+- ADR-0019 关于 claim 关联键未定的表述是其冻结时的历史基线；当前状态由 ADR-0060 及已同步的 OpenAPI/Agent 协议规定。claim 使用必需 `Idempotency-Key`，同 key、同请求的已提交重放返回 HTTP 200 原 ClaimResponse，`no_candidate` 返回 HTTP 204 并保留 reservation。不能把其他路由规则泛化为 claim 的其他结果映射。
+- claim 的上述两个 wire outcome 已冻结，但不表示恢复运行实现已存在。commit-unknown、稳定拒绝、墓碑、异摘要冲突与不可见情形的其他 HTTP 映射、错误优先级和任何查询路由仍待服务合同决定。
 - 真实数据库提交/崩溃性质、认证与租户可见性仍须在服务 Ready 后验证；本清单不构成 MySQL、服务或业务验收证据。
 
 ## 2. 后续合同必须裁决的安全性质
@@ -51,4 +51,4 @@
 
 ## 5. 本节点退出条件
 
-本清单落盘仅记录准入边界。以下条件完成前，不修改 `/agents/claim` OpenAPI、Agent 协议行为、服务源码、数据库迁移或 trace 状态：责任方决策已记录；内部协议 ADR 与需求/领域/Agent/OpenAPI 一致性矩阵冻结；独立 Ready 审查无阻断。随后才可另行开展真实依赖行为 Red、实现、Green 与独立 Review。AC-EXEC-001-01、AC-EXEC-003-01/02、AC-EXEC-004-01/02/03、AC-AGT-001-01 与 AC-DATA-002-01 继续 `planned/not_run`，完整业务验收及生产验收不升级。
+本清单落盘只记录准入边界，不授权服务实现或运行时行为变更。内部协议矩阵与 wire 同步已完成；本清单不要求回退或重复修改既有合同。新增 wire 字段、HTTP 映射或 Agent 行为仍须先形成对应服务/API Ready、精确测试及独立复核，真实依赖行为须观察 Red 后才能实施。AC-EXEC-001-01、AC-EXEC-003-01/02、AC-EXEC-004-01/02/03、AC-AGT-001-01 与 AC-DATA-002-01 继续 `planned/not_run`，完整业务验收及生产验收不升级。
