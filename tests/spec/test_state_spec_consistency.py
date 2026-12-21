@@ -155,6 +155,15 @@ class StateSpecificationConsistencyTests(unittest.TestCase):
         self.assertIn("retry_budget（仅表达 max_attempts−attempts_started 的派生剩余量）", job_row)
         self.assertIn("attempts_started` 是该 job 已成功创建并提交的 attempt 数", read("docs/adr/0019-attempt-event-and-retry-matrix.md"))
 
+    def test_attempt_limit_requires_explicit_policy_and_has_no_default(self) -> None:
+        domain = read("docs/04-domain-and-data.md")
+        adr = read("docs/adr/0019-attempt-event-and-retry-matrix.md")
+
+        self.assertIn("max_attempts 创建时冻结并包含首次 attempt", domain)
+        self.assertIn("由明确执行策略冻结该值", adr)
+        self.assertIn("不设本 ADR 默认值", adr)
+        self.assertIn("不凭空提供秒数、次数或业务规模默认值", adr)
+
     def test_current_execution_and_historical_confirmation_are_separate(self) -> None:
         operations = read("docs/09-operations.md")
         self.assertIn("普通执行结果、进度和后续执行授权都核对当前尝试、有效租约及 token", operations)
