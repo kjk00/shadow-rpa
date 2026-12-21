@@ -72,12 +72,14 @@ CI、测试套件和报告在相应实现阶段建立，当前不能因为文档
 - [x] 完成 S3.1 现有纯转换实现的当前规格核对、独立回归及边界测试补强：任务 24 条边、步骤 11 条边，局部 19/19、全量单元 249/249、规格 28/28，见 [S3.1 执行记录](test-reports/s3-state-machine-2026-12-04.md)。本轮未改业务实现；补充测试首次即 Green，历史 Red 未核验，不将此项标作 S3.1 TDD/Done。
 - [x] 完成 S3.2 纯序号/重放计划的规格对齐与独立 Ready、52 项目标缺失实际 Red、实现及独立 Green/Review；目标 52/52、全量单元 301/301、规格 33/33，静态 26 OK/1 预期 warning/0 失败，见 [执行记录](test-reports/s3-event-sequence-2026-12-04.md)。本项不完成摘要生成、HTTP 事件接收、鉴权/租约、全局 ID 唯一、数据库事务或状态联动。
 - [x] 完成 S3.3a 事件信封/完成证据结构合同修复：独立 Ready → 91 方法中 140 目标误判断言失败、0 errors → 仅修 OpenAPI → 独立目标 91/91；全量单元 301/301、规格 124/124，静态 27 OK/1 预期 warning/0 失败，见 [执行记录](test-reports/s3-execution-evidence-2026-12-04.md)。本项为 Schema 合同修复，不增加 src 业务实现，不声明完整状态/取消/检查点 Ready。
-- [ ] 完成 S3 后续全类型事件到状态映射、成功/取消可信观察、uncertain 传播、检查点字段/事务组和 receipt 上限预算，按实际依赖确定 Ready 并执行新的行为 Red/Green；完整 AC-EXEC-001-01 仍未验收。
+- [x] S3 内部事件/状态目标规格已按 ADR-0010/0011/0014/0017/0019/0020/0021/0022/0023–0025 分片定义并形成局部检查记录，涵盖事件信封、步骤投影、attempt 终结/重试、取消观察、incident、清扫及拒绝恢复。各切片的范围与证据见下方对应节点；不得据局部 Green 宣称完整 reducer、服务事务或 AC-EXEC-001-01 通过。
+- [ ] S3 服务级验收仍待 Ready：完成跨文档矩阵核对，冻结完整 verify/complete 与检查点/receipt 事务组、可信证据/wire、incident HTTP 接缝及物理锁/CAS/故障恢复方案；通过独立 Ready 后再针对真实服务依赖执行行为 Red/Green/Review。AC-EXEC-001-01 继续 planned/not_run。
 - [x] S3.3b 单步骤事件纯裁决：按 [ADR-0011](adr/0011-step-event-projection.md) 完成独立 Ready、168 项缺失 API 实际 Red、实现及独立 Green/Review；目标 168/168、全量单元 469/469、规格 128/128，见 [执行记录](test-reports/s3-step-event-2026-12-04.md)。仅返回步骤状态/版本与停止/隔离意图，不替代上一项的完整外层门禁；8 项上下文与 42 条完整 AC/trace 保持 planned/not_run。
 - [x] 按 [ADR-0014](adr/0014-step-batch-projection.md) 完成 S3.3c 纯 step-only 全批 planner 的独立Ready、275项缺失 API实际Red、实现与独立Green/Review。250固定向量及冻结测试身份守恒，目标275/275、全量单元744/744、规格144/144，详见[执行记录](test-reports/s3-step-batch-2026-12-04.md)。仅输出内存变更，7项外层上下文及完整AC/trace仍planned/not_run，不能绕过服务门禁。
 - [x] S3.3d 按 [ADR-0015](adr/0015-event-batch-request-boundary.md) 完成 attempt-only 与 step-only 原始请求接缝的独立Ready、实际合同Red、限定OpenAPI修订及独立Green/Review；目标201/201、全量单元744/744、规格345/345，M0静态30 OK/1预期warning/0失败。共享账本和认证/租约/缓存等服务门禁继续单列planned/not_run，不提前新增服务实现。
 - [x] S3.3e：按 [ADR-0016](adr/0016-execution-event-wire-edge-contract.md) 完成独立 Ready、七类 step_id 尾 LF 实际合同 Red、单一 pattern 修订及独立 Green/Review。目标5/5、单元744/744、规格351/351；日期29向量与裸checker对照、ECMAScript18向量及旧保留检查精确归一化/负向变异均单列证据。测试checker不代表生产运行时格式校验，日期部分不补称历史TDD，完整AC/trace保持planned/not_run。
-- [ ] 按业务决策人已选择的 ADR-0012 方案 A 完成服务状态/事件矩阵、取消凭证、重试安全与 stop/拒绝恢复合同；同步相关需求、领域、Agent/OpenAPI 和验收文本，再独立 Ready 审查服务与真实事务实现。
+- [x] ADR-0012 方案 A 的 M0 内部目标规格已分片冻结：取消命令/观察结构见 ADR-0017，attempt 终结与安全重试见 ADR-0019，终结确认/清扫见 ADR-0020/0022，incident 接收见 ADR-0021，step 服务联动与拒绝停止/持久交接见 ADR-0023–0025；对应需求、领域和协议已有局部同步记录。
+- [ ] 服务切片准入仍未完成：逐项核对上述 ADR 与需求、领域、Agent/OpenAPI、验收文本的完整一致性；为 ADR-0021 已冻结的 incident 内部目标另行定义 HTTP 路由/DTO、拒绝与接收组合响应、查询结果区分、当前授权和可信证据签发/验证接缝；为 ADR-0023–0025 的事务目标冻结物理表/索引/锁/CAS、提交未知与崩溃恢复方案。完成独立 Ready 后再开展真实依赖行为 Red/实现/复核。内部规格静态 Green 不代表服务 Ready、真实 MySQL 验收或 AC-EXEC-001-01 通过。
 - [ ] 完成完整新系统业务测试、真实浏览器与商家验收。
 - [ ] 由适用业务/平台/安全与数据治理责任人完成 S3.20 的 D1–D8 决策及证据；在每项适用来源范围的身份、完整性、授权、信任、预算和拒绝路径核验前，不开放相应真实读取/验证实现 Ready。
 - [x] S3.21 按 ADR-0038 完成本地合成内容源技术规格与38组计划场景的独立复核，五类初审问题已在规格层收口；场景仍 planned/not_run，未开放实现 Ready。

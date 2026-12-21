@@ -81,7 +81,7 @@ S3.8 的 [ADR-0025](adr/0025-durable-rejection-handoff.md) 为新接收路径增
 
 S3.7 的 [ADR-0024](adr/0024-rejected-batch-stop-and-recovery.md) 仅补齐合格停止前缀在普通回滚后的单向停止接缝：原事务先释放 key 与全部资源锁，独立停止事务重新认证、验证历史绑定/可信材料并重读当前原 attempt。停止接收、事实去重、原 scope/key/请求摘要/拒绝裁决关联及 audit/outbox 一起提交；原拒绝缓存随后另写，不能描述为两事务原子。停止提交后先恢复不可变关联，不重跑原普通业务或按新 stop/租约改写拒因。同 key 异摘要已占恢复索引或缓存时，本次合格候选快照仍同停止事务保存；候选关联新增不授原缓存恢复权，单 key 索引与旧缓存均不得覆盖。旧租约到期只允许该限权停止，普通事件及独立 attempt 终结的当前租约门禁保持。可信新风险仍走 ADR-0021，已有隔离不清除；未持久交接、活动步骤修复和真实存储事务继续后续 Ready。
 
-S3.6 的 [ADR-0023](adr/0023-step-service-state-linkage.md) 冻结普通活动 step-only 批次成功提交时的联动目标：先校验完整请求、当前身份/归属、租约/账号门禁、账本与步骤，再在私有状态逐事件推演并原子提交。step.failed/cancelled 先写 attempt 停止元数据，公开 job/attempt 状态和锁不随之终结；独立 attempt.failed/uncertain 仍须可报告，但新 key 必须通过 ADR-0019 的当前有效租约、held 绑定等活动门禁，不继承历史终结确认/清扫的租约例外。step.uncertain 当批传播并关闭；同批后缀清扫受限于该完整请求和事务，不将关闭后的普通新请求放行。全批普通回滚后的无风险停止持久化尚未冻结，故本矩阵不构成完整服务 Ready。
+S3.6 的 [ADR-0023](adr/0023-step-service-state-linkage.md) 冻结普通活动 step-only 批次成功提交时的联动目标：先校验完整请求、当前身份/归属、租约/账号门禁、账本与步骤，再在私有状态逐事件推演并原子提交。step.failed/cancelled 先写 attempt 停止元数据，公开 job/attempt 状态和锁不随之终结；独立 attempt.failed/uncertain 仍须可报告，但新 key 必须通过 ADR-0019 的当前有效租约、held 绑定等活动门禁，不继承历史终结确认/清扫的租约例外。step.uncertain 当批传播并关闭；同批后缀清扫受限于该完整请求和事务。合格已知停止前缀在普通批次拒绝后的持久交接由 ADR-0025 冻结；不满足该准入条件的拒绝没有此交接保证。上述均为内部目标规格，不构成完整服务 Ready、wire 合同或真实事务证据。
 
 S3.5d 的 [ADR-0022](adr/0022-terminal-attempt-cleanup.md) 将终结后 pending 步骤清扫与执行租约、历史确认、安全报告分开授权：独立有限资格仅在首确认前允许无 active 的旧 attempt 按序记账，不能续租、上传业务结果或改变当前持有者。清扫与 complete 共享账号门禁、旧 attempt 及水位锁；清扫先提交则确认核验新水位，首确认先提交则新 key 清扫拒绝。incident 屏障下仍须分别保留限权清扫、报告及查询接缝，不把它们当继续执行权限。HTTP、可信资格与真实事务仍须另行 Ready/TDD。
 

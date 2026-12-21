@@ -161,7 +161,7 @@ fixture 定义多页、空页、同源 iframe、延迟加载、会话失效、�
 
   2026-12-04 已按独立 Ready → 168 项缺失 API 实际 Red（0 errors）→ 实现 → 独立 Green 推进：行为 `tests/unit/test_step_event_projection.py` 168/168、静态 `tests/spec/test_step_event_spec.py` 4/4，全量单元 469/469、规格 128/128。149 固定向量和两份测试在 Red/Green 间身份未变，8 项上下文案例不计通过；命令、原始证据及完整范围见 [执行记录](test-reports/s3-step-event-2026-12-04.md)。
 
-  业务决策人已选择 [ADR-0012](adr/0012-execution-lifecycle-decisions.md) D1a–D9 的方案 A。S3.3c 的 step-only 全批纯合同已由 [ADR-0014](adr/0014-step-batch-projection.md) 单独冻结并完成独立 Ready；其行为 Red、实现、Green/Review 证据单列。服务终结组合、可信凭证、重试、停止后服务白名单及拒绝批次的持久 fail-closed 仍须精确合同和独立 Ready，不能用纯 planner 替代。本完整 AC 和数据库/服务验收继续 planned/not_run。
+  业务决策人已选择 [ADR-0012](adr/0012-execution-lifecycle-decisions.md) D1a–D9 的方案 A。S3.3c 的 step-only 全批纯合同已由 [ADR-0014](adr/0014-step-batch-projection.md) 单独冻结并完成独立 Ready；其行为 Red、实现、Green/Review 证据单列。服务目标语义已分别在 ADR-0017、0019、0021–0025 冻结内部范围，包括取消观察、attempt 终结/重试、incident 和拒绝停止恢复。完整服务准入仍需跨文档合同核对、可信事实/wire 与授权接缝、物理事务/故障方案及独立 Ready，不能用纯 planner 或静态规格检查替代。本完整 AC 和数据库/服务验收继续 planned/not_run。
 
   S3.3d 请求结构子范围见 [ADR-0015](adr/0015-event-batch-request-boundary.md)：完整wire只允许单条attempt或1..100条step，混批和多个attempt在过滤重放前拒绝。该子范围已用真实离线Draft 2020-12验证全部十类型有序二元组合、单项和长度边界、既有信封及重复step的结构守恒，并完成独立Ready、旧Schema实际Red、OpenAPI修订、独立Green与Review。共享账本、真实409优先级、key缓存/租约、unknown拒绝隔离、状态联动和事务恢复单列planned/not_run，不以Schema通过完成此AC或服务Ready；日期格式与step_id末尾边界的本地补充证据见下方S3.3e；生产格式执行和服务语义仍待后续门禁。
 
