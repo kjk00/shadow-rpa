@@ -84,7 +84,7 @@ reservation 创建后必须与同一 key 的摘要唯一绑定；后续同 key �
 
 操作结果的保留期限、清理时机、审计留存、备份到期、记录容量、退避/核对预算及运维升级阈值没有已批准输入；本 ADR 不设数值。部署配置与 DEC-007b/适用数据治理要求须在真实数据和生产 Ready 前确定。若清除完整响应，必须保留不含敏感响应载荷的最小操作墓碑，作用域至少绑定 tenant、稳定 Agent 主体、operation scope、key 与请求摘要，并保留结论类别、reservation 曾否存在、原 attempt 或提交结果的稳定引用（若已提交）、快照是否可恢复及单调历史关系。墓碑只允许表达 `committed`、`rejected_without_creation`、`rolled_back_without_creation` 或 `commit_unknown` 的历史结论；“响应已清理”不是独立回滚结论。已提交墓碑不能重建 claim，只能表达历史创建已确认/原快照不可直接恢复；无创建墓碑只能来自权威终结证明。墓碑不可见与不存在对调用方不得形成可枚举差异；墓碑自身清理后只能是无法核实，不能授权新 key 重做。墓碑不得解除 quarantine、stop 或恢复执行。真实业务/数据治理/运维责任人须决定墓碑保留、删除、备份和恢复期限。
 
-ClaimRequest 当前只有 Agent 能力字段。新增 `Idempotency-Key` 请求头会改变未发布 v1 HTTP 合同；其传输格式须复用 OpenAPI 现有 IdempotencyKey schema（字符串 1..255）或经兼容审查后显式修订。本 ADR 不修改 OpenAPI。HTTP 状态码、响应 envelope、精确错误码可留给服务合同，但必须一一映射本节状态，且可区分已提交快照、权威回滚终结、未知/处理中、不可见和依赖不可用而不泄漏存在性。同 key 竞争可以等待或返回处理中，服务 Ready 必须选择固定行为；commit-unknown 的内部持久裁决、墓碑读取、清理与恢复边界不能留空。
+ClaimRequest 当前只有 Agent 能力字段。`Idempotency-Key` 已按本 ADR 同步到当前 OpenAPI 与 Agent 协议，复用 `IdempotencyKey` schema（字符串 1..255）；该 wire 合同同步不表示服务端运行时重放或恢复已经实现。HTTP 状态码、响应 envelope、精确错误码可留给服务合同，但必须一一映射本节状态，且可区分已提交快照、权威回滚终结、未知/处理中、不可见和依赖不可用而不泄漏存在性。同 key 竞争可以等待或返回处理中，服务 Ready 必须选择固定行为；commit-unknown 的内部持久裁决、墓碑读取、清理与恢复边界不能留空。
 
 ## 5. 独立 Ready 与验证范围
 

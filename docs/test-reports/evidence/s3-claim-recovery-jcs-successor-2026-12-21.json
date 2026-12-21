@@ -4,7 +4,7 @@
     "s3-synthetic-row-shared-budget-successor-protected-inputs-v18-2026-12-19",
     "s3-synthetic-row-shared-handoff-successor-protected-inputs-v18-2026-12-19"
   ],
-  "reason": "Controlled successor after approved claim Idempotency-Key/OpenAPI synchronization and M0 JCS digest fixture/checker additions; parent manifests remain unchanged.",
+  "reason": "Controlled successor after current ADR-0060 and claim-entry wording were reconciled with the already synchronized Idempotency-Key OpenAPI/Agent contract; prior manifests remain unchanged.",
   "scope": "specification-only; no src/runtime implementation",
   "sha256": {
     "docs/adr/0011-step-event-projection.md": "972e0efb1af2368267f34aae6aa4e9eba2660bf5a4f46b4f112896caad35df63",
@@ -17,7 +17,7 @@
     "docs/adr/0023-step-service-state-linkage.md": "60babbed4904c896546c92bba59a4411123e786546f41a6b0e8107f859a145ef",
     "docs/adr/0024-rejected-batch-stop-and-recovery.md": "6bbc061dc5b57bf1e1fbf90aaa9164cdc72ff0504b67c2d0cd37163a0d5e793d",
     "docs/adr/0025-durable-rejection-handoff.md": "7f58288bddc106cc93c3687f05445fb811c05987fdd442d18c1ed4816ce97866",
-    "docs/adr/0060-claim-operation-identity-and-response-recovery.md": "a1a98c86b96369f3d2d6edb6800f836059f36f34c3e5498d7efe83cc046a5a66",
+    "docs/adr/0060-claim-operation-identity-and-response-recovery.md": "248a9a99d6f0157eb0590a1380832cdf21dfd724a92e2b4423f264f7504b9114",
     "docs/contracts/examples/collection.workflow.json": "3f09b1264f72e9113b31d1dd1ac8d50b01b3d5388662626f2dc4d5d8e9f412b6",
     "docs/contracts/openapi.json": "484b8b7c2e09ccf4fdeaa0cfa558ca4b7f8176bc478b1efa5a2e83f2e5aba4a7",
     "docs/contracts/workflow.schema.json": "917318a766e3a5865fcec7c92597cf202772cd4f58d022b0df338adba79009bb",
@@ -81,7 +81,11 @@
     "tests/spec/test_durable_rejection_handoff_spec.py": "63aa6077e12075526cb65aea22f07c2f4d6f9c99629638b62465d64650b324a6",
     "tests/spec/test_rejected_batch_stop_spec.py": "f7b6977c914e8072d97100fbfc54444edd31e275298d513aafdb224ed2c5afad",
     "tests/spec/test_state_spec_consistency.py": "15c09af8e242f83514e043e0bdfbb028928c839aca9b4684141d44552612a3fb",
-    "docs/test-fixtures/s3-fencing-token-v1.json": "cbb5a27e2944add2ca94bd82bdceaf1f545b5601689ef595918aacbccf482413"
+    "docs/test-fixtures/s3-fencing-token-v1.json": "cbb5a27e2944add2ca94bd82bdceaf1f545b5601689ef595918aacbccf482413",
+    "docs/test-plans/s3-claim-response-recovery-entry-v1.md": "31494a7f1f9de5a9cb4613661230dcf74e23619256e0edd98dbb725e8ad67c7e",
+    "tests/spec/test_claim_recovery_adr_wire_consistency_spec.py": "ecb6bd217c3ef03dd6a27f353b7ad5ca4be5dabe44f9e90679aad2c8698ba7b3",
+    "tests/spec/test_claim_recovery_entry_consistency_spec.py": "78a24979482d238cd8d8cba7d9e3782cf176e27e18acf34ec13a872d625adfd6",
+    "docs/test-reports/s3-claim-recovery-wire-status-reconciliation-2026-12-21.md": "470b2af1b7ca4f58bdfd8e57027c14683d7c841217f5c704601daf668372ff08"
   },
   "exact_src_files": [
     "src/shadow_rpa/__init__.py",
