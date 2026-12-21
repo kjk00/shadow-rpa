@@ -50,7 +50,7 @@ S3.5d 按 [ADR-0022](adr/0022-terminal-attempt-cleanup.md) 独立核对终结后
 
 S3.5b 按 [ADR-0020](adr/0020-terminal-attempt-confirmation.md)、[固定向量](test-fixtures/s3-terminal-attempt-confirmation-v1.json)与[测试计划](test-plans/s3-terminal-attempt-confirmation-v1.md)独立核对历史终结同结局确认：原主体/历史 fencing 绑定、窗口及撤销、过期执行租约与新 attempt 分离、原证据/最新水位/receipt、同 key 与不同 key 重放、历史响应快照、首确认唯一版本增量和封账后风险通道。只做 M0 规格静态检查；并发/响应丢失/真实 MySQL 是计划验收，不声称已执行。完整42条 AC/trace 保持 planned/not_run，未来行为仍须 Ready → 实际缺失行为 Red → 实现与独立 Green/Review。
 
-S3.5a 的 attempt 事件与安全重试目标矩阵按 [ADR-0019](adr/0019-attempt-event-and-retry-matrix.md)、[固定向量](test-fixtures/s3-attempt-event-matrix-v1.json)和[测试计划](test-plans/s3-attempt-event-matrix-v1.md)做独立规格审查。检查 started 唯一准入/取消拒绝、已知失败与job未知分层、SAFE缺失优先隔离、leased专用证据、waiting_human禁直queued、次数仅claim消费、状态/版本/水位及步骤不变。静态文件/向量自检不算业务Red/Green，未来实现仍须真实缺失行为Red后开发；incident、终结后确认、真实事务与完整42条AC/trace继续planned/not_run。
+S3.5a 的 attempt 事件与安全重试目标矩阵按 [ADR-0019](adr/0019-attempt-event-and-retry-matrix.md)、[固定向量](test-fixtures/s3-attempt-event-matrix-v1.json)和[测试计划](test-plans/s3-attempt-event-matrix-v1.md)做独立规格审查。检查 started 唯一准入/取消拒绝、已知失败与job未知分层、SAFE缺失优先隔离、leased专用证据、waiting_human禁直queued、次数仅claim消费、状态/版本/水位及步骤不变。特别是 `cancel_requested` 下可信 `attempt.failed` 只有 SAFE = SETTLED∧STOPPED∧IDLE 完整证明时才以 `failed` 收敛并安全释放旧绑定；SAFE 任一项未证明时必须进入 `uncertain` 并 quarantine，保留取消命令审计且不得直接重排。静态文件/向量自检不算业务Red/Green，未来实现仍须真实缺失行为Red后开发；incident、终结后确认、真实事务与完整42条AC/trace继续planned/not_run。
 
 每个验收场景必须包含：需求 ID、场景 ID、风险优先级、适用里程碑、Given/When/Then、测试数据、前置权限、可观察结果、清理要求和证据要求。P0 为越权、数据完整性、不可控副作用、核心任务恢复等阻断风险；P1 为关键功能及可恢复运行风险。优先级不是允许忽略安全缺陷的依据。
 
