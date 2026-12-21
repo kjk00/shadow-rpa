@@ -1,10 +1,10 @@
 # S3 claim 响应丢失恢复协议准入清单
 
-日期：2026-12-21。状态：M0/S3 claim 恢复协议准入盘点已完成；内部协议已按 [ADR-0060](../adr/0060-claim-operation-identity-and-response-recovery.md) 通过独立 Ready。HTTP/Agent wire、服务实现与业务验收仍未 Ready。主链 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0019](../adr/0019-attempt-event-and-retry-matrix.md)、[领域与数据](../04-domain-and-data.md)、[Agent 协议](../contracts/agent-protocol.md) 与 [Claim OpenAPI](../contracts/openapi.json)。本清单记录内部协议入口及后续服务门禁，不新增 wire 字段、数据库结构或业务行为。
+日期：2026-12-21。状态：M0/S3 claim 恢复协议准入盘点已完成；内部协议已按 [ADR-0060](../adr/0060-claim-operation-identity-and-response-recovery.md) 通过独立 Ready。HTTP/Agent wire 已按 ADR-0060 同步，服务实现与业务验收仍未 Ready。主链 REQ-EXEC-001 → AC-EXEC-001-01 → T-EXEC-001-01，关联 REQ-EXEC-003/004、REQ-AGT-001、REQ-DATA-002。依据 [ADR-0019](../adr/0019-attempt-event-and-retry-matrix.md)、[领域与数据](../04-domain-and-data.md)、[Agent 协议](../contracts/agent-protocol.md) 与 [Claim OpenAPI](../contracts/openapi.json)。本清单记录内部协议入口及后续服务门禁，不新增数据库结构或业务行为。
 
 ## 1. 已冻结的相邻合同边界
 
-- 当前 `POST /agents/claim` 没有 `Idempotency-Key` 或 claim operation identity；相同 `ClaimRequest` 不足以证明是同一次创建操作，也不能用能力集合匹配历史 claim。
+- 当前 `POST /agents/claim` 已在 OpenAPI 与 Agent 协议声明必需的 `Idempotency-Key`，并按 ADR-0060 绑定 claim operation identity；相同 `ClaimRequest` 仍不足以证明是同一次创建操作，也不能用能力集合匹配历史 claim。该 wire 同步是规格合同变更，不是服务运行时实现或业务验收证据。
 - ADR-0019 与领域文档定义的目标是：成功 claim 创建新 attempt、推进账号 fencing token、将 job 置为 leased、建立租约，并使 `attempts_started` 增加一次；已提交 attempt 即使尚未 started、进程崩溃或租约到期也不退款。这些仍是服务目标合同，不是本地实现或真实事务证据。
 - ADR-0019 明确尚未决定 claim 响应丢失后的关联键、是否返回原分配、重领/恢复及队列重复投递关联。由此可确认的是“不得从当前 ClaimRequest 推断操作相同”，而非已存在一套 claim 恢复实现。
 - events/complete 已有的幂等响应规则不能直接推定适用于 claim。恢复操作是否存在、如何识别及返回何种结果，仍待专属合同决定。
@@ -23,7 +23,7 @@
 
 内部合成规格已由主代理在 DEC-008 授权下形成技术选择，并经开发、测试和审查角色独立复核为 Ready；不等待真实平台或商家样本。以下未决项属于 HTTP/Agent 服务合同或部署门禁，不能反向解释为内部协议未 Ready：
 
-1. **操作身份与重放**：内部目标已在 ADR-0060 Ready：每次逻辑 claim 使用稳定 Idempotency-Key，绑定 tenant、认证 Agent、scope 和请求摘要。同 key 重传与异摘要冲突边界已冻结；OpenAPI/Agent wire 尚待受控同步。
+1. **操作身份与重放**：内部目标已在 ADR-0060 Ready：每次逻辑 claim 使用稳定 Idempotency-Key，绑定 tenant、认证 Agent、scope 和请求摘要。同 key 重传与异摘要冲突边界已冻结；OpenAPI/Agent wire 已同步，运行时重放行为仍待服务 Ready 验证。
 2. **结果恢复接缝**：响应丢失后如何在不知道 `attempt_id` 时恢复原操作；POST 重传与只读查询如何分工；当前认证、tenant/Agent 可见性、凭据吊销、轮换和历史主体绑定如何核验。不能只依赖未知 attempt ID，也不能让 key 成为 bearer capability。
 3. **状态机与终结条件**：内部状态迁移、`not_found`/`invisible`/`unavailable` 观察边界、`no_candidate` reservation 保留及 operation version 矩阵已独立核对通过。服务实现仍须定义权威恢复执行者/证据接线及 HTTP 状态映射；稳定拒绝不得与回滚证明混淆。
 4. **墓碑与保留**：响应清理后墓碑作用域、原 attempt 引用、摘要冲突、已提交/无创建/未知结论和不可见行为；墓碑清理后必须保持无法核实语义。精确保存期限、备份/删除和恢复目标未提供前不设默认窗口。
