@@ -127,6 +127,16 @@ class StateSpecificationConsistencyTests(unittest.TestCase):
         self.assertIn("BUDGET = attempts_started < max_attempts", adr)
         self.assertIn("安全失败使 job→queued", adr)
         self.assertIn("不变，不重复扣减预算", adr)
+
+    def test_job_budget_fields_match_attempt_retry_contract(self) -> None:
+        domain_document = read("docs/04-domain-and-data.md")
+        job_row = next(line for line in domain_document.splitlines() if line.startswith("| job |"))
+        adr = read("docs/adr/0019-attempt-event-and-retry-matrix.md")
+
+        for field in ("max_attempts", "attempts_started"):
+            self.assertIn(field, job_row)
+        self.assertIn("retry_budget（仅表达 max_attempts−attempts_started 的派生剩余量）", job_row)
+        self.assertIn("budget_remaining = max_attempts - attempts_started", adr)
         self.assertIn("安全失败使 job→queued", adr)
         self.assertIn("不变，不重复扣减预算", adr)
 

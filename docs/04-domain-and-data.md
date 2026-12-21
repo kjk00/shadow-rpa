@@ -66,7 +66,7 @@ S3.21 在 [ADR-0038](adr/0038-local-synthetic-content-source.md) 定义 syntheti
 | agent | 注册设备身份、授权账号池、系统类型、受控能力清单、最后在线时间、禁用状态；凭据仅存哈希/公钥等验证材料 |
 | workflow | 名称、平台、可变草稿及 draft_revision；草稿不是可执行发布版本 |
 | workflow_version | workflow_id、正整数 version、definition、definition_sha256、DSL 版本、适配器精确版本、发布者；唯一 `(tenant_id, workflow_id, version)`，发布后不可改写或删除被引用内容 |
-| job | workflow_version_id、account_id、输入快照、状态、next_eligible_at、deadline_at、retry_budget、cancel_requested_at、终结时间；引用固定发布版本 |
+| job | workflow_version_id、account_id、输入快照、状态、next_eligible_at、deadline_at、max_attempts、attempts_started、retry_budget（仅表达 max_attempts−attempts_started 的派生剩余量）、cancel_requested_at、终结时间；引用固定发布版本。max_attempts 创建时冻结并包含首次 attempt；attempts_started 只随新 attempt 成功 claim 并提交时原子递增 |
 | job_attempt | job_id、agent_id、attempt_no、fencing_token、lease_expires_at、状态、开始/结束时间、错误分类；唯一 `(tenant_id, job_id, attempt_no)` |
 | account_execution_lock | PK `(tenant_id, account_id)`；递增 token、当前 attempt_id、held/quarantined 状态；claim、续租和释放均锁定该行 |
 | step_run | attempt_id、step_id、顺序、状态、开始/结束时间、输出摘要和 receipt 引用；唯一 `(tenant_id, attempt_id, step_id)` |
