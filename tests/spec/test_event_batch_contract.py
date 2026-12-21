@@ -26,7 +26,7 @@ FIXTURE = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
 OPENAPI = json.loads((ROOT / "docs/contracts/openapi.json").read_text(encoding="utf-8"))
 SCHEMAS = OPENAPI["components"]["schemas"]
 FIXTURE_SHA256 = "733fe42e8f33ea81dde0f35ba965701126e20d1f491544a33c7631147c446134"
-PRESERVED_OPENAPI_SHA256 = "c6f0253afbcd4c744c4c4c4792bdfc748c42a04c106636e92d1fed0298563352"
+PRESERVED_OPENAPI_SHA256 = "ef899628c5f2d9c14f5aaf412a8d42ac470aa85b2507ec47304fc70357df54e2"
 ADR = "0015-event-batch-request-boundary.md"
 
 

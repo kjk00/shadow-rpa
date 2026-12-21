@@ -7,7 +7,9 @@
     "os_version": "1",
     "architecture": "x86_64",
     "agent_version": "1",
-    "dsl_versions": ["1"],
+    "dsl_versions": [
+      "1"
+    ],
     "adapters": []
   },
   "base_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
@@ -16,48 +18,107 @@
     {
       "id": "CR-CANON-01",
       "input_relation": "same parsed object, top-level keys reordered and JSON whitespace changed",
-      "expected": "same canonical UTF-8 bytes and same digest as base"
+      "raw_json_cases": [
+        "{ \"os_version\": \"1\", \"os\": \"linux\", \"architecture\": \"x86_64\", \"agent_version\": \"1\", \"dsl_versions\": [\"1\"], \"adapters\": [] }"
+      ],
+      "expected_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "expected_sha256": "9cb1edb2112d583562741af844aef8cbe763b45d8178f159308854ea0a91ca97",
+      "expected": "same canonical UTF-8 bytes and same digest as base",
+      "reference_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "reference_sha256": "9cb1edb2112d583562741af844aef8cbe763b45d8178f159308854ea0a91ca97"
     },
     {
       "id": "CR-CANON-02",
       "input_relation": "same parsed capability object with id/version member order reversed",
-      "expected": "same canonical UTF-8 bytes and same digest as corresponding ordered object"
+      "raw_json_cases": [
+        "{\"os\":\"linux\",\"os_version\":\"1\",\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"1\"],\"adapters\":[{\"version\":\"1\",\"id\":\"a\"}]}"
+      ],
+      "expected_canonical_utf8": "{\"adapters\":[{\"id\":\"a\",\"version\":\"1\"}],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "expected_sha256": "f9fe38e11eb602075242faca95245994916c7d6992f7cd7acf3b7189d7b07379",
+      "expected": "same canonical UTF-8 bytes and same digest as corresponding ordered object",
+      "reference_canonical_utf8": "{\"adapters\":[{\"id\":\"a\",\"version\":\"1\"}],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "reference_sha256": "f9fe38e11eb602075242faca95245994916c7d6992f7cd7acf3b7189d7b07379"
     },
     {
       "id": "CR-CANON-03",
       "input_relation": "dsl_versions array elements reordered",
-      "expected": "different canonical UTF-8 bytes and different digest"
+      "raw_json_cases": [
+        "{\"os\":\"linux\",\"os_version\":\"1\",\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"2\",\"1\"],\"adapters\":[]}"
+      ],
+      "expected_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"2\",\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "expected_sha256": "f3e452913449776a6de0ce221da1d24c449a07d001aa253370089383e1c23d96",
+      "expected": "different canonical UTF-8 bytes and different digest",
+      "reference_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"2\",\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "reference_sha256": "f3e452913449776a6de0ce221da1d24c449a07d001aa253370089383e1c23d96"
     },
     {
       "id": "CR-CANON-04",
       "input_relation": "two distinct adapters reordered",
-      "expected": "different canonical UTF-8 bytes and different digest"
+      "raw_json_cases": [
+        "{\"os\":\"linux\",\"os_version\":\"1\",\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"1\"],\"adapters\":[{\"id\":\"b\",\"version\":\"1\"},{\"id\":\"a\",\"version\":\"1\"}]}"
+      ],
+      "expected_canonical_utf8": "{\"adapters\":[{\"id\":\"b\",\"version\":\"1\"},{\"id\":\"a\",\"version\":\"1\"}],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "expected_sha256": "8403606e2d4de907b4c1bf07f993ffcea6a8a97ec46a446d8bff3f6cabb6704d",
+      "expected": "different canonical UTF-8 bytes and different digest",
+      "reference_canonical_utf8": "{\"adapters\":[{\"id\":\"b\",\"version\":\"1\"},{\"id\":\"a\",\"version\":\"1\"}],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "reference_sha256": "8403606e2d4de907b4c1bf07f993ffcea6a8a97ec46a446d8bff3f6cabb6704d"
     },
     {
       "id": "CR-CANON-05",
       "input_relation": "duplicate array element retained rather than deduplicated",
-      "expected": "different canonical UTF-8 bytes and different digest"
+      "raw_json_cases": [
+        "{\"os\":\"linux\",\"os_version\":\"1\",\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"1\",\"1\"],\"adapters\":[]}"
+      ],
+      "expected_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\",\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "expected_sha256": "137cbd2b79b93625bd2440871d065d2e498ac53ee235ede872c9d024c0a8ebfa",
+      "expected": "different canonical UTF-8 bytes and different digest",
+      "reference_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\",\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "reference_sha256": "137cbd2b79b93625bd2440871d065d2e498ac53ee235ede872c9d024c0a8ebfa"
     },
     {
       "id": "CR-CANON-06",
       "input_relation": "ordinary Unicode character versus equivalent JSON unicode escape",
-      "expected": "same parsed string, same canonical UTF-8 bytes and same digest"
+      "raw_json_cases": [
+        "{\"os\":\"linux\",\"os_version\":\"caf\\u00e9\",\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"1\"],\"adapters\":[]}"
+      ],
+      "expected_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"café\"}",
+      "expected_sha256": "2c13e46da0a155e53e9a298346327da6624542afeee74d5682cfb947c2881801",
+      "expected": "same parsed string, same canonical UTF-8 bytes and same digest",
+      "reference_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"café\"}",
+      "reference_sha256": "2c13e46da0a155e53e9a298346327da6624542afeee74d5682cfb947c2881801"
     },
     {
       "id": "CR-CANON-07",
       "input_relation": "NFC string versus visually equivalent NFD code-point sequence",
-      "expected": "different canonical UTF-8 bytes and different digest; no Unicode normalization"
+      "raw_json_cases": [
+        "{\"os\":\"linux\",\"os_version\":\"café\",\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"1\"],\"adapters\":[]}"
+      ],
+      "expected_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"café\"}",
+      "expected_sha256": "281d700b0e555ff0a0ef77fab33a60792479fcb100d830e2653a6a297319c0c9",
+      "expected": "different canonical UTF-8 bytes and different digest; no Unicode normalization",
+      "reference_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"café\"}",
+      "reference_sha256": "281d700b0e555ff0a0ef77fab33a60792479fcb100d830e2653a6a297319c0c9"
     },
     {
       "id": "CR-CANON-08",
       "input_relation": "string differs by case, leading/trailing whitespace, or code-point sequence",
-      "expected": "different canonical UTF-8 bytes and different digest"
+      "raw_json_cases": [
+        "{\"os\":\"linux\",\"os_version\":\" 1\",\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"1\"],\"adapters\":[]}"
+      ],
+      "expected_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\" 1\"}",
+      "expected_sha256": "7f5cf9ee55be8050634cc8b88e5b5a32d6809b4341c427099308dd5bbeb30aca",
+      "expected": "different canonical UTF-8 bytes and different digest",
+      "reference_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\" 1\"}",
+      "reference_sha256": "7f5cf9ee55be8050634cc8b88e5b5a32d6809b4341c427099308dd5bbeb30aca"
     },
     {
       "id": "CR-CANON-09",
       "kind": "jcs-primitive-probe-not-a-ClaimRequest",
       "raw_json": "{\"\\uE000\":\"1\",\"\\uD800\\uDC00\":\"2\"}",
-      "canonical_property_order": ["U+10000 (UTF-16 D800 DC00)", "U+E000"],
+      "canonical_property_order": [
+        "U+10000 (UTF-16 D800 DC00)",
+        "U+E000"
+      ],
       "canonical_utf8": "{\"𐀀\":\"2\",\"\":\"1\"}",
       "canonical_utf8_hex": "7b22f0908080223a2232222c22ee8080223a2231227d",
       "canonical_sha256": "459bc94d3974e6d9ad96bb68ee8de32fe4ce183cd9bcaef4ba38cfeae08c2756",
@@ -80,17 +141,44 @@
     {
       "id": "CR-CANON-11",
       "input_relation": "unknown property, missing required field, null, invalid enum/type, or out-of-range string",
-      "expected": "reject before digest"
+      "raw_json_cases": [
+        "{\"os\":\"linux\",\"os_version\":\"1\",\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"1\"],\"adapters\":[],\"unexpected\":\"x\"}",
+        "{\"os\":\"linux\",\"os_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"adapters\":[]}",
+        "{\"os\":\"linux\",\"os_version\":null,\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"1\"],\"adapters\":[]}",
+        "{\"os\":\"plan9\",\"os_version\":\"1\",\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"1\"],\"adapters\":[]}",
+        "{\"os\":\"linux\",\"os_version\":\"1\",\"architecture\":\"x86_64\",\"agent_version\":\"1\",\"dsl_versions\":[\"1\"],\"adapters\":[{\"id\":\"a\",\"version\":\"1\",\"unknown\":\"x\"}]}"
+      ],
+      "expected": "reject each input by raw parser/schema before digest; no canonical bytes or digest is produced",
+      "expected_canonical_utf8": "not_applicable_rejected_before_digest",
+      "expected_sha256": "not_applicable_rejected_before_digest"
     },
     {
       "id": "CR-CANON-12",
       "input_relation": "attempt to supply JSON number as any current ClaimRequest value",
-      "expected": "reject by current schema; current request has no numeric property"
+      "raw_json_cases": [
+        "{\"os\":\"linux\",\"os_version\":\"1\",\"architecture\":\"x86_64\",\"agent_version\":1,\"dsl_versions\":[\"1\"],\"adapters\":[]}"
+      ],
+      "expected": "reject by current schema before digest; current request has no numeric property",
+      "expected_canonical_utf8": "not_applicable_rejected_before_digest",
+      "expected_sha256": "not_applicable_rejected_before_digest"
     },
     {
       "id": "CR-CANON-13",
       "input_relation": "Idempotency-Key changes while ClaimRequest is identical",
-      "expected": "body digest unchanged; operation identity differs because key is outside body digest"
+      "expected": "body digest unchanged; operation identity differs because key is outside body digest",
+      "raw_json_cases": [
+        "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}"
+      ],
+      "idempotency_keys": [
+        "synthetic-key-A",
+        "synthetic-key-B"
+      ],
+      "expected_canonical_utf8": "{\"adapters\":[],\"agent_version\":\"1\",\"architecture\":\"x86_64\",\"dsl_versions\":[\"1\"],\"os\":\"linux\",\"os_version\":\"1\"}",
+      "expected_sha256": "9cb1edb2112d583562741af844aef8cbe763b45d8178f159308854ea0a91ca97"
     }
-  ]
+  ],
+  "reference": {
+    "tool": "Node.js v26.13.1 ECMAScript JSON serialization + UTF-16 property-key ordering + built-in SHA-256",
+    "scope": "offline fixture reference only; not added as project dependency and not a claim runtime implementation"
+  }
 }

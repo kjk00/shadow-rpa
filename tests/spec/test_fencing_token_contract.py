@@ -22,9 +22,9 @@ FIXTURE = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
 OPENAPI = json.loads(OPENAPI_PATH.read_text(encoding="utf-8"))
 SCHEMAS = OPENAPI["components"]["schemas"]
 WORKFLOW = json.loads((ROOT / "docs/contracts/workflow.schema.json").read_text(encoding="utf-8"))
-FIXTURE_SHA256 = "6e4b389514b0273df973fe03c41d3517d3a3b10a629f2928d46c48be2bf2d397"
+FIXTURE_SHA256 = "cbb5a27e2944add2ca94bd82bdceaf1f545b5601689ef595918aacbccf482413"
 PLAN_SHA256 = "be68298042c75877a03a351b9a37f91d6a8f613a960b59f81e7e9257291f673c"
-BASELINE_SHA256 = "4da1afcf8defe23e4900f524c815712a2133a4cc626b440d4213ce62c0afc631"
+BASELINE_SHA256 = "4c9de69552e555fee229bbadecce07440f58cdd88b70cb73e126270bcbc386e6"
 OLD_PATTERN = r"^[1-9][0-9]*$"
 NEW_PATTERN = r"^[1-9][0-9]*(?![\s\S])"
 BASE_URI = "https://shadow-rpa.invalid/contracts/openapi.json"

@@ -7,7 +7,7 @@
     "AC-EXEC-003-01",
     "T-EXEC-003-01"
   ],
-  "baseline_openapi_sha256": "4da1afcf8defe23e4900f524c815712a2133a4cc626b440d4213ce62c0afc631",
+  "baseline_openapi_sha256": "4c9de69552e555fee229bbadecce07440f58cdd88b70cb73e126270bcbc386e6",
   "direct_reference_schemas": [
     "ClaimResponse",
     "HeartbeatRequest",

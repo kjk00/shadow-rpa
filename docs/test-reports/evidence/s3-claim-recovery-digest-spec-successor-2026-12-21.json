@@ -1,0 +1,14 @@
+{
+  "manifest_id": "s3-claim-recovery-digest-spec-successor-2026-12-21-v1",
+  "reason": "Controlled successor for the approved claim Idempotency-Key wire contract and M0 JCS digest specification vectors; prior protected-input evidence remains unchanged.",
+  "scope": "specification-only; no runtime service implementation",
+  "sha256": {
+    "docs/contracts/openapi.json": "484b8b7c2e09ccf4fdeaa0cfa558ca4b7f8176bc478b1efa5a2e83f2e5aba4a7",
+    "docs/contracts/agent-protocol.md": "055afe91c78c56a813e021811e16066e05b26f2fc4b815e8594eac8e0d9eb1d8",
+    "docs/04-domain-and-data.md": "70412a041d6b62020461aebd0bea3c0bb66881277fa9858ebbdbfd28cbd6456e",
+    "docs/adr/0060-claim-operation-identity-and-response-recovery.md": "a1a98c86b96369f3d2d6edb6800f836059f36f34c3e5498d7efe83cc046a5a66",
+    "docs/test-fixtures/s3-claim-response-recovery-vectors-v1.json": "878021be6f1e789fa949d7c76d769d38e1f58538736b2498befe27994b1779b0",
+    "tests/spec/test_state_spec_consistency.py": "15c09af8e242f83514e043e0bdfbb028928c839aca9b4684141d44552612a3fb",
+    "tests/spec/test_claim_request_digest_spec.py": "ff0c30130069aedec43ddd005404a1e8db650f2babc65fded5b5b24696432d86"
+  }
+}

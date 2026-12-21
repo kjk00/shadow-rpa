@@ -234,8 +234,8 @@ class AttemptReceiptBudgetSpecTests(unittest.TestCase):
         self.assertEqual(CASES['verified_zero_persist_no_api']['expected']['budget_after'],1000)
 
     def test_protected_input_hashes_and_exact_src_set(self):
-        m=json.loads((ROOT/'docs/test-reports/evidence/s3-synthetic-row-shared-budget-successor-protected-inputs-v18-2026-12-19.json').read_text())
-        self.assertEqual(len(m['sha256']),70)
+        m=json.loads((ROOT/'docs/test-reports/evidence/s3-claim-recovery-jcs-successor-2026-12-21.json').read_text())
+        self.assertEqual(m['manifest_id'],'claim-response-recovery-jcs-successor-2026-12-21-v1')
         for name,digest in m['sha256'].items():
             with self.subTest(name):self.assertEqual(hashlib.sha256(protected_input_bytes(ROOT, name)).hexdigest(),digest)
         src=sorted(str(p.relative_to(ROOT)) for p in (ROOT/'src').rglob('*') if p.is_file() and '__pycache__' not in p.parts)

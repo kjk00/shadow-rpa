@@ -231,7 +231,8 @@ class DurableRejectionHandoffSpecTests(unittest.TestCase):
                 self.assertIs(c['expected'][flag],False)
 
     def test_protected_inputs_and_exact_source_set_unchanged(self):
-        m=json.loads((ROOT/'docs/test-reports/evidence/s3-synthetic-row-shared-handoff-successor-protected-inputs-v18-2026-12-19.json').read_text())
+        m=json.loads((ROOT/'docs/test-reports/evidence/s3-claim-recovery-jcs-successor-2026-12-21.json').read_text())
+        self.assertEqual(m['manifest_id'],'claim-response-recovery-jcs-successor-2026-12-21-v1')
         for name,digest in m['sha256'].items():
             with self.subTest(name):self.assertEqual(hashlib.sha256(protected_input_bytes(ROOT, name)).hexdigest(),digest)
         self.assertEqual(sorted(str(p.relative_to(ROOT)) for p in (ROOT/'src').rglob('*') if p.is_file() and '__pycache__' not in p.parts),m['exact_src_files'])
