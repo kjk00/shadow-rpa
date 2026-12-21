@@ -177,6 +177,19 @@ class StateSpecificationConsistencyTests(unittest.TestCase):
         self.assertNotIn("retry_policy", json.loads(read("docs/contracts/openapi.json"))["components"]["schemas"]["ClaimRequest"]["properties"])
         self.assertIn("不定义新 HTTP 路由、DTO", adr)
 
+    def test_claim_response_recovery_remains_explicitly_unresolved(self) -> None:
+        adr = read("docs/adr/0019-attempt-event-and-retry-matrix.md")
+        domain = read("docs/04-domain-and-data.md")
+        protocol = read("docs/contracts/agent-protocol.md")
+        claim_schema = json.loads(read("docs/contracts/openapi.json"))["components"]["schemas"]["ClaimRequest"]
+
+        self.assertIn("现有 `/agents/claim` 没有 Idempotency-Key", adr)
+        self.assertIn("claim 响应丢失时的关联键", adr)
+        self.assertIn("当前 claim 无幂等键", domain)
+        self.assertIn("响应丢失的关联与恢复协议仍未冻结", domain)
+        self.assertIn("claim响应丢失关联/恢复仍未冻结", protocol)
+        self.assertNotIn("Idempotency-Key", claim_schema["properties"])
+
     def test_current_execution_and_historical_confirmation_are_separate(self) -> None:
         operations = read("docs/09-operations.md")
         self.assertIn("普通执行结果、进度和后续执行授权都核对当前尝试、有效租约及 token", operations)
