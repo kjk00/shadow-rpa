@@ -56,6 +56,14 @@ class ClaimRecoveryEntryConsistencyTests(unittest.TestCase):
         self.assertIn("异摘要冲突及不可见情形的 HTTP 行为", plan)
         self.assertNotIn("本纯规格计划不选择 HTTP 状态码", plan)
 
+    def test_roadmap_and_historical_adr_status_are_currently_qualified(self) -> None:
+        roadmap = (ROOT / "docs/08-delivery-roadmap.md").read_text(encoding="utf-8")
+        adr0019 = (ROOT / "docs/adr/0019-attempt-event-and-retry-matrix.md").read_text(encoding="utf-8")
+        self.assertIn("已同步到 OpenAPI/Agent wire", roadmap)
+        self.assertNotIn("仍须完成 claim 的 OpenAPI/Agent wire 同步", roadmap)
+        self.assertIn("现行 claim wire 与内部协议状态以 ADR-0060、OpenAPI 和 Agent 协议为准", roadmap)
+        self.assertIn("没有 Idempotency-Key", adr0019)
+
 
 if __name__ == "__main__":
     unittest.main()
