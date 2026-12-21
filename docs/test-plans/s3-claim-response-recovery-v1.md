@@ -73,6 +73,6 @@
 
 ClaimRequest 摘要的 M0 canonicalization 向量见[固定夹具](../test-fixtures/s3-claim-response-recovery-vectors-v1.json)，覆盖 JCS/SHA-256、对象次序与空白等价、数组次序敏感、字符串转义、Unicode 不归一化、Schema 与 raw JSON parser 拒绝边界。CR-CANON-09 明确为不进入 ClaimRequest 摘要的独立 JCS UTF-16 排序原语探针；重复键和孤立 surrogate 以 raw JSON 文本向量保存，合法 surrogate pair 保持允许。该夹具只固定规范输入和预期关系，不表示 Agent/服务已实现摘要。
 
-本纯规格计划不选择 HTTP 状态码、响应 envelope、错误码、查询路由、数据库表/索引、保留/墓碑期限、容量、重试/退避/核对次数或运维升级数值。精确拒绝类别到内部终结状态的映射、同 key 竞争固定 HTTP 行为、reservation 与资源锁的真实原子实现、commit-unknown 权威核对及清理后墓碑期限仍须对应责任人/后续协议冻结。
+除当前 wire 已冻结的 200 committed snapshot 与 204 `no_candidate` 外，本纯规格计划不再选择其他 HTTP 状态码、响应 envelope、错误码或查询路由；也不指定数据库表/索引、保留/墓碑期限、容量、重试/退避/核对次数或运维升级数值。精确拒绝类别到内部终结状态的映射、异摘要冲突及不可见情形的 HTTP 行为、同 key 竞争固定行为、reservation 与资源锁的真实原子实现、commit-unknown 权威核对及清理后墓碑期限仍须由对应责任人/后续服务合同冻结。
 
 真实 MySQL reservation 唯一性、CAS/锁顺序、deadlock、提交前后崩溃、commit unknown、scanner/incident/quarantine 竞争、认证/吊销运行时行为和 audit/outbox 原子性属于服务 Ready 后的行为验收。本计划不得被用作这些能力的 Red/Green 或运行证据。完整业务 AC、trace、真实 Agent 行为、业务 UAT 与生产验收保持原状态。

@@ -53,6 +53,8 @@ class ClaimRecoveryEntryConsistencyTests(unittest.TestCase):
         self.assertIn("当前 wire 返回 HTTP 204 非终结观察", plan)
         self.assertIn("commit-unknown、稳定拒绝和墓碑的其他 HTTP 映射仍待服务合同", plan)
         self.assertNotIn("claim 重传是否可返回历史创建结果仍待决定", plan)
+        self.assertIn("异摘要冲突及不可见情形的 HTTP 行为", plan)
+        self.assertNotIn("本纯规格计划不选择 HTTP 状态码", plan)
 
 
 if __name__ == "__main__":
