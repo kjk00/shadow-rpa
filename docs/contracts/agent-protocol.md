@@ -8,7 +8,7 @@ Agent 在 macOS、Windows、Linux 主动通过 HTTPS 连接 `/api/v1`，不直�
 
 ## 2. 正常时序
 
-1. `POST /api/v1/agents/claim` 携带本机系统与已安装适配器/DSL 能力；服务端仅将其与注册授权取交集。无任务返回 204，可等待 0–25 秒；Agent 随机退避后再领，不忙轮询。
+1. `POST /api/v1/agents/claim` 携带必需的 `Idempotency-Key`、本机系统与已安装适配器/DSL 能力；服务端仅将能力与注册授权取交集。Agent 在发送前持久保存 key 与原 ClaimRequest；网络重试、进程重启恢复和同一队列投递重复处理复用原 key/请求，新逻辑领取使用新 key。相同 ClaimRequest 本身不代表同一操作。无候选返回 204，是该 reservation 下非终结 `no_candidate` 观察；同 key 后续请求可重新评估，不证明回滚或授权改用新 key。既有 0–25 秒等待及随机退避描述保留。
 2. 200 响应返回 job、account_context、不可变流程定义与摘要、attempt_id、fencing_token、lease_expires_at、server_time。Agent 检查兼容性、摘要、账号上下文和本地隔离目录。
 3. `POST /api/v1/agents/attempts/{attempt_id}/events` 上报 attempt.started；只有当前有效租约可从 leased 变 running。之后依次报告步骤事件。
 4. 独立心跳通道每约 20 秒调用 `/api/v1/agents/attempts/{attempt_id}/heartbeat`。不能让浏览器阻塞、人工等待或大文件上传阻止续租。
@@ -100,7 +100,11 @@ S3.3c 的内部批次计划按 [ADR-0014](../adr/0014-step-batch-projection.md) 
 | 409 EVENT_SEQUENCE_GAP | 查询最后确认序号并重传缺失事件；不创建另一执行尝试 | 返回 last_accepted_sequence，不接受跳过事件 |
 | 409 IDEMPOTENCY_CONFLICT / DATA_VERSION_CONFLICT | 停止该请求，报告一致性错误 | 不覆盖原请求/新数据，记录审计 |
 | 422 | 修复流程/数据或报告已知失败，不按瞬态故障无限重试 | 返回结构化字段错误，不部分写入批次 |
-| 429/503/网络失败 | 指数退避并加随机抖动、尊重 Retry-After；只在租约仍可保证时继续 | 以 MySQL 已提交事务为准；重复投递幂等 |
+| claim `no_candidate`（204） | reservation 保留为非终结观察；可沿 ADR-0060 允许的等待/随机退避节奏，以同 key、同 ClaimRequest 重新评估 | 204 不表示回滚、永久拒绝或允许换 key 重做 |
+| claim 网络失败/响应丢失 | 保留原 key 与原 ClaimRequest；不得把失败推断为未提交或换 key 重做同一逻辑领取 | 若提交状态未知，沿原 operation identity 核对；不能推断预算/token/锁未变化，也不能据未知启动浏览器副作用 |
+| 429/503（适用请求） | 按对应服务响应及既有退避策略处理；若对应 claim operation 已建立，仍保留其 key/请求 | 具体 claim commit-unknown 的状态码与等待/恢复结果留给服务合同 |
+| claim 响应丢失/Agent 重启/重复投递 | 同一逻辑 claim 使用原 `Idempotency-Key` 与原 ClaimRequest 重传；新逻辑领取才用新 key。已提交响应是历史快照，不授权过期 lease 下继续动作 | 同 key 已提交返回原不可变 ClaimResponse；不得二次创建 attempt、扣预算、推进 token 或延长 lease。撤销凭据不得读取历史响应；具体未知/墓碑 HTTP 映射留给服务合同 |
+| claim 同 key、异请求内容 | 停止该冲突请求，不生成新身份来覆盖原 operation | 保留原裁决；具体 HTTP 错误编码在服务合同冻结，不泄漏无权主体的 operation 存在性 |
 | 完成响应丢失 | 同 Idempotency-Key 同内容重传；可查询自己的 attempt | 已完成同内容返回原结果，不重新执行网页操作 |
 | 取消观察响应丢失 | 同 Idempotency-Key 同内容重传，或只读查询自己的 attempt.cancel_command | 返回同一命令/回执，不重新采样水位、续租或授予执行资格 |
 | 进程崩溃或本地缓存丢失 | 重启后先查 attempt，不根据缓存自行续跑 | 过期扫描按证据判定安全重排或 uncertain |
@@ -125,7 +129,7 @@ M1 必测：双 Agent 同账号竞争、租约边界与服务器时钟、过期�
 
 [ADR-0019](../adr/0019-attempt-event-and-retry-matrix.md) 细化M0服务目标，不新增HTTP字段或Agent自报facts。新key先核验当前租约/fencing、活动源态、归属和版本，失效/终态/隔离不因全历史重放而放行；已提交同key同内容只读原响应不授权动作。新 attempt.started 仅未取消/停止的 leased/leased 且权威水位0，必须是首事件；取消先登记拒绝，客户端时间不补授权。普通拒绝不证明未执行，可信风险需要后续独立incident屏障。
 
-可信 attempt.failed 保留failed结局；安全结清/已停止/无活动操作任一未证明，job变uncertain并隔离账号。安全证据齐备才可释放；仅 leased/running 且安全重试、策略/时限与预算全过才重排，leased另须未开始且无副作用，waiting_human或取消态不可直接queued。max_attempts包含首次，次数在新claim创建提交时+1，事件started/失败/重排均不计第二次；相同ClaimRequest不识别重放，claim响应丢失关联/恢复仍未冻结。
+可信 attempt.failed 保留failed结局；安全结清/已停止/无活动操作任一未证明，job变uncertain并隔离账号。安全证据齐备才可释放；仅 leased/running 且安全重试、策略/时限与预算全过才重排，leased另须未开始且无副作用，waiting_human或取消态不可直接queued。max_attempts包含首次，次数在新claim创建提交时+1，事件started/失败/重排均不计第二次。claim 的操作身份与内部响应丢失状态目标见 [ADR-0060](../adr/0060-claim-operation-identity-and-response-recovery.md)；本节前述旧日期段保留当时历史，当前 claim header 与重试边界按第2节/ADR-0060 解释。HTTP 对处理中、commit_unknown、稳定拒绝和墓碑的精确映射及服务实现仍另行 Ready。
 
 单新接受事件水位+1，实际改变的job/attempt/account_lock聚合各version+1；所有step行不变。attempt.failed/job.uncertain组合不授权complete改写job或解隔离。同结局确认的M0目标见下节；实际接收权限、step服务联动、退避、incident/检查点和receipt预算仍待服务Ready；完整AC/trace保持planned/not_run。
 

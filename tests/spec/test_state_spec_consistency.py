@@ -177,17 +177,31 @@ class StateSpecificationConsistencyTests(unittest.TestCase):
         self.assertNotIn("retry_policy", json.loads(read("docs/contracts/openapi.json"))["components"]["schemas"]["ClaimRequest"]["properties"])
         self.assertIn("不定义新 HTTP 路由、DTO", adr)
 
-    def test_claim_response_recovery_remains_explicitly_unresolved(self) -> None:
+    def test_claim_response_recovery_wire_matches_ready_internal_protocol(self) -> None:
         adr = read("docs/adr/0019-attempt-event-and-retry-matrix.md")
+        recovery_adr = read("docs/adr/0060-claim-operation-identity-and-response-recovery.md")
         domain = read("docs/04-domain-and-data.md")
         protocol = read("docs/contracts/agent-protocol.md")
-        claim_schema = json.loads(read("docs/contracts/openapi.json"))["components"]["schemas"]["ClaimRequest"]
+        openapi = json.loads(read("docs/contracts/openapi.json"))
+        claim = openapi["paths"]["/agents/claim"]["post"]
+        claim_schema = openapi["components"]["schemas"]["ClaimRequest"]
 
+        # Preserve ADR-0019's dated statement as historical truth; ADR-0060 is current.
         self.assertIn("现有 `/agents/claim` 没有 Idempotency-Key", adr)
         self.assertIn("claim 响应丢失时的关联键", adr)
-        self.assertIn("当前 claim 无幂等键", domain)
-        self.assertIn("响应丢失的关联与恢复协议仍未冻结", domain)
-        self.assertIn("claim响应丢失关联/恢复仍未冻结", protocol)
+        self.assertIn("按 M0 Ready 的 [ADR-0060]", domain)
+        self.assertNotIn("当前 claim 无幂等键", domain)
+        self.assertIn("内部协议目标 Ready", recovery_adr)
+        self.assertIn("每次逻辑领取使用由 Agent 生成并持久化的 `Idempotency-Key`", recovery_adr)
+        self.assertEqual(claim.get("parameters"), [{"$ref": "#/components/parameters/IdempotencyKey"}])
+        idem_param = openapi["components"]["parameters"]["IdempotencyKey"]
+        self.assertEqual((idem_param["name"], idem_param["in"], idem_param["required"]), ("Idempotency-Key", "header", True))
+        self.assertEqual((idem_param["schema"]["type"], idem_param["schema"]["minLength"], idem_param["schema"]["maxLength"]), ("string", 1, 255))
+        self.assertEqual(claim["responses"]["200"]["content"]["application/json"]["schema"]["$ref"], "#/components/schemas/ClaimResponse")
+        self.assertEqual(claim["responses"]["204"]["description"], "No claim candidate; reservation remains non-terminal as no_candidate")
+        self.assertIn("同一逻辑 claim", protocol)
+        self.assertIn("no_candidate", protocol)
+        self.assertIn("相同 ClaimRequest 本身不代表同一操作", protocol)
         self.assertNotIn("Idempotency-Key", claim_schema["properties"])
 
     def test_current_execution_and_historical_confirmation_are_separate(self) -> None:

@@ -39,6 +39,12 @@
         ],
         "operationId": "agentClaim",
         "summary": "Claim one task",
+        "description": "ADR-0060: Idempotency-Key identifies one logical claim within the authenticated tenant, Agent, and agent_claim scope and binds the complete ClaimRequest. Retries, Agent restart recovery, and duplicate delivery of the same logical claim reuse the original key and request; a new logical claim uses a new key. The same request body alone does not identify the same operation. A 200 response is the committed historical claim snapshot; replay must not create another attempt, consume budget, advance fencing token, or extend the lease. A 204 is a non-terminal no_candidate observation for the reservation; the same key may be reevaluated and 204 does not prove rollback. Commit-unknown and other recovery result mappings remain subject to the service contract.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -61,7 +67,7 @@
             }
           },
           "204": {
-            "description": "No matching task"
+            "description": "No claim candidate; reservation remains non-terminal as no_candidate"
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"

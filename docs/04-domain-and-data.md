@@ -164,7 +164,7 @@ S3.5c 的 [ADR-0021](adr/0021-safety-incident-admission-and-recovery.md) 将可�
 
 S3.5a 的 [ADR-0019](adr/0019-attempt-event-and-retry-matrix.md) 细化三个 attempt 事件：新 started 仅 leased/leased、权威水位0且无已确认开始或步骤、无取消/stop/quarantine；取消先登记则拒绝新 started，已有同事件只读重放不重新投影。failed/uncertain 仅从一致的活动配对进入；可信 known failure 使 attempt.failed，若 SETTLED/STOPPED/IDLE 任一未证明，则 job.uncertain、账号 quarantined。安全证明齐备时，只有 leased/running、策略/时限/预算与安全重试证据全部允许才 job→queued，leased 另需未开始和无副作用证据；waiting_human/cancel_requested 不直达 queued。attempt 事件不改 step 行状态/版本，不制造清扫。
 
-每 job 创建时冻结正整数 max_attempts（包含首次）及 attempts_started=0；活动 attempt 要求1≤attempts_started≤max_attempts。budget_remaining=max_attempts-attempts_started，retry_budget仅为该派生量，不双写权威计数。失败关闭/重排不创建 attempt、不增加次数；后续 claim 原子创建新 UUID、严格更高账号 token 和次数+1。当前 claim 无幂等键，相同请求不等于同一创建操作；响应丢失的关联与恢复协议仍未冻结。
+每 job 创建时冻结正整数 max_attempts（包含首次）及 attempts_started=0；活动 attempt 要求1≤attempts_started≤max_attempts。budget_remaining=max_attempts-attempts_started，retry_budget仅为该派生量，不双写权威计数。失败关闭/重排不创建 attempt、不增加次数；后续 claim 原子创建新 UUID、严格更高账号 token 和次数+1。按 M0 Ready 的 [ADR-0060](adr/0060-claim-operation-identity-and-response-recovery.md)，当前未发布 v1 的 claim 使用必需 Idempotency-Key 区分逻辑操作，相同 ClaimRequest 本身不代表同一操作；响应丢失沿原 key/请求恢复。OpenAPI 已同步该 header 形状，但服务事务与实际恢复尚未实现或验收。
 
 本事件子范围只规定接受新事件连续水位+1，job/attempt/account_lock各自实际聚合变化时version+1，同资源多字段只增一次，无变化资源不增；已提交同事件重放或普通拒绝不投影、不改水位/计数，可信风险的独立incident不能冒充普通事件已接受。具体版本字段/迁移、完整step联动和真实MySQL验收继续后续门禁。
 
