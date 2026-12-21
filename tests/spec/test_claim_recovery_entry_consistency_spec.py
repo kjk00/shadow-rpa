@@ -78,6 +78,12 @@ class ClaimRecoveryEntryConsistencyTests(unittest.TestCase):
         self.assertIn("不得自行指定其他 HTTP 状态码", plan)
         self.assertNotIn("不得自行指定 HTTP 状态码", plan.replace("不得自行指定其他 HTTP 状态码", ""))
 
+    def test_entry_security_properties_match_frozen_replay_outcome(self) -> None:
+        self.assertIn("同 key、同请求的已提交重放返回 HTTP 200 原 ClaimResponse", self.entry)
+        self.assertIn("不得二次创建 attempt、重复增加预算或再次推进 fencing token，也不得延长原 lease", self.entry)
+        self.assertNotIn("若未来合同允许恢复", self.entry)
+        self.assertNotIn("claim 重传是否可返回历史创建结果仍待决定", self.entry)
+
 
 if __name__ == "__main__":
     unittest.main()
