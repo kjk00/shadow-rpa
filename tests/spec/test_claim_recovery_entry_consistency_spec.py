@@ -84,6 +84,21 @@ class ClaimRecoveryEntryConsistencyTests(unittest.TestCase):
         self.assertNotIn("若未来合同允许恢复", self.entry)
         self.assertNotIn("claim 重传是否可返回历史创建结果仍待决定", self.entry)
 
+    def test_entry_unknown_commit_scope_and_authoritative_rollback_match_adr(self) -> None:
+        adr = (ROOT / "docs/adr/0060-claim-operation-identity-and-response-recovery.md").read_text(encoding="utf-8")
+        self.assertIn("不得以新 key 重做该逻辑领取", adr)
+        self.assertIn("不自动禁止 Agent 为不同账号的独立 claim 工作", adr)
+        self.assertIn("同账号/同 job 的新操作是否可发起须服从当前锁", adr)
+        self.assertIn("只有上述权威终结结果允许后续独立领取使用新 key", adr)
+        self.assertIn("未知状态不要求停止不同账号的独立 claim 工作", self.entry)
+        self.assertIn("同账号/同 job 的新操作仍须由服务按当前锁、活动 attempt、隔离和预算门禁裁决", self.entry)
+        self.assertIn("只有服务权威确认 `rolled_back_without_creation` 且证明不存在残留副作用后", self.entry)
+        self.assertNotIn("Agent 是否必须停止、可否开始其他 claim", self.entry)
+
+    def test_entry_does_not_make_committed_response_recovery_conditional(self) -> None:
+        self.assertIn("HTTP 200 原 ClaimResponse", self.entry)
+        self.assertNotIn("若冻结协议提供恢复", self.entry)
+
 
 if __name__ == "__main__":
     unittest.main()
