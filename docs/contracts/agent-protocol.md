@@ -8,7 +8,7 @@ Agent 在 macOS、Windows、Linux 主动通过 HTTPS 连接 `/api/v1`，不直�
 
 ## 2. 正常时序
 
-1. `POST /api/v1/agents/claim` 携带必需的 `Idempotency-Key`、本机系统与已安装适配器/DSL 能力；服务端仅将能力与注册授权取交集。Agent 在发送前持久保存 key 与原 ClaimRequest；网络重试、进程重启恢复和同一队列投递重复处理复用原 key/请求，新逻辑领取使用新 key。相同 ClaimRequest 本身不代表同一操作。request body 摘要覆盖全部 ClaimRequest 字段，遵循 ADR-0060 冻结的 RFC 8785 JCS + SHA-256 规则与[固定向量](../test-fixtures/s3-claim-response-recovery-vectors-v1.json)；数组顺序敏感，字符串不做 trim/case-fold/Unicode normalization，Schema/重复对象键/孤立 surrogate 在摘要前拒绝。无候选返回 204，是该 reservation 下非终结 `no_candidate` 观察；同 key 后续请求可重新评估，不证明回滚或授权改用新 key。既有 0–25 秒等待及随机退避描述保留。
+1. `POST /api/v1/agents/claim` 携带必需的 `Idempotency-Key`、本机系统与已安装适配器/DSL 能力；服务端仅将能力与注册授权取交集。Agent 在发送前持久保存 key 与原 ClaimRequest；网络重试、进程重启恢复和同一队列投递重复处理复用原 key/请求，新逻辑领取使用新 key。相同 ClaimRequest 本身不代表同一操作。request body 摘要覆盖全部 ClaimRequest 字段，遵循 ADR-0060 冻结的 RFC 8785 JCS + SHA-256 规则与[固定向量](../test-fixtures/s3-claim-response-recovery-vectors-v1.json)；数组顺序敏感，字符串不做 trim/case-fold/Unicode normalization，Schema/重复对象键/孤立 surrogate 在摘要前拒绝。无候选返回 204，是该 reservation 下非终结 `no_candidate` 观察；同 key 后续请求可重新评估，不证明回滚或授权改用新 key。既有 0–25 秒等待及随机退避仅保留为历史正常领取轮询描述，不是 commit-unknown 恢复预算、重试期限或服务 SLA；恢复/核对预算与退避仍须服务及部署合同冻结。
 2. 200 响应返回 job、account_context、不可变流程定义与摘要、attempt_id、fencing_token、lease_expires_at、server_time。Agent 检查兼容性、摘要、账号上下文和本地隔离目录。
 3. `POST /api/v1/agents/attempts/{attempt_id}/events` 上报 attempt.started；只有当前有效租约可从 leased 变 running。之后依次报告步骤事件。
 4. 独立心跳通道每约 20 秒调用 `/api/v1/agents/attempts/{attempt_id}/heartbeat`。不能让浏览器阻塞、人工等待或大文件上传阻止续租。

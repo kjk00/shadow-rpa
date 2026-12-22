@@ -4,7 +4,7 @@
     "s3-synthetic-row-shared-budget-successor-protected-inputs-v18-2026-12-19",
     "s3-synthetic-row-shared-handoff-successor-protected-inputs-v18-2026-12-19"
   ],
-  "reason": "Controlled successor after the pure specification plan aligned tombstoned as storage form (not a new operation state) and explicitly recorded commit_unknown transition/version effects; parent manifests remain unchanged.",
+  "reason": "Controlled successor after Agent protocol wording qualified the historical 0–25 second polling/backoff description as non-binding for commit_unknown recovery, retry budgets, deadlines, and SLA.",
   "scope": "specification-only; no src/runtime implementation",
   "sha256": {
     "docs/adr/0011-step-event-projection.md": "972e0efb1af2368267f34aae6aa4e9eba2660bf5a4f46b4f112896caad35df63",
@@ -86,7 +86,7 @@
     "tests/spec/test_claim_recovery_adr_wire_consistency_spec.py": "ecb6bd217c3ef03dd6a27f353b7ad5ca4be5dabe44f9e90679aad2c8698ba7b3",
     "tests/spec/test_claim_recovery_entry_consistency_spec.py": "bbffbffc80fae32060ef47a0621e08deebed48ae86b5e9d5c1fbc3774545fae2",
     "docs/test-reports/s3-claim-recovery-wire-status-reconciliation-2026-12-21.md": "470b2af1b7ca4f58bdfd8e57027c14683d7c841217f5c704601daf668372ff08",
-    "docs/contracts/agent-protocol.md": "4e894177782fba61f1cc9b588731fd0023348c31fc0828b10726fc35a0118484",
+    "docs/contracts/agent-protocol.md": "67309efded31c91828e4d5f8797c54a4dc5c148cb3e1404d3be58cfdef4c153d",
     "tests/spec/test_claim_recovery_lock_boundary_spec.py": "b50f3efeb65bd10c8c6925595c4e23ce889d61495804259811726f4057607d2f",
     "docs/test-reports/s3-claim-recovery-lock-order-boundary-2026-12-21.md": "c0e86ac8c39f2262241ce0fc99714ed08b36d67a45d4805cc67187261703f118",
     "docs/test-plans/s3-claim-response-recovery-v1.md": "ee177c4ade94f2c09f3043c0c189ec45f4b627b639b2c234a35952a3433573e9",
@@ -100,7 +100,9 @@
     "docs/test-reports/s3-claim-recovery-unknown-agent-boundary-2026-12-22.md": "269e05085d5b02020e4a2c0242f70ca37ce441855c27e34203589c80f8e3a8e8",
     "docs/test-reports/s3-claim-recovery-concurrency-lock-boundary-2026-12-22.md": "c5d8fad0a4aac151054c633cf995838348d5c6c96c4f98e67c8dc87ac39fb105",
     "tests/spec/test_claim_recovery_state_matrix_consistency_spec.py": "a9bccc01945a8148c51cdbe68fcf6fc546d78c3631054474f657d9a96f1b7778",
-    "docs/test-reports/s3-claim-recovery-state-matrix-alignment-2026-12-22.md": "78a9c6fd82f87a4be597a3efbeb8bce5e6264a848f956038388f12e504f58ffa"
+    "docs/test-reports/s3-claim-recovery-state-matrix-alignment-2026-12-22.md": "78a9c6fd82f87a4be597a3efbeb8bce5e6264a848f956038388f12e504f58ffa",
+    "tests/spec/test_claim_recovery_wait_budget_boundary_spec.py": "eff6b9571a28769891a069334a6ffbdecdf92be777574429e4dfde9bca412cb6",
+    "docs/test-reports/s3-claim-recovery-wait-budget-boundary-2026-12-22.md": "25cdb456e56ec51ab6ea382eb86e6043219ecf889f4058956bf67e43d0ef4f7b"
   },
   "exact_src_files": [
     "src/shadow_rpa/__init__.py",
