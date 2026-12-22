@@ -4,7 +4,7 @@
     "s3-synthetic-row-shared-budget-successor-protected-inputs-v18-2026-12-19",
     "s3-synthetic-row-shared-handoff-successor-protected-inputs-v18-2026-12-19"
   ],
-  "reason": "Controlled successor after the claim recovery entry resolved Agent behavior during commit_unknown, cross-account independence, same-account revalidation, and authoritative rollback requirements against ADR-0060.",
+  "reason": "Controlled successor after the claim recovery entry concurrency matrix was narrowed to the frozen logical reservation/resource revalidation order and explicit deferral of physical lock coordination.",
   "scope": "specification-only; no src/runtime implementation",
   "sha256": {
     "docs/adr/0011-step-event-projection.md": "972e0efb1af2368267f34aae6aa4e9eba2660bf5a4f46b4f112896caad35df63",
@@ -82,9 +82,9 @@
     "tests/spec/test_rejected_batch_stop_spec.py": "f7b6977c914e8072d97100fbfc54444edd31e275298d513aafdb224ed2c5afad",
     "tests/spec/test_state_spec_consistency.py": "15c09af8e242f83514e043e0bdfbb028928c839aca9b4684141d44552612a3fb",
     "docs/test-fixtures/s3-fencing-token-v1.json": "cbb5a27e2944add2ca94bd82bdceaf1f545b5601689ef595918aacbccf482413",
-    "docs/test-plans/s3-claim-response-recovery-entry-v1.md": "7a6a441fafc655b4c90ed48447c9cdc34f0cfa8e016c897c2147f38113da8179",
+    "docs/test-plans/s3-claim-response-recovery-entry-v1.md": "421c48b2ce9569a66d1d8b9b0c1c6404f1616681fd948d476f9b2b2682f61459",
     "tests/spec/test_claim_recovery_adr_wire_consistency_spec.py": "ecb6bd217c3ef03dd6a27f353b7ad5ca4be5dabe44f9e90679aad2c8698ba7b3",
-    "tests/spec/test_claim_recovery_entry_consistency_spec.py": "955894dd423380087df02459bec3f667f34be61c65134ae132a63f8f7bcf1af8",
+    "tests/spec/test_claim_recovery_entry_consistency_spec.py": "bbffbffc80fae32060ef47a0621e08deebed48ae86b5e9d5c1fbc3774545fae2",
     "docs/test-reports/s3-claim-recovery-wire-status-reconciliation-2026-12-21.md": "470b2af1b7ca4f58bdfd8e57027c14683d7c841217f5c704601daf668372ff08",
     "docs/contracts/agent-protocol.md": "4e894177782fba61f1cc9b588731fd0023348c31fc0828b10726fc35a0118484",
     "tests/spec/test_claim_recovery_lock_boundary_spec.py": "b50f3efeb65bd10c8c6925595c4e23ce889d61495804259811726f4057607d2f",
@@ -97,7 +97,8 @@
     "docs/test-reports/s3-claim-recovery-entry-boundary-alignment-2026-12-21.md": "0b898e0a340f64ccb7c166b4aaeb4d41a15bfc07d36c6f6ba3c34de9828b34a9",
     "docs/test-reports/s3-claim-recovery-plan-wire-scope-2026-12-21.md": "78a0946447e97e7dfaa910b8d4c306da0dcfe44dca1f029543e86f43b9f865a8",
     "docs/test-reports/s3-claim-recovery-entry-replay-alignment-2026-12-21.md": "ffea7f9068c26408518897ed5fb9753989c74204bf1ee69eda0fa2c7bd72ae89",
-    "docs/test-reports/s3-claim-recovery-unknown-agent-boundary-2026-12-22.md": "269e05085d5b02020e4a2c0242f70ca37ce441855c27e34203589c80f8e3a8e8"
+    "docs/test-reports/s3-claim-recovery-unknown-agent-boundary-2026-12-22.md": "269e05085d5b02020e4a2c0242f70ca37ce441855c27e34203589c80f8e3a8e8",
+    "docs/test-reports/s3-claim-recovery-concurrency-lock-boundary-2026-12-22.md": "c5d8fad0a4aac151054c633cf995838348d5c6c96c4f98e67c8dc87ac39fb105"
   },
   "exact_src_files": [
     "src/shadow_rpa/__init__.py",

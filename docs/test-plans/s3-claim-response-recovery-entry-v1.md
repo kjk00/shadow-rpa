@@ -28,7 +28,7 @@
 3. **状态机与终结条件**：内部状态迁移、`not_found`/`invisible`/`unavailable` 观察边界、`no_candidate` reservation 保留及 operation version 矩阵已独立核对通过。服务实现仍须定义权威恢复执行者/证据接线及 HTTP 状态映射；稳定拒绝不得与回滚证明混淆。
 4. **墓碑与保留**：响应清理后墓碑作用域、原 attempt 引用、摘要冲突、已提交/无创建/未知结论和不可见行为；墓碑清理后必须保持无法核实语义。精确保存期限、备份/删除和恢复目标未提供前不设默认窗口。
 5. **队列与 Agent 恢复**：重复投递、Agent 崩溃重启、迟到响应和并发新 claim 如何关联；何时允许启动新 identity；未知提交期间禁止重做原领取，但不把它扩展成对无关账号工作的全局停止。恢复预算、退避与运维升级由适用部署责任人提供输入。
-6. **持久化与事务**：operation reservation、claim 副作用、结果快照与 audit/outbox 的原子边界；逻辑锁序、唯一操作结果、version/token/budget 零增量及成功增量；真实表/索引/CAS/MySQL 崩溃机制留给服务 Ready 验证。
+6. **持久化与事务**：operation reservation、claim 副作用、结果快照与 audit/outbox 的原子边界；逻辑状态顺序、唯一操作结果、version/token/budget 零增量及成功增量已由内部协议冻结。reservation 与资源锁的物理协调、真实表/索引/CAS/MySQL 崩溃机制留给服务 Ready 验证。
 
 责任边界：DEC-008 授权主代理裁决内部技术合同；ADR-0060 的 operation identity、状态机、版本、安全边界、JCS/SHA-256 目标和向量输入已通过独立规格 Ready。跨语言 parser/JCS/hash 实现仍须在服务 Ready 验证。后续 HTTP 错误映射、同 key 等待行为、物理表/索引/锁/CAS、commit unknown 持久恢复、墓碑备份清理及真实 MySQL 故障验证属于服务/API Ready。真实平台授权、商家样本及 UAT 不阻断本地规格节点；数据地域、个人信息和生产保留决策不由本清单设值，仍阻断真实数据 UAT/生产放行。
 
@@ -43,7 +43,7 @@
 | 提交成功、响应丢失 | 当前 wire 对同 key、同请求返回 HTTP 200 原 ClaimResponse 历史快照；不二次创建、不再扣预算、不推进 token、不延长 lease |
 | 同一操作身份、请求内容冲突 | 按待冻结的冲突语义验证；任何拒绝都不得覆盖已提交结果或创建第二个 attempt |
 | 重复队列投递、Agent 重启、并发同操作请求 | 对协议识别为同一操作的并发观察验证至多一个创建结果；新的合法操作仍可在预算/门禁允许时创建后续 attempt。不能凭本地能力或一次未找到推断旧操作未提交 |
-| 新操作与旧恢复并发、claim 与 incident/quarantine 竞争 | 沿冻结的账号门禁和锁序串行；历史恢复不授权当前执行，quarantine 不被旧响应清除 |
+| 新操作与旧恢复并发、claim 与 incident/quarantine 竞争 | claim 先按 ADR-0060 取得 operation reservation，再在账号门禁下按 ADR-0017 顺序重核验候选；reservation 与资源锁的物理协调仍待服务 Ready。历史恢复不授权当前执行，quarantine 不被旧响应清除 |
 | audit/outbox 或任一 claim 写入失败 | 不留孤立审计/发件记录或部分账号/job/attempt/token/预算变化；提交未知另按专门恢复判定处理 |
 | 已提交结果保留期边界、依赖不可用/不可见 | 分别测试真正未找到、不可见和依赖不可用；不得用“未找到”替代“已回滚”，也不得泄漏跨租户/Agent 的存在性。具体状态与错误编码待冻结 |
 

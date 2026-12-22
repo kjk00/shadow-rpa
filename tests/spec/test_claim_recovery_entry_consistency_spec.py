@@ -99,6 +99,11 @@ class ClaimRecoveryEntryConsistencyTests(unittest.TestCase):
         self.assertIn("HTTP 200 原 ClaimResponse", self.entry)
         self.assertNotIn("若冻结协议提供恢复", self.entry)
 
+    def test_entry_concurrency_matrix_does_not_freeze_physical_claim_lock_order(self) -> None:
+        self.assertIn("claim 先按 ADR-0060 取得 operation reservation，再在账号门禁下按 ADR-0017 顺序重核验候选", self.entry)
+        self.assertIn("reservation 与资源锁的物理协调仍待服务 Ready", self.entry)
+        self.assertNotIn("沿冻结的账号门禁和锁序串行", self.entry)
+
 
 if __name__ == "__main__":
     unittest.main()
