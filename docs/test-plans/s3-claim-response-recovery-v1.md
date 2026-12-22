@@ -28,7 +28,7 @@
 | `rejected_without_creation` | 操作以稳定终结理由权威结束且无创建 | 返回该操作终结裁决；不得同 key 改选候选 | 冲突，不覆盖原裁决 | attempt/预算/token/job/account_lock/attempt version 零增量 |
 | `rolled_back_without_creation` | 权威事务证据证明创建未提交且无残留副作用，操作已终结 | 返回回滚终结裁决 | 冲突，不覆盖原裁决 | attempt/预算/token/job/account_lock/attempt version 零增量 |
 | `commit_unknown` | reservation 或提交边界证据存在，无法证明 committed 或无创建终结 | 只沿原 identity 权威核对；客户端观察不推进状态 | 不得改写 unknown 或另建创建 | 不推断 attempt/预算/token/锁/version 为零变化，不创建第二个 attempt |
-| `tombstone` | 完整响应或记录已清理，墓碑保留其绑定及历史结论 | 返回墓碑定义的保守历史状态，不重建响应或重跑 claim | 保持冲突且不得泄漏存在性 | 不创建 attempt、不增预算/token，不改变当前资源；墓碑不可见/清除后不得宣称从未提交 |
+| `tombstoned`（存储形态） | 完整响应或记录已清理，墓碑保留原终态、身份绑定及历史结论 | 按墓碑对应的原终态返回其定义的保守历史结果，不重建响应或重跑 claim | 保持原摘要绑定和冲突语义，不泄漏记录存在性 | tombstoned 不改变 committed/rejected/rolled_back/commit_unknown 原终态；不创建 attempt、不增预算/token，不改变当前资源；墓碑不可见/清除后不得宣称从未提交 |
 
 `not_found`、`invisible` 和 `unavailable` 是观察结果，不是操作结论。它们不能单独把状态转换为 `unreserved` 或 `rolled_back_without_creation`。reservation 一旦存在，不得因暂时读不到而回到 `unreserved`。`no_candidate` 始终是 reservation 下的非终结观察；它不表示 reservation 未取得。
 
@@ -45,7 +45,7 @@
 - `rejected_without_creation`：稳定终结裁决同 key 重放不改选 job；与瞬时占用、时间门禁、无候选和依赖暂不可用区分。
 - `rolled_back_without_creation`：只有权威无残留回滚证据才能得到该终态；客户端网络异常、超时、重启、队列状态和 not-found 均不得代替证据。
 - `commit_unknown`：模拟提交边界证据存在但结果未决；同 key 只能核对，客户端查询次数不改变结论；不把未知当作无副作用，也不允许新 key 重做同一逻辑领取。
-- `tombstone`：分别覆盖已提交快照清理、无创建权威终结、unknown/证据不全、墓碑不可见及墓碑清理；不得将清理转成回滚或授权新 key 重做。
+- `tombstoned` 存储形态：分别覆盖已提交快照清理、无创建权威终结、unknown/证据不全、墓碑不可见及墓碑清理；不得将清理转成回滚或授权新 key 重做，原 operation 终态保持不变。
 
 ### 4.2 身份、认证与可见性
 
@@ -67,6 +67,9 @@
 - `reserved → processing` 首次迁移使 operation version +1；后续 processing 观察不重复增加 version，资源仍零增量。
 - 成功提交：只对实际改变的 job/account_lock/attempt 聚合各 +1；`attempts_started` +1、token 严格递增一次。资源未改变则其 version 不增。
 - `processing`、`commit_unknown`：operation version 仅随权威状态迁移增加；不得根据观察推断任一资源 version/token/预算是否增减，只能以权威恢复结果确认。
+- `processing → commit_unknown`：operation version +1；job/account_lock/attempt version、`attempts_started` 与 fencing token 均不可推断。
+- `commit_unknown → committed` 经权威核对：operation version +1；按已提交创建事实核对资源，不重写或重复增加 job/account_lock/attempt version、预算或 token。
+- `commit_unknown → rolled_back_without_creation` 经权威核对：operation version +1；job/account_lock/attempt version、`attempts_started` 与 fencing token 均为零增量。
 - `audit/outbox` 写失败或任一必需资源写失败：不得有孤立审计/发件记录或部分 claim 副作用；若提交结论未知则保持 unknown，不伪报全回滚。
 
 ## 5. 保留的未决项与测试边界
